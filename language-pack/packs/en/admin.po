@@ -3933,7 +3933,7 @@ msgstr "User List"
 
 #: admin
 msgid "商品分类"
-msgstr "Categories"
+msgstr "Product categories"
 
 #: admin
 msgid "品牌管理"
@@ -4713,7 +4713,7 @@ msgstr "Users"
 
 #: admin
 msgid "会员等级"
-msgstr "Member Levels"
+msgstr "Membership levels"
 
 #: admin
 msgid "用户地址"
@@ -5645,7 +5645,7 @@ msgstr "A language is data, not a switch. Once enabled, the /<locale>/ routes, t
 
 #: admin
 msgid "这里是内容层的译文：商品名、副标题、描述、详情，分类名，文章标题正文，会员等级名。译文只存在译文表里，不动主表原文；某个字段没有译文时前台自动回落上一级语言。"
-msgstr "Content-layer translations: product name, subtitle, description, detail; category names; post title and body; member level names. Translations live in a separate table and never touch the original columns. Missing fields fall back to the previous language."
+msgstr "Content-layer translations: product name, subtitle, description and detail; category names; post titles and bodies; membership level names. Translations live only in the translation table — the main table keeps its original text. When a field has no translation, the front end falls back to the parent language."
 
 #: admin
 msgid "新增语言后系统会自动生成 PO 语言包骨架；译者只需填 msgstr，编译后前台立即可用。未翻译的词条会按 目标语言 → 英文 → 源语言 逐级回落，不会出现空白。"
