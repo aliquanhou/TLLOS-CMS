@@ -1,0 +1,83 @@
+{
+  "generated": "2026-12-27T17:15:14.848Z",
+  "items": [
+    {
+      "key": "S001",
+      "slug": "octagram-field",
+      "zh": "八芒星阵",
+      "en": "Octagram Field",
+      "family": "Heritage Ornament",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 6,
+      "dominant": 66,
+      "dist": "0:66.0% 1:12.5% 2:9.5% 3:9.3% 5:2.1% 4:0.7%"
+    },
+    {
+      "key": "S002",
+      "slug": "diamond-lattice",
+      "zh": "菱格织",
+      "en": "Diamond Lattice",
+      "family": "Heritage Ornament",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 5,
+      "dominant": 71.8,
+      "dist": "0:71.8% 2:11.4% 1:11.0% 4:4.3% 3:1.5%"
+    },
+    {
+      "key": "S003",
+      "slug": "dot-wave",
+      "zh": "水玉波纹",
+      "en": "Dot Wave",
+      "family": "Ocean Blue",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 4,
+      "dominant": 40.2,
+      "dist": "0:40.2% 1:40.2% 3:11.0% 2:8.7%"
+    },
+    {
+      "key": "S004",
+      "slug": "fine-twill",
+      "zh": "细斜纹",
+      "en": "Fine Twill",
+      "family": "Terracotta",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 5,
+      "dominant": 37.4,
+      "dist": "3:37.4% 2:31.3% 0:16.0% 1:11.1% 4:4.1%"
+    },
+    {
+      "key": "S005",
+      "slug": "houndstooth",
+      "zh": "千鸟格",
+      "en": "Houndstooth",
+      "family": "Classic Tailoring",
+      "w": 248,
+      "h": 216,
+      "bytes": 54646,
+      "colors": 2,
+      "dominant": 54.2,
+      "dist": "1:54.2% 0:45.8%"
+    },
+    {
+      "key": "S006",
+      "slug": "violet-lattice",
+      "zh": "紫菱阵",
+      "en": "Violet Lattice",
+      "family": "Modern Weave",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 4,
+      "dominant": 78.7,
+      "dist": "0:78.7% 1:17.5% 2:3.2% 3:0.6%"
+    }
+  ]
+}

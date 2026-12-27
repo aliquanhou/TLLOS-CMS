@@ -1,0 +1,83 @@
+{
+  "generated": "2026-12-27T17:13:29.003Z",
+  "items": [
+    {
+      "key": "S001",
+      "slug": "octagram",
+      "zh": "八芒星阵",
+      "en": "Octagram Field",
+      "family": "Heritage",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 6,
+      "dominant": 41.9,
+      "dist": "0:41.9% 1:36.9% 2:10.9% 3:6.8% 5:2.6% 4:0.9%"
+    },
+    {
+      "key": "S002",
+      "slug": "diamond-lattice",
+      "zh": "菱格织",
+      "en": "Diamond Lattice",
+      "family": "Heritage",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 4,
+      "dominant": 71,
+      "dist": "0:71.0% 2:14.6% 1:11.8% 3:2.6%"
+    },
+    {
+      "key": "S003",
+      "slug": "dot-wave",
+      "zh": "水玉波纹",
+      "en": "Dot Wave",
+      "family": "Ocean",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 4,
+      "dominant": 41.2,
+      "dist": "0:41.2% 1:41.2% 3:10.9% 2:6.8%"
+    },
+    {
+      "key": "S004",
+      "slug": "step-tread",
+      "zh": "阶梯纹",
+      "en": "Step Tread",
+      "family": "Terracotta",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 5,
+      "dominant": 25.7,
+      "dist": "4:25.7% 3:22.0% 2:21.6% 1:19.9% 0:10.8%"
+    },
+    {
+      "key": "S005",
+      "slug": "houndstooth",
+      "zh": "千鸟变体",
+      "en": "Houndstooth",
+      "family": "Classic Tailoring",
+      "w": 248,
+      "h": 216,
+      "bytes": 54646,
+      "colors": 2,
+      "dominant": 54.2,
+      "dist": "1:54.2% 0:45.8%"
+    },
+    {
+      "key": "S006",
+      "slug": "honeycomb",
+      "zh": "蜂巢格",
+      "en": "Honeycomb",
+      "family": "Modern Weave",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 4,
+      "dominant": 43.7,
+      "dist": "1:43.7% 0:25.1% 2:19.4% 3:11.9%"
+    }
+  ]
+}

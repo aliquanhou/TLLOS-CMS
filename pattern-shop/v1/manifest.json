@@ -1,0 +1,83 @@
+{
+  "generated": "2026-12-27T17:11:15.626Z",
+  "items": [
+    {
+      "key": "S001",
+      "slug": "neon-circuit",
+      "zh": "夜市电路",
+      "en": "Neon Circuit",
+      "family": "Midnight Neon",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 5,
+      "dominant": 74.4,
+      "dist": "0:74.4% 1:12.9% 2:5.8% 3:4.4% 4:2.4%"
+    },
+    {
+      "key": "S002",
+      "slug": "interference",
+      "zh": "干涉涟漪",
+      "en": "Interference Ripples",
+      "family": "Midnight Neon",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 5,
+      "dominant": 43.6,
+      "dist": "3:43.6% 2:31.8% 1:12.1% 0:6.7% 4:5.8%"
+    },
+    {
+      "key": "S003",
+      "slug": "layered-ridge",
+      "zh": "远山层叠",
+      "en": "Layered Ridge",
+      "family": "Nordic Calm",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 4,
+      "dominant": 52.4,
+      "dist": "0:52.4% 3:19.0% 2:14.6% 1:13.9%"
+    },
+    {
+      "key": "S004",
+      "slug": "diagonal-satin",
+      "zh": "斜织缎",
+      "en": "Diagonal Satin",
+      "family": "Nordic Calm",
+      "w": 186,
+      "h": 216,
+      "bytes": 41686,
+      "colors": 3,
+      "dominant": 49.9,
+      "dist": "0:49.9% 1:25.3% 2:24.8%"
+    },
+    {
+      "key": "S005",
+      "slug": "terracotta-ring",
+      "zh": "陶环套菱",
+      "en": "Terracotta Rings",
+      "family": "Terracotta",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 5,
+      "dominant": 77.2,
+      "dist": "0:77.2% 2:11.7% 4:7.4% 1:2.2% 3:1.5%"
+    },
+    {
+      "key": "S006",
+      "slug": "dune-flow",
+      "zh": "沙丘流纹",
+      "en": "Dune Flow",
+      "family": "Terracotta",
+      "w": 372,
+      "h": 288,
+      "bytes": 108214,
+      "colors": 5,
+      "dominant": 34,
+      "dist": "2:34.0% 1:24.7% 3:24.7% 0:8.3% 4:8.3%"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "generated": "2026-12-27T17:12:41.788Z",
+  "items": [
+    {
+      "key": "S001",
+      "slug": "neon-circuit",
+      "zh": "霓虹电路",
+      "en": "Neon Circuit",
+      "family": "Midnight Neon",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 5,
+      "dominant": 82.7,
+      "dist": "0:82.7% 1:7.8% 2:5.8% 4:3.5% 3:0.2%"
+    },
+    {
+      "key": "S002",
+      "slug": "pulse-grid",
+      "zh": "光栅脉冲",
+      "en": "Pulse Grid",
+      "family": "Midnight Neon",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 3,
+      "dominant": 45.1,
+      "dist": "2:45.1% 1:44.4% 3:10.4%"
+    },
+    {
+      "key": "S003",
+      "slug": "ridge-band",
+      "zh": "远山横带",
+      "en": "Ridge Band",
+      "family": "Nordic Calm",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 4,
+      "dominant": 71.9,
+      "dist": "0:71.9% 2:10.1% 1:9.4% 3:8.7%"
+    },
+    {
+      "key": "S004",
+      "slug": "herringbone",
+      "zh": "人字织纹",
+      "en": "Herringbone",
+      "family": "Nordic Calm",
+      "w": 248,
+      "h": 216,
+      "bytes": 54646,
+      "colors": 3,
+      "dominant": 39.4,
+      "dist": "0:39.4% 1:34.4% 2:26.1%"
+    },
+    {
+      "key": "S005",
+      "slug": "terracotta-lattice",
+      "zh": "陶菱满铺",
+      "en": "Terracotta Lattice",
+      "family": "Terracotta",
+      "w": 248,
+      "h": 288,
+      "bytes": 72502,
+      "colors": 5,
+      "dominant": 61.1,
+      "dist": "0:61.1% 2:20.9% 4:12.0% 1:4.5% 3:1.5%"
+    },
+    {
+      "key": "S006",
+      "slug": "dune-wave",
+      "zh": "沙丘波纹",
+      "en": "Dune Wave",
+      "family": "Terracotta",
+      "w": 372,
+      "h": 288,
+      "bytes": 108214,
+      "colors": 5,
+      "dominant": 20,
+      "dist": "1:20.0% 3:20.0% 0:20.0% 4:20.0% 2:20.0%"
+    }
+  ]
+}
