@@ -112,6 +112,7 @@ class InstallCommand extends Command
 
         // ---------- 3. 管理员 ----------
         $this->line('  [3/5] 管理员账号');
+        $this->ensureDefaultRoles();
         $adminCount = Schema::hasTable('admins') ? Admin::count() : 0;
 
         if ($adminCount > 0) {
@@ -132,6 +133,25 @@ class InstallCommand extends Command
             $this->line("    ✓ 已创建管理员：{$username}");
             $this->line("      初始密码：{$password}");
             $this->warn('      这行密码只显示这一次，请立刻记录，登录后自行修改。');
+        }
+
+        // 早期安装器只建管理员不建角色，role_id 落成 0，进后台全部 403「角色不存在」。
+        // 这里把挂在无效角色上的管理员统一改绑超级管理员，幂等，不动正常账号。
+        $superId = $this->defaultRoleId();
+        if ($superId > 0 && Schema::hasTable('admins')) {
+            $validIds = DB::table('admin_roles')->pluck('id')->all();
+            $fixed = DB::table('admins')
+                ->where(function ($q) use ($validIds) {
+                    $q->where('role_id', 0)
+                        ->orWhereNull('role_id');
+                    if ($validIds !== []) {
+                        $q->orWhereNotIn('role_id', $validIds);
+                    }
+                })
+                ->update(['role_id' => $superId]);
+            if ($fixed > 0) {
+                $this->line("    ✓ 修正 {$fixed} 个管理员的角色归属 → 超级管理员");
+            }
         }
 
         // ---------- 4. 菜单 ----------
@@ -235,11 +255,81 @@ class InstallCommand extends Command
         }
     }
 
-    /** 有 admin_roles 就用第一条超级管理员角色，没有就 0（不挂角色） */
+    /**
+     * 保证有基础角色。
+     *
+     * 权限中间件先查 role_id = 1 放行超管，再按 admin_roles.permissions 判定，
+     * 角色表为空时所有后台接口一律 403。所以安装必须自带角色，用固定 id 插入。
+     * 幂等：id = 1 已存在就整体跳过，绝不覆盖运营改过的权限。
+     */
+    protected function ensureDefaultRoles(): void
+    {
+        if (!Schema::hasTable('admin_roles')) {
+            return;
+        }
+        if (DB::table('admin_roles')->where('id', 1)->exists()) {
+            return;
+        }
+
+        $roles = [
+            1 => ['超级管理员', '拥有全部权限', [
+                'dashboard.view', 'product.manage', 'order.manage', 'after_sales.manage', 'decorate.manage',
+                'finance.manage', 'user.manage', 'permission.manage', 'system.manage', 'distribute.manage',
+                'marketing.manage', 'application.manage', 'merchant.manage', 'channel.manage',
+                'organization.manage', 'developer.manage', 'logistics.manage', 'content.manage', 'invoice.manage',
+            ]],
+            2 => ['运营专员', '负责商品、订单、装修、营销运营', [
+                'dashboard.view', 'product.manage', 'order.manage', 'decorate.manage',
+                'marketing.manage', 'logistics.manage',
+            ]],
+            3 => ['客服专员', '负责售后、用户咨询', [
+                'dashboard.view', 'after_sales.manage', 'order.manage',
+            ]],
+        ];
+
+        $caps = [
+            1 => ['read', 'edit_posts', 'edit_others_posts', 'delete_posts', 'publish_posts', 'edit_pages',
+                'publish_pages', 'manage_categories', 'manage_media', 'manage_options', 'manage_users', 'upload_files'],
+            2 => ['read', 'edit_posts', 'edit_others_posts', 'delete_posts', 'publish_posts', 'edit_pages',
+                'publish_pages', 'manage_categories', 'manage_media', 'upload_files'],
+            3 => ['read', 'edit_posts'],
+        ];
+
+        foreach ($roles as $id => [$roleName, $desc, $perms]) {
+            DB::table('admin_roles')->insert([
+                'id'          => $id,
+                'name'        => $roleName,
+                'description' => $desc,
+                'permissions' => json_encode($perms, JSON_UNESCAPED_UNICODE),
+                'status'      => 1,
+                'created_at'  => now(),
+                'updated_at'  => now(),
+            ]);
+
+            if (Schema::hasTable('admin_role_caps')) {
+                $rows = [];
+                foreach ($caps[$id] as $cap) {
+                    $rows[] = ['role_id' => $id, 'cap' => $cap, 'created_at' => now()];
+                }
+                if ($rows !== []) {
+                    DB::table('admin_role_caps')->insert($rows);
+                }
+            }
+        }
+
+        $this->line('    ✓ 已建基础角色：超级管理员 / 运营专员 / 客服专员');
+    }
+
+    /** 超级管理员角色号：按名称取，取不到退回最小 id */
     protected function defaultRoleId(): int
     {
         if (!Schema::hasTable('admin_roles')) {
             return 0;
+        }
+
+        $id = DB::table('admin_roles')->where('name', '超级管理员')->value('id');
+        if ($id) {
+            return (int) $id;
         }
 
         return (int) (DB::table('admin_roles')->orderBy('id')->value('id') ?? 0);
