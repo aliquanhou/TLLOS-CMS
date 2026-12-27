@@ -36,6 +36,14 @@
                 @endif
             @endforeach
         </nav>
+        @if(count($site_locales ?? []) > 1)
+            <div class="site-lang" role="group" aria-label="{{ __('site.language.switch') }}">
+                @foreach($site_locales as $loc)
+                    <a href="{{ $loc['url'] }}" hreflang="{{ $loc['code'] }}"
+                       class="{{ $loc['current'] ? 'on' : '' }}" title="{{ $loc['name'] }}">{{ $loc['name'] }}</a>
+                @endforeach
+            </div>
+        @endif
     </div>
 </header>
 <style>
@@ -61,4 +69,8 @@
         display: block; padding: 7px 10px; border-radius: 6px; color: inherit; text-decoration: none; white-space: nowrap;
     }
     .site-head .nav-sub a:hover, .site-head .nav-sub a.on { background: rgba(0, 0, 0, .06); }
+    .site-head .site-lang { display: inline-flex; gap: 2px; margin-left: 12px; padding-left: 12px; border-left: 1px solid rgba(0, 0, 0, .1); }
+    .site-head .site-lang a { padding: 4px 8px; border-radius: 5px; font-size: 13px; text-decoration: none; color: inherit; opacity: .6; }
+    .site-head .site-lang a:hover { opacity: .9; background: rgba(0, 0, 0, .06); }
+    .site-head .site-lang a.on { opacity: 1; font-weight: 600; }
 </style>

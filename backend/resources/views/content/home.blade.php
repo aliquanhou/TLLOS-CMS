@@ -11,6 +11,12 @@
     $heroSub = trim((string) $cz['home_hero_sub']) !== '' ? $cz['home_hero_sub'] : $slogan;
     $heroCta = trim((string) $cz['home_hero_cta']) !== '' ? $cz['home_hero_cta'] : '浏览内容';
     $heroLink = trim((string) $cz['home_hero_link']) !== '' ? $cz['home_hero_link'] : '/articles';
+
+    // 多语言：列表与分类名按当前语言替换
+    $__t = app(\App\Core\I18n\ContentTranslator::class);
+    $latest = $__t->posts($latest ?? []);
+    $patterns = $__t->posts($patterns ?? []);
+    $categories = $__t->terms($categories ?? []);
 @endphp
 
 @if($cz['home_show_hero'])

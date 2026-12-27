@@ -1,5 +1,23 @@
 @extends('layouts.site')
 
+@php
+    // 多语言：当前语言有译文就覆盖标题/摘要/正文，没有就回落原文
+    $__t = app(\App\Core\I18n\ContentTranslator::class);
+    $post = $__t->post($post);
+    $terms = $__t->terms($terms ?? []);
+
+    // 正文是控制器预渲染好的 $bodyHtml，翻译后要按当前语言重渲染一次：
+    // 有块的译文就按块渲染，只有纯文本/HTML 译文就直接用。
+    if (($__tr = $__t->raw('post_translations', 'post_id', (int) $post->id)) !== null) {
+        $__blocks = !empty($__tr->content_blocks) ? json_decode((string) $__tr->content_blocks, true) : null;
+        if (is_array($__blocks) && $__blocks !== []) {
+            $bodyHtml = \App\Core\Content\BlockRenderer::render($__blocks, ['base_url' => request()->getSchemeAndHttpHost()]);
+        } elseif (!empty($__tr->content)) {
+            $bodyHtml = (string) $__tr->content;
+        }
+    }
+@endphp
+
 @push('head')
     <script type="application/ld+json">
         {!! json_encode(array_filter([

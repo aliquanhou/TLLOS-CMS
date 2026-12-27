@@ -3,8 +3,8 @@
 @section('title', $seoTitle . ' · TLLOS')
 
 @php
-    // 防御：这个视图可能被分类归档、日期归档、搜索页当成模板命中（archive 就是通用列表模板）。
-    // 那些页面只传通用列表变量，这里给缺的补默认值，
+    // 防御：这个视图可能被分类归档、日期归档、搜索页当成模板命中（WordPress 语义里
+    // archive 就是通用列表模板）。那些页面只传通用列表变量，这里给缺的补默认值，
     // 避免出现 Undefined variable $type 这种 500。缺默认值不报错，样式也还是列表。
     $type = $type ?? 'post';
     $category = $category ?? '';
@@ -22,6 +22,9 @@
             ? '/pattern/' . $row->id
             : ($row->post_type === 'page' ? '/page/' . $row->slug : '/post/' . $row->slug);
     };
+
+    // 多语言：列表标题与摘要按当前语言替换
+    $rows = app(\App\Core\I18n\ContentTranslator::class)->posts($rows ?? []);
 @endphp
 
 @section('content')

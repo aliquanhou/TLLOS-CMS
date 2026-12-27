@@ -25,14 +25,19 @@
 
     // 商城是可整包停用的业务包：停用时前台不出现任何商城入口，站点只剩内容
     $mallOn = app(\App\Core\Module\ModuleManager::class)->isBundleActive('mall');
-    $shopUrl = fn (string $p = '') => '/shop' . ($p === '' ? '' : '/' . ltrim($p, '/'));
+    $shopUrl = function (string $p = '') {
+        $m = app(\App\Core\I18n\LocaleManager::class);
+        $base = $m->url('/shop', app()->getLocale());
+
+        return $p === '' ? $base : $base . '/' . ltrim($p, '/');
+    };
 
     $siteBrandName = (string) ($custom['brand_name'] ?: (setting('站点名称') ?: 'TLLOS'));
     $siteBrandSub  = (string) ($custom['brand_sub'] ?: (setting('站点副标题') ?: '花型与针织资料'));
     $siteLogo      = (string) ($custom['logo'] ?? '');
 @endphp
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="{{ str_replace('_', '-', $site_locale ?? 'zh_CN') }}">
 @include('partials.head')
 <body>
 @php do_action('site.body.start'); @endphp

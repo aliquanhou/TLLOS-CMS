@@ -20,7 +20,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => \App\Http\Middleware\CheckPermission::class,
             'capability' => \App\Http\Middleware\CheckCapability::class,
             'page.cache' => \App\Http\Middleware\PageCache::class,
+            'site.locale' => \App\Http\Middleware\SetSiteLocale::class,
         ]);
+
+        // 多语言：先定语言（含 URL 前缀校验），再交给整页缓存。
+        // 顺序不能反——缓存键按 URL 区分，但模板渲染依赖已设好的 locale。
+        $middleware->appendToGroup('web', \App\Http\Middleware\SetSiteLocale::class);
 
         // O-04：前台整页缓存。挂在 web 组末尾（前面各层都跑完再决定要不要吐缓存），
         // 只对 GET、无查询串、无登录态的请求生效，后台与接口不受影响。
@@ -38,8 +43,8 @@ return Application::configure(basePath: dirname(__DIR__))
         /**
          * 404 也走模板层级（T-01）
          *
-         * Laravel 默认直接吐 errors/404，主题无法接管。
-         * 这里把 404 交回 TemplateResolver：主题放 404.blade.php 就接管，
+         * WordPress 的 404 是 get_404_template()，主题能接管；Laravel 默认直接吐
+         * errors/404。这里把 404 交回 TemplateResolver：主题放 404.blade.php 就接管，
          * 没放就落内核的 errors/404；响应头带 X-TLLOS-Template，能查到底谁在管。
          */
         $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e, Request $request) {

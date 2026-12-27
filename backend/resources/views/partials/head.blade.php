@@ -28,6 +28,11 @@
     @if(!empty($seoCanonical))
         <link rel="canonical" href="{{ $seoCanonical }}">
     @endif
+    @if(!empty($site_locales) && count($site_locales) > 1)
+        @foreach($site_locales as $loc)
+    <link rel="alternate" hreflang="{{ $loc['code'] === 'zh' ? 'zh-CN' : $loc['code'] }}" href="{{ $loc['url'] }}">
+        @endforeach
+    @endif
     <meta property="og:site_name" content="{{ $siteBrandName ?? 'TLLOS' }}">
     <meta property="og:type" content="{{ $seo['og_type'] ?? ($ogType ?? 'website') }}">
     <meta property="og:title" content="{{ $seoTitle }}">
