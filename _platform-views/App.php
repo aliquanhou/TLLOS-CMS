@@ -35,9 +35,9 @@ class App
             session_start();
         }
 
-        // 语言切换：?lang=en|zh → 记住一年，然后回到原地址（去掉 lang 参数）
+        // 语言切换：?lang=xx → 记住一年，然后回到原地址（去掉 lang 参数）
         $__lang = $_GET['lang'] ?? '';
-        if (is_string($__lang) && in_array($__lang, ['zh', 'en'], true)) {
+        if (is_string($__lang) && \Tllos\I18n::isSupported($__lang)) {
             setcookie('tllos_platform_lang', $__lang, [
                 'expires' => time() + 31536000,
                 'path' => '/',

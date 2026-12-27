@@ -18,11 +18,17 @@ $flashes = \Tllos\App::takeFlash();
     <nav>
       <?php
       $__uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
-      $__sep = str_contains($__uri, '?') ? '&' : '?';
+      // 切换语言时先摘掉已有的 lang 参数，否则会拼成 ?lang=ja&lang=zh
+      $__base = rtrim(preg_replace('/[?&]lang=[^&]*/', '', $__uri), '?&');
+      if ($__base === '') {
+          $__base = '/';
+      }
+      $__sep = str_contains($__base, '?') ? '&' : '?';
       $__cur = \Tllos\I18n::locale();
       ?>
-      <a class="lang<?= $__cur === 'zh' ? ' on' : '' ?>" href="<?= e($__uri . $__sep . 'lang=zh') ?>">中文</a>
-      <a class="lang<?= $__cur === 'en' ? ' on' : '' ?>" href="<?= e($__uri . $__sep . 'lang=en') ?>">EN</a>
+      <?php foreach (\Tllos\I18n::available() as $__code => $__name): ?>
+        <a class="lang<?= $__cur === $__code ? ' on' : '' ?>" href="<?= e($__base . $__sep . 'lang=' . $__code) ?>"><?= e($__name) ?></a>
+      <?php endforeach; ?>
       <?php if ($u): ?>
         <a href="/console">我的站点</a>
         <span class="who"><?= e($u['name']) ?></span>
