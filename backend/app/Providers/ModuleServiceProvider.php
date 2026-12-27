@@ -27,6 +27,11 @@ class ModuleServiceProvider extends ServiceProvider
     {
         $this->app->singleton(ModuleManager::class, fn () => new ModuleManager());
 
+        // 语言注册表一次请求只读一次库（多语言地基 G-I18N-2）。
+        // 语言清单是全站高频读取的数据，不能每个中间件、每个视图各查一遍。
+        $this->app->singleton(\App\Core\I18n\LanguageRegistry::class);
+        $this->app->singleton(\App\Core\I18n\LocaleManager::class);
+
         // 外置模块包（backend/modules/{bundle}/{Module}）仍用 App\Modules\{Dir} 命名空间，
         // 这里把它们的目录补进 Composer ClassLoader，业务代码无需知道模块装在哪。
         $this->registerExternalAutoload();

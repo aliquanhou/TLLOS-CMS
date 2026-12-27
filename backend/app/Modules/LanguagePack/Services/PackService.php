@@ -107,6 +107,117 @@ class PackService
         return $messages;
     }
 
+    /**
+     * 翻译覆盖率：以 zh_CN 为基准（msgid 就是源文），算每种语言每个域翻了多少。
+     *
+     * 返回：locale => domain => [base, translated, percent, missing(前 200 条)]
+     * 覆盖率是给后台看板和 i18n:check 门禁用的：新加界面上线时，
+     * 这里掉百分比就说明有人写了新词没补译文。
+     */
+    public function coverage(string $baseLocale = 'zh_CN', int $missingLimit = 200): array
+    {
+        $out = [];
+
+        $locales = [];
+        foreach (glob($this->basePath() . '/po/*', GLOB_ONLYDIR) as $dir) {
+            $locales[] = basename($dir);
+        }
+        sort($locales);
+
+        foreach ($locales as $locale) {
+            foreach (self::DOMAINS as $domain) {
+                $basePo = $this->poPath($baseLocale, $domain);
+                if (! is_file($basePo)) {
+                    continue;
+                }
+
+                $base = $this->dictionary($baseLocale, $domain);
+                $target = $this->dictionary($locale, $domain);
+
+                $missing = [];
+                $translated = 0;
+                foreach ($base as $msgid => $source) {
+                    $val = $target[$msgid] ?? null;
+                    if ($val !== null && trim((string) $val) !== '') {
+                        $translated++;
+                    } elseif (count($missing) < $missingLimit) {
+                        $missing[] = $msgid;
+                    }
+                }
+
+                $total = count($base);
+                $out[$locale][$domain] = [
+                    'base' => $total,
+                    'translated' => $translated,
+                    'percent' => $total > 0 ? round($translated / $total * 100, 1) : 0.0,
+                    'missing' => $missing,
+                ];
+            }
+
+            if (isset($out[$locale])) {
+                $baseSum = array_sum(array_column($out[$locale], 'base'));
+                $doneSum = array_sum(array_column($out[$locale], 'translated'));
+                $out[$locale]['_total'] = [
+                    'base' => $baseSum,
+                    'translated' => $doneSum,
+                    'percent' => $baseSum > 0 ? round($doneSum / $baseSum * 100, 1) : 0.0,
+                ];
+            }
+        }
+
+        return $out;
+    }
+
+    /** 某语言某域缺失的词条（全量，不截断；给翻译外包用） */
+    public function missing(string $locale, string $domain, string $baseLocale = 'zh_CN'): array
+    {
+        $base = $this->dictionary($baseLocale, $domain);
+        $target = $this->dictionary($locale, $domain);
+
+        $out = [];
+        foreach ($base as $msgid => $source) {
+            $val = $target[$msgid] ?? null;
+            if ($val === null || trim((string) $val) === '') {
+                $out[$msgid] = (string) $source;
+            }
+        }
+
+        return $out;
+    }
+
+    /** 新建一种语言的语言包目录（拷贝基准语言作骨架，翻译只需填 msgstr） */
+    public function scaffold(string $locale, string $baseLocale = 'zh_CN'): array
+    {
+        $created = [];
+        if ($locale === $baseLocale) {
+            return $created;
+        }
+
+        foreach (self::DOMAINS as $domain) {
+            $target = $this->poPath($locale, $domain);
+            if (is_file($target)) {
+                continue;
+            }
+
+            $base = $this->poPath($baseLocale, $domain);
+            if (! is_file($base)) {
+                continue;
+            }
+
+            if (! is_dir(dirname($target))) {
+                @mkdir(dirname($target), 0755, true);
+            }
+
+            // msgstr 留空 = 待翻译，覆盖率会把它算成 0%
+            $content = (string) file_get_contents($base);
+            $content = preg_replace('/^msgstr ".*"$/m', 'msgstr ""', $content);
+            file_put_contents($target, $content);
+            $created[] = $domain;
+        }
+
+        return $created;
+    }
+
     /** 编译全部语言与域，返回汇总 */
     public function compileAll(): array
     {
@@ -137,7 +248,10 @@ class PackService
         $bucket = null;
 
         $flush = function () use (&$out, &$msgid, &$msgstr) {
-            if ($msgid !== null && $msgstr !== null && $msgid !== '') {
+            // 空 msgstr 表示「待翻译」，不写进词典：
+            // 让缺词在运行时表现为「没有这个 key」，各端才会回落到上一级语言，
+            // 而不是把界面覆盖成空白。
+            if ($msgid !== null && $msgstr !== null && $msgid !== '' && trim($msgstr) !== '') {
                 $out[$msgid] = $msgstr;
             }
             $msgid = null;

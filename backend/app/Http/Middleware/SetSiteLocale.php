@@ -54,7 +54,7 @@ class SetSiteLocale
 
         // 主题模板直接用：$site_locale / $site_locales / $site_dir
         view()->share('site_locale', $locale);
-        view()->share('site_dir', (string) (config("i18n.supported.{$locale}.dir") ?? 'ltr'));
+        view()->share('site_dir', (string) ($manager->registry()->all()[$locale]['direction'] ?? 'ltr'));
         view()->share('site_locales', $manager->switcher());
         view()->share('site_default_locale', $manager->defaultLocale());
         view()->share('site_locale_manager', $manager);

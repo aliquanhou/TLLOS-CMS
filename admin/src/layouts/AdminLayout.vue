@@ -49,11 +49,14 @@
             📘 技术文档
           </el-button>
           <el-dropdown @command="handleLocale">
-            <el-button text>{{ appStore.locale === 'zh' ? '中文' : 'EN' }}</el-button>
+            <el-button text>{{ currentLangLabel }}</el-button>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item command="zh">简体中文</el-dropdown-item>
-                <el-dropdown-item command="en">English</el-dropdown-item>
+                <el-dropdown-item
+                  v-for="lang in languages"
+                  :key="lang.code"
+                  :command="lang.code"
+                >{{ lang.native }}</el-dropdown-item>
               </el-dropdown-menu>
             </template>
           </el-dropdown>
@@ -116,12 +119,30 @@ onMounted(() => {
   syncLocaleFromSite()
 })
 
+// 后台可选语言：来自语言注册表（后台「设置 → 语言」里启用了哪些，这里就列哪些）
+const languages = ref([
+  { code: 'zh', native: '简体中文' },
+  { code: 'en', native: 'English' },
+])
+const currentLangLabel = computed(() => {
+  const hit = languages.value.find((l) => l.code === appStore.locale)
+  return hit ? hit.native : String(appStore.locale || 'zh').toUpperCase()
+})
+
 // 首次进入（运营者没手动切过语言）跟随「站点默认语言」，一起改就一起变
 const syncLocaleFromSite = async () => {
   try {
-    if (localStorage.getItem('tllos_locale_user')) return
     const r = await getI18nSetting()
-    const code = r?.data?.default_code === 'en' ? 'en' : 'zh'
+    const d = r?.data || {}
+    if (Array.isArray(d.languages) && d.languages.length) {
+      languages.value = d.languages.map((l) => ({
+        code: String(l.code),
+        native: String(l.native || l.name || l.code),
+        direction: l.direction === 'rtl' ? 'rtl' : 'ltr',
+      }))
+    }
+    if (localStorage.getItem('tllos_locale_user')) return
+    const code = String(d.default_code || 'zh')
     const current = localStorage.getItem('tllos_locale') || 'zh'
     if (code !== current) {
       appStore.setLocale(code)
@@ -591,7 +612,14 @@ const breadcrumbItems = computed(() => {
   return { parent: '', current: route.meta.title || '' }
 })
 
-const handleLocale = cmd => { appStore.setLocale(cmd); localStorage.setItem('tllos_locale_user', '1'); locale.value = cmd; ElMessage.success(cmd === 'zh' ? '已切换为中文' : 'Switched to English'); setTimeout(() => location.reload(), 300) }
+const handleLocale = cmd => {
+  appStore.setLocale(cmd)
+  localStorage.setItem('tllos_locale_user', '1')
+  locale.value = cmd
+  const hit = languages.value.find((l) => l.code === cmd)
+  ElMessage.success(cmd === 'zh' ? '已切换为中文' : `Language: ${hit ? hit.native : cmd}`)
+  setTimeout(() => location.reload(), 300)
+}
 const handleCommand = async cmd => {
   if (cmd === 'logout') { await ElMessageBox.confirm('确定退出登录？', '提示', { type: 'warning' }); await userStore.logout(); router.push('/login') }
 }

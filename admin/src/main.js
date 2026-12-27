@@ -22,7 +22,9 @@ app.use(i18n)
 app.use(ElementPlus, { locale: i18n.global.locale.value === 'zh' ? zhCn : en })
 app.mount('#app')
 
-// 英文界面：在渲染完成后翻译界面文字（语言=中文时完全不介入）
-if ((localStorage.getItem('tllos_locale') || 'zh') === 'en') {
-  installDomTranslate()
+// 非中文界面：在渲染完成后翻译界面文字（语言=中文时完全不介入）
+// 语言可以是任意已启用语言；先铺英文词典，再用该语言的 PO 覆盖已译部分。
+const bootLocale = localStorage.getItem('tllos_locale') || 'zh'
+if (bootLocale !== 'zh') {
+  installDomTranslate(bootLocale)
 }

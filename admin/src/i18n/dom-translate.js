@@ -26,10 +26,17 @@ function sortedKeys(d) {
 // 长词条优先，避免「订单」先于「待发货订单」被替换
 let KEYS = sortedKeys(dict)
 
+/** 前端短码 → 语言包 locale（zh → zh_CN，zh-tw → zh_TW） */
+function packLocaleOf(code) {
+  if (code === 'zh') return 'zh_CN'
+  if (code === 'zh-tw') return 'zh_TW'
+  return code
+}
+
 /** 拉取语言包模块的 admin 域词条，失败就继续用内置词典 */
 export async function loadRemotePack(locale = 'en') {
   try {
-    const res = await fetch(`/api/v1/i18n/${locale}/admin`, { headers: { Accept: 'application/json' } })
+    const res = await fetch(`/api/v1/i18n/${packLocaleOf(locale)}/admin`, { headers: { Accept: 'application/json' } })
     if (!res.ok) return 0
     const json = await res.json()
     const msgs = json?.data?.messages
@@ -47,6 +54,18 @@ export async function loadRemotePack(locale = 'en') {
   } catch (e) {
     return 0
   }
+}
+
+/**
+ * 加载某语言的后台词条。
+ * 先铺英文（英文已全量，保证没有中文残留），再用目标语言覆盖已译部分。
+ */
+export async function loadPackFor(locale) {
+  await loadRemotePack('en')
+  if (locale && locale !== 'en' && locale !== 'zh') {
+    await loadRemotePack(locale)
+  }
+  return Object.keys(dict).length
 }
 
 const RULES = [
@@ -212,7 +231,7 @@ function schedule(root) {
   }, 16)
 }
 
-export function installDomTranslate() {
+export function installDomTranslate(locale = 'en') {
   if (installed) return
   installed = true
   const start = () => {
@@ -229,7 +248,7 @@ export function installDomTranslate() {
     observer.observe(document.body, { childList: true, subtree: true, characterData: true })
   }
   // 先取语言包模块的词条（失败不影响，内置词典照常工作）
-  loadRemotePack().finally(() => {
+  loadPackFor(locale).finally(() => {
     if (document.body) start()
     else document.addEventListener('DOMContentLoaded', start, { once: true })
   })
