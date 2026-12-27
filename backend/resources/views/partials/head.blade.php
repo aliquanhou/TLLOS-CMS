@@ -18,6 +18,20 @@
         $seoRobot = $seoRobotsForced ?? ($seo['robots'] ?? ($seoRobots ?? 'index,follow'));
         $seoImage = $seo['og_image'] ?? ($ogImage ?? null);
         $seoCanonical = $seo['canonical'] ?? ($canonical ?? null);
+        // 多语言 + 规范链接：canonical 一律等于「当前语言下的规范 URL」。
+        // 控制器算出来的 canonical 是按对象 slug 拼的：它不知道语言前缀，也照顾不到列表页
+        // （实测 /articles 会错指到某一篇文章）。统一以当前请求路径为准；
+        // 控制器明确置空的（受保护内容、搜索/预览/附件）保持为空，不在这里补。
+        $__lm = app(\App\Core\I18n\LocaleManager::class);
+        if (is_string($seoCanonical) && $seoCanonical !== ''
+            && !request()->is('search*', 'preview/*', 'embed/*', 'attachment/*', 'api/*')) {
+            $__code = (string) $__lm->codeOf(app()->getLocale());
+            $__path = ltrim(request()->path(), '/');
+            if ($__code !== '' && ($__path === $__code || str_starts_with($__path, $__code . '/'))) {
+                $__path = ltrim(substr($__path, strlen($__code)), '/');
+            }
+            $seoCanonical = $__lm->url($__path === '' ? '/' : '/' . $__path);
+        }
     @endphp
 
     <title>@yield('title', $seoTitle)</title>
