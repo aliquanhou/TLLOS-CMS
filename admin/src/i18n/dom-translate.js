@@ -18,6 +18,14 @@ const dict = { ...baseDict }
 
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'NOSCRIPT', 'SVG'])
 const HAS_CJK = /[\u4e00-\u9fa5]/
+// 日语词条里大量是汉字（注文/売上/設定…），不能只凭「有没有汉字」判断是否还留中文，
+// 否则日语文案会被当成没译完而丢弃。带假名或谚文的，一定是译好的目标语言。
+const HAS_KANA = /[\u3040-\u30ff]/
+const HAS_HANGUL = /[\uac00-\ud7af]/
+/** 是否仍是未翻译的中文（含汉字、且没有假名/谚文） */
+function stillChinese(s) {
+  return HAS_CJK.test(s) && !HAS_KANA.test(s) && !HAS_HANGUL.test(s)
+}
 
 function sortedKeys(d) {
   return Object.keys(d).filter((k) => k.length >= 2 && d[k]).sort((a, b) => b.length - a.length)
@@ -92,6 +100,12 @@ function packLocaleOf(code) {
 
 /** 拉取语言包模块的 admin 域词条，失败就继续用内置词典 */
 export async function loadRemotePack(locale = 'en') {
+  const msgs = await fetchPack(locale)
+  return msgs ? applyPack(msgs) : 0
+}
+
+/** 只取回词条，不立刻写入词典（配合「目标语言优先、英文补缺口」） */
+async function fetchPack(locale = 'en') {
   try {
     // cache: 'no-cache' = 每次向服务端校验 ETag（未变则 304，几乎零开销），
     // 避免 max-age 内的旧词典造成「新加词条不生效、界面半中半英」。
@@ -99,39 +113,66 @@ export async function loadRemotePack(locale = 'en') {
       headers: { Accept: 'application/json' },
       cache: 'no-cache'
     })
-    if (!res.ok) return 0
+    if (!res.ok) return null
     const json = await res.json()
     const msgs = json?.data?.messages
-    if (!msgs || typeof msgs !== 'object') return 0
-    let n = 0
-    for (const [k, v] of Object.entries(msgs)) {
-      if (k && typeof v === 'string' && v) {
-        dict[k] = v
-        n += 1
-      }
-    }
-    KEYS = sortedKeys(dict)
-    TEMPLATES = buildTemplates()
-    memo.clear()
-    return n
+    if (!msgs || typeof msgs !== 'object') return null
+    return msgs
   } catch (e) {
-    return 0
+    return null
   }
+}
+
+function applyPack(msgs) {
+  let n = 0
+  for (const [k, v] of Object.entries(msgs)) {
+    if (k && typeof v === 'string' && v) {
+      dict[k] = v
+      n += 1
+    }
+  }
+  KEYS = sortedKeys(dict)
+  TEMPLATES = buildTemplates()
+  memo.clear()
+  return n
 }
 
 /**
  * 加载某语言的后台词条。
- * 先铺英文（英文已全量，保证没有中文残留），再用目标语言覆盖已译部分。
+ *
+ * 顺序很重要：**目标语言先铺，英文后补缺口**。
+ * 反过来的话，目标语言没有的条目会先被写成英文，译好的条目虽然会被覆盖，
+ * 但页面上仍是「大部分日语 + 零星英文」的拼接感；目标语言优先时，
+ * 缺口才回落到英文（英文已全量，保证不会留中文）。
  */
 export async function loadPackFor(locale) {
-  await loadRemotePack('en')
-  if (locale && locale !== 'en' && locale !== 'zh') {
-    await loadRemotePack(locale)
+  const primary = locale && locale !== 'zh' ? locale : 'en'
+  RULES = RULES_BY_LOCALE[primary] || RULES_BY_LOCALE.en
+  SENTENCE_END = primary === 'ja' ? '。' : '.'
+  HAN_TARGET = primary === 'ja' || primary.startsWith('zh')
+  const own = await fetchPack(primary)
+  const translated = new Set()
+  if (own) {
+    for (const [k, v] of Object.entries(own)) {
+      if (k && typeof v === 'string' && v) translated.add(k)
+    }
+    applyPack(own)
+  }
+  if (primary !== 'en') {
+    const fallback = await fetchPack('en')
+    if (fallback) {
+      const gap = {}
+      for (const [k, v] of Object.entries(fallback)) {
+        if (k && typeof v === 'string' && v && !translated.has(k)) gap[k] = v
+      }
+      applyPack(gap)
+    }
   }
   return Object.keys(dict).length
 }
-
-const RULES = [
+// 动态拼接串的兜底规则（「订单列表（共 1302 单）」这类带数字的标题不在 PO 里）。
+// 每种语言一套，绝不能拿英文规则套日语，否则页面上会冒出 "(12 orders)" 这种英文碎片。
+const RULES_EN = [
   // 列表标题与统计：「订单列表（共 1302 单）」
   [/（共 (\d+) 单）/g, '($1 orders)'],
   [/（共 (\d+) 件）/g, '($1 items)'],
@@ -172,6 +213,52 @@ const RULES = [
   [/^由 (.+) 更新$/, 'Updated by $1'],
 ]
 
+const RULES_JA = [
+  [/（共 (\d+) 单）/g, '（全 $1 件）'],
+  [/（共 (\d+) 件）/g, '（全 $1 件）'],
+  [/（共 (\d+) 人）/g, '（全 $1 人）'],
+  [/（共 (\d+) 家）/g, '（全 $1 店）'],
+  [/（共 (\d+) 条）/g, '（全 $1 件）'],
+  [/（共 (\d+) 个）/g, '（全 $1 件）'],
+  [/合计 (\d+) 人/g, '合計 $1 人'],
+  [/(\d{4}-\d{2}-\d{2})\s*至\s*(\d{4}-\d{2}-\d{2})/g, '$1 – $2'],
+  [/^今日 (\d+) 单$/, '本日 $1 件'],
+  [/^今日新增 (\d+)$/, '本日新規 $1'],
+  [/^待审 (\d+)$/, '承認待ち $1'],
+  [/^今日 ¥([\d.,]+)$/, '本日 ¥$1'],
+  [/^销售额 ¥([\d.,]+) \/ 订单 (\d+) 单$/, '売上 ¥$1 / 注文 $2 件'],
+  [/^(\d+) 文章 草稿 (\d+) · 待审 (\d+)$/, '$1 記事 · 下書き $2 · 承認待ち $3'],
+  [/^(\d+) 媒体文件 今日新增 (\d+)$/, '$1 メディア · 本日新規 $2'],
+  [/^(\d+) 分类\/标签 文章分类 (\d+)$/, '$1 カテゴリ/タグ · 記事カテゴリ $2'],
+  [/^(\d+) 评论 待审 (\d+)$/, '$1 コメント · 承認待ち $2'],
+  [/^(\d+) 用户 今日新增 (\d+)$/, '$1 ユーザー · 本日新規 $2'],
+  [/^(\d+) 待发货订单$/, '$1 件 発送待ち'],
+  [/^(\d+) 库存预警$/, '$1 件 在庫警告'],
+  [/^(\d+) 本月订单$/, '$1 件 今月の注文'],
+  [/^(\d+) 页面 (.+)$/, '$1 ページ · $2'],
+  [/^(\d+) 个?模块生效$/, '$1 モジュール有効'],
+  [/^(\d+) \/ (\d+) 个模块生效$/, '$1 / $2 モジュール有効'],
+  [/^消费 1 元得 (\d+) 分$/, '1 元の購入で $1 ポイント'],
+  [/^商家 (\d+) 家$/, '加盟店 $1 店'],
+  [/^草稿 (\d+) · 待审 (\d+)$/, '下書き $1 · 承認待ち $2'],
+  [/^(\d+) 草稿 · 待审 (\d+)$/, '$1 下書き · 承認待ち $2'],
+  [/^(\d+) 单$/, '$1 件'],
+  [/^(\d+) 家$/, '$1 店'],
+  [/^(\d+) 条$/, '$1 件'],
+  [/^(.+) · 待审 (\d+)$/, '$1 · 承認待ち $2'],
+  [/^共 (\d+) 种类型$/, '全 $1 種類'],
+  [/^更新: (.+)$/, '更新: $1'],
+  [/^由 (.+) 更新$/, '$1 が更新'],
+]
+
+const RULES_BY_LOCALE = { en: RULES_EN, ja: RULES_JA }
+
+// 当前生效的规则集与句末标点，由 loadPackFor 按界面语言切换
+let RULES = RULES_EN
+let SENTENCE_END = '.'
+// 目标语言是否属于汉字文化圈（日语等）：这些语言的译文本身就含汉字
+let HAN_TARGET = false
+
 const memo = new Map()
 
 /**
@@ -187,9 +274,47 @@ function translateBySegments(s) {
     const bare = p.replace(/[。！？]$/, '')
     const hit = dict[bare]
     if (!hit) return null
-    out.push(hit.replace(/[。.]$/, '') + '.')
+    out.push(hit.replace(/[。.]$/, '') + SENTENCE_END)
   }
-  return out.join(' ')
+  return out.join(SENTENCE_END === '。' ? '' : ' ')
+}
+
+/**
+ * 词条全覆盖替换：从左到右按最长词条切分，统计没能覆盖到的汉字数。
+ * uncovered 为 0 才说明这句短文本里的中文被完整译出，可以放心采用。
+ */
+function substAll(s) {
+  let text = ''
+  let uncovered = 0
+  let i = 0
+  while (i < s.length) {
+    let matched = null
+    for (const k of KEYS) {
+      if (s.startsWith(k, i)) {
+        matched = k
+        break
+      }
+    }
+    if (matched) {
+      text += ' ' + dict[matched] + ' '
+      i += matched.length
+      continue
+    }
+    const ch = s[i]
+    if (HAS_CJK.test(ch)) uncovered++
+    text += ch
+    i++
+  }
+  text = text.replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim()
+  return { text, uncovered }
+}
+
+/** 是否还残留着中文词条（日语译文本就含汉字，只能按「有没有没被替换掉的词条」判断） */
+function hasResidualWord(s) {
+  for (const k of KEYS) {
+    if (s.includes(k)) return true
+  }
+  return false
 }
 
 function translateCore(rawInput, depth = 0) {
@@ -206,7 +331,9 @@ function translateCore(rawInput, depth = 0) {
       const hit = s.match(t.re)
       if (hit) {
         const filled = t.apply(hit, depth)
-        if (!HAS_CJK.test(filled)) {
+        // 汉字圈语言的译文本身就含汉字，不能拿「有没有汉字」判断，只要模板命中且确实改了就算译出
+        const ok = filled && filled !== s && (HAN_TARGET || !stillChinese(filled))
+        if (ok) {
           if (depth === 0) memo.set(s, filled)
           return filled
         }
@@ -216,18 +343,28 @@ function translateCore(rawInput, depth = 0) {
 
   let out = s
   for (const [re, rep] of RULES) out = out.replace(re, rep)
-  // 兜底子串替换：只处理短文本；只有整段译净才采用，
-  // 否则会出现「Distributors品」这种半中半英的碎片，比保留原文更糟。
-  // 替换时两侧留空格，避免「新增」+「语言」粘成 NewLanguage 这种硬拼词。
-  if (HAS_CJK.test(out) && out.length <= 40) {
-    let sub = out
-    for (const k of KEYS) {
-      if (sub.includes(k)) sub = sub.split(k).join(' ' + dict[k] + ' ')
-    }
-    sub = sub.replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim()
-    if (!HAS_CJK.test(sub)) out = sub
+  // 规则都是整串锚定的标题/统计串，命中即可整体采用
+  if (out !== s) {
+    const clean = out.replace(/[ \t]{2,}/g, ' ').trim()
+    if (depth === 0) memo.set(s, clean)
+    return clean
   }
-  if (!HAS_CJK.test(out)) {
+
+  // 兜底子串替换：只处理短文本，且要求原文里每个汉字都被词条覆盖到，
+  // 否则会出现「Distributors品」这种半中半英的碎片，比保留原文更糟。
+  // 用「覆盖率」判断而不是「结果里还有没有汉字」，才能兼顾日语（译文本就含汉字，
+  // 但像「📘 技术文档」这种带符号/emoji 的串也需要被换掉）。
+  let covered = false
+  if (HAS_CJK.test(out) && out.length <= 40) {
+    const sub = substAll(out)
+    if (sub.uncovered === 0) {
+      out = sub.text
+      covered = true
+    }
+  }
+  // uncovered 为 0 说明原文每个汉字都被词条吃掉了，这已经是可信译文；
+  // 不能再拿「结果里有没有汉字」二次卡门——日语译文本身全是汉字，会被误判成没译完
+  if (covered || !stillChinese(out)) {
     const clean = out.replace(/[ \t]{2,}/g, ' ').trim()
     if (depth === 0) memo.set(s, clean)
     return clean
@@ -242,6 +379,9 @@ function translateCore(rawInput, depth = 0) {
 }
 
 let installed = false
+// 语言包到位前不许翻译：内置词典是英文的，提前翻一遍会把中文换成英文，
+// 而英文再也没法被目标语言词条认回来（词表的 key 是中文原文），整页就永久停在英文。
+let packReady = false
 let observer = null
 const pending = new Set()
 let flushTimer = null
@@ -276,19 +416,120 @@ function mergeTextNodes(el) {
   const kids = el && el.childNodes
   if (!kids || kids.length < 2 || kids.length > 8) return
   let raw = ''
+  const textNodes = []
   for (let i = 0; i < kids.length; i++) {
     const k = kids[i]
+    // Vue 的 v-if 会留下「<!---->」占位注释，不能因此放弃整串聚合
+    if (k.nodeType === 8) continue
     if (k.nodeType !== 3) return
     raw += k.nodeValue
+    textNodes.push(k)
   }
+  if (textNodes.length < 2) return
   const key = raw.trim()
   if (!key || key.length > 200 || !HAS_CJK.test(key)) return
   const next = translateCore(key)
-  if (next === key || HAS_CJK.test(next)) return
+  if (next === key || (stillChinese(next) && !HAN_TARGET)) return
   const lead = raw.match(/^\s*/)[0]
   const trail = raw.match(/\s*$/)[0]
-  kids[0].nodeValue = lead + next + trail
-  for (let i = 1; i < kids.length; i++) kids[i].nodeValue = ''
+  textNodes[0].nodeValue = lead + next + trail
+  for (let i = 1; i < textNodes.length; i++) textNodes[i].nodeValue = ''
+}
+
+/**
+ * 整块翻译：统计卡片这类「标签 + 数字 + 单位」被拆在几个内联 span 里，
+ * 逐节点翻只会得到「今日 1 件」这种半截结果。这里把整块文本取出来整句翻译。
+ * 只接受「直接子元素都是空的内联标签」这种最轻的结构：
+ * 一旦块里有 div/按钮/图标（说明是有布局或多行内容的容器），就交给逐节点翻译，
+ * 否则会把整排按钮、整段列表合并成一串文字。
+ */
+const INLINE_TAGS = new Set(['SPAN', 'I', 'B', 'EM', 'STRONG', 'SMALL', 'FONT'])
+
+function canBlockTranslate(el) {
+  if (!el.childElementCount || el.childElementCount > 1) return false
+  for (const kid of el.children) {
+    if (!INLINE_TAGS.has(kid.tagName)) return false
+    if (kid.childElementCount) return false
+  }
+  return true
+}
+
+function translateBlock(el) {
+  if (!canBlockTranslate(el)) return
+  const raw = el.textContent || ''
+  const key = raw.replace(/[\u00a0\u2007\u202f]/g, ' ').replace(/\s+/g, ' ').trim()
+  if (!key || key.length > 40 || !HAS_CJK.test(key)) return
+  const next = translateCore(key)
+  if (next === key || (stillChinese(next) && !HAN_TARGET)) return
+  el.textContent = next
+}
+
+/**
+ * 跨内联元素的整句翻译：`…真升级走服务器上的 <code>php artisan tllos:update</code>，升级前先 …`
+ * 会被浏览器拆成「文本 + code + 文本」，单个文本节点都不完整，纯文本聚合又含元素。
+ * 这里用整串文本命中文档级词条，再按行内元素的原文文字把译文切回前后两个文本节点，
+ * 既译出整句，又保住 code / a 的结构与样式。
+ */
+const INLINE_FOR_SENTENCE = new Set(['CODE', 'A', 'STRONG', 'EM', 'B', 'I', 'KBD', 'SPAN'])
+
+function translateInlineSentence(el) {
+  if (!el || !el.childElementCount || el.childElementCount > 4) return false
+  const tokens = []
+  let full = ''
+  for (const n of el.childNodes) {
+    if (n.nodeType === 3) { full += n.nodeValue; continue }
+    if (n.nodeType === 8) continue
+    if (n.nodeType === 1 && INLINE_FOR_SENTENCE.has(n.tagName) && !n.childElementCount) {
+      const t = n.textContent || ''
+      if (!t.trim()) return false
+      tokens.push({ node: n, text: t })
+      full += t
+      continue
+    }
+    return false
+  }
+  if (!tokens.length) return false
+  const key = full.replace(/[\u00a0\u2007\u202f]/g, ' ').replace(/\s+/g, ' ').trim()
+  if (!key || key.length < 10 || !HAS_CJK.test(key)) return false
+  const hit = dict[key]
+  if (!hit) return false
+
+  // 按各内联元素的原文在译文里的先后位置切段，保住 code / a 的结构与样式
+  const segs = []
+  let cursor = 0
+  for (const tk of tokens) {
+    const t = tk.text.trim()
+    const at = hit.indexOf(t, cursor)
+    if (at < 0) return false
+    segs.push({ text: hit.slice(cursor, at) })
+    segs.push({ el: tk.node })
+    cursor = at + t.length
+  }
+  segs.push({ text: hit.slice(cursor) })
+
+  const textNodes = []
+  for (const n of el.childNodes) {
+    if (n.nodeType === 3) { textNodes.push(n); n.nodeValue = '' }
+  }
+  let ti = 0
+  let last = null
+  for (const seg of segs) {
+    if (seg.el) { last = seg.el; continue }
+    const val = seg.text.replace(/[ \t]{2,}/g, ' ').replace(/\s+$/, '')
+    if (ti < textNodes.length) {
+      textNodes[ti].nodeValue = val
+      last = textNodes[ti]
+      ti++
+    } else if (val) {
+      if (last && last.nodeValue !== undefined) last.nodeValue += val
+      else {
+        const tn = document.createTextNode(val)
+        el.insertBefore(tn, last ? last.nextSibling : el.firstChild)
+        last = tn
+      }
+    }
+  }
+  return true
 }
 
 function translateAttrs(el) {
@@ -311,7 +552,9 @@ function walk(root) {
   }
   if (root.nodeType !== 1 || shouldSkip(root)) return
   translateAttrs(root)
+  if (translateInlineSentence(root)) return
   mergeTextNodes(root)
+  translateBlock(root)
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT)
   let n = walker.currentNode
   while ((n = walker.nextNode())) {
@@ -319,12 +562,15 @@ function walk(root) {
       if (!shouldSkip(n.parentElement)) translateText(n)
     } else {
       translateAttrs(n)
+      if (translateInlineSentence(n)) continue
       mergeTextNodes(n)
+      translateBlock(n)
     }
   }
 }
 
 function schedule(root) {
+  if (!packReady) return
   pending.add(root)
   if (flushTimer) return
   flushTimer = setTimeout(() => {
@@ -356,6 +602,7 @@ export function installDomTranslate(locale = 'en') {
   }
   // 先取语言包模块的词条（失败不影响，内置词典照常工作）
   loadPackFor(locale).finally(() => {
+    packReady = true
     if (document.body) start()
     else document.addEventListener('DOMContentLoaded', start, { once: true })
   })
@@ -372,8 +619,24 @@ export function uninstallDomTranslate() {
  * 中文界面没装翻译层，这里直接返回，不会误翻。
  */
 export function retranslate(root) {
-  if (!installed) return
+  if (!installed || !packReady) return
   try {
     walk(root || document.body)
   } catch (e) { /* 忽略 */ }
+}
+
+// 排障钩子：只读，方便在控制台核对某句到底被译成了什么
+if (typeof window !== 'undefined') {
+  window.__i18nDebug = {
+    t: (s) => translateCore(s),
+    info: () => ({
+      jaRules: RULES === RULES_BY_LOCALE.ja,
+      hanTarget: HAN_TARGET,
+      keys: Object.keys(dict).length,
+      today: dict['今日'],
+      single: dict['单'],
+      sales: dict['销售额'],
+      ruleCount: RULES.length
+    })
+  }
 }

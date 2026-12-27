@@ -22,11 +22,10 @@
           <el-form-item>
             <el-checkbox v-model="form.remember">{{ t('login.remember') }}</el-checkbox>
             <el-dropdown @command="switchLang" style="float:right">
-              <span style="cursor:pointer;color:#409eff">{{ appStore.locale === 'zh' ? '中文 / EN' : 'EN / 中文' }}</span>
+              <span style="cursor:pointer;color:#409eff">{{ currentNative }}</span>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item command="zh">简体中文</el-dropdown-item>
-                  <el-dropdown-item command="en">English</el-dropdown-item>
+                  <el-dropdown-item v-for="l in langList" :key="l.code" :command="l.code">{{ l.native }}</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
@@ -39,7 +38,7 @@
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
@@ -54,6 +53,30 @@ const appStore = useAppStore()
 const formRef = ref()
 const loading = ref(false)
 const form = reactive({ username: '', password: '', remember: false })
+
+// 登录页也要能切到所有已启用语言：列表来自站点语言设置，不写死中英两种
+const langList = ref([
+  { code: 'zh', native: '简体中文' },
+  { code: 'en', native: 'English' }
+])
+const currentNative = computed(() => {
+  const hit = langList.value.find((l) => l.code === (appStore.locale || 'zh'))
+  return hit ? hit.native : appStore.locale
+})
+onMounted(async () => {
+  try {
+    // 登录页未登录，走公开的站点语言接口，只列已启用的语言
+    const res = await fetch('/api/v1/site/i18n', { headers: { Accept: 'application/json' }, cache: 'no-cache' })
+    const json = await res.json()
+    const list = (json?.data?.supported || []).filter((l) => l && l.enabled)
+    if (list.length) {
+      langList.value = list.map((l) => ({
+        code: String(l.code || ''),
+        native: String(l.native || l.name || l.code || '')
+      })).filter((l) => l.code)
+    }
+  } catch (e) {}
+})
 const rules = {
   username: [{ required: true, message: '请输入管理员账号', trigger: 'blur' }],
   password: [{ required: true, message: '请输入密码', trigger: 'blur' }]
@@ -70,8 +93,11 @@ async function handleLogin() {
 }
 
 function switchLang(cmd) {
+  if (!cmd || cmd === appStore.locale) return
   appStore.setLocale(cmd)
   locale.value = cmd
+  // Element Plus 的组件语言在启动时注入，切换后重载一次，整页才会彻底换过来
+  setTimeout(() => location.reload(), 120)
 }
 </script>
 
