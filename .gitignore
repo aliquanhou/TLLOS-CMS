@@ -49,9 +49,15 @@ banner-tmp/
 .git-msg.txt
 admin/module-src/
 
-# 前台工程真源在 backend/modules/mall/frontend（随业务包走），主仓只留本地构建落点
-/pc/
-/merchant/
+# 前台 pc / 商户端 merchant 的源码就是开发真源，必须进仓库留痕；
+# backend/modules/mall/frontend 下那两份是历史快照，不再作为真源
+/pc/node_modules/
+/pc/dist/
+/pc/src.bak-*/
+/pc/i18n-skipped.txt
+/merchant/node_modules/
+/merchant/dist/
+/merchant/src.bak-*/
 
 # 构建产物压缩包
 *.tgz
