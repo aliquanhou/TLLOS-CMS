@@ -1,0 +1,31 @@
+id,layer,item,status,evidence,blocked_by,updated
+L0-01,契约,租户站全量路由转 OpenAPI 3.0.3,closed,"backend/tools/build_openapi.php;759 operations;storage/app/openapi-full.json","",2026-12-28
+L0-02,契约,公开契约对外托管(剔除 admin/merchant/ceo),closed,"GET https://shop.tllos.com/api/openapi.json 200 231KB 151ops","",2026-12-28
+L0-03,契约,契约文档页 Swagger UI 自托管,closed,"GET /api/docs/ 200; swagger-ui-bundle.js 1.4MB local","",2026-12-28
+L0-04,契约,契约随路由变更重生成,closed,"build_openapi.php idempotent rerun","",2026-12-28
+L0-05,契约,契约生成接入发版检查,open,"","需定 deploy/ 入口与失败判定",2026-12-28
+L1-01,平台API,登录换令牌/me/登出,closed,"POST /api/v1/auth/login; GET /auth/me; POST /auth/logout","",2026-12-28
+L1-02,平台API,令牌管理 建/列/吊销,closed,"GET|POST /api/v1/tokens; DELETE /tokens/{id}; bin/api-token.php","",2026-12-28
+L1-03,平台API,套餐读取,closed,"GET /api/v1/plans; GET /plans/{id}","",2026-12-28
+L1-04,平台API,站点 列表/开站/详情/改/删,closed,"GET|POST /tenants; GET|PATCH|DELETE /tenants/{id}; delete needs confirm_slug(428)","",2026-12-28
+L1-05,平台API,站点运维 暂停/恢复/备份/重开/健康/状态,closed,"POST /tenants/{id}/suspend|resume|backup|reprovision; GET status|health","",2026-12-28
+L1-06,平台API,域名只读 + 后台账号登记,closed,"GET /tenants/{id}/domains; POST /tenants/{id}/credentials","",2026-12-28
+L1-07,平台API,审计日志读取,closed,"GET /api/v1/audit-logs","",2026-12-28
+L1-08,平台API,域名自助增删,open,"","需 vhost 重写 + certbot 编排",2026-12-28
+L1-09,平台API,套餐 CRUD,open,"","定价口径未定",2026-12-28
+L1-10,平台API,账单/订阅/续费,open,"","需计费模型与支付通道",2026-12-28
+L1-11,平台API,平台用户管理(多运营账号),open,"","需角色模型; 已有 is_super 列",2026-12-28
+L1-12,平台API,平台契约文件 + 文档页,closed,"GET /api/v1/openapi.json 200, 20 paths; GET /api/docs/ 200; generated from endpoints()","",2026-12-28
+L2-01,开放身份,平台 API 令牌(粗粒度 scopes=*),closed,"platform_api_tokens 表","",2026-12-28
+L2-02,开放身份,第三方 app_id/app_secret + 作用域 + 配额,open,"","需应用注册审批流与作用域清单",2026-12-28
+L2-03,开放身份,令牌 scopes 真实生效,open,"","依赖 L2-02",2026-12-28
+L2-04,开放身份,调用配额与限流,open,"仅登录接口 20 次/5 分钟","依赖 L2-02",2026-12-28
+L3-01,事件回调,webhook 订阅注册,open,"","需事件清单/签名/重试策略",2026-12-28
+L3-02,事件回调,事件投递与重试,open,"","依赖 L3-01",2026-12-28
+L4-01,响应契约,平台层统一响应与错误码,closed,"{ok,data}|{ok,error{code,message}}; 12 codes","",2026-12-28
+L4-02,响应契约,租户站响应壳统一,open,"","需盘点 759 条返回形态后分批改",2026-12-28
+L4-03,响应契约,跨端统一错误码表,open,"平台侧已有一份","需与租户站对齐",2026-12-28
+L4-04,响应契约,分页规范统一,doing,"平台侧 page/per_page/meta 已实现","租户站仍自定义",2026-12-28
+L5-01,schema标注,759 条请求/响应字段标注,open,"契约内 x-schema-status=pending","按控制器逐个补",2026-12-28
+L6-01,文档与SDK,契约可导入 Postman/Swagger,closed,"标准 OpenAPI 3.0.3","",2026-12-28
+L6-02,文档与SDK,PHP/JS SDK,open,"","依赖 L5-01",2026-12-28
