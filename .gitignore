@@ -78,3 +78,9 @@ docs/_*.jpg
 # 本机开发辅助脚本（路径与私钥按本机配置，对他人无意义）
 /start-dev.ps1
 /deploy-to-prod.ps1
+
+# 语言包扫描临时快照（extract-copy / scan-missing-admin 的输出，可随时重跑）
+language-pack/_dist-*.json
+language-pack/_copy*.json
+language-pack/_missing.json
+language-pack/_vue-list.txt

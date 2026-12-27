@@ -17,6 +17,7 @@ import admin5 from './dict-admin-5.js'
 import admin6 from './dict-admin-6.js'
 import admin7 from './dict-admin-7.js'
 import admin8 from './dict-admin-8.js'
+import admin9 from './dict-admin-9.js'
 
 const core = {
   // ── 导航 / 一级菜单
@@ -394,4 +395,4 @@ const core = {
 }
 
 // core 优先：核心高频词条经过页面实测，覆盖批次中的同名词条
-export default { ...admin1, ...admin2, ...admin3, ...admin4, ...admin5, ...admin6, ...admin7, ...admin8, ...core }
+export default { ...admin1, ...admin2, ...admin3, ...admin4, ...admin5, ...admin6, ...admin7, ...admin8, ...admin9, ...core }

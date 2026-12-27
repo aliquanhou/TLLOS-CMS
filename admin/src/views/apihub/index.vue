@@ -171,7 +171,7 @@
             v-model="noteForm.payload"
             type="textarea"
             :rows="4"
-            placeholder='JSON，例如 {"account":"<会员账号>","password":"<会员密码>"}；留空则用空参数探测'
+            placeholder='JSON，例如 {"account":"&lt;会员账号&gt;","password":"&lt;会员密码&gt;"}；留空则用空参数探测'
           />
           <div class="muted" style="margin-top:4px">写接口（POST/PUT/DELETE）必须先在这里存好参数，否则只能空跑。</div>
         </el-form-item>

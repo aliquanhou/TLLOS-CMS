@@ -117,24 +117,68 @@ class ContentTranslator
             return;
         }
 
+        $type = $this->typeOf($table);
+        $applied = [];
+
+        // ① 通用译文表（任意语言都走它，回落链 ja → en）
+        if ($type !== null) {
+            try {
+                $bulk = app(TranslationStore::class)->bulk($type, $ids, $fields, $this->locale());
+                foreach ($rows as $row) {
+                    $id = (int) ($row->id ?? 0);
+                    if (! isset($bulk[$id])) {
+                        continue;
+                    }
+                    foreach ($bulk[$id] as $f => $v) {
+                        if (trim((string) $v) !== '') {
+                            $row->$f = $v;
+                            $applied[$id][$f] = true;
+                        }
+                    }
+                }
+            } catch (\Throwable $e) {
+                // 通用表不可用就只用旧表，不影响出页
+            }
+        }
+
+        // ② 历史专用译文表补缺（只在通用表没给值时生效）
         $trans = DB::table($table)
             ->whereIn($fk, $ids)
             ->where('locale', $this->locale())
             ->get()
             ->keyBy($fk);
 
+        if ($trans->isEmpty()) {
+            return;
+        }
+
         foreach ($rows as $row) {
-            $t = $trans[(int) ($row->id ?? 0)] ?? null;
+            $id = (int) ($row->id ?? 0);
+            $t = $trans[$id] ?? null;
             if (!$t) {
                 continue;
             }
             foreach ($fields as $f) {
+                if (isset($applied[$id][$f])) {
+                    continue;
+                }
                 // 只有译文非空才覆盖，空值回落原文
                 if (isset($t->$f) && trim((string) $t->$f) !== '') {
                     $row->$f = $t->$f;
                 }
             }
         }
+    }
+
+    /** 专用译文表 → 通用译文表的类型名 */
+    protected function typeOf(string $table): ?string
+    {
+        return match ($table) {
+            'post_translations' => 'post',
+            'product_translations' => 'product',
+            'term_translations' => 'term',
+            default => null,
+        };
     }
 
     protected function normalize($rows): array

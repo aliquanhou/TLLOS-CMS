@@ -142,9 +142,7 @@
 
     <el-card shadow="never" style="margin-top:16px">
       <div class="tips">
-        <b>怎么加主题：</b>在服务器 <code>backend/themes/</code> 下新建目录，放一份 <code>theme.json</code>
-        （key / title / colors.primary / colors.accent / colors.background / colors.text），
-        需要改版式时再加 <code>views/</code> 目录覆盖同名视图。<b>刷新本页即可看到新主题</b>，无需重启。
+        怎么加主题：在服务器 backend/themes/ 下新建目录，放一份 theme.json（key / title / colors.primary / colors.accent / colors.background / colors.text），需要改版式时再加 views/ 目录覆盖同名视图。刷新本页即可看到新主题，无需重启。
       </div>
     </el-card>
   </div>

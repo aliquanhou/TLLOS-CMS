@@ -272,6 +272,8 @@ class SyncPlatformMenus extends Command
             ['name' => '设置', 'path' => '', 'icon' => 'Setting', 'module' => 'system', 'children' => [
                 ['name' => '基础配置', 'path' => '/system/config', 'icon' => 'Setting', 'module' => 'system'],
                 ['name' => '网站设置', 'path' => '/system/web-setting', 'icon' => 'Monitor', 'module' => 'system'],
+                ['name' => '多语言', 'path' => '/system/languages', 'icon' => 'FullScreen', 'module' => 'languagepack'],
+                ['name' => '内容翻译', 'path' => '/system/translations', 'icon' => 'ChatLineSquare', 'module' => 'languagepack'],
                 ['name' => '支付配置', 'path' => '/system/payment', 'icon' => 'Wallet', 'module' => 'payment'],
                 ['name' => '支付场景', 'path' => '/system/pay-scene', 'icon' => 'Wallet', 'module' => 'payment'],
                 ['name' => '物流配置', 'path' => '/system/express', 'icon' => 'Van', 'module' => 'systemconfig'],

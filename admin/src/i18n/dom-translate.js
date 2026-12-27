@@ -26,6 +26,63 @@ function sortedKeys(d) {
 // 长词条优先，避免「订单」先于「待发货订单」被替换
 let KEYS = sortedKeys(dict)
 
+/**
+ * 带变量的界面文案（确认框、错误提示、抽屉标题等）在 PO 里写成占位符形式：
+ *   msgid "把 {name} 设为站点默认语言？…"
+ *   msgstr "Set {name} as the site default language? …"
+ * 这里把这类词条编译成正则模板，运行时先整串匹配、再按占位符回填，
+ * 这样带变量的句子也能走语言包维护，不必为每句话改前端代码。
+ */
+let TEMPLATES = []
+
+const RE_SPECIAL = /[.*+?^${}()|[\]\\]/g
+
+function escapeRe(s) {
+  return s.replace(RE_SPECIAL, '\\$&')
+}
+
+function buildTemplates() {
+  const out = []
+  for (const [k, v] of Object.entries(dict)) {
+    if (!k || !v || !k.includes('{')) continue
+    const names = []
+    let re = ''
+    let last = 0
+    const slot = /\{(\w+)\}/g
+    let m
+    while ((m = slot.exec(k))) {
+      re += escapeRe(k.slice(last, m.index)) + '(.+?)'
+      names.push(m[1])
+      last = m.index + m[0].length
+    }
+    re += escapeRe(k.slice(last))
+    let apply
+    try {
+      apply = (match, depth) => {
+        let s = v
+        for (let i = 0; i < names.length; i++) {
+          // 占位符填进去的值本身也可能是中文（如主题名），先翻一层再回填，
+          // 否则整句回填后仍含中文会被判为半中半英而放弃。
+          let slot = match[i + 1]
+          if (HAS_CJK.test(slot)) slot = translateCore(slot, (depth || 0) + 1)
+          s = s.split(`{${names[i]}}`).join(slot)
+        }
+        return s.replace(/\{(\w+)\}/g, '')
+      }
+    } catch (e) {
+      continue
+    }
+    try {
+      out.push({ re: new RegExp('^' + re + '$'), apply })
+    } catch (e) { /* 非法模式忽略 */ }
+  }
+  // 更长的模板优先，避免短模板吃掉长句子
+  out.sort((a, b) => b.re.source.length - a.re.source.length)
+  return out
+}
+
+TEMPLATES = buildTemplates()
+
 /** 前端短码 → 语言包 locale（zh → zh_CN，zh-tw → zh_TW） */
 function packLocaleOf(code) {
   if (code === 'zh') return 'zh_CN'
@@ -36,7 +93,12 @@ function packLocaleOf(code) {
 /** 拉取语言包模块的 admin 域词条，失败就继续用内置词典 */
 export async function loadRemotePack(locale = 'en') {
   try {
-    const res = await fetch(`/api/v1/i18n/${packLocaleOf(locale)}/admin`, { headers: { Accept: 'application/json' } })
+    // cache: 'no-cache' = 每次向服务端校验 ETag（未变则 304，几乎零开销），
+    // 避免 max-age 内的旧词典造成「新加词条不生效、界面半中半英」。
+    const res = await fetch(`/api/v1/i18n/${packLocaleOf(locale)}/admin`, {
+      headers: { Accept: 'application/json' },
+      cache: 'no-cache'
+    })
     if (!res.ok) return 0
     const json = await res.json()
     const msgs = json?.data?.messages
@@ -49,6 +111,7 @@ export async function loadRemotePack(locale = 'en') {
       }
     }
     KEYS = sortedKeys(dict)
+    TEMPLATES = buildTemplates()
     memo.clear()
     return n
   } catch (e) {
@@ -129,36 +192,52 @@ function translateBySegments(s) {
   return out.join(' ')
 }
 
-function translateCore(rawInput) {
+function translateCore(rawInput, depth = 0) {
   // 归一化不可见空白：NBSP、窄空格在模板里很常见，会让整串比对静默失败
   const s = rawInput.replace(/[\u00a0\u2007\u202f]/g, ' ').replace(/\s+/g, ' ').trim()
   const exact = dict[s]
   if (exact) return exact
-  const cached = memo.get(s)
+  const cached = depth === 0 ? memo.get(s) : undefined
   if (cached !== undefined) return cached
+
+  // 带变量的文案：按语言包里的 {占位符} 模板回填
+  if (HAS_CJK.test(s) && s.length <= 200 && depth < 2) {
+    for (const t of TEMPLATES) {
+      const hit = s.match(t.re)
+      if (hit) {
+        const filled = t.apply(hit, depth)
+        if (!HAS_CJK.test(filled)) {
+          if (depth === 0) memo.set(s, filled)
+          return filled
+        }
+      }
+    }
+  }
 
   let out = s
   for (const [re, rep] of RULES) out = out.replace(re, rep)
   // 兜底子串替换：只处理短文本；只有整段译净才采用，
   // 否则会出现「Distributors品」这种半中半英的碎片，比保留原文更糟。
+  // 替换时两侧留空格，避免「新增」+「语言」粘成 NewLanguage 这种硬拼词。
   if (HAS_CJK.test(out) && out.length <= 40) {
     let sub = out
     for (const k of KEYS) {
-      if (sub.includes(k)) sub = sub.split(k).join(dict[k])
+      if (sub.includes(k)) sub = sub.split(k).join(' ' + dict[k] + ' ')
     }
+    sub = sub.replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim()
     if (!HAS_CJK.test(sub)) out = sub
   }
   if (!HAS_CJK.test(out)) {
     const clean = out.replace(/[ \t]{2,}/g, ' ').trim()
-    memo.set(s, clean)
+    if (depth === 0) memo.set(s, clean)
     return clean
   }
   const segmented = translateBySegments(s)
   if (segmented) {
-    memo.set(s, segmented)
+    if (depth === 0) memo.set(s, segmented)
     return segmented
   }
-  memo.set(s, s)
+  if (depth === 0) memo.set(s, s)
   return s
 }
 
@@ -187,6 +266,31 @@ function translateText(node) {
   node.nodeValue = lead + next + trail
 }
 
+/**
+ * 拼接串聚合：模板里写 `会员列表（共 {{ n }} 人）` 时，浏览器会渲染成
+ * 3 个相邻文本节点，单个节点都不完整，整串词条永远匹配不上。
+ * 这里把「父元素下全是纯文本子节点」的兄弟节点合并取词，命中后把译文写回
+ * 第一个节点、其余置空；只有回填结果完全不含中文才采用，避免半中半英。
+ */
+function mergeTextNodes(el) {
+  const kids = el && el.childNodes
+  if (!kids || kids.length < 2 || kids.length > 8) return
+  let raw = ''
+  for (let i = 0; i < kids.length; i++) {
+    const k = kids[i]
+    if (k.nodeType !== 3) return
+    raw += k.nodeValue
+  }
+  const key = raw.trim()
+  if (!key || key.length > 200 || !HAS_CJK.test(key)) return
+  const next = translateCore(key)
+  if (next === key || HAS_CJK.test(next)) return
+  const lead = raw.match(/^\s*/)[0]
+  const trail = raw.match(/\s*$/)[0]
+  kids[0].nodeValue = lead + next + trail
+  for (let i = 1; i < kids.length; i++) kids[i].nodeValue = ''
+}
+
 function translateAttrs(el) {
   if (!el.getAttribute) return
   for (const attr of ['placeholder', 'title', 'aria-label']) {
@@ -207,6 +311,7 @@ function walk(root) {
   }
   if (root.nodeType !== 1 || shouldSkip(root)) return
   translateAttrs(root)
+  mergeTextNodes(root)
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT)
   let n = walker.currentNode
   while ((n = walker.nextNode())) {
@@ -214,6 +319,7 @@ function walk(root) {
       if (!shouldSkip(n.parentElement)) translateText(n)
     } else {
       translateAttrs(n)
+      mergeTextNodes(n)
     }
   }
 }
@@ -241,7 +347,8 @@ export function installDomTranslate(locale = 'en') {
         if (m.type === 'childList') {
           m.addedNodes.forEach((n) => schedule(n))
         } else if (m.type === 'characterData') {
-          schedule(m.target)
+          // 变量更新会改写单个文本节点，只有回到父元素重新聚合才能再翻译整串
+          schedule(m.target.parentElement || m.target)
         }
       }
     })
@@ -258,4 +365,15 @@ export function uninstallDomTranslate() {
   if (observer) observer.disconnect()
   observer = null
   installed = false
+}
+
+/**
+ * 手动补扫一次（路由切换后、或一次性大量数据渲染后调用）。
+ * 中文界面没装翻译层，这里直接返回，不会误翻。
+ */
+export function retranslate(root) {
+  if (!installed) return
+  try {
+    walk(root || document.body)
+  } catch (e) { /* 忽略 */ }
 }

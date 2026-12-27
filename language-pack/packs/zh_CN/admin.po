@@ -5534,3 +5534,2331 @@ msgstr "支付宝应用AppID"
 #: admin
 msgid "微信应用AppID"
 msgstr "微信应用AppID"
+
+#: admin
+msgid "多语言"
+msgstr "多语言"
+
+#: admin
+msgid "内容翻译"
+msgstr "内容翻译"
+
+#: admin
+msgid "站点语言"
+msgstr "站点语言"
+
+#: admin
+msgid "编译语言包"
+msgstr "编译语言包"
+
+#: admin
+msgid "新增语言"
+msgstr "新增语言"
+
+#: admin
+msgid "URL 段"
+msgstr "URL 段"
+
+#: admin
+msgid "方向"
+msgstr "方向"
+
+#: admin
+msgid "从右到左"
+msgstr "从右到左"
+
+#: admin
+msgid "从左到右"
+msgstr "从左到右"
+
+#: admin
+msgid "未启用"
+msgstr "未启用"
+
+#: admin
+msgid "界面词条覆盖率"
+msgstr "界面词条覆盖率"
+
+#: admin
+msgid "设为默认"
+msgstr "设为默认"
+
+#: admin
+msgid "导出缺词"
+msgstr "导出缺词"
+
+#: admin
+msgid "本地名"
+msgstr "本地名"
+
+#: admin
+msgid "中文名"
+msgstr "中文名"
+
+#: admin
+msgid "书写方向"
+msgstr "书写方向"
+
+#: admin
+msgid "保存译文"
+msgstr "保存译文"
+
+#: admin
+msgid "翻译"
+msgstr "翻译"
+
+#: admin
+msgid "原文"
+msgstr "原文"
+
+#: admin
+msgid "原文（主表）"
+msgstr "原文（主表）"
+
+#: admin
+msgid "分类法术语"
+msgstr "分类法术语"
+
+#: admin
+msgid "详情（HTML）"
+msgstr "详情（HTML）"
+
+#: admin
+msgid "已译"
+msgstr "已译"
+
+#: admin
+msgid "这种语言下这一类的条目已全部翻译完成。"
+msgstr "这种语言下这一类的条目已全部翻译完成。"
+
+#: admin
+msgid "没有可翻译的条目。"
+msgstr "没有可翻译的条目。"
+
+#: admin
+msgid "填写译文，留空则前台回落上一级语言"
+msgstr "填写译文，留空则前台回落上一级语言"
+
+#: admin
+msgid "语言是一份数据，不是一个开关。启用一种语言，前台的 /<语言段>/ 路径、切换器、内容译文都会自动生效；界面词条来自该语言的 PO 语言包，内容译文在「内容翻译」页维护。"
+msgstr "语言是一份数据，不是一个开关。启用一种语言，前台的 /<语言段>/ 路径、切换器、内容译文都会自动生效；界面词条来自该语言的 PO 语言包，内容译文在「内容翻译」页维护。"
+
+#: admin
+msgid "这里是内容层的译文：商品名、副标题、描述、详情，分类名，文章标题正文，会员等级名。译文只存在译文表里，不动主表原文；某个字段没有译文时前台自动回落上一级语言。"
+msgstr "这里是内容层的译文：商品名、副标题、描述、详情，分类名，文章标题正文，会员等级名。译文只存在译文表里，不动主表原文；某个字段没有译文时前台自动回落上一级语言。"
+
+#: admin
+msgid "新增语言后系统会自动生成 PO 语言包骨架；译者只需填 msgstr，编译后前台立即可用。未翻译的词条会按 目标语言 → 英文 → 源语言 逐级回落，不会出现空白。"
+msgstr "新增语言后系统会自动生成 PO 语言包骨架；译者只需填 msgstr，编译后前台立即可用。未翻译的词条会按 目标语言 → 英文 → 源语言 逐级回落，不会出现空白。"
+
+#: admin
+msgid "站点语言（源语言"
+msgstr "站点语言（源语言"
+
+#: admin
+msgid "源语言："
+msgstr "源语言："
+
+#: admin
+msgid "ja / pt-br（留空自动生成）"
+msgstr "ja / pt-br（留空自动生成）"
+
+#: admin
+msgid "日本語（切换器上显示的名字）"
+msgstr "日本語（切换器上显示的名字）"
+
+#: admin
+msgid "日语（后台列表显示）"
+msgstr "日语（后台列表显示）"
+
+#: admin
+msgid "语言列表加载失败：{error}"
+msgstr "语言列表加载失败：{error}"
+
+#: admin
+msgid "locale 和本地名必填"
+msgstr "locale 和本地名必填"
+
+#: admin
+msgid "语言已创建"
+msgstr "语言已创建"
+
+#: admin
+msgid "把 {name} 设为站点默认语言？原文内容将按该语言展示。"
+msgstr "把 {name} 设为站点默认语言？原文内容将按该语言展示。"
+
+#: admin
+msgid "默认语言已切换"
+msgstr "默认语言已切换"
+
+#: admin
+msgid "删除 {name}？该语言的语言包与内容译文会一并清理。"
+msgstr "删除 {name}？该语言的语言包与内容译文会一并清理。"
+
+#: admin
+msgid "语言包已编译"
+msgstr "语言包已编译"
+
+#: admin
+msgid "导出失败，可能没有缺词"
+msgstr "导出失败，可能没有缺词"
+
+#: admin
+msgid "翻译 · #{id}"
+msgstr "翻译 · #{id}"
+
+#: admin
+msgid "填写 {locale} 译文，留空则前台回落上一级语言"
+msgstr "填写 {locale} 译文，留空则前台回落上一级语言"
+
+#: admin
+msgid "待译清单加载失败：{error}"
+msgstr "待译清单加载失败：{error}"
+
+#: admin
+msgid "- 帮助文档"
+msgstr "- 帮助文档"
+
+#: admin
+msgid "- 技术文档"
+msgstr "- 技术文档"
+
+#: admin
+msgid "- 模块帮助"
+msgstr "- 模块帮助"
+
+#: admin
+msgid "- 模块总览"
+msgstr "- 模块总览"
+
+#: admin
+msgid "（云片不需要）"
+msgstr "（云片不需要）"
+
+#: admin
+msgid "{arg0} {arg1} 会真实写入生产库，确认执行？"
+msgstr "{arg0} {arg1} 会真实写入生产库，确认执行？"
+
+#: admin
+msgid "{arg0} {arg1} 属于危险接口，会真实执行删除/退款类动作。 建议先在「测试参数」里把 _path.id 指向不存在的记录（如 999999），这样只验链路不伤数据。确认继续？"
+msgstr "{arg0} {arg1} 属于危险接口，会真实执行删除/退款类动作。 建议先在「测试参数」里把 _path.id 指向不存在的记录（如 999999），这样只验链路不伤数据。确认继续？"
+
+#: admin
+msgid "{arg0}成功"
+msgstr "{arg0}成功"
+
+#: admin
+msgid "{arg0}资料"
+msgstr "{arg0}资料"
+
+#: admin
+msgid "&lt;会员密码&gt;"
+msgstr "&lt;会员密码&gt;"
+
+#: admin
+msgid "&lt;会员账号&gt;"
+msgstr "&lt;会员账号&gt;"
+
+#: admin
+msgid "{arg0} ({arg1}列)"
+msgstr "{arg0} ({arg1}列)"
+
+#: admin
+msgid "{arg0} 新增 {arg1}"
+msgstr "{arg0} 新增 {arg1}"
+
+#: admin
+msgid "当前条件命中 {arg0} 位会员（仅启用状态）"
+msgstr "当前条件命中 {arg0} 位会员（仅启用状态）"
+
+#: admin
+msgid "翻译 · #{arg0}"
+msgstr "翻译 · #{arg0}"
+
+#: admin
+msgid "共导出 {arg0} 条数据"
+msgstr "共导出 {arg0} 条数据"
+
+#: admin
+msgid "添加{arg0}值"
+msgstr "添加{arg0}值"
+
+#: admin
+msgid "填写 {arg0} 译文，留空则前台回落上一级语言"
+msgstr "填写 {arg0} 译文，留空则前台回落上一级语言"
+
+#: admin
+msgid "<p>文档加载失败，请检查网络连接。</p>"
+msgstr "<p>文档加载失败，请检查网络连接。</p>"
+
+#: admin
+msgid "<p>自定义内容</p>"
+msgstr "<p>自定义内容</p>"
+
+#: admin
+msgid "1400xxxxxx（纯数字）"
+msgstr "1400xxxxxx（纯数字）"
+
+#: admin
+msgid "安全"
+msgstr "安全"
+
+#: admin
+msgid "安装失败"
+msgstr "安装失败"
+
+#: admin
+msgid "安装提示（不影响使用，建议过一眼）"
+msgstr "安装提示（不影响使用，建议过一眼）"
+
+#: admin
+msgid "把 {arg0} 设为站点默认语言？原文内容将按该语言展示。"
+msgstr "把 {arg0} 设为站点默认语言？原文内容将按该语言展示。"
+
+#: admin
+msgid "版式"
+msgstr "版式"
+
+#: admin
+msgid "保存并发布成功"
+msgstr "保存并发布成功"
+
+#: admin
+msgid "备注，可留空"
+msgstr "备注，可留空"
+
+#: admin
+msgid "备注名称"
+msgstr "备注名称"
+
+#: admin
+msgid "被限流"
+msgstr "被限流"
+
+#: admin
+msgid "编辑菜单项"
+msgstr "编辑菜单项"
+
+#: admin
+msgid "编辑场景"
+msgstr "编辑场景"
+
+#: admin
+msgid "编辑成功"
+msgstr "编辑成功"
+
+#: admin
+msgid "编辑导航"
+msgstr "编辑导航"
+
+#: admin
+msgid "编辑等级"
+msgstr "编辑等级"
+
+#: admin
+msgid "编辑分类"
+msgstr "编辑分类"
+
+#: admin
+msgid "编辑岗位"
+msgstr "编辑岗位"
+
+#: admin
+msgid "编辑公告"
+msgstr "编辑公告"
+
+#: admin
+msgid "编辑关键词"
+msgstr "编辑关键词"
+
+#: admin
+msgid "编辑管理员"
+msgstr "编辑管理员"
+
+#: admin
+msgid "编辑回复"
+msgstr "编辑回复"
+
+#: admin
+msgid "编辑角色"
+msgstr "编辑角色"
+
+#: admin
+msgid "编辑轮播图"
+msgstr "编辑轮播图"
+
+#: admin
+msgid "编辑模板"
+msgstr "编辑模板"
+
+#: admin
+msgid "编辑配送方式"
+msgstr "编辑配送方式"
+
+#: admin
+msgid "编辑配置"
+msgstr "编辑配置"
+
+#: admin
+msgid "编辑任务"
+msgstr "编辑任务"
+
+#: admin
+msgid "编辑文章"
+msgstr "编辑文章"
+
+#: admin
+msgid "编辑物流公司"
+msgstr "编辑物流公司"
+
+#: admin
+msgid "编辑消息"
+msgstr "编辑消息"
+
+#: admin
+msgid "不修改请留空"
+msgstr "不修改请留空"
+
+#: admin
+msgid "采集任务已提交"
+msgstr "采集任务已提交"
+
+#: admin
+msgid "菜单名称必填"
+msgstr "菜单名称必填"
+
+#: admin
+msgid "菜单权限决定能进哪些页面；动作能力决定页面上能做哪些操作。超级管理员固定为全量，不可修改。"
+msgstr "菜单权限决定能进哪些页面；动作能力决定页面上能做哪些操作。超级管理员固定为全量，不可修改。"
+
+#: admin
+msgid "操作日志查看"
+msgstr "操作日志查看"
+
+#: admin
+msgid "操作失败"
+msgstr "操作失败"
+
+#: admin
+msgid "测试参数不是合法 JSON"
+msgstr "测试参数不是合法 JSON"
+
+#: admin
+msgid "测试短信已提交"
+msgstr "测试短信已提交"
+
+#: admin
+msgid "查看和管理所有订单"
+msgstr "查看和管理所有订单"
+
+#: admin
+msgid "创建失败"
+msgstr "创建失败"
+
+#: admin
+msgid "从市场安装「{arg0}」v{arg1}？会先校验 sha256 再走本地安装闸门；装好默认是启用状态。"
+msgstr "从市场安装「{arg0}」v{arg1}？会先校验 sha256 再走本地安装闸门；装好默认是启用状态。"
+
+#: admin
+msgid "存储"
+msgstr "存储"
+
+#: admin
+msgid "存储方式配置"
+msgstr "存储方式配置"
+
+#: admin
+msgid "代码生成成功(模拟)"
+msgstr "代码生成成功(模拟)"
+
+#: admin
+msgid "待人工"
+msgstr "待人工"
+
+#: admin
+msgid "待译清单加载失败："
+msgstr "待译清单加载失败："
+
+#: admin
+msgid "当前条件没有命中会员"
+msgstr "当前条件没有命中会员"
+
+#: admin
+msgid "当前在回收站视图：内容不对外展示，可还原为草稿或彻底删除（不可恢复）"
+msgstr "当前在回收站视图：内容不对外展示，可还原为草稿或彻底删除（不可恢复）"
+
+#: admin
+msgid "导出完成"
+msgstr "导出完成"
+
+#: admin
+msgid "导入成功"
+msgstr "导入成功"
+
+#: admin
+msgid "导入失败"
+msgstr "导入失败"
+
+#: admin
+msgid "地图"
+msgstr "地图"
+
+#: admin
+msgid "地图与位置"
+msgstr "地图与位置"
+
+#: admin
+msgid "登录已过期，请重新登录"
+msgstr "登录已过期，请重新登录"
+
+#: admin
+msgid "调整成功"
+msgstr "调整成功"
+
+#: admin
+msgid "顶级页面"
+msgstr "顶级页面"
+
+#: admin
+msgid "订单规则与自动处理"
+msgstr "订单规则与自动处理"
+
+#: admin
+msgid "订单与用户"
+msgstr "订单与用户"
+
+#: admin
+msgid "定位失败"
+msgstr "定位失败"
+
+#: admin
+msgid "动作能力已保存"
+msgstr "动作能力已保存"
+
+#: admin
+msgid "短信"
+msgstr "短信"
+
+#: admin
+msgid "短信服务商配置"
+msgstr "短信服务商配置"
+
+#: admin
+msgid "发送失败"
+msgstr "发送失败"
+
+#: admin
+msgid "发现新版本 {arg0}"
+msgstr "发现新版本 {arg0}"
+
+#: admin
+msgid "访问密码"
+msgstr "访问密码"
+
+#: admin
+msgid "服务器信息、PHP版本"
+msgstr "服务器信息、PHP版本"
+
+#: admin
+msgid "父级页面"
+msgstr "父级页面"
+
+#: admin
+msgid "副本"
+msgstr "副本"
+
+#: admin
+msgid "高德、腾讯、百度地图Key配置"
+msgstr "高德、腾讯、百度地图Key配置"
+
+#: admin
+msgid "工作台 - 帮助文档"
+msgstr "工作台 - 帮助文档"
+
+#: admin
+msgid "工作台 - 全局架构总纲"
+msgstr "工作台 - 全局架构总纲"
+
+#: admin
+msgid "共 {arg0} 个块 · 网页与 PDF 同一份结构"
+msgstr "共 {arg0} 个块 · 网页与 PDF 同一份结构"
+
+#: admin
+msgid "管理平台用户"
+msgstr "管理平台用户"
+
+#: admin
+msgid "管理所有商品，支持上下架、编辑"
+msgstr "管理所有商品，支持上下架、编辑"
+
+#: admin
+msgid "花型分类"
+msgstr "花型分类"
+
+#: admin
+msgid "花型商品"
+msgstr "花型商品"
+
+#: admin
+msgid "缓存清理与管理"
+msgstr "缓存清理与管理"
+
+#: admin
+msgid "恢复"
+msgstr "恢复"
+
+#: admin
+msgid "回滚到 r{arg0}（{arg1}）？当前内容会先自动存为一个新版本，可再回滚回来。"
+msgstr "回滚到 r{arg0}（{arg1}）？当前内容会先自动存为一个新版本，可再回滚回来。"
+
+#: admin
+msgid "会员-{arg0}.csv"
+msgstr "会员-{arg0}.csv"
+
+#: admin
+msgid "会员登录后在「会员中心 → 消息通知」看到这条内容"
+msgstr "会员登录后在「会员中心 → 消息通知」看到这条内容"
+
+#: admin
+msgid "基础设置"
+msgstr "基础设置"
+
+#: admin
+msgid "加载档案失败"
+msgstr "加载档案失败"
+
+#: admin
+msgid "加载失败"
+msgstr "加载失败"
+
+#: admin
+msgid "加载台账失败"
+msgstr "加载台账失败"
+
+#: admin
+msgid "加载页面失败"
+msgstr "加载页面失败"
+
+#: admin
+msgid "检查失败"
+msgstr "检查失败"
+
+#: admin
+msgid "交易规则与手续费配置"
+msgstr "交易规则与手续费配置"
+
+#: admin
+msgid "接口地址 URL"
+msgstr "接口地址 URL"
+
+#: admin
+msgid "谨慎"
+msgstr "谨慎"
+
+#: admin
+msgid "经典 HTML 模式下保存会清空内容块，正文以 HTML 为准"
+msgstr "经典 HTML 模式下保存会清空内容块，正文以 HTML 为准"
+
+#: admin
+msgid "拉黑"
+msgstr "拉黑"
+
+#: admin
+msgid "留空 = 公开；填了 = 需密码才能看正文"
+msgstr "留空 = 公开；填了 = 需密码才能看正文"
+
+#: admin
+msgid "媒体"
+msgstr "媒体"
+
+#: admin
+msgid "密码 6-64 位"
+msgstr "密码 6-64 位"
+
+#: admin
+msgid "密码需 6-64 位"
+msgstr "密码需 6-64 位"
+
+#: admin
+msgid "密码已设置，告诉会员用这个密码登录即可"
+msgstr "密码已设置，告诉会员用这个密码登录即可"
+
+#: admin
+msgid "密码已重置，该会员需重新登录"
+msgstr "密码已重置，该会员需重新登录"
+
+#: admin
+msgid "名称必填"
+msgstr "名称必填"
+
+#: admin
+msgid "名称和标识都要填"
+msgstr "名称和标识都要填"
+
+#: admin
+msgid "模块标识"
+msgstr "模块标识"
+
+#: admin
+msgid "模块开发中..."
+msgstr "模块开发中..."
+
+#: admin
+msgid "排序权重"
+msgstr "排序权重"
+
+#: admin
+msgid "配色"
+msgstr "配色"
+
+#: admin
+msgid "配送方式管理"
+msgstr "配送方式管理"
+
+#: admin
+msgid "品牌与标识"
+msgstr "品牌与标识"
+
+#: admin
+msgid "启用「{arg0}」？{arg1} 个模块的接口与后台菜单会重新挂载。"
+msgstr "启用「{arg0}」？{arg1} 个模块的接口与后台菜单会重新挂载。"
+
+#: admin
+msgid "启用「{arg0}」后，前台文章 / 页面 / 归档页会立即换成这套版式与配色。随时可以切回来。"
+msgstr "启用「{arg0}」后，前台文章 / 页面 / 归档页会立即换成这套版式与配色。随时可以切回来。"
+
+#: admin
+msgid "清理系统缓存将清除所有缓存数据，包括配置缓存、数据缓存等。建议在系统空闲时操作。"
+msgstr "清理系统缓存将清除所有缓存数据，包括配置缓存、数据缓存等。建议在系统空闲时操作。"
+
+#: admin
+msgid "请求失败（HTTP {arg0}）"
+msgstr "请求失败（HTTP {arg0}）"
+
+#: admin
+msgid "请输入岗位名称"
+msgstr "请输入岗位名称"
+
+#: admin
+msgid "请输入公告标题"
+msgstr "请输入公告标题"
+
+#: admin
+msgid "请输入公司名称"
+msgstr "请输入公司名称"
+
+#: admin
+msgid "请输入关键词"
+msgstr "请输入关键词"
+
+#: admin
+msgid "请输入管理员账号"
+msgstr "请输入管理员账号"
+
+#: admin
+msgid "请输入角色名称"
+msgstr "请输入角色名称"
+
+#: admin
+msgid "请输入名称"
+msgstr "请输入名称"
+
+#: admin
+msgid "请输入模板名称"
+msgstr "请输入模板名称"
+
+#: admin
+msgid "请输入内容..."
+msgstr "请输入内容..."
+
+#: admin
+msgid "请输入商品链接"
+msgstr "请输入商品链接"
+
+#: admin
+msgid "请输入文章标题"
+msgstr "请输入文章标题"
+
+#: admin
+msgid "请输入消息标题"
+msgstr "请输入消息标题"
+
+#: admin
+msgid "请输入用户名"
+msgstr "请输入用户名"
+
+#: admin
+msgid "请输入正确的 11 位手机号"
+msgstr "请输入正确的 11 位手机号"
+
+#: admin
+msgid "请填写标题"
+msgstr "请填写标题"
+
+#: admin
+msgid "请填写链接"
+msgstr "请填写链接"
+
+#: admin
+msgid "请填写内容"
+msgstr "请填写内容"
+
+#: admin
+msgid "请填写完整"
+msgstr "请填写完整"
+
+#: admin
+msgid "请填写页面名称和标识"
+msgstr "请填写页面名称和标识"
+
+#: admin
+msgid "请先保存内容再导出"
+msgstr "请先保存内容再导出"
+
+#: admin
+msgid "请选择短信服务商"
+msgstr "请选择短信服务商"
+
+#: admin
+msgid "请选择指向的词条"
+msgstr "请选择指向的词条"
+
+#: admin
+msgid "请选择指向的内容"
+msgstr "请选择指向的内容"
+
+#: admin
+msgid "全屏展开"
+msgstr "全屏展开"
+
+#: admin
+msgid "权限分配成功"
+msgstr "权限分配成功"
+
+#: admin
+msgid "缺参数/无记录"
+msgstr "缺参数/无记录"
+
+#: admin
+msgid "确定回滚到 v{arg0}？回滚后会恢复到草稿，需手动发布"
+msgstr "确定回滚到 v{arg0}？回滚后会恢复到草稿，需手动发布"
+
+#: admin
+msgid "确定删除分类「{arg0}」？"
+msgstr "确定删除分类「{arg0}」？"
+
+#: admin
+msgid "确定删除该模板？"
+msgstr "确定删除该模板？"
+
+#: admin
+msgid "确定删除该字典数据？"
+msgstr "确定删除该字典数据？"
+
+#: admin
+msgid "确定升级到版本 {arg0}？"
+msgstr "确定升级到版本 {arg0}？"
+
+#: admin
+msgid "确定退出登录？"
+msgstr "确定退出登录？"
+
+#: admin
+msgid "确定要{arg0}该会员吗？"
+msgstr "确定要{arg0}该会员吗？"
+
+#: admin
+msgid "确认安装"
+msgstr "确认安装"
+
+#: admin
+msgid "确认切换主题"
+msgstr "确认切换主题"
+
+#: admin
+msgid "确认删除菜单"
+msgstr "确认删除菜单"
+
+#: admin
+msgid "确认卸载"
+msgstr "确认卸载"
+
+#: admin
+msgid "确认卸载整包"
+msgstr "确认卸载整包"
+
+#: admin
+msgid "确认卸载主题"
+msgstr "确认卸载主题"
+
+#: admin
+msgid "确认已打款？"
+msgstr "确认已打款？"
+
+#: admin
+msgid "任务已执行"
+msgstr "任务已执行"
+
+#: admin
+msgid "入驻商家管理"
+msgstr "入驻商家管理"
+
+#: admin
+msgid "删除 {arg0}？该语言的语言包与内容译文会一并清理。"
+msgstr "删除 {arg0}？该语言的语言包与内容译文会一并清理。"
+
+#: admin
+msgid "删除菜单「{arg0}」会连同它下面的 {arg1} 个菜单项一起删掉，前台页头会立即变空。"
+msgstr "删除菜单「{arg0}」会连同它下面的 {arg1} 个菜单项一起删掉，前台页头会立即变空。"
+
+#: admin
+msgid "删除菜单项「{arg0}」？它下面的子项会一起删掉。"
+msgstr "删除菜单项「{arg0}」？它下面的子项会一起删掉。"
+
+#: admin
+msgid "删除分类"
+msgstr "删除分类"
+
+#: admin
+msgid "删除内容类型「{arg0}」会一起删掉它的字段定义，确定吗？"
+msgstr "删除内容类型「{arg0}」会一起删掉它的字段定义，确定吗？"
+
+#: admin
+msgid "删除失败"
+msgstr "删除失败"
+
+#: admin
+msgid "删除字段「{arg0}」会同时删掉所有内容在这个字段上填的值，确定吗？"
+msgstr "删除字段「{arg0}」会同时删掉所有内容在这个字段上填的值，确定吗？"
+
+#: admin
+msgid "商家管理"
+msgstr "商家管理"
+
+#: admin
+msgid "商品分类树管理"
+msgstr "商品分类树管理"
+
+#: admin
+msgid "上传安装"
+msgstr "上传安装"
+
+#: admin
+msgid "上传文件管理"
+msgstr "上传文件管理"
+
+#: admin
+msgid "身份不足"
+msgstr "身份不足"
+
+#: admin
+msgid "升级到 {arg0} 成功(模拟)"
+msgstr "升级到 {arg0} 成功(模拟)"
+
+#: admin
+msgid "省市区地区数据管理"
+msgstr "省市区地区数据管理"
+
+#: admin
+msgid "实测完成"
+msgstr "实测完成"
+
+#: admin
+msgid "市场清单拉取失败"
+msgstr "市场清单拉取失败"
+
+#: admin
+msgid "视频上传成功"
+msgstr "视频上传成功"
+
+#: admin
+msgid "视频上传失败"
+msgstr "视频上传失败"
+
+#: admin
+msgid "收件邮箱格式不对"
+msgstr "收件邮箱格式不对"
+
+#: admin
+msgid "收起块类型"
+msgstr "收起块类型"
+
+#: admin
+msgid "顺序已保存"
+msgstr "顺序已保存"
+
+#: admin
+msgid "搜索关键词管理"
+msgstr "搜索关键词管理"
+
+#: admin
+msgid "搜索框"
+msgstr "搜索框"
+
+#: admin
+msgid "搜索配置项（如：支付、地图、短信、物流、存储...）"
+msgstr "搜索配置项（如：支付、地图、短信、物流、存储...）"
+
+#: admin
+msgid "所有系统配置统一管理"
+msgstr "所有系统配置统一管理"
+
+#: admin
+msgid "腾讯云 SecretKey"
+msgstr "腾讯云 SecretKey"
+
+#: admin
+msgid "添加成功"
+msgstr "添加成功"
+
+#: admin
+msgid "条链接"
+msgstr "条链接"
+
+#: admin
+msgid "停用「{arg0}」？{arg1} 个模块的接口会立即卸载，前台相关请求返回 404。平台的内容、页面、导航、会员不受影响。"
+msgstr "停用「{arg0}」？{arg1} 个模块的接口会立即卸载，前台相关请求返回 404。平台的内容、页面、导航、会员不受影响。"
+
+#: admin
+msgid "同步失败"
+msgstr "同步失败"
+
+#: admin
+msgid "退出全屏"
+msgstr "退出全屏"
+
+#: admin
+msgid "退回"
+msgstr "退回"
+
+#: admin
+msgid "网站"
+msgstr "网站"
+
+#: admin
+msgid "网站名称、LOGO、备案信息"
+msgstr "网站名称、LOGO、备案信息"
+
+#: admin
+msgid "危险"
+msgstr "危险"
+
+#: admin
+msgid "危险接口实测"
+msgstr "危险接口实测"
+
+#: admin
+msgid "微信、支付宝、余额、积分支付"
+msgstr "微信、支付宝、余额、积分支付"
+
+#: admin
+msgid "微信、支付宝、余额、积分支付配置"
+msgstr "微信、支付宝、余额、积分支付配置"
+
+#: admin
+msgid "文档编辑功能开发中"
+msgstr "文档编辑功能开发中"
+
+#: admin
+msgid "文档加载失败"
+msgstr "文档加载失败"
+
+#: admin
+msgid "文档内容为空"
+msgstr "文档内容为空"
+
+#: admin
+msgid "文件数"
+msgstr "文件数"
+
+#: admin
+msgid "问题报告功能开发中"
+msgstr "问题报告功能开发中"
+
+#: admin
+msgid "我确认执行"
+msgstr "我确认执行"
+
+#: admin
+msgid "无"
+msgstr "无"
+
+#: admin
+msgid "物流"
+msgstr "物流"
+
+#: admin
+msgid "物流公司管理"
+msgstr "物流公司管理"
+
+#: admin
+msgid "物流设置"
+msgstr "物流设置"
+
+#: admin
+msgid "系统"
+msgstr "系统"
+
+#: admin
+msgid "系统定时任务管理"
+msgstr "系统定时任务管理"
+
+#: admin
+msgid "系统基础参数设置"
+msgstr "系统基础参数设置"
+
+#: admin
+msgid "系统日志"
+msgstr "系统日志"
+
+#: admin
+msgid "系统通知模板配置"
+msgstr "系统通知模板配置"
+
+#: admin
+msgid "系统字典数据管理"
+msgstr "系统字典数据管理"
+
+#: admin
+msgid "先选一个类型"
+msgstr "先选一个类型"
+
+#: admin
+msgid "相关"
+msgstr "相关"
+
+#: admin
+msgid "消息通知"
+msgstr "消息通知"
+
+#: admin
+msgid "小工具是页面上可以自己拼的组件块：侧栏、正文之后、页脚三栏。前台是服务端直出（有利于收录），改完刷新页面即生效。"
+msgstr "小工具是页面上可以自己拼的组件块：侧栏、正文之后、页脚三栏。前台是服务端直出（有利于收录），改完刷新页面即生效。"
+
+#: admin
+msgid "写接口实测"
+msgstr "写接口实测"
+
+#: admin
+msgid "卸载「{arg0}」？会删除 app/Modules 下的模块目录与它的迁移副本，模块的数据库表不会自动删除。"
+msgstr "卸载「{arg0}」？会删除 app/Modules 下的模块目录与它的迁移副本，模块的数据库表不会自动删除。"
+
+#: admin
+msgid "卸载「{arg0}」后它不再出现在主题列表，前台文件移到服务器回收目录，需要时可以人工取回。"
+msgstr "卸载「{arg0}」后它不再出现在主题列表，前台文件移到服务器回收目录，需要时可以人工取回。"
+
+#: admin
+msgid "卸载失败"
+msgstr "卸载失败"
+
+#: admin
+msgid "新菜单"
+msgstr "新菜单"
+
+#: admin
+msgid "新建分类"
+msgstr "新建分类"
+
+#: admin
+msgid "选择或输入新建"
+msgstr "选择或输入新建"
+
+#: admin
+msgid "选择未来的发布时间"
+msgstr "选择未来的发布时间"
+
+#: admin
+msgid "页脚"
+msgstr "页脚"
+
+#: admin
+msgid "页面装修模板管理"
+msgstr "页面装修模板管理"
+
+#: admin
+msgid "移入回收站"
+msgstr "移入回收站"
+
+#: admin
+msgid "已安装 {arg0}（{arg1} 个文件、{arg2} 个迁移）"
+msgstr "已安装 {arg0}（{arg1} 个文件、{arg2} 个迁移）"
+
+#: admin
+msgid "已安装 {arg0}（{arg1} 个文件）"
+msgstr "已安装 {arg0}（{arg1} 个文件）"
+
+#: admin
+msgid "已保存 {arg0} 项，忽略 {arg1} 项不认识的字段"
+msgstr "已保存 {arg0} 项，忽略 {arg1} 项不认识的字段"
+
+#: admin
+msgid "已保存，立即生效"
+msgstr "已保存，立即生效"
+
+#: admin
+msgid "已彻底删除"
+msgstr "已彻底删除"
+
+#: admin
+msgid "已创建"
+msgstr "已创建"
+
+#: admin
+msgid "已发送，去查收"
+msgstr "已发送，去查收"
+
+#: admin
+msgid "已更新"
+msgstr "已更新"
+
+#: admin
+msgid "已还原为草稿"
+msgstr "已还原为草稿"
+
+#: admin
+msgid "已回滚到草稿"
+msgstr "已回滚到草稿"
+
+#: admin
+msgid "已切换到「{arg0}」"
+msgstr "已切换到「{arg0}」"
+
+#: admin
+msgid "已切换为中文"
+msgstr "已切换为中文"
+
+#: admin
+msgid "已设置，留空表示不修改"
+msgstr "已设置，留空表示不修改"
+
+#: admin
+msgid "已是最新版本"
+msgstr "已是最新版本"
+
+#: admin
+msgid "已添加"
+msgstr "已添加"
+
+#: admin
+msgid "已同步"
+msgstr "已同步"
+
+#: admin
+msgid "已退回上一个主题"
+msgstr "已退回上一个主题"
+
+#: admin
+msgid "已显示"
+msgstr "已显示"
+
+#: admin
+msgid "已卸载"
+msgstr "已卸载"
+
+#: admin
+msgid "已卸载 {arg0}，站点回到无此业务包的状态"
+msgstr "已卸载 {arg0}，站点回到无此业务包的状态"
+
+#: admin
+msgid "已卸载，清理迁移副本 {arg0} 个"
+msgstr "已卸载，清理迁移副本 {arg0} 个"
+
+#: admin
+msgid "已移入回收站"
+msgstr "已移入回收站"
+
+#: admin
+msgid "已转为 1 个文本块，可继续插入参数表、机台兼容等块"
+msgstr "已转为 1 个文本块，可继续插入参数表、机台兼容等块"
+
+#: admin
+msgid "应用成功"
+msgstr "应用成功"
+
+#: admin
+msgid "应用私钥格式不正确，需要包含 -----BEGIN RSA PRIVATE KEY-----"
+msgstr "应用私钥格式不正确，需要包含 -----BEGIN RSA PRIVATE KEY-----"
+
+#: admin
+msgid "用户注册与登录配置"
+msgstr "用户注册与登录配置"
+
+#: admin
+msgid "邮箱后台拿到的授权码 / 客户端专用密码"
+msgstr "邮箱后台拿到的授权码 / 客户端专用密码"
+
+#: admin
+msgid "有 {arg0} 个模块标识冲突（内置优先），见模块明细分页"
+msgstr "有 {arg0} 个模块标识冲突（内置优先），见模块明细分页"
+
+#: admin
+msgid "语言列表加载失败："
+msgstr "语言列表加载失败："
+
+#: admin
+msgid "预览失败"
+msgstr "预览失败"
+
+#: admin
+msgid "云片 apikey"
+msgstr "云片 apikey"
+
+#: admin
+msgid "运费模板配置"
+msgstr "运费模板配置"
+
+#: admin
+msgid "这个主题没有在 theme.json 里声明 supports，装上前无法判断它是否支持菜单、小工具、模板片段等能力（T-08）"
+msgstr "这个主题没有在 theme.json 里声明 supports，装上前无法判断它是否支持菜单、小工具、模板片段等能力（T-08）"
+
+#: admin
+msgid "这里管的是站点前台导航（页头菜单），不是商城 App 的底部导航。菜单项可以直接指向一篇内容、一个分类词条、作者页、日期归档、搜索页、归档总表，也可以填自定义链接。"
+msgstr "这里管的是站点前台导航（页头菜单），不是商城 App 的底部导航。菜单项可以直接指向一篇内容、一个分类词条、作者页、日期归档、搜索页、归档总表，也可以填自定义链接。"
+
+#: admin
+msgid "整包安装失败"
+msgstr "整包安装失败"
+
+#: admin
+msgid "整包卸载「{arg0}」？会删除磁盘上的模块目录、迁移副本与静态产物。数据库表和数据不会被删除。"
+msgstr "整包卸载「{arg0}」？会删除磁盘上的模块目录、迁移副本与静态产物。数据库表和数据不会被删除。"
+
+#: admin
+msgid "整包卸载失败"
+msgstr "整包卸载失败"
+
+#: admin
+msgid "之后注册"
+msgstr "之后注册"
+
+#: admin
+msgid "支持 HTML，如 <p>段落</p>"
+msgstr "支持 HTML，如 <p>段落</p>"
+
+#: admin
+msgid "支付"
+msgstr "支付"
+
+#: admin
+msgid "支付宝公钥格式不正确，需要包含 -----BEGIN PUBLIC KEY-----"
+msgstr "支付宝公钥格式不正确，需要包含 -----BEGIN PUBLIC KEY-----"
+
+#: admin
+msgid "支付场景与方式配置"
+msgstr "支付场景与方式配置"
+
+#: admin
+msgid "支付设置"
+msgstr "支付设置"
+
+#: admin
+msgid "知道了"
+msgstr "知道了"
+
+#: admin
+msgid "重置失败"
+msgstr "重置失败"
+
+#: admin
+msgid "主题包必须是 .zip"
+msgstr "主题包必须是 .zip"
+
+#: admin
+msgid "主题决定前台的样子：服务端渲染的文章 / 页面 / 归档页版式，以及全站配色（导航、按钮、卡片）。内容、商品、订单数据与主题无关，换主题不动数据。"
+msgstr "主题决定前台的样子：服务端渲染的文章 / 页面 / 归档页版式，以及全站配色（导航、按钮、卡片）。内容、商品、订单数据与主题无关，换主题不动数据。"
+
+#: admin
+msgid "装修管理"
+msgstr "装修管理"
+
+#: admin
+msgid "状态更新成功"
+msgstr "状态更新成功"
+
+#: admin
+msgid "字段值没存上（内容本身已保存，可在字段页检查字段定义）"
+msgstr "字段值没存上（内容本身已保存，可在字段页检查字段定义）"
+
+#: admin
+msgid "最大化"
+msgstr "最大化"
+
+#: admin
+msgid "最多上传{arg0}张"
+msgstr "最多上传{arg0}张"
+
+#: admin
+msgid "AKID 开头"
+msgstr "AKID 开头"
+
+#: admin
+msgid "Bearer Token（可选）"
+msgstr "Bearer Token（可选）"
+
+#: admin
+msgid "low|低&#10;mid|中&#10;high|高"
+msgstr "low|低&#10;mid|中&#10;high|高"
+
+#: admin
+msgid "OSS、COS、七牛云存储配置"
+msgstr "OSS、COS、七牛云存储配置"
+
+#: admin
+msgid "OSS、COS、七牛云配置"
+msgstr "OSS、COS、七牛云配置"
+
+#: admin
+msgid "PDF 导出失败"
+msgstr "PDF 导出失败"
+
+#: admin
+msgid "PDF 已导出"
+msgstr "PDF 已导出"
+
+#: admin
+msgid "SEO 标题"
+msgstr "SEO 标题"
+
+#: admin
+msgid "SEO 设置"
+msgstr "SEO 设置"
+
+#: admin
+msgid "SMTP 服务器、SMTP 账号、发件邮箱三项必填"
+msgstr "SMTP 服务器、SMTP 账号、发件邮箱三项必填"
+
+#: admin
+msgid "The signature approved by the SMS provider, e.g. 福多多针织"
+msgstr "The signature approved by the SMS provider, e.g. 福多多针织"
+
+#: admin
+msgid "导出失败："
+msgstr "导出失败："
+
+#: admin
+msgid "潮流好物"
+msgstr "潮流好物"
+
+#: admin
+msgid "潮流箱包"
+msgstr "潮流箱包"
+
+#: admin
+msgid "电脑办公"
+msgstr "电脑办公"
+
+#: admin
+msgid "耳机音频"
+msgstr "耳机音频"
+
+#: admin
+msgid "分类导航"
+msgstr "分类导航"
+
+#: admin
+msgid "富文本"
+msgstr "富文本"
+
+#: admin
+msgid "更多分类"
+msgstr "更多分类"
+
+#: admin
+msgid "公告栏"
+msgstr "公告栏"
+
+#: admin
+msgid "滚动公告通知"
+msgstr "滚动公告通知"
+
+#: admin
+msgid "会员专享券"
+msgstr "会员专享券"
+
+#: admin
+msgid "家居生活"
+msgstr "家居生活"
+
+#: admin
+msgid "经典箱包"
+msgstr "经典箱包"
+
+#: admin
+msgid "精选好物 品质保障"
+msgstr "精选好物 品质保障"
+
+#: admin
+msgid "科技感十足的深色风格，适合数码电子类商城"
+msgstr "科技感十足的深色风格，适合数码电子类商城"
+
+#: admin
+msgid "科技臻选"
+msgstr "科技臻选"
+
+#: admin
+msgid "跨境好物"
+msgstr "跨境好物"
+
+#: admin
+msgid "跨境精选"
+msgstr "跨境精选"
+
+#: admin
+msgid "满299可用"
+msgstr "满299可用"
+
+#: admin
+msgid "满499可用"
+msgstr "满499可用"
+
+#: admin
+msgid "满99可用"
+msgstr "满99可用"
+
+#: admin
+msgid "每日10点开抢"
+msgstr "每日10点开抢"
+
+#: admin
+msgid "美妆个护"
+msgstr "美妆个护"
+
+#: admin
+msgid "母婴玩具"
+msgstr "母婴玩具"
+
+#: admin
+msgid "年轻时尚的视觉风格，适合服饰箱包类商城"
+msgstr "年轻时尚的视觉风格，适合服饰箱包类商城"
+
+#: admin
+msgid "欧盟认证商品，品质保障放心购"
+msgstr "欧盟认证商品，品质保障放心购"
+
+#: admin
+msgid "配件周边"
+msgstr "配件周边"
+
+#: admin
+msgid "皮带"
+msgstr "皮带"
+
+#: admin
+msgid "品类优惠券"
+msgstr "品类优惠券"
+
+#: admin
+msgid "品牌专区"
+msgstr "品牌专区"
+
+#: admin
+msgid "品牌A"
+msgstr "品牌A"
+
+#: admin
+msgid "品牌B"
+msgstr "品牌B"
+
+#: admin
+msgid "品牌C"
+msgstr "品牌C"
+
+#: admin
+msgid "品牌D"
+msgstr "品牌D"
+
+#: admin
+msgid "品牌Logo展示区域"
+msgstr "品牌Logo展示区域"
+
+#: admin
+msgid "钱包"
+msgstr "钱包"
+
+#: admin
+msgid "秋冬新品"
+msgstr "秋冬新品"
+
+#: admin
+msgid "全场满199包邮，偏远地区除外"
+msgstr "全场满199包邮，偏远地区除外"
+
+#: admin
+msgid "热销榜单"
+msgstr "热销榜单"
+
+#: admin
+msgid "商品列表展示，支持排序"
+msgstr "商品列表展示，支持排序"
+
+#: admin
+msgid "商品搜索入口，支持热词"
+msgstr "商品搜索入口，支持热词"
+
+#: admin
+msgid "商品网格"
+msgstr "商品网格"
+
+#: admin
+msgid "时尚潮流首页"
+msgstr "时尚潮流首页"
+
+#: admin
+msgid "手提包"
+msgstr "手提包"
+
+#: admin
+msgid "数码电子"
+msgstr "数码电子"
+
+#: admin
+msgid "数码科技首页"
+msgstr "数码科技首页"
+
+#: admin
+msgid "数码新品"
+msgstr "数码新品"
+
+#: admin
+msgid "双肩包"
+msgstr "双肩包"
+
+#: admin
+msgid "丝巾"
+msgstr "丝巾"
+
+#: admin
+msgid "搜索商品"
+msgstr "搜索商品"
+
+#: admin
+msgid "图片导航"
+msgstr "图片导航"
+
+#: admin
+msgid "图片轮播展示，支持自动播放"
+msgstr "图片轮播展示，支持自动播放"
+
+#: admin
+msgid "为你推荐"
+msgstr "为你推荐"
+
+#: admin
+msgid "限时抢购活动展示"
+msgstr "限时抢购活动展示"
+
+#: admin
+msgid "限时特惠"
+msgstr "限时特惠"
+
+#: admin
+msgid "限时折扣"
+msgstr "限时折扣"
+
+#: admin
+msgid "箱包"
+msgstr "箱包"
+
+#: admin
+msgid "箱包配饰"
+msgstr "箱包配饰"
+
+#: admin
+msgid "箱包配饰首页"
+msgstr "箱包配饰首页"
+
+#: admin
+msgid "新品上市"
+msgstr "新品上市"
+
+#: admin
+msgid "新品首发"
+msgstr "新品首发"
+
+#: admin
+msgid "新人专享券"
+msgstr "新人专享券"
+
+#: admin
+msgid "新用户注册即送50元优惠券礼包"
+msgstr "新用户注册即送50元优惠券礼包"
+
+#: admin
+msgid "行李箱"
+msgstr "行李箱"
+
+#: admin
+msgid "眼镜"
+msgstr "眼镜"
+
+#: admin
+msgid "优惠券领取区域"
+msgstr "优惠券领取区域"
+
+#: admin
+msgid "优雅精致的风格，适合箱包配饰类商城"
+msgstr "优雅精致的风格，适合箱包配饰类商城"
+
+#: admin
+msgid "运动户外"
+msgstr "运动户外"
+
+#: admin
+msgid "臻选箱包"
+msgstr "臻选箱包"
+
+#: admin
+msgid "智能穿戴"
+msgstr "智能穿戴"
+
+#: admin
+msgid "智能家居"
+msgstr "智能家居"
+
+#: admin
+msgid "智能手表"
+msgstr "智能手表"
+
+#: admin
+msgid "智能手机"
+msgstr "智能手机"
+
+#: admin
+msgid "自定义HTML内容"
+msgstr "自定义HTML内容"
+
+#: admin
+msgid "{arg0}单"
+msgstr "{arg0}单"
+
+#: admin
+msgid "{arg0}个"
+msgstr "{arg0}个"
+
+#: admin
+msgid "{arg0}项"
+msgstr "{arg0}项"
+
+#: admin
+msgid "{arg0}条"
+msgstr "{arg0}条"
+
+#: admin
+msgid "{arg0}次"
+msgstr "{arg0}次"
+
+#: admin
+msgid "{arg0}天"
+msgstr "{arg0}天"
+
+#: admin
+msgid "{arg0}人"
+msgstr "{arg0}人"
+
+#: admin
+msgid "{arg0}件"
+msgstr "{arg0}件"
+
+#: admin
+msgid "{arg0}篇"
+msgstr "{arg0}篇"
+
+#: admin
+msgid "{arg0}张"
+msgstr "{arg0}张"
+
+#: admin
+msgid "{arg0}号"
+msgstr "{arg0}号"
+
+#: admin
+msgid "{arg0}分钟前"
+msgstr "{arg0}分钟前"
+
+#: admin
+msgid "{arg0}小时前"
+msgstr "{arg0}小时前"
+
+#: admin
+msgid "{arg0}天前"
+msgstr "{arg0}天前"
+
+#: admin
+msgid "引用 {arg0}"
+msgstr "引用 {arg0}"
+
+#: admin
+msgid "下单即开通；「无密码」的号是历史订单自动建的，用户自己登录失败时在这里给个密码即可"
+msgstr "下单即开通；「无密码」的号是历史订单自动建的，用户自己登录失败时在这里给个密码即可"
+
+#: admin
+msgid "合计 {arg0} 人"
+msgstr "合计 {arg0} 人"
+
+#: admin
+msgid "会员列表（共 {arg0} 人）"
+msgstr "会员列表（共 {arg0} 人）"
+
+#: admin
+msgid "消费 1 元 = 1 积分"
+msgstr "消费 1 元 = 1 积分"
+
+#: admin
+msgid "新增一级分类"
+msgstr "新增一级分类"
+
+#: admin
+msgid "商品评价管理"
+msgstr "商品评价管理"
+
+#: admin
+msgid "评分"
+msgstr "评分"
+
+#: admin
+msgid "商品评价总数"
+msgstr "商品评价总数"
+
+#: admin
+msgid "平均评分"
+msgstr "平均评分"
+
+#: admin
+msgid "商品SKU管理"
+msgstr "商品SKU管理"
+
+#: admin
+msgid "订单列表（共 {arg0} 单）"
+msgstr "订单列表（共 {arg0} 单）"
+
+#: admin
+msgid "累计下载次数"
+msgstr "累计下载次数"
+
+#: admin
+msgid "今日下载"
+msgstr "今日下载"
+
+#: admin
+msgid "涉及订单"
+msgstr "涉及订单"
+
+#: admin
+msgid "涉及会员"
+msgstr "涉及会员"
+
+#: admin
+msgid "下载凭证台账"
+msgstr "下载凭证台账"
+
+#: admin
+msgid "客户付款后在线下载得到的每个文件，系统都会在这里留一条记录，可作交付凭证"
+msgstr "客户付款后在线下载得到的每个文件，系统都会在这里留一条记录，可作交付凭证"
+
+#: admin
+msgid "今日收款"
+msgstr "今日收款"
+
+#: admin
+msgid "{arg0} 笔 · 点开看明细"
+msgstr "{arg0} 笔 · 点开看明细"
+
+#: admin
+msgid "昨日收款"
+msgstr "昨日收款"
+
+#: admin
+msgid "{arg0} 笔"
+msgstr "{arg0} 笔"
+
+#: admin
+msgid "本月收款"
+msgstr "本月收款"
+
+#: admin
+msgid "累计收款"
+msgstr "累计收款"
+
+#: admin
+msgid "疑似掉单（24h内）"
+msgstr "疑似掉单（24h内）"
+
+#: admin
+msgid "已发起未回调 · 点开看是哪几笔"
+msgstr "已发起未回调 · 点开看是哪几笔"
+
+#: admin
+msgid "历史作废"
+msgstr "历史作废"
+
+#: admin
+msgid "超24h未支付 · 点开看明细"
+msgstr "超24h未支付 · 点开看明细"
+
+#: admin
+msgid "收款通道"
+msgstr "收款通道"
+
+#: admin
+msgid "开关只影响前台是否展示，密钥不回显"
+msgstr "开关只影响前台是否展示，密钥不回显"
+
+#: admin
+msgid "已配置"
+msgstr "已配置"
+
+#: admin
+msgid "平台公钥"
+msgstr "平台公钥"
+
+#: admin
+msgid "回调地址"
+msgstr "回调地址"
+
+#: admin
+msgid "支付流水"
+msgstr "支付流水"
+
+#: admin
+msgid "当前筛选合计 {arg0}"
+msgstr "当前筛选合计 {arg0}"
+
+#: admin
+msgid "日期"
+msgstr "日期"
+
+#: admin
+msgid "近 30 天每日收款"
+msgstr "近 30 天每日收款"
+
+#: admin
+msgid "柱子越高当天收款越多"
+msgstr "柱子越高当天收款越多"
+
+#: admin
+msgid "按通道（近 30 天已支付）"
+msgstr "按通道（近 30 天已支付）"
+
+#: admin
+msgid "近 30 天暂无成功收款"
+msgstr "近 30 天暂无成功收款"
+
+#: admin
+msgid "新增活动"
+msgstr "新增活动"
+
+#: admin
+msgid "拼团开团记录"
+msgstr "拼团开团记录"
+
+#: admin
+msgid "分销商总数"
+msgstr "分销商总数"
+
+#: admin
+msgid "活跃分销商"
+msgstr "活跃分销商"
+
+#: admin
+msgid "累计佣金"
+msgstr "累计佣金"
+
+#: admin
+msgid "最近分销订单"
+msgstr "最近分销订单"
+
+#: admin
+msgid "分销商排行榜"
+msgstr "分销商排行榜"
+
+#: admin
+msgid "分销商管理"
+msgstr "分销商管理"
+
+#: admin
+msgid "是否开启分销"
+msgstr "是否开启分销"
+
+#: admin
+msgid "是否允许自购返利"
+msgstr "是否允许自购返利"
+
+#: admin
+msgid "最低提现金额(元)"
+msgstr "最低提现金额(元)"
+
+#: admin
+msgid "提现手续费率"
+msgstr "提现手续费率"
+
+#: admin
+msgid "如0.01=1%"
+msgstr "如0.01=1%"
+
+#: admin
+msgid "结算天数"
+msgstr "结算天数"
+
+#: admin
+msgid "订单完成后N天结算"
+msgstr "订单完成后N天结算"
+
+#: admin
+msgid "总商家"
+msgstr "总商家"
+
+#: admin
+msgid "商家账户日志"
+msgstr "商家账户日志"
+
+#: admin
+msgid "商家端菜单"
+msgstr "商家端菜单"
+
+#: admin
+msgid "商家端权限"
+msgstr "商家端权限"
+
+#: admin
+msgid "商家管理员"
+msgstr "商家管理员"
+
+#: admin
+msgid "商家角色"
+msgstr "商家角色"
+
+#: admin
+msgid "商家部门"
+msgstr "商家部门"
+
+#: admin
+msgid "商家岗位"
+msgstr "商家岗位"
+
+#: admin
+msgid "收款总额"
+msgstr "收款总额"
+
+#: admin
+msgid "收款笔数"
+msgstr "收款笔数"
+
+#: admin
+msgid "今日笔数"
+msgstr "今日笔数"
+
+#: admin
+msgid "退款总额"
+msgstr "退款总额"
+
+#: admin
+msgid "退款笔数"
+msgstr "退款笔数"
+
+#: admin
+msgid "待处理"
+msgstr "待处理"
+
+#: admin
+msgid "提现总额"
+msgstr "提现总额"
+
+#: admin
+msgid "提现笔数"
+msgstr "提现笔数"
+
+#: admin
+msgid "待审金额"
+msgstr "待审金额"
+
+#: admin
+msgid "结算总额"
+msgstr "结算总额"
+
+#: admin
+msgid "结算单数"
+msgstr "结算单数"
+
+#: admin
+msgid "未配置短信通道"
+msgstr "未配置短信通道"
+
+#: admin
+msgid "未开通时前台不会报错：忘记密码仍可用「订单号 + 新密码」，手机验证码入口会提示联系客服。填好下面配置保存即生效，不用改服务器、不用重启。"
+msgstr "未开通时前台不会报错：忘记密码仍可用「订单号 + 新密码」，手机验证码入口会提示联系客服。填好下面配置保存即生效，不用改服务器、不用重启。"
+
+#: admin
+msgid "买家付款成功即把 BMP 附件发到其绑定邮箱（没绑邮箱的不发）；图案多或体积大时改发下载链接"
+msgstr "买家付款成功即把 BMP 附件发到其绑定邮箱（没绑邮箱的不发）；图案多或体积大时改发下载链接"
+
+#: admin
+msgid "腾讯企业邮"
+msgstr "腾讯企业邮"
+
+#: admin
+msgid "阿里企业邮"
+msgstr "阿里企业邮"
+
+#: admin
+msgid "QQ / 163 / 腾讯企业邮都用 SSL + 465"
+msgstr "QQ / 163 / 腾讯企业邮都用 SSL + 465"
+
+#: admin
+msgid "只记改动了数据的动作（登录、内容增删改、权限与模块变更），只读请求不进日志"
+msgstr "只记改动了数据的动作（登录、内容增删改、权限与模块变更），只读请求不进日志"
+
+#: admin
+msgid "这些项存在站点设置里，换主题不会丢；清空某一项就回到主题默认。"
+msgstr "这些项存在站点设置里，换主题不会丢；清空某一项就回到主题默认。"
+
+#: admin
+msgid "退回「{arg0}」"
+msgstr "退回「{arg0}」"
+
+#: admin
+msgid "默认主题"
+msgstr "默认主题"
+
+#: admin
+msgid "平台默认前台皮肤。服务端内容页（文章 / 页面 / 归档）与前台都读这套品牌色与标识位。"
+msgstr "平台默认前台皮肤。服务端内容页（文章 / 页面 / 归档）与前台都读这套品牌色与标识位。"
+
+#: admin
+msgid "针织工业风"
+msgstr "针织工业风"
+
+#: admin
+msgid "深蓝工业配色，用于花型图库与内容站的品牌皮肤。"
+msgstr "深蓝工业配色，用于花型图库与内容站的品牌皮肤。"
+
+#: admin
+msgid "正文侧栏"
+msgstr "正文侧栏"
+
+#: admin
+msgid "正文之后"
+msgstr "正文之后"
+
+#: admin
+msgid "页脚 第 1 栏"
+msgstr "页脚 第 1 栏"
+
+#: admin
+msgid "页脚 第 2 栏"
+msgstr "页脚 第 2 栏"
+
+#: admin
+msgid "页脚 第 3 栏"
+msgstr "页脚 第 3 栏"
+
+#: admin
+msgid "文章页 / 归档页右侧。建议 2–4 个，多了会压正文。侧栏为空时前台自动单栏，不留空白。"
+msgstr "文章页 / 归档页右侧。建议 2–4 个，多了会压正文。侧栏为空时前台自动单栏，不留空白。"
+
+#: admin
+msgid "最新内容"
+msgstr "最新内容"
+
+#: admin
+msgid "最新 {arg0} 条 · 文章"
+msgstr "最新 {arg0} 条 · 文章"
+
+#: admin
+msgid "文本块"
+msgstr "文本块"
+
+#: admin
+msgid "嵌入内容"
+msgstr "嵌入内容"
+
+#: admin
+msgid "一段纯文本，换行保留。适合简介、公告。"
+msgstr "一段纯文本，换行保留。适合简介、公告。"
+
+#: admin
+msgid "添加到「{arg0}」"
+msgstr "添加到「{arg0}」"
+
+#: admin
+msgid "资讯、说明、教程类内容"
+msgstr "资讯、说明、教程类内容"
+
+#: admin
+msgid "归档页 开"
+msgstr "归档页 开"
+
+#: admin
+msgid "归档页 关"
+msgstr "归档页 关"
+
+#: admin
+msgid "菜单项"
+msgstr "菜单项"
+
+#: admin
+msgid "源语言：{arg0}"
+msgstr "源语言：{arg0}"
+
+#: admin
+msgid "站点名称"
+msgstr "站点名称"
+
+#: admin
+msgid "站点副标题"
+msgstr "站点副标题"
+
+#: admin
+msgid "Logo 图片地址"
+msgstr "Logo 图片地址"
+
+#: admin
+msgid "Favicon 地址"
+msgstr "Favicon 地址"
+
+#: admin
+msgid "主色"
+msgstr "主色"
+
+#: admin
+msgid "强调色"
+msgstr "强调色"
+
+#: admin
+msgid "页面底色"
+msgstr "页面底色"
+
+#: admin
+msgid "正文颜色"
+msgstr "正文颜色"
+
+#: admin
+msgid "首页大标题"
+msgstr "首页大标题"
+
+#: admin
+msgid "首页按钮文字"
+msgstr "首页按钮文字"
+
+#: admin
+msgid "显示首页头图区"
+msgstr "显示首页头图区"
+
+#: admin
+msgid "显示最新内容"
+msgstr "显示最新内容"
+
+#: admin
+msgid "显示花型推荐"
+msgstr "显示花型推荐"
+
+#: admin
+msgid "显示归档入口"
+msgstr "显示归档入口"
+
+#: admin
+msgid "页脚版权文字"
+msgstr "页脚版权文字"
+
+#: admin
+msgid "页脚补充说明"
+msgstr "页脚补充说明"
+
+#: admin
+msgid "列表每行列数"
+msgstr "列表每行列数"
+
+#: admin
+msgid "内容最大宽度（px）"
+msgstr "内容最大宽度（px）"
+
+#: admin
+msgid "怎么加主题：在服务器 backend/themes/ 下新建目录，放一份 theme.json（key / title / colors.primary / colors.accent / colors.background / colors.text），需要改版式时再加 views/ 目录覆盖同名视图。刷新本页即可看到新主题，无需重启。"
+msgstr "怎么加主题：在服务器 backend/themes/ 下新建目录，放一份 theme.json（key / title / colors.primary / colors.accent / colors.background / colors.text），需要改版式时再加 views/ 目录覆盖同名视图。刷新本页即可看到新主题，无需重启。"
+
+#: admin
+msgid "{arg0} 笔 · {arg1}%"
+msgstr "{arg0} 笔 · {arg1}%"
+
+#: admin
+msgid "{arg0} 笔 · {arg1}"
+msgstr "{arg0} 笔 · {arg1}"
+
+#: admin
+msgid "商品列表（共 {arg0} 件）"
+msgstr "商品列表（共 {arg0} 件）"
+
+#: admin
+msgid "评论列表（共 {arg0} 条）"
+msgstr "评论列表（共 {arg0} 条）"
+
+#: admin
+msgid "合计 {arg0} 单"
+msgstr "合计 {arg0} 单"
+
+#: admin
+msgid "合计 {arg0} 条"
+msgstr "合计 {arg0} 条"
+
+#: admin
+msgid "共 {arg0} 条"
+msgstr "共 {arg0} 条"
+
+#: admin
+msgid "共 {arg0} 人"
+msgstr "共 {arg0} 人"
+
+#: admin
+msgid "共 {arg0} 单"
+msgstr "共 {arg0} 单"
+
+#: admin
+msgid "共 {arg0} 项"
+msgstr "共 {arg0} 项"
+
+#: admin
+msgid "共 {arg0} 个"
+msgstr "共 {arg0} 个"
+
+#: admin
+msgid "今日新增 {arg0}"
+msgstr "今日新增 {arg0}"
+
+#: admin
+msgid "{arg0} 待发货订单"
+msgstr "{arg0} 待发货订单"
+
+#: admin
+msgid "{arg0} 件待处理"
+msgstr "{arg0} 件待处理"
+
+#: admin
+msgid "还有 {arg0} 项"
+msgstr "还有 {arg0} 项"
+
+#: admin
+msgid "第 {arg0} 页"
+msgstr "第 {arg0} 页"
+
+#: admin
+msgid "第 {arg0} 步"
+msgstr "第 {arg0} 步"
+
+#: admin
+msgid "主导航"
+msgstr "主导航"
+
+#: admin
+msgid "菜单项：{arg0}"
+msgstr "菜单项：{arg0}"
+
+#: admin
+msgid "页脚导航"
+msgstr "页脚导航"
+
+#: admin
+msgid "侧边栏"
+msgstr "侧边栏"
+
+#: admin
+msgid "灰"
+msgstr "灰"

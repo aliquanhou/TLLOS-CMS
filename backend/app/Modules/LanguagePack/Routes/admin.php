@@ -5,12 +5,33 @@
 
 use App\Modules\LanguagePack\Controllers\LanguageController;
 use App\Modules\LanguagePack\Controllers\LanguagePackController;
+use App\Modules\LanguagePack\Controllers\TranslationsController;
 
 Route::prefix('language-pack')->middleware(['permission:auto'])->group(function () {
 
     Route::get('/', [LanguagePackController::class, 'index']);
 
     Route::post('/compile', [LanguagePackController::class, 'compile']);
+
+});
+
+// 内容译文：商品/分类/文章/会员等级共用，按 (type,id,locale,field) 定位
+Route::prefix('translations')->middleware(['permission:auto'])->group(function () {
+
+    Route::get('/fields', [TranslationsController::class, 'fields']);
+
+    Route::post('/bulk', [TranslationsController::class, 'bulkSave']);
+
+    Route::get('/{type}/pending', [TranslationsController::class, 'pending'])
+        ->where('type', '[a-z_]+');
+
+    Route::get('/{type}/{id}', [TranslationsController::class, 'show'])
+        ->where('type', '[a-z_]+')
+        ->where('id', '[0-9]+');
+
+    Route::post('/{type}/{id}', [TranslationsController::class, 'save'])
+        ->where('type', '[a-z_]+')
+        ->where('id', '[0-9]+');
 
 });
 

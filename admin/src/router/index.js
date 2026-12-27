@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import mallRoutes from './mallRoutes'
+import { retranslate } from '@/i18n/dom-translate'
 
 const routes = [
   { path: '/login', name: 'Login', component: () => import('@/views/login/index.vue'), meta: { public: true } },
@@ -92,6 +93,8 @@ const routes = [
       { path: 'system/file', name: 'SystemFile', component: () => import('@/views/system/file.vue'), meta: { title: '文件管理' } },
       { path: 'system/cache', name: 'SystemCache', component: () => import('@/views/system/cache.vue'), meta: { title: '系统缓存' } },
       { path: 'system/module', name: 'SystemModule', component: () => import('@/views/system/module.vue'), meta: { title: '模块与业务包' } },
+      { path: 'system/languages', name: 'SystemLanguages', component: () => import('@/views/system/languages.vue'), meta: { title: '多语言' } },
+      { path: 'system/translations', name: 'SystemTranslations', component: () => import('@/views/system/translations.vue'), meta: { title: '内容翻译' } },
       { path: 'system/media', name: 'SystemMedia', component: () => import('@/views/system/media.vue'), meta: { title: '媒体库' } },
       { path: 'system/info', name: 'SystemInfo', component: () => import('@/views/system/info.vue'), meta: { title: '系统信息' } },
       { path: 'system/upgrade', name: 'SystemUpgrade', component: () => import('@/views/system/upgrade.vue'), meta: { title: '系统升级' } },
@@ -113,5 +116,11 @@ router.beforeEach((to, from, next) => {
   if (to.meta.public) return next()
   if (!token) return next('/login')
   next()
+})
+
+// 换页后补扫一次界面文字：新页面的数据是异步渲染的，
+// MutationObserver 一般能覆盖，这里再兜一层，避免偶发的「个别文字没译」。
+router.afterEach(() => {
+  setTimeout(() => retranslate(), 120)
 })
 export default router
