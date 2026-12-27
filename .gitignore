@@ -1,0 +1,80 @@
+node_modules/
+vendor/
+.env
+.env.*
+!.env.example
+**/dist/
+**/build/
+backend/public/pc/
+backend/public/admin/
+backend/public/merchant/
+backend/public/assets/
+backend/modules/
+backend/public/index.html
+*.log
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+!backend/storage/framework/cache/.gitkeep
+!backend/storage/framework/sessions/.gitkeep
+!backend/storage/framework/views/.gitkeep
+backend/storage/app/public/*
+!backend/storage/app/public/.gitkeep
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.sql
+*.sqlite
+# 安装用的结构基线必须进仓库，否则空库装不起来
+!backend/database/schema/base.sql
+*.bak
+*.backup
+*.tmp
+*.orig
+*.rej
+*.tar.gz
+*.zip
+/tmp/
+coverage/
+.phpunit.cache/
+
+banner-tmp/
+.git-msg.txt
+admin/module-src/
+
+# 前台工程真源在 backend/modules/mall/frontend（随业务包走），主仓只留本地构建落点
+/pc/
+/merchant/
+
+# 构建产物压缩包
+*.tgz
+
+# 内部安全与过程台账，不进公开仓库
+docs/服务器安全台账.md
+docs/API总成台账.md
+docs/API闭环测试报告.md
+docs/API验收交底.md
+docs/UI重构台账.md
+
+# 开发过程比对图
+docs/_*.jpg
+
+# 官网落地页本地暂存
+.tmp-tllos-site/
+
+# 发布自检的本地敏感清单（只在本机存在）
+.preflight-sensitive.txt
+
+# 安装包不进仓库（发布时上传到 Release 附件）
+*.apk
+
+# 本机开发辅助脚本（路径与私钥按本机配置，对他人无意义）
+/start-dev.ps1
+/deploy-to-prod.ps1

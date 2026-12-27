@@ -1,0 +1,11 @@
+{
+  "key": "admin",
+  "title": "后台入口",
+  "version": "1.0.0",
+  "description": "后台入口模块",
+  "enabled": true,
+  "order": 90,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

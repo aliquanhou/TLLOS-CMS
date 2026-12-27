@@ -1,0 +1,50 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ $brand }}">
+
+    @php
+        // O-02 / O-03：每页的 meta 与结构化数据由 SeoBuilder 统一算，
+        // 控制器传了 $seo 就用它的，没传就按当前页面类型推断。
+        $seo = $seo ?? app(\App\Core\Seo\SeoBuilder::class)->resolve(request(), get_defined_vars());
+        // 子视图用 @section('title') 写过的标题优先（它比自动推断更准）
+        $sectionTitle = trim((string) $__env->yieldContent('title'));
+        $seoTitle = $sectionTitle !== '' ? $sectionTitle : ($seo['title'] ?? ($seoTitle ?? 'TLLOS'));
+        $seoDesc = $seo['description'] ?? ($seoDesc ?? '');
+        // 搜索页、预览页这类「同一内容有无数种入口」的页面，无论控制器传什么，一律不收录，
+        // 否则搜索引擎会把参数组合当独立页面收进去，稀释权重。
+        $seoRobotsForced = request()->is('search*', 'preview/*', 'embed/*', 'attachment/*', 'api/*')
+            ? 'noindex,nofollow' : null;
+        $seoRobot = $seoRobotsForced ?? ($seo['robots'] ?? ($seoRobots ?? 'index,follow'));
+        $seoImage = $seo['og_image'] ?? ($ogImage ?? null);
+        $seoCanonical = $seo['canonical'] ?? ($canonical ?? null);
+    @endphp
+
+    <title>@yield('title', $seoTitle)</title>
+    <meta name="description" content="{{ $seoDesc }}">
+    @if(!empty($seoKeywords))
+        <meta name="keywords" content="{{ $seoKeywords }}">
+    @endif
+    @if(!empty($seoCanonical))
+        <link rel="canonical" href="{{ $seoCanonical }}">
+    @endif
+    <meta property="og:site_name" content="{{ $siteBrandName ?? 'TLLOS' }}">
+    <meta property="og:type" content="{{ $seo['og_type'] ?? ($ogType ?? 'website') }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDesc }}">
+    @if(!empty($seoCanonical))<meta property="og:url" content="{{ $seoCanonical }}">@endif
+    @if(!empty($seoImage))
+        <meta property="og:image" content="{{ $seoImage }}">
+        <meta name="twitter:card" content="{{ $seo['twitter_card'] ?? 'summary_large_image' }}">
+        <meta name="twitter:image" content="{{ $seoImage }}">
+        <meta name="twitter:title" content="{{ $seoTitle }}">
+        <meta name="twitter:description" content="{{ $seoDesc }}">
+    @endif
+    <meta name="robots" content="{{ $seoRobot }}">
+    @if(!empty($seo['jsonld']))
+        {!! \App\Core\Seo\SeoBuilder::renderJsonLd($seo['jsonld']) !!}
+    @endif
+    @stack('head')
+    @php do_action('site.head'); @endphp
+    @include('partials.styles')
+</head>

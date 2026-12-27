@@ -1,0 +1,11 @@
+{
+  "key": "channel",
+  "title": "渠道",
+  "version": "1.0.0",
+  "description": "渠道模块",
+  "enabled": true,
+  "order": 81,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

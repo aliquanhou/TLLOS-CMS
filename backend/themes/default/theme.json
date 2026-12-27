@@ -1,0 +1,26 @@
+{
+  "key": "default",
+  "title": "默认主题",
+  "version": "1.0.0",
+  "author": "tllos",
+  "description": "平台默认前台皮肤。服务端内容页（文章 / 页面 / 归档）与前台都读这套品牌色与标识位。",
+  "supports": [
+    "menus",
+    "widgets",
+    "sidebar",
+    "footer-widgets",
+    "template-parts",
+    "customizer",
+    "block-styles",
+    "featured-image",
+    "site-logo"
+  ],
+  "colors": {
+    "primary": "#c8102e",
+    "accent": "#1f2937",
+    "background": "#ffffff",
+    "text": "#111827"
+  },
+  "logo": "/logo.png",
+  "favicon": "/favicon.ico"
+}

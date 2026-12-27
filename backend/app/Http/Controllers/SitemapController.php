@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * 站点地图与 robots（W-07）
+ *
+ * 只输出已发布（status=1）且未删除的内容；私有（5）与定时（4）一律不进 sitemap。
+ * URL 规则与前台保持一致：文章/页面走 /post/{slug}、/page/{slug}，商品走 /product/{id}。
+ */
+class SitemapController extends Controller
+{
+    private const LIMIT = 5000;
+
+    public function index(): Response
+    {
+        $base = rtrim(request()->getSchemeAndHttpHost(), '/');
+
+        $urls = [];
+
+        $rows = DB::table('posts')
+            ->whereNull('deleted_at')
+            ->where('status', 1)
+            ->whereIn('post_type', ['post', 'page', 'product'])
+            ->orderByDesc('updated_at')
+            ->limit(self::LIMIT)
+            ->get(['id', 'post_type', 'slug', 'updated_at']);
+
+        foreach ($rows as $row) {
+            if ($row->post_type === 'product') {
+                $loc = $base . '/product/' . $row->id;
+                $priority = '0.7';
+                $freq = 'daily';
+            } elseif ($row->post_type === 'page') {
+                $loc = $base . '/page/' . $row->slug;
+                $priority = '0.6';
+                $freq = 'weekly';
+            } else {
+                $loc = $base . '/post/' . $row->slug;
+                $priority = '0.8';
+                $freq = 'weekly';
+            }
+
+            $urls[] = [
+                'loc'      => $loc,
+                'lastmod'  => $row->updated_at ? date('c', strtotime($row->updated_at)) : null,
+                'freq'     => $freq,
+                'priority' => $priority,
+            ];
+        }
+
+        array_unshift($urls, [
+            'loc'      => $base . '/',
+            'lastmod'  => date('c'),
+            'freq'     => 'daily',
+            'priority' => '1.0',
+        ]);
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+        foreach ($urls as $u) {
+            $xml .= "  <url>\n";
+            $xml .= '    <loc>' . htmlspecialchars($u['loc'], ENT_XML1) . "</loc>\n";
+            if ($u['lastmod']) {
+                $xml .= '    <lastmod>' . $u['lastmod'] . "</lastmod>\n";
+            }
+            $xml .= '    <changefreq>' . $u['freq'] . "</changefreq>\n";
+            $xml .= '    <priority>' . $u['priority'] . "</priority>\n";
+            $xml .= "  </url>\n";
+        }
+        $xml .= '</urlset>';
+
+        return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
+    public function robots(): Response
+    {
+        $base = rtrim(request()->getSchemeAndHttpHost(), '/');
+
+        $lines = [
+            'User-agent: *',
+            'Disallow: /admin/',
+            'Disallow: /api/',
+            'Allow: /',
+            '',
+            'Sitemap: ' . $base . '/sitemap.xml',
+        ];
+
+        return response(implode("\n", $lines) . "\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
+}

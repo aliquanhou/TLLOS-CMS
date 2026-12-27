@@ -1,0 +1,11 @@
+{
+  "key": "adminmanage",
+  "title": "管理员",
+  "version": "1.0.0",
+  "description": "管理员模块",
+  "enabled": true,
+  "order": 91,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

@@ -1,0 +1,11 @@
+{
+  "key": "systemconfig",
+  "title": "系统配置",
+  "version": "1.0.0",
+  "description": "系统配置模块",
+  "enabled": true,
+  "order": 94,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

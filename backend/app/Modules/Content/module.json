@@ -1,0 +1,13 @@
+{
+    "key": "content",
+    "title": "内容",
+    "version": "1.0.0",
+    "description": "内容体系：文章/页面/自定义类型、分类法与标签、字段系统、区块编辑器、修订、回收站、密码保护、站点搜索与归档",
+    "enabled": true,
+    "order": 72,
+    "type": "business",
+    "requires": [],
+    "menus": [
+        { "group": "内容", "title": "内容管理", "path": "/content", "icon": "ChatDotRound" }
+    ]
+}
