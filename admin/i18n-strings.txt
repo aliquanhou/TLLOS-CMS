@@ -1,0 +1,2021 @@
+64	状态
+45	操作
+40	删除
+40	取消
+30	编辑
+26	启用
+26	保存
+26	排序
+23	确定
+21	类型
+20	禁用
+17	全部
+14	搜索
+14	关键词
+13	标题
+13	名称
+11	重置
+9	创建时间
+9	保存成功
+8	分类
+8	时间
+8	已发布
+7	草稿
+7	提示
+6	说明
+6	模块
+6	会员
+6	图片
+6	停用
+6	标识
+6	用户
+6	标签
+6	积分
+6	手机号
+5	关闭
+5	备注
+5	查询
+5	管理员
+5	已通过
+5	待审核
+5	技术文档
+5	页面装修
+5	是否启用
+5	保存失败
+4	价格
+4	等级
+4	账号
+4	文章
+4	页面
+4	内容
+4	刷新
+4	版本
+4	手机
+4	图标
+4	结果
+4	编码
+4	轮播图
+4	支付宝
+4	菜单管理
+4	角色管理
+4	操作日志
+4	商品分类
+4	文件管理
+4	保存设置
+4	链接类型
+4	模板名称
+4	保存配置
+4	微信支付
+4	余额支付
+4	用户ID
+3	设置
+3	密码
+3	视频
+3	文件
+3	大小
+3	上移
+3	描述
+3	显示
+3	金额
+3	链接
+3	平板
+3	正常
+3	成功
+3	方式
+3	昵称
+3	省份
+3	城市
+3	区县
+3	待验证
+3	已删除
+3	订单号
+3	已停用
+3	已拒绝
+3	充值管理
+3	素材管理
+3	文章资讯
+3	消息管理
+3	客服设置
+3	模板管理
+3	底部导航
+3	岗位管理
+3	基础配置
+3	支付配置
+3	订单设置
+3	数据字典
+3	数据导出
+3	更新时间
+3	最近订单
+3	配送方式
+3	系统信息
+3	文章标题
+3	累计消费
+3	上传时间
+3	消息标题
+3	网站名称
+3	发布时间
+3	PC列数
+3	手机列数
+3	页面名称
+3	删除成功
+3	代码生成器
+3	申请地址：
+2	元
+2	查看
+2	路径
+2	库存
+2	添加
+2	首页
+2	鉴权
+2	摘要
+2	下移
+2	回滚
+2	收起
+2	内置
+2	别名
+2	父级
+2	隐藏
+2	指向
+2	菜单
+2	创建
+2	卸载
+2	数量
+2	预览
+2	暂无
+2	邮箱
+2	发送
+2	角色
+2	键值
+2	包邮
+2	动作
+2	预检
+2	失败
+2	平台
+2	区域
+2	域名
+2	余额
+2	默认
+2	通过
+2	拒绝
+2	分销商
+2	优惠券
+2	媒体库
+2	未通过
+2	已保存
+2	默认值
+2	回收站
+2	使用中
+2	未发布
+2	版本号
+2	未命名
+2	用户名
+2	备案号
+2	已启用
+2	按件数
+2	按重量
+2	文件名
+2	授权码
+2	运行中
+2	业务包
+2	可升级
+2	受保护
+2	七牛云
+2	待支付
+2	已支付
+2	已取消
+2	已打款
+2	退款管理
+2	会员折扣
+2	拼团活动
+2	导航图标
+2	提现管理
+2	渠道配置
+2	部门管理
+2	物流配置
+2	简体中文
+2	个人中心
+2	退出登录
+2	登录失败
+2	用户列表
+2	用户等级
+2	用户总数
+2	订单总数
+2	商品总数
+2	分类管理
+2	会员中心
+2	用户积分
+2	用户收藏
+2	商城公告
+2	商品采集
+2	交易设置
+2	用户设置
+2	网站设置
+2	通知设置
+2	存储设置
+2	存储配置
+2	支付场景
+2	热门搜索
+2	定时任务
+2	地区管理
+2	快递模板
+2	系统缓存
+2	系统升级
+2	公告标题
+2	系统公告
+2	活动公告
+2	公告内容
+2	客服电话
+2	素材名称
+2	复制链接
+2	系统通知
+2	活动消息
+2	消息内容
+2	渠道设置
+2	菜单名称
+2	跳转链接
+2	回复内容
+2	版本历史
+2	系统版本
+2	新建菜单
+2	商品详情
+2	链接ID
+2	新增导航
+2	适用页面
+2	普通会员
+2	最近登录
+2	角色名称
+2	角色描述
+2	动作能力
+2	分配菜单
+2	用户协议
+2	隐私政策
+2	任务名称
+2	计费方式
+2	物流编码
+2	详细地址
+2	更新成功
+2	场景名称
+2	场景编码
+2	积分支付
+2	本地存储
+2	导出成功
+2	等级名称
+2	调整积分
+2	管理员管理
+2	轮播图管理
+2	公众号菜单
+2	公众号回复
+2	（无标题）
+2	图片URL
+2	链接URL
+2	首件/首重
+2	续件/续重
+2	确定删除？
+2	发测试邮件
+2	安装并启用
+2	积分=1元
+2	API 总成
+2	地图服务配置
+2	留空自动生成
+2	自定义URL
+2	选择默认模板
+2	网站LOGO
+2	预检请求失败
+2	支付回调地址
+2	阿里云OSS
+2	腾讯云COS
+2	升级所需积分
+2	Cron表达式
+2	首页设备跳转配置
+2	预检未通过，见下方原因
+1	开
+1	关
+1	键
+1	折
+1	方法
+1	主图
+1	重量
+1	中文
+1	列表
+1	总览
+1	概览
+1	评价
+1	品牌
+1	订单
+1	新增
+1	欢迎
+1	字段
+1	主题
+1	商户
+1	公开
+1	风险
+1	接口
+1	未测
+1	实测
+1	作者
+1	淘宝
+1	京东
+1	来源
+1	采集
+1	复制
+1	段落
+1	移除
+1	正文
+1	不填
+1	返回
+1	对比
+1	可空
+1	单位
+1	必填
+1	前台
+1	浏览
+1	私有
+1	置顶
+1	还原
+1	只读
+1	顶级
+1	新建
+1	客户
+1	评论
+1	上级
+1	按钮
+1	圆角
+1	销量
+1	新品
+1	列数
+1	滚动
+1	导出
+1	发布
+1	领取
+1	应用
+1	次数
+1	限频
+1	已读
+1	未读
+1	档案
+1	处置
+1	目录
+1	命令
+1	执行
+1	快递
+1	自提
+1	同城
+1	运费
+1	首费
+1	续费
+1	排名
+1	开始
+1	结束
+1	精度
+1	升级
+1	安装
+1	未知
+1	就位
+1	缺失
+1	迁移
+1	场景
+1	通道
+1	变动
+1	审核
+1	层级
+1	打款
+1	商品
+1	最小化
+1	开发中
+1	依赖:
+1	记住我
+1	登 录
+1	仪表盘
+1	工作台
+1	小工具
+1	会员态
+1	商户态
+1	并发数
+1	需人工
+1	已执行
+1	覆盖率
+1	浏览量
+1	拼多多
+1	已上架
+1	已下架
+1	小程序
+1	菜单1
+1	（空）
+1	已回滚
+1	内容块
+1	自定义
+1	最小值
+1	最大值
+1	可排序
+1	可搜索
+1	无权限
+1	内容数
+1	已隐藏
+1	数据库
+1	选内容
+1	选词条
+1	新窗口
+1	次按钮
+1	无链接
+1	外边距
+1	内边距
+1	背景色
+1	副标题
+1	字体族
+1	未保存
+1	组件库
+1	PC端
+1	平板端
+1	手机端
+1	未使用
+1	分类页
+1	账号数
+1	新注册
+1	密码错
+1	已拦截
+1	客户端
+1	发消息
+1	订单数
+1	负责人
+1	已禁用
+1	未配置
+1	→ 点
+1	经纬度
+1	未引用
+1	模块数
+1	未安装
+1	已最新
+1	云片网
+1	选择表
+1	字段名
+1	允许空
+1	变动前
+1	变动后
+1	收货人
+1	省市区
+1	无折扣
+1	可登录
+1	无密码
+1	新密码
+1	设密码
+1	手续费
+1	复制失败
+1	显示字段
+1	数据来源
+1	计算方式
+1	页面说明
+1	字段说明
+1	关联模块
+1	被依赖:
+1	当前状态
+1	快速操作
+1	上传失败
+1	上传图片
+1	规格组合
+1	规格名称
+1	删除视频
+1	上传视频
+1	模块总览
+1	售后管理
+1	入驻审核
+1	限时秒杀
+1	订单收款
+1	商家结算
+1	自动回复
+1	菜单叠字
+1	操作成功
+1	登录成功
+1	用户管理
+1	商品管理
+1	商品列表
+1	订单管理
+1	订单列表
+1	商户管理
+1	商户列表
+1	入驻申请
+1	营销管理
+1	秒杀活动
+1	分销管理
+1	内容管理
+1	文章管理
+1	系统管理
+1	系统配置
+1	销售总额
+1	今日新增
+1	编辑内容
+1	充值记录
+1	收货地址
+1	账户日志
+1	实名认证
+1	站点菜单
+1	导航管理
+1	装修页面
+1	渠道列表
+1	组织架构
+1	配置中心
+1	短信配置
+1	邮件配置
+1	请求失败
+1	网络错误
+1	管理员态
+1	CEO态
+1	最近结果
+1	最近实测
+1	测试参数
+1	实测失败
+1	接口总数
+1	报错待修
+1	已知缺口
+1	新增公告
+1	文章内容
+1	新增文章
+1	采集来源
+1	选择平台
+1	商品链接
+1	商品名称
+1	开始采集
+1	导入商城
+1	用户昵称
+1	账户余额
+1	累计充值
+1	客服微信
+1	客服QQ
+1	工作时间
+1	上传素材
+1	新增消息
+1	下载链接
+1	H5渠道
+1	H5域名
+1	分享标题
+1	分享描述
+1	点击事件
+1	新增菜单
+1	新增回复
+1	下载地址
+1	开放平台
+1	网页设置
+1	网站地址
+1	标题必填
+1	回滚版本
+1	自动计算
+1	编辑字段
+1	添加字段
+1	例：花宽
+1	保存中…
+1	例：案例
+1	删除字段
+1	删除类型
+1	内容字段
+1	计算字段
+1	编辑类型
+1	有归档页
+1	内容类型
+1	定时发布
+1	彻底删除
+1	文章分类
+1	文章标签
+1	保存修改
+1	添加到「
+1	取消编辑
+1	暂无订单
+1	后端框架
+1	前端框架
+1	多端支持
+1	媒体文件
+1	售后申请
+1	商家入驻
+1	提现申请
+1	库存预警
+1	本月订单
+1	站点概览
+1	商城模块
+1	查看全部
+1	（顶级）
+1	打开方式
+1	当前窗口
+1	站点定制
+1	保存定制
+1	重新读取
+1	安装主题
+1	标题文字
+1	覆盖版式
+1	当前生效
+1	在服务器
+1	组件类型
+1	自动播放
+1	PC高度
+1	手机高度
+1	占位文字
+1	显示热词
+1	分类ID
+1	显示价格
+1	显示销量
+1	排序方式
+1	显示领取
+1	发布确认
+1	发布成功
+1	发布失败
+1	导出失败
+1	回滚失败
+1	全局设置
+1	保存草稿
+1	属性设置
+1	基础信息
+1	可见设备
+1	样式设置
+1	组件属性
+1	添加图片
+1	发布状态
+1	页面标识
+1	初始内容
+1	选择模板
+1	默认首页
+1	发布页面
+1	复制页面
+1	导入配置
+1	删除页面
+1	空白页面
+1	点击上传
+1	页面类型
+1	编辑页面
+1	页面内容
+1	选中图标
+1	页面模板
+1	新建模板
+1	已绑手机
+1	未绑手机
+1	注册时间
+1	停用账号
+1	恢复账号
+1	最近一次
+1	登录次数
+1	会员档案
+1	网站登录
+1	下单时间
+1	下发时间
+1	接收对象
+1	会员结构
+1	等级分布
+1	暂无数据
+1	重置密码
+1	已付订单
+1	实付金额
+1	购得图案
+1	运营记录
+1	保存记录
+1	全部会员
+1	预览人数
+1	组织管理
+1	部门名称
+1	联系电话
+1	岗位名称
+1	新增岗位
+1	路由路径
+1	菜单权限
+1	新增角色
+1	客服邮箱
+1	网站描述
+1	清除搜索
+1	上次执行
+1	执行命令
+1	新增任务
+1	满额包邮
+1	快递配送
+1	到店自提
+1	同城配送
+1	将跳转到
+1	字典名称
+1	字典编码
+1	字典类型
+1	字典数据
+1	新增数据
+1	新增模板
+1	公司名称
+1	物流公司
+1	文件预览
+1	上传文件
+1	操作系统
+1	数据统计
+1	商家总数
+1	今日订单
+1	操作内容
+1	启用邮件
+1	快速填充
+1	发件邮箱
+1	收件邮箱
+1	发件身份
+1	IP定位
+1	地图定位
+1	定位方式
+1	高德地图
+1	腾讯地图
+1	百度地图
+1	测试定位
+1	全部类型
+1	删除媒体
+1	媒体总数
+1	占用空间
+1	无法预览
+1	收起上传
+1	上传整包
+1	静态产物
+1	装入时间
+1	确认启用
+1	确认停用
+1	模块市场
+1	检查更新
+1	已是最新
+1	整包卸载
+1	模块明细
+1	安装模块
+1	通知场景
+1	短信通知
+1	通知模板
+1	新增场景
+1	应用私钥
+1	积分汇率
+1	未知错误
+1	短信签名
+1	全部状态
+1	通道配置
+1	刷新状态
+1	发送测试
+1	发送记录
+1	新增配置
+1	存储方式
+1	发布日期
+1	更新说明
+1	当前版本
+1	立即升级
+1	基本信息
+1	版权信息
+1	协议政策
+1	导出类型
+1	订单数据
+1	用户数据
+1	商品数据
+1	开始导出
+1	下载文件
+1	生成代码
+1	关联订单
+1	用户地址
+1	真实姓名
+1	身份证号
+1	审核时间
+1	审核通过
+1	审核拒绝
+1	当前人数
+1	层级序号
+1	创建成功
+1	会员等级
+1	新增等级
+1	升级规则
+1	只升不降
+1	最后登录
+1	从未登录
+1	编辑会员
+1	充值金额
+1	支付方式
+1	支付时间
+1	用户充值
+1	提现金额
+1	实际到账
+1	提现方式
+1	收款账号
+1	用户提现
+1	收藏时间
+1	启用多规格
+1	SKU编码
+1	请输入密码
+1	可视化装修
+1	读 / 写
+1	按模块覆盖
+1	已采集商品
+1	小程序渠道
+1	APP渠道
+1	事件KEY
+1	跳转URL
+1	保存并发布
+1	APP设置
+1	APP名称
+1	APP图标
+1	APP版本
+1	小程序设置
+1	小程序名称
+1	公众号设置
+1	公众号名称
+1	请输入标题
+1	自定义字段
+1	值|显示名
+1	编辑小工具
+1	添加小工具
+1	分类/标签
+1	待发货订单
+1	快捷入口：
+1	待处理事项
+1	新增菜单项
+1	未填写描述
+1	选择主题包
+1	未声明兼容
+1	启用此主题
+1	新增轮播图
+1	已发布 v
+1	显示倒计时
+1	页面背景色
+1	自定义内容
+1	从模板创建
+1	图标URL
+1	解除黑名单
+1	拉入黑名单
+1	新增管理员
+1	管理员部门
+1	热门搜索：
+1	运费(元)
+1	老板控制台
+1	首费(元)
+1	续费(元)
+1	搜索关键词
+1	新增关键词
+1	PHP版本
+1	数据库版本
+1	服务器软件
+1	今日销售额
+1	发件人名称
+1	QQ 邮箱
+1	发信服务器
+1	账号与授权
+1	地图服务商
+1	被业务引用
+1	未选择文件
+1	版本与更新
+1	未配置清单
+1	业务包整包
+1	小程序通知
+1	APP通知
+1	API密钥
+1	支付宝公钥
+1	支付宝网关
+1	保存失败:
+1	测试失败:
+1	短信服务商
+1	模板 ID
+1	模板变量名
+1	阿里云短信
+1	腾讯云短信
+1	保存并生效
+1	折扣(%)
+1	登录名之一
+1	充值订单号
+1	用户/账号
+1	暂无技术文档
+1	暂无帮助文档
+1	❓ 帮助文档
+1	API 接口
+1	加载中...
+1	模块与业务包
+1	需人工/跳过
+1	缺参数/身份
+1	按此参数实测
+1	输入商品链接
+1	昵称/手机号
+1	是否启用客服
+1	还没有内容块
+1	+ 添加一项
+1	+ 添加一行
+1	导出 PDF
+1	尚无历史版本
+1	还没有写说明
+1	新建内容类型
+1	编辑内容类型
+1	例：case
+1	+ 添加字段
+1	导出 CSV
+1	标题（可空）
+1	Web服务器
+1	例如：主导航
+1	还没有菜单。
+1	怎么加主题：
+1	简约电商首页
+1	如: 8px
+1	间隔(ms)
+1	HTML内容
+1	全局样式设置
+1	自定义CSS
+1	草稿保存成功
+1	加载版本失败
+1	新建装修页面
+1	如：关于我们
+1	导入装修配置
+1	导航图标管理
+1	会员登录日志
+1	暂无下发记录
+1	给会员发消息
+1	导出当前筛选
+1	暂无异常登录
+1	查看全部日志
+1	当前筛选结果
+1	缓存清理成功
+1	清理系统缓存
+1	系统配置中心
+1	新增配送方式
+1	启用自动跳转
+1	默认跳转地址
+1	当前设备类型
+1	自动跳转状态
+1	加载配置失败
+1	配置保存成功
+1	新增字典类型
+1	物流公司名称
+1	新增物流公司
+1	发送测试邮件
+1	定位测试结果
+1	证书文件路径
+1	同步跳转地址
+1	单笔最低金额
+1	单笔最高金额
+1	单笔最低积分
+1	单笔最高积分
+1	保存微信配置
+1	测试支付连接
+1	保存余额配置
+1	保存积分配置
+1	允许余额支付
+1	积分抵扣比例
+1	允许用户注册
+1	默认用户等级
+1	邀请奖励积分
+1	请选择数据表
+1	用户账户日志
+1	用户实名认证
+1	如 银卡会员
+1	订单号/用户
+1	📋 复制文档
+1	🐛 报告问题
+1	如：颜色、尺寸
+1	SKU规格管理
+1	从路由同步台账
+1	实测未验证接口
+1	经典 HTML
+1	取值 / 公式
+1	搜索标题或别名
+1	最近更新的内容
+1	近7天销售趋势
+1	数字小的排前面
+1	如: 16px
+1	确定回滚到 v
+1	中文 / EN
+1	EN / 中文
+1	满额包邮(元)
+1	PC端跳转地址
+1	手机端跳转地址
+1	平板端跳转地址
+1	请选择字典类型
+1	如:SF=顺丰
+1	已配置，可发信
+1	端口 / 加密
+1	不加密（25）
+1	SMTP 账号
+1	高德地图Key
+1	腾讯地图Key
+1	百度地图Key
+1	没有匹配的媒体
+1	标识 / 版本
+1	文件 / 体积
+1	微信支付商户号
+1	API证书路径
+1	保存支付宝配置
+1	短信通道已开通
+1	短信通道未开通
+1	发一条测试短信
+1	允许使用优惠券
+1	注册需短信验证
+1	登录需短信验证
+1	请输入审核备注
+1	请输入等级名称
+1	余额 / 积分
+1	📝 编辑此文档
+1	点模块名可筛台账
+1	+ 新建内容类型
+1	选项（一行一个，
+1	这个站点上有什么
+1	进入配置中心 →
+1	图标类名或URL
+1	加载登录日志失败
+1	近 30 天新增
+1	被反复尝试的账号
+1	当前访问设备测试
+1	付款后发图到邮箱
+1	SMTP 服务器
+1	不是邮箱登录密码
+1	三步弄好发件邮箱
+1	搜索文件名或路径
+1	选择整包 zip
+1	选择 zip 包
+1	订单自动收货天数
+1	订单自动完成天数
+1	是否启用余额支付
+1	是否启用积分支付
+1	获取支付配置失败
+1	下载功能(模拟)
+1	数字越大级别越高
+1	}提现申请？`,
+1	加载技术文档...
+1	加载帮助文档...
+1	📚 查看完整文档
+1	📖 完整技术文档
+1	只有一个子项的分组
+1	请输入手机号/邮箱
+1	批量实测用谁的身份
+1	已通过（人工确认）
+1	Android包名
+1	针 / 色 / 克
+1	关于/帮助等独立页
+1	显示在导航上的文字
+1	下新建目录，放一份
+1	目录覆盖同名视图。
+1	搜索页面名称/标识
+1	LOGO图片URL
+1	未找到匹配的配置项
+1	（自动跳转已禁用）
+1	管理员/模块/内容
+1	TLLOS 花型库
+1	同 SMTP 账号
+1	收件人看到的发件人
+1	请输入百度地图AK
+1	预检通过，可以安装
+1	微信应用AppID
+1	微信支付API密钥
+1	区域 Region
+1	最低下单金额(元)
+1	最高下单金额(元)
+1	给会员设置登录密码
+1	TLLOS 站点平台
+1	TLLOS 管理后台
+1	（仅已发布对外可见）
+1	清除密码（改为公开）
+1	显示在块顶部的小标题
+1	先在左边选一个菜单。
+1	输入自定义CSS样式
+1	该组件暂无可编辑属性
+1	例：会员等级权益说明
+1	：在腾讯企业邮后台给
+1	邮件配置（SMTP）
+1	请输入腾讯地图Key
+1	还没配置模块市场地址
+1	受保护，不可整体停用
+1	退款超时时间(小时)
+1	售后申请有效期(天)
+1	商户号(MCHID)
+1	支付宝应用AppID
+1	如：充值/消费/活动
+1	文档内容已复制到剪贴板
+1	接口配置 · 人工销账
+1	已设密码，留空则不修改
+1	保存后该内容变回公开。
+1	前台显示（生成参数表）
+1	可筛选（前台出筛选项）
+1	未找到匹配的功能或配置
+1	刷新本页即可看到新主题
+1	JSON格式的页面配置
+1	手机/邮箱/IP/昵称
+1	同一 IP 下多个账号
+1	确定要清理系统缓存吗？
+1	SSL（常用 465）
+1	TLS（常用 587）
+1	（不是 QQ 密码）。
+1	应用ID(APPID)
+1	自定义 HTTP 网关
+1	消费 1 元得 1 分
+1	`添加${name}值`
+1	请先添加规格名称和规格值
+1	别名（URL 访问路径）
+1	定时发布需要填写发布时间
+1	把现有 HTML 转成块
+1	已放置（按顺序从上到下）
+1	手机 / 邮箱 / 昵称
+1	填你自己的邮箱，收到即通
+1	订单自动取消时间(小时)
+1	全新架构 · 独立知识产权
+1	这一版与当前内容完全一致。
+1	如: 0 0 20px 0
+1	有未保存的修改，确定离开？
+1	将JSON文件拖到此处，或
+1	17大模块 · 多商户商城
+1	逗号分隔，如：老客户,批发
+1	发布/编辑他人/删除/上传
+1	如：*/5 * * * *
+1	接收测试的 11 位手机号
+1	手机号 / 场景 / 原因
+1	同一时间只生效一条启用配置
+1	消费 1 元 = 1 积分
+1	手机号 / 邮箱 / 昵称
+1	路径 / 控制器 / 方法名
+1	定制已保存，前台刷新即可看到
+1	点击中间预览区的组件进行编辑
+1	暂无装修页面，点击右上角创建
+1	tllos.com 企业邮箱
+1	留空表示不修改已保存的密钥。
+1	登录名之一，也是找回密码通道
+1	文档加载失败，请检查网络连接。
+1	[tllos] 模块页面缺失：
+1	HTML 仍被旧前台/检索读取
+1	例：pattern_width
+1	暂无组件，从左侧组件库点击添加
+1	如：about，用于URL访问
+1	等级分布 · 近 30 天新增
+1	登录与风控 · 近 24 小时
+1	出于安全不回显，要改就重填一次
+1	请输入高德地图Web服务Key
+1	内容过长，只显示前 400 行。
+1	已回滚到草稿，正在重新加载...
+1	谁介绍来的、投诉记录、特殊约定…
+1	无法识别设备类型时的默认跳转地址
+1	配置地图Key后使用地图精确定位
+1	最多上传${props.max}张
+1	欢迎使用 TLLOS 商城管理系统
+1	欢迎使用 TLLOS 站点管理后台
+1	。装好不会自动启用，先看配色再切。
+1	只能上传JSON格式的装修配置文件
+1	配置后用户可精准定位并自动保存地址
+1	配置格式验证通过，可以进行支付测试
+1	6-64 位，告诉会员后让他自己改
+1	为什么跳过、失败原因、依赖什么数据…
+1	已设密码，不回显。填写新密码可替换。
+1	这个区域还空着，右边挑一个组件加进来
+1	整站内容与资源口径，不含商城交易数据
+1	例如 primary（留空自动生成）
+1	上传主题包（.zip），包内顶层要有
+1	开启后，访问根目录自动识别设备并跳转
+1	PC浏览器用户访问根目录时跳转的地址
+1	平板浏览器用户访问根目录时跳转的地址
+1	开「客户端专用密码」，用它当授权码。
+1	模板里验证码变量叫什么就填什么，默认
+1	未启用多规格，商品将使用统一价格和库存
+1	如: 周一至周日 9:00-21:00
+1	到点后由后台调度器每分钟自动转为已发布
+1	标识与类型不可改（改了就换了一个字段）
+1	例：pattern_width * 4
+1	简洁大气的电商首页风格，适合综合类商城
+1	title + ' 模块开发中...'
+1	短信后台审核通过的签名，如：福多多针织
+1	100 = 不打折，95 = 95 折
+1	isEdit?'编辑公告':'新增公告'
+1	isEdit?'编辑文章':'新增文章'
+1	isEdit?'编辑消息':'新增消息'
+1	isEdit?'编辑回复':'新增回复'
+1	当前类型还没有数字字段，先加一个数字字段
+1	今日新增 ${m.today || 0}
+1	isEdit?'编辑导航':'新增导航'
+1	isEdit?'编辑岗位':'新增岗位'
+1	isEdit?'编辑角色':'新增角色'
+1	isEdit?'编辑模板':'新增模板'
+1	isEdit?'编辑场景':'新增场景'
+1	请先填写AppID、应用私钥和支付宝公钥
+1	确定删除等级"${row.name}"？
+1	整站接口总台账 · 逐条实测 · 逐一销账
+1	留空 = 公开；填了 = 需密码才能看正文
+1	标识用小写字母开头，只能小写字母数字下划线
+1	待审 ${cm.pending || 0}
+1	确定发布当前草稿？发布后前台将显示最新配置
+1	form.id?'编辑导航':'新增导航'
+1	form.id?'编辑模板':'新建模板'
+1	form.id?'编辑任务':'新增任务'
+1	关掉后系统不发任何邮件，忘记密码只能找客服
+1	未配置地图Key时使用IP定位（精度较低）
+1	上传 zip → 先预检 → 通过后才落地
+1	form.id?'编辑配置':'新增配置'
+1	支持 HTML；切到「内容块」可用结构化编辑
+1	尚无历史版本，保存一次后即可看到变化前的快照
+1	},
+  // 配置项
+  { title:
+1	Laravel 11 + Vue3 全新架构
+1	H5 + 小程序 + Flutter APK
+1	isEdit?'编辑管理员':'新增管理员'
+1	isEdit?'编辑关键词':'新增关键词'
+1	只帮你填服务器和端口，账号和授权码仍要自己填
+1	发出的是真实短信，按你的短信服务商资费计费。
+1	/page/about 或 https://…
+1	前台刷新即可看到；整页缓存会在保存时自动失效。
+1	form.id?'编辑轮播图':'新增轮播图'
+1	isEdit?'不修改请留空':'请输入密码'
+1	手机浏览器用户访问根目录时跳转的地址（H5端）
+1	确定升级到版本 ${row.version}？
+1	选择数据表，自动生成控制器、模型、迁移文件代码
+1	设置后这个账号立刻能登录，旧登录状态全部失效。
+1	私有内容不出现在前台列表、sitemap 与搜索
+1	今日新增 ${u.today_new || 0}
+1	isEdit?'编辑配送方式':'新增配送方式'
+1	isEdit?'编辑物流公司':'新增物流公司'
+1	验证码模板 ID，如 SMS_123456789
+1	isEdit ? '编辑等级' : '新增等级'
+1	form.id ? '编辑分类' : '新建分类'
+1	PC响应式 / 小程序 / Flutter APK
+1	`${d.date} 新增 ${d.count}`
+1	会员登录后在「会员中心 → 消息通知」看到这条内容
+1	一个 zip = 若干模块 + 迁移 + 静态产物
+1	升级到 ${row.version} 成功(模拟)
+1	isMaximized ? '还原' : '最大化'
+1	/images/xxx.jpg 或 https://
+1	low|低&#10;mid|中&#10;high|高
+1	}」将移入回收站，前台立即下线，可在回收站还原。`,
+1	管理商城所有页面的装修配置，支持草稿/发布/版本管理
+1	搜索配置项（如：支付、地图、短信、物流、存储...）
+1	market.error || '市场清单拉取失败'
+1	自动加积分，积分达到「升级所需积分」就自动升到该档，
+1	字段值没存上（内容本身已保存，可在字段页检查字段定义）
+1	`${t.name} (${t.columns}列)`
+1	文章分类 ${t.post_category || 0}
+1	QQ / 163 / 腾讯企业邮都用 SSL + 465
+1	},
+  ]},
+
+  // ── 媒体
+  { key:
+1	},
+  ]},
+
+  // ── 外观
+  { key:
+1	},
+  ]},
+
+  // ── 用户
+  { key:
+1	},
+  ]},
+
+  // ── 权限
+  { key:
+1	},
+  ]},
+
+  // ── 工具
+  { key:
+1	isFullscreen ? '退出全屏' : '全屏展开'
+1	}」？正文、分类关系、历史版本、评论会一并删除，不可恢复。`,
+1	搜索功能或配置（如：商品、订单、支付、地图、短信、物流...）
+1	itemForm.id ? '编辑菜单项' : '新增菜单项'
+1	这些项存在站点设置里，换主题不会丢；清空某一项就回到主题默认。
+1	`动作能力 · ${capsRole?.name || ''}`
+1	`共导出 ${result.export_count} 条数据`
+1	},
+  ]},
+
+  // ── 模块（插件）
+  { key:
+1	删除内容类型「${t.label}」会一起删掉它的字段定义，确定吗？
+1	当前在回收站视图：内容不对外展示，可还原为草稿或彻底删除（不可恢复）
+1	`版本历史 - ${currentPageInfo?.title}`
+1	`当前条件命中 ${notifyCount} 位会员（仅启用状态）`
+1	},
+  ]},
+
+  // ── 内容（平台地基）
+  { key:
+1	确定删除「${m.name || m.path}」？文件会从磁盘移除。
+1	还没有装业务包。上传一个 zip，站点就多一套功能；卸掉回到纯内容站。
+1	>尚无历史版本</div>
+          <div v-for=
+1	},
+    ]},
+  ]},
+
+  // ── 设置
+  { key:
+1	只记改动了数据的动作（登录、内容增删改、权限与模块变更），只读请求不进日志
+1	写接口（POST/PUT/DELETE）必须先在这里存好参数，否则只能空跑。
+1	正文由内容块组成，网页、PDF 报价单读的是同一份结构，不会出现两边不一致。
+1	删除字段「${f.label}」会同时删掉所有内容在这个字段上填的值，确定吗？
+1	设密码后，未解锁的访客只看到标题和密码框，正文、摘要、meta 描述都不会输出。
+1	商家 ${stats.value.total_merchants || 0} 家
+1	清理系统缓存将清除所有缓存数据，包括配置缓存、数据缓存等。建议在系统空闲时操作。
+1	>预检</el-button>
+        <el-button type=
+1	},
+  ]},
+
+  // ── 商城（业务模块，可整体停用）
+  { key:
+1	>这一版与当前内容完全一致。</div>
+        <div v-for=
+1	草稿 ${c.draft || 0} · 待审 ${c.pending || 0}
+1	：邮箱网页版「设置 → 账号」里开启 IMAP/SMTP 服务，拿到一串 16 位
+1	下单即开通；「无密码」的号是历史订单自动建的，用户自己登录失败时在这里给个密码即可
+1	共 ${form.blocks.length} 个块 · 网页与 PDF 同一份结构
+1	>选择 zip 包</el-button>
+        <span class=
+1	支付宝公钥格式不正确，需要包含 -----BEGIN PUBLIC KEY-----
+1	启用「${b.label}」？${b.count} 个模块的接口与后台菜单会重新挂载。
+1	isEdit ? '编辑' + typeLabel : '新建' + typeLabel
+1	)
+// 更新检查（E-05）
+const update = ref({ status:
+1	菜单权限决定能进哪些页面；动作能力决定页面上能做哪些操作。超级管理员固定为全量，不可修改。
+1	买家付款成功即把 BMP 附件发到其绑定邮箱（没绑邮箱的不发）；图案多或体积大时改发下载链接
+1	应用私钥格式不正确，需要包含 -----BEGIN RSA PRIVATE KEY-----
+1	>保存</el-button>
+            <el-button @click=
+1	>卸载</el-button>
+            <span v-else class=
+1	业务包是可整体摘除的功能集合。停用后相关模块的接口全部卸载，平台的内容、页面、导航、会员不受影响。
+1	>安装并启用</el-button>
+      </div>
+
+      <div v-if=
+1	>不填</option>
+                      <option v-for=
+1	>查看</el-button>
+            <el-button link type=
+1	>对比</el-button>
+            <el-button link type=
+1	: return `最新 ${s.limit || 5} 条 · ${s.post_type ===
+1	},
+]
+
+// 热门搜索标签
+const hotSearchTags = [
+  { label:
+1	>收起</el-button>
+        </div>
+        <div v-if=
+1	>清除密码（改为公开）</el-checkbox>
+              <div class=
+1	>收起</el-button>
+        </div>
+        <pre class=
+1	passwordSet ? '已设置，留空表示不修改' : '邮箱后台拿到的授权码 / 客户端专用密码'
+1	>
+          <span>安装模块</span>
+          <span class=
+1	有 ${res.data.conflicts.length} 个模块标识冲突（内置优先），见模块明细分页
+1	field.type === 'richtext' ? '支持 HTML，如 <p>段落</p>' : ''
+1	公式（只能用数字字段的标识、四则运算与 ceil/floor/round/abs/min/max/sqrt）
+1	已保存 ${d.saved.length} 项，忽略 ${d.skipped.length} 项不认识的字段
+1	]
+
+// 配置分类
+const configCategories = ref([
+  {
+    name:
+1	小工具是页面上可以自己拼的组件块：侧栏、正文之后、页脚三栏。前台是服务端直出（有利于收录），改完刷新页面即生效。
+1	JSON，例如 {"account":"<会员账号>","password":"<会员密码>"}；留空则用空参数探测
+1	>{{ r.title || '（无标题）' }}</span>
+            <span class=
+1	, sub: `今日 ¥${stats.value.today_sales || 0}` },
+  { title:
+1	breadcrumbItems.current && breadcrumbItems.current !== '工作台'
+1	>尚无历史版本，保存一次后即可看到变化前的快照</div>
+      <el-table v-else :data=
+1	, sub: `今日 ${stats.value.today_orders || 0} 单` },
+  { title:
+1	配置说明：用户访问根目录 https://mall.tllos.com/ 时，系统自动识别设备类型并跳转到对应前端页面。
+1	这里是整站后台：内容、媒体、外观、用户、权限，以及作为模块挂载的商城。下方「站点概览」是整站口径，商城经营数据单独分区展示。
+1	, sub: `今日新增 ${stats.value.today_new_users || 0}` },
+  { title:
+1	这个主题没有在 theme.json 里声明 supports，装上前无法判断它是否支持菜单、小工具、模板片段等能力（T-08）
+1	}[cmd]
+  try {
+    await ElMessageBox.confirm(`确定要${label}该会员吗？`,
+1	回滚到 r${row.revision_no}（${row.created_at}）？当前内容会先自动存为一个新版本，可再回滚回来。
+1	「${m.name || m.path}」正被 ${m.ref_count} 处业务引用，删除会导致这些位置图片丢失。确定强制删除？
+1	>已设密码，不回显。填写新密码可替换。</template>
+                <template v-else-if=
+1	已安装 ${res.data.key}（${res.data.files} 个文件、${res.data.migrations} 个迁移）
+1	已安装 ${d.key}：${(d.modules || []).length} 个模块、${d.migrations || 0} 个迁移
+1	未开通时前台不会报错：忘记密码仍可用「订单号 + 新密码」，手机验证码入口会提示联系客服。填好下面配置保存即生效，不用改服务器、不用重启。
+1	停用「${b.label}」？${b.count} 个模块的接口会立即卸载，前台相关请求返回 404。平台的内容、页面、导航、会员不受影响。
+1	>
+              <span>版本历史</span>
+              <el-button link type=
+1	>全部</el-radio-button>
+            <el-radio-button
+              v-for=
+1	item.includes('⚠️') || item.includes('开发中') ? 'status-warn' : 'status-ok'
+1	主题决定前台的样子：服务端渲染的文章 / 页面 / 归档页版式，以及全站配色（导航、按钮、卡片）。内容、商品、订单数据与主题无关，换主题不动数据。
+1	) {
+    try {
+      await ElMessageBox.confirm(`确定删除"${page.title}"？删除后不可恢复`,
+1	>
+      {{ pickerOpen ? '收起块类型' : '+ 插入内容块' }}
+    </el-button>
+
+    <div v-if=
+1	>返回</el-button>
+          </div>
+        </el-card>
+
+        <el-card v-if=
+1	这里管的是站点前台导航（页头菜单），不是商城 App 的底部导航。菜单项可以直接指向一篇内容、一个分类词条、作者页、日期归档、搜索页、归档总表，也可以填自定义链接。
+1	) {
+    try {
+      await ElMessageBox.confirm(`确定发布"${page.title}"？发布后前台将显示最新配置`,
+1	>受保护</span>
+            <el-switch
+              v-else
+              :model-value=
+1	},
+  components: []
+})
+
+// 组件类型定义（用于组件库面板）
+export const componentTypes = [
+  { type:
+1	>上传 zip → 先预检 → 通过后才落地</span>
+        </div>
+      </template>
+
+      <el-alert type=
+1	) ElMessage.warning(`发现新版本 ${update.value.latest}`)
+    else if (update.value.status ===
+1	>移除</el-button>
+                </div>
+              </div>
+              <el-button size=
+1	>新增 {{ f.added }} 行 · 删除 {{ f.removed }} 行</span>
+          </div>
+          <div class=
+1	})
+const lastResult = ref(null)
+
+// 批量实测的身份与并发：商户/CEO 态接口必须用对应身份才测得准
+const probeRole = ref(
+1	>到点后由后台调度器每分钟自动转为已发布</div>
+            </el-form-item>
+
+            <el-form-item label=
+1	>内容过长，只显示前 400 行。</div>
+          </div>
+        </div>
+      </div>
+
+      <div v-if=
+1	>内置</span>
+          </template>
+        </el-table-column>
+        <el-table-column label=
+1	/>
+            </div>
+          </div>
+
+          <!-- 重复项（图集等） -->
+          <div v-else-if=
+1	>私有内容不出现在前台列表、sitemap 与搜索</div>
+            </el-form-item>
+
+            <el-form-item v-if=
+1	}
+}
+
+const onGatewayChange = () => {
+  // 切换服务商时清掉上一家的凭据，避免把 A 家的 key 发给 B 家
+  form.access_key =
+1	),
+      current: trail[trail.length - 1].name
+    }
+  }
+
+  // 兜底：用路由 meta.title
+  return { parent:
+1	>（{{ (block.data[field.name] || []).length }} 行）</span>
+            </label>
+            <table class=
+1	>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for=
+1	>+ 添加一行</el-button>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <el-button type=
+1	)
+const showSearchResults = ref(false)
+
+// 搜索项列表（配置项 + 常用功能）
+const searchItems = [
+  // 常用功能
+  { title:
+1	>查看（{{ revisions.length }}）</el-button>
+            </div>
+          </template>
+          <div v-if=
+1	>回滚</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+
+      <div v-if=
+1	}
+
+    // 编辑视图即权威：块模式提交 blocks（content 由服务端渲染回写），HTML 模式提交 content 并清空结构化正文
+    if (editorMode.value ===
+1	>{{ file ? file.name + '（' + (file.size/1024).toFixed(1) + ' KB）' : '未选择文件' }}</span>
+        <el-button type=
+1	}
+
+/** 把现有 HTML 正文包成一个段落块，作为结构化的起点 */
+const convertToBlocks = () => {
+  const html = (form.value.content ||
+1	)
+  load()
+}
+
+const hardRemove = async row => {
+  try {
+    await ElMessageBox.confirm(
+      `彻底删除「${row.title ||
+1	)
+}
+
+const remove = async (w) => {
+  await ElMessageBox.confirm(`删除「${w.title || typeLabel(w.type)}」后，前台这一块会立即消失。`,
+1	>+ 添加一项</el-button>
+            </div>
+          </div>
+
+          <!-- 表格（参数表 / 机台兼容） -->
+          <div v-else-if=
+1	>{{ (check.manifest.requires || []).join('、') || '无' }}</el-descriptions-item>
+          <el-descriptions-item label=
+1	, module:null, action:null, date_from:null, date_to:null })
+
+// 后台路径第一段 → 人话；认不出来的原样显示，不做假映射
+const LABELS = {
+  posts:
+1	>
+          对比 {{ revDiff.from }} → {{ revDiff.to }}（{{ revDiff.diff.changed }} 处变化）
+          <el-button link @click=
+1	)
+  } finally {
+    loading.value = false
+  }
+}
+
+const getComponentCount = (page) => {
+  // 页面列表接口不返回config，显示0或从详情获取
+  return
+1	router.push(item.path)
+}
+
+// 跳转到配置中心
+const goToConfigCenter = () => {
+  showSearchResults.value = false
+  searchKeyword.value =
+1	)
+      if (res.data && res.data.id) {
+        // postId 是 computed，跳转后由 route.query 驱动，不再手工赋值
+        router.replace({ path:
+1	); permVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除角色"${row.name}"？`,
+1	)}; dialogVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除"${row.name}"？`,
+1	)}; dialogVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除导航"${row.name}"？`,
+1	)
+  showDialog.value = false
+  loadList()
+}
+
+const apply = async (row) => {
+  await ElMessageBox.confirm(`确定应用"${row.name}"模板到首页？`,
+1	) {
+    try {
+      const { value } = await ElMessageBox.prompt(
+        `为「${row.nickname || row.mobile || row.id}」设置新密码（至少 6 位）`,
+1	)}; dialogVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除岗位"${row.name}"？`,
+1	)}; dialogVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除模板"${row.name}"？`,
+1	)}; dialogVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除场景"${row.name}"？`,
+1	)
+}
+
+/* ---- 给会员设密码 ---- */
+const pwdVisible = ref(false)
+const pwdSaving = ref(false)
+const pwdRow = ref({})
+const pwdValue = ref(
+1	)}; dialogVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除公告"${row.title}"？`,
+1	)}; dialogVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除文章"${row.title}"？`,
+1	)}; dialogVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除消息"${row.title}"？`,
+1	>删</el-button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <el-button size=
+1	) }; dialogVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除物流公司"${row.name}"？`,
+1	)}; dialogVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除关键词"${row.keyword}"？`,
+1	)}; dialogVisible.value=false; fetchList() }
+const handleDelete = async row => { await ElMessageBox.confirm(`确定删除管理员"${row.username}"？`,
+1	)
+  }
+}
+
+const rollbackVersion = async (version) => {
+  try {
+    await ElMessageBox.confirm(`确定回滚到 v${version.version}？回滚后会恢复到草稿，需手动发布`,
+1	); typeDialogVisible.value=false; fetchTypes() }
+const handleDeleteType = async row => { await ElMessageBox.confirm(`确定删除字典类型"${row.name}"？`,
+1	, e)
+  }
+}
+
+// 保存配置
+const save = async () => {
+  saving.value = true
+  try {
+    await saveMapConfig({ configs: form })
+    ElMessage.success(
+1	在站点设置里填 module_market_url（一个 https 清单 JSON 地址）。清单格式：{ items: [ { key, title, version, url, description } ] }。装包仍走和上传安装同一套闸门：路径穿越检测、危险函数扫描、逐文件语法检查。
+1	>
+        预检会读出 module.json、检查依赖、扫描危险函数（exec/eval/system/反引号等直接拒装）、逐文件做 PHP 语法自检。
+        任何一项不过，服务器上的代码一行都不会变。
+      </el-alert>
+
+      <div class=
+1	>
+              {{ row.active ? '生效' : '未生效' }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label=
+1	)
+  } finally {
+    saving.value = false
+  }
+}
+
+const removeItem = async row => {
+  await ElMessageBox.confirm(
+    `删除菜单项「${row.title}」？它下面的子项会一起删掉。`,
+1	)
+  } finally {
+    pdfLoading.value = false
+  }
+}
+
+// 切到经典 HTML 会以 HTML 为正文权威，保存时清空内容块，这里明确告知一次
+watch(editorMode, (mode, old) => {
+  if (mode ===
+1	}
+  )
+
+  busy.value = t.key
+  try {
+    await setActiveTheme(t.key)
+    ElMessage.success(`已切换到「${t.title}」`)
+    await load()
+  } finally {
+    busy.value =
+1	)
+const fileInput = ref(null)
+
+// ---- 站点定制（T-06）----
+const schema = ref({})
+const form = ref({})
+const savingOpts = ref(false)
+
+const GROUP_TITLES = { brand:
+1	}
+  hasPassword.value = !!d.has_password
+  clearPassword.value = false
+  // 没有结构化正文的老内容默认落在经典 HTML 视图，避免一进来就是空块面板
+  editorMode.value = form.value.blocks.length ?
+1	))
+  } finally {
+    saving.value = false
+  }
+}
+
+// 测试定位
+const testLocation = async () => {
+  testing.value = true
+  try {
+    const res = await request({
+      url:
+1	loadList()
+    // 跳转到编辑器
+    if (res.data?.id) {
+      setTimeout(() => router.push(`/decoration/editor/${res.data.id}`), 500)
+    }
+  } catch (e) {
+    ElMessage.error(
+1	)
+}
+
+// 点击外部关闭搜索结果
+const closeSearchResults = () => {
+  setTimeout(() => {
+    showSearchResults.value = false
+  }, 200)
+}
+
+
+const statCards = computed(() => [
+  { title:
+1	)
+  } finally {
+    saving.value = false
+  }
+}
+
+const removeMenu = async m => {
+  await ElMessageBox.confirm(
+    `删除菜单「${m.name}」会连同它下面的 ${m.item_count} 个菜单项一起删掉，前台页头会立即变空。`,
+1	)
+    dialog.value = false
+    load()
+  } finally {
+    saving.value = false
+  }
+}
+
+const remove = async row => {
+  try {
+    await ElMessageBox.confirm(`确定删除分类「${row.name}」？`,
+1	>
+                这些字段由内容类型的定义生成；标「自动计算」的不用填，保存时按公式算。
+              </div>
+            </template>
+          </el-form>
+        </el-card>
+      </el-col>
+
+      <el-col :xs=
+1	)
+  } finally {
+    pkgInstalling.value = false
+  }
+}
+
+const removePackage = async row => {
+  await ElMessageBox.confirm(
+    `整包卸载「${row.title}」？会删除磁盘上的模块目录、迁移副本与静态产物。数据库表和数据不会被删除。`,
+1	+ (stats.value.total_income ?? 0) },
+])
+
+// 当前筛选的通俗说明，避免点了卡片后看不懂列表为什么变短
+const filterChip = computed(() => {
+  if (search.start_time && search.start_time === fmtDate(new Date())) return
+1	})
+  } catch (e) {
+    return
+  }
+  try {
+    await changeMemberStatus(row.id, cmd)
+    ElMessage.success(`${label}成功`)
+    fetchList()
+  } catch (e) {
+    ElMessage.error(e.message ||
+1	)
+  } finally {
+    installing.value = false
+  }
+}
+
+const removeModule = async row => {
+  await ElMessageBox.confirm(
+    `卸载「${row.title}」？会删除 app/Modules 下的模块目录与它的迁移副本，模块的数据库表不会自动删除。`,
+1	)
+    await load()
+  } finally {
+    rolling.value = false
+  }
+}
+
+const activate = async (t) => {
+  await ElMessageBox.confirm(
+    `启用「${t.title}」后，前台文章 / 页面 / 归档页会立即换成这套版式与配色。随时可以切回来。`,
+1	},
+          visible: { pc: true, tablet: true, mobile: true },
+          sort: 3
+        }
+      ]
+    }
+  }
+]
+
+// 获取空配置模板
+export const getEmptyConfig = () => ({
+  global: {
+    bg_color:
+1	)
+const fileInput = ref(null)
+const file = ref(null)
+const check = ref(null)
+const checking = ref(false)
+const installing = ref(false)
+
+// 业务包整包
+const packages = ref([])
+const pkgBusy = ref(
+1	}
+      )
+      confirmFlag = true
+    } catch (e) { return }
+  } else if (row.is_write === 1) {
+    try {
+      await ElMessageBox.confirm(
+        `${row.method} ${row.uri} 会真实写入生产库，确认执行？`,
+1	))
+  } finally {
+    exporting.value = false
+  }
+}
+
+/* ---------- 发站内消息 ---------- */
+const notifyFilters = () => {
+  const params = {}
+  Object.keys(search).forEach(k => {
+    if (search[k] !==
+1	>保存后该内容变回公开。</template>
+                <template v-else>设密码后，未解锁的访客只看到标题和密码框，正文、摘要、meta 描述都不会输出。</template>
+              </div>
+            </el-form-item>
+
+            <el-form-item v-if=
+1	)
+    a.href = url
+    a.download = `会员-${fmtDate(new Date())}.csv`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+    ElMessage.success(
+1	}
+  } finally {
+    marketLoading.value = false
+  }
+}
+
+const installFromMarket = async row => {
+  await ElMessageBox.confirm(
+    `从市场安装「${row.title}」v${row.version}？会先校验 sha256 再走本地安装闸门；装好默认是启用状态。`,
+1	)
+    return
+  }
+  pdfLoading.value = true
+  try {
+    const blob = await downloadPostPdf(postId.value, { doc_name: `${typeLabel.value}资料` })
+    const url = URL.createObjectURL(new Blob([blob], { type:
+1	}
+  )
+  try {
+    const res = await uninstallModule(row.key)
+    ElMessage.success(`已卸载，清理迁移副本 ${res.data.migrations_removed} 个`)
+    await load()
+  } catch (e) {
+    ElMessage.error(e?.response?.data?.message ||
+1	>
+              {{ installOf(row.key).source === 'upload' ? '上传安装' : installOf(row.key).source }}
+              <em>v{{ installOf(row.key).version || '—' }}</em>
+            </span>
+            <span v-else class=
+1	}
+      ).catch(() => {})
+    }
+    await load()
+  } finally {
+    uploading.value = false
+  }
+}
+
+const remove = async (t) => {
+  await ElMessageBox.confirm(
+    `卸载「${t.title}」后它不再出现在主题列表，前台文件移到服务器回收目录，需要时可以人工取回。`,
+1	)
+}
+
+const viewFull = () => {
+  showFull.value = !showFull.value
+  if (showFull.value && doc.value?.content?.markdown) {
+    // 简单的Markdown渲染
+    let md = doc.value.content.markdown
+    md = md.replace(/^### (.+)$/gm,
+1	}
+  )
+  pkgBusy.value = row.key
+  try {
+    await uninstallModulePackage(row.key)
+    ElMessage.success(`已卸载 ${row.key}，站点回到无此业务包的状态`)
+    await load()
+  } catch (e) {
+    ElMessage.error(e?.response?.data?.message ||
+1	})
+
+// 会员结构（等级分布 + 30 天新增）
+const trend = ref([])
+const exporting = ref(false)
+
+// 站内消息
+const notifyVisible = ref(false)
+const notifyLoading = ref(false)
+const notifyCount = ref(null)
+const notifyForm = reactive({ scope:
+1	/>
+                </el-form-item>
+              </el-form>
+            </el-collapse-item>
+          </el-collapse>
+        </el-card>
+      </el-col>
+    </el-row>
+
+    <!-- 版本历史抽屉 -->
+    <el-drawer v-model=
+1	)
+const pkgUploader = ref(false)
+const pkgFileInput = ref(null)
+const pkgFile = ref(null)
+const pkgCheck = ref(null)
+const pkgChecking = ref(false)
+const pkgInstalling = ref(false)
+
+// 模块市场（E-04）
+const market = ref({ status:
+1	)
+  }
+}
+
+onMounted(() => {
+  const q = route.query.keyword
+  if (q) {
+    search.keyword = String(q)
+  }
+  fetchList()
+  fetchRisk()
+  fetchTrend()
+})
+
+// 从会员档案点订单号，直接跳到订单列表并按单号过滤（命中唯一一单会自动弹详情）
+const gotoOrder = (orderNo) => {
+  router.push({ path:
+1	})
+const saving = ref(false)
+
+// 登录与风控
+const risk = ref({})
+const logsVisible = ref(false)
+const logs = ref([])
+const logTotal = ref(0)
+const logPage = ref(1)
+const logLimit = ref(20)
+const logsLoading = ref(false)
+const logSearch = reactive({ keyword:
+1	})
+const updateChecking = ref(false)
+
+const loadMarket = async () => {
+  marketLoading.value = true
+  try {
+    const res = await getModuleMarket()
+    const d = res.data || {}
+    // 后端字段叫 modules，页面上统一按 items 渲染
+    market.value = { status: d.status ||
+1	, query: { id: res.data.id, type: payload.post_type } })
+      }
+    }
+    loadTerms()
+  } finally {
+    saving.value = false
+  }
+}
+
+/** 导出 PDF（打样单/报价单）：与网页同一份内容块 */
+const exportPdf = async () => {
+  if (!isEdit.value) {
+    ElMessage.warning(
+1	})
+
+// C-09：编辑时后端只回 has_password，不回哈希。留空 = 不改，勾「清除密码」= 取消
+const hasPassword = ref(false)
+const clearPassword = ref(false)
+
+const currentType = computed(() => postTypes.value[form.value.post_type] || {})
+const typeLabel = computed(() => currentType.value.label ||
+1	)
+  notifyLoading.value = true
+  try {
+    const r = await notifyMembers(notifyPayload(false))
+    ElMessage.success(r.message || `已发送 ${r.data?.sent || 0} 条`)
+    notifyVisible.value = false
+    notifyCount.value = null
+  } catch (e) {
+    ElMessage.error(e?.message ||
+1	, settings: { ...(w.settings || {}) } }
+  // 老数据可能缺字段，按类型定义补齐，避免输入框 v-model 到 undefined
+  const fields = types.value[w.type] ? types.value[w.type].fields : {}
+  Object.keys(fields).forEach((k) => {
+    if (form.value.settings[k] === undefined) {
+      form.value.settings[k] = fields[k].kind ===

@@ -146,6 +146,14 @@ Route::prefix('web-setting')->middleware(['permission:auto'])->group(function ()
 
 });
 
+Route::prefix('i18n-setting')->middleware(['permission:auto'])->group(function () {
+
+    Route::get('/', [App\Modules\SystemConfig\Controllers\I18nSettingController::class, 'index']);
+
+    Route::post('/', [App\Modules\SystemConfig\Controllers\I18nSettingController::class, 'save']);
+
+});
+
 Route::prefix('system-info')->middleware(['permission:auto'])->group(function () {
 
     Route::get('/', [App\Modules\SystemConfig\Controllers\SystemInfoController::class, 'info']);

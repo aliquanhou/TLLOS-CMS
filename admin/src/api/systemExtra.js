@@ -26,6 +26,9 @@ export const getUserSetting = () => request({ url: '/admin/user-setting', method
 export const saveUserSetting = data => request({ url: '/admin/user-setting', method: 'post', data })
 export const getWebSetting = type => request({ url: `/admin/web-setting/${type}`, method: 'get' })
 export const saveWebSetting = (type, data) => request({ url: `/admin/web-setting/${type}`, method: 'post', data })
+// 站点语言（默认语言 / 启用语言）
+export const getI18nSetting = () => request({ url: '/admin/i18n-setting', method: 'get' })
+export const saveI18nSetting = data => request({ url: '/admin/i18n-setting', method: 'post', data })
 
 // 业务包（bundle）：商城等可整体启停的模块集合
 export const getModuleBundles = () => request({ url: '/admin/modules/bundles', method: 'get' })

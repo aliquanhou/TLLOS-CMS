@@ -8,6 +8,7 @@ import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import App from './App.vue'
 import router from './router'
 import i18n from './locales'
+import { installDomTranslate } from './i18n/dom-translate'
 import './assets/main.css'
 import './assets/theme.css'
 
@@ -20,3 +21,8 @@ app.use(router)
 app.use(i18n)
 app.use(ElementPlus, { locale: i18n.global.locale.value === 'zh' ? zhCn : en })
 app.mount('#app')
+
+// 英文界面：在渲染完成后翻译界面文字（语言=中文时完全不介入）
+if ((localStorage.getItem('tllos_locale') || 'zh') === 'en') {
+  installDomTranslate()
+}

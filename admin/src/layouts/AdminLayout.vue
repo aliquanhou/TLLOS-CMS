@@ -86,6 +86,7 @@ import { ref, computed, onMounted, onUnmounted } from "vue"
 import { useRoute } from "vue-router"
 import { Menu, Close, Fold, Expand } from '@element-plus/icons-vue'
 import { getNavigation } from '@/api/permission'
+import { getI18nSetting } from '@/api/systemExtra'
 
 const route = useRoute()
 const docVisible = ref(false)
@@ -112,7 +113,24 @@ onMounted(() => {
   checkMobile()
   window.addEventListener('resize', checkMobile)
   loadNavigation()
+  syncLocaleFromSite()
 })
+
+// 首次进入（运营者没手动切过语言）跟随「站点默认语言」，一起改就一起变
+const syncLocaleFromSite = async () => {
+  try {
+    if (localStorage.getItem('tllos_locale_user')) return
+    const r = await getI18nSetting()
+    const code = r?.data?.default_code === 'en' ? 'en' : 'zh'
+    const current = localStorage.getItem('tllos_locale') || 'zh'
+    if (code !== current) {
+      appStore.setLocale(code)
+      setTimeout(() => location.reload(), 200)
+    }
+  } catch (e) {
+    // 接口异常不影响后台使用
+  }
+}
 
 onUnmounted(() => {
   window.removeEventListener('resize', checkMobile)
@@ -573,7 +591,7 @@ const breadcrumbItems = computed(() => {
   return { parent: '', current: route.meta.title || '' }
 })
 
-const handleLocale = cmd => { appStore.setLocale(cmd); locale.value = cmd; ElMessage.success(cmd === 'zh' ? '已切换为中文' : 'Switched to English') }
+const handleLocale = cmd => { appStore.setLocale(cmd); localStorage.setItem('tllos_locale_user', '1'); locale.value = cmd; ElMessage.success(cmd === 'zh' ? '已切换为中文' : 'Switched to English'); setTimeout(() => location.reload(), 300) }
 const handleCommand = async cmd => {
   if (cmd === 'logout') { await ElMessageBox.confirm('确定退出登录？', '提示', { type: 'warning' }); await userStore.logout(); router.push('/login') }
 }
