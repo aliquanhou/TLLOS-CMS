@@ -1,0 +1,517 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TLLOS language-pack\n"
+"Domain: console\n"
+"Language: ja"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: console
+
+msgid "站点"
+msgstr ""
+
+msgid "域名"
+msgstr ""
+
+msgid "状态"
+msgstr ""
+
+msgid "占用"
+msgstr ""
+
+msgid "创建"
+msgstr ""
+
+msgid "操作"
+msgstr ""
+
+msgid "标识"
+msgstr ""
+
+msgid "来源"
+msgstr ""
+
+msgid "运维"
+msgstr ""
+
+msgid "登记"
+msgstr ""
+
+msgid "显示"
+msgstr ""
+
+msgid "退出"
+msgstr ""
+
+msgid "登录"
+msgstr ""
+
+msgid "账号"
+msgstr ""
+
+msgid "密码"
+msgstr ""
+
+msgid "称呼"
+msgstr ""
+
+msgid "邮箱"
+msgstr ""
+
+msgid "数据库"
+msgstr ""
+
+msgid "免费"
+msgstr ""
+
+msgid "/月"
+msgstr ""
+
+msgid "开始"
+msgstr ""
+
+msgid "(无标题)"
+msgstr ""
+
+msgid "未知错误"
+msgstr ""
+
+msgid "出错了"
+msgstr ""
+
+msgid "页面不存在"
+msgstr ""
+
+msgid "页面已过期，请返回重新提交。"
+msgstr ""
+
+msgid "有时候网速慢，稍等几秒再刷新。"
+msgstr ""
+
+msgid "可以把这个信息发给平台管理员排查。"
+msgstr ""
+
+msgid "刚刚"
+msgstr ""
+
+msgid "分钟前"
+msgstr ""
+
+msgid "小时前"
+msgstr ""
+
+msgid "天前"
+msgstr ""
+
+msgid "建目录"
+msgstr ""
+
+msgid "站点根"
+msgstr ""
+
+msgid "建数据库"
+msgstr ""
+
+msgid "安装站点"
+msgstr ""
+
+msgid "设置权限"
+msgstr ""
+
+msgid "写环境配置"
+msgstr ""
+
+msgid "写入口脚本"
+msgstr ""
+
+msgid "链接静态资源"
+msgstr ""
+
+msgid "▶ 签发证书"
+msgstr ""
+
+msgid "✓ 签发证书"
+msgstr ""
+
+msgid "▶ 启用 HTTPS"
+msgstr ""
+
+msgid "✓ 启用 HTTPS"
+msgstr ""
+
+msgid "▶ 写 nginx（HTTP）"
+msgstr ""
+
+msgid "✓ 写 nginx（HTTP）"
+msgstr ""
+
+msgid "✓ 开通完成"
+msgstr ""
+
+msgid "✓ 开通完成（HTTPS 待补签）"
+msgstr ""
+
+msgid "! 跳过证书签发"
+msgstr ""
+
+msgid "! HTTPS 未完成："
+msgstr ""
+
+msgid "检查中…"
+msgstr ""
+
+msgid "正在安装…"
+msgstr ""
+
+msgid "✓ 正常"
+msgstr ""
+
+msgid "✗ 异常"
+msgstr ""
+
+msgid "开通中"
+msgstr ""
+
+msgid "运行中"
+msgstr ""
+
+msgid "已暂停"
+msgstr ""
+
+msgid "已删除"
+msgstr ""
+
+msgid "开通失败"
+msgstr ""
+
+msgid "开通完成"
+msgstr ""
+
+msgid "TLLOS 建站平台"
+msgstr ""
+
+msgid "建站平台"
+msgstr ""
+
+msgid "我的站点"
+msgstr ""
+
+msgid "免费开站"
+msgstr ""
+
+msgid "免费注册"
+msgstr ""
+
+msgid "注册账号"
+msgstr ""
+
+msgid "注册并继续"
+msgstr ""
+
+msgid "直接登录"
+msgstr ""
+
+msgid "已有账号，登录"
+msgstr ""
+
+msgid "已有账号？"
+msgstr ""
+
+msgid "还没有账号？"
+msgstr ""
+
+msgid "免费开一个站点"
+msgstr ""
+
+msgid "开通第一个"
+msgstr ""
+
+msgid "开通新站点"
+msgstr ""
+
+msgid "＋ 开通新站点"
+msgstr ""
+
+msgid "创建站点"
+msgstr ""
+
+msgid "一分钟开通"
+msgstr ""
+
+msgid "一句话建站，"
+msgstr ""
+
+msgid "剩下的交给它"
+msgstr ""
+
+msgid "独立，不是合租"
+msgstr ""
+
+msgid "想搬走随时搬"
+msgstr ""
+
+msgid "站点由 TLLOS CMS 驱动"
+msgstr ""
+
+msgid "记住我"
+msgstr ""
+
+msgid "邮箱或用户名"
+msgstr ""
+
+msgid "账号或密码不对"
+msgstr ""
+
+msgid "账号已被停用"
+msgstr ""
+
+msgid "邮箱格式不对"
+msgstr ""
+
+msgid "密码至少 8 位"
+msgstr ""
+
+msgid "至少 8 位"
+msgstr ""
+
+msgid "这个邮箱已经注册过了"
+msgstr ""
+
+msgid "昵称需要 2–40 个字"
+msgstr ""
+
+msgid "请输入账号"
+msgstr ""
+
+msgid "回到首页"
+msgstr ""
+
+msgid "选一个起步"
+msgstr ""
+
+msgid "填两个字段就行，系统会自动建库、装好后台、配好证书。"
+msgstr ""
+
+msgid "填个名字，系统自动建库、建目录、装好后台、签好证书。开完直接能登录写文章。"
+msgstr ""
+
+msgid "建库、装后台、配证书，通常 1 分钟内完成。这个页面会自动刷新。"
+msgstr ""
+
+msgid "注册后可开通站点。一个账号可以管多个站点。"
+msgstr ""
+
+msgid "每个站点是独立的一套系统，互不干扰。"
+msgstr ""
+
+msgid "每个站点一个数据库、一份存储。别人的站点出问题，不会牵连到你；你的数据也只有你自己能碰。"
+msgstr ""
+
+msgid "底层是开源的 TLLOS CMS。哪天不想用了，整站可以迁到你自己的服务器，代码一样跑。"
+msgstr ""
+
+msgid "显示在站点标题上的名字"
+msgstr ""
+
+msgid "例如：福多多针织"
+msgstr ""
+
+msgid "例如：fuduoduo"
+msgstr ""
+
+msgid "只能用小写字母、数字、连字符，3–24 位。开通后不建议改。"
+msgstr ""
+
+msgid "标识只能是 3–24 位小写字母、数字或连字符，且以字母开头"
+msgstr ""
+
+msgid "标识不能有连续连字符，也不能以连字符结尾"
+msgstr ""
+
+msgid "」是系统保留标识，换一个"
+msgstr ""
+
+msgid "库名不合法："
+msgstr ""
+
+msgid "← 返回我的站点"
+msgstr ""
+
+msgid "站点地址"
+msgstr ""
+
+msgid "访问 ↗"
+msgstr ""
+
+msgid "后台地址"
+msgstr ""
+
+msgid "管理 →"
+msgstr ""
+
+msgid "后台账号"
+msgstr ""
+
+msgid "后台密码"
+msgstr ""
+
+msgid "后台账号（留空不改）"
+msgstr ""
+
+msgid "后台密码（留空不改）"
+msgstr ""
+
+msgid "平台只做登记，不会去改站点里真实的登录密码。"
+msgstr ""
+
+msgid "还没登记。把该站后台的账号密码填进来，以后在这里随时能查到。"
+msgstr ""
+
+msgid "立即备份"
+msgstr ""
+
+msgid "健康检查"
+msgstr ""
+
+msgid "占用空间"
+msgstr ""
+
+msgid "创建时间"
+msgstr ""
+
+msgid "暂停站点"
+msgstr ""
+
+msgid "恢复站点"
+msgstr ""
+
+msgid "删除站点"
+msgstr ""
+
+msgid "接管站点"
+msgstr ""
+
+msgid "接管既有站点"
+msgstr ""
+
+msgid "暂停后站点会显示 503，数据与代码不动。确定？"
+msgstr ""
+
+msgid "删除会先备份数据库再清空站点目录，之后不可恢复。确定删除？"
+msgstr ""
+
+msgid "备份失败，已中止删除以免数据丢失"
+msgstr ""
+
+msgid "（数据库尚未删除，可重试）"
+msgstr ""
+
+msgid "站点已可用，但 HTTPS 还没配好"
+msgstr ""
+
+msgid "站点现在是 HTTP 访问状态。把这个信息发给平台管理员补签证书："
+msgstr ""
+
+msgid "未申请证书（跳过签发，站点暂时只能走 HTTP）"
+msgstr ""
+
+msgid "写入失败："
+msgstr ""
+
+msgid "无法创建目录："
+msgstr ""
+
+msgid "检查失败："
+msgstr ""
+
+msgid "数据库备份失败："
+msgstr ""
+
+msgid "站点目录删除失败："
+msgstr ""
+
+msgid "证书签发失败："
+msgstr ""
+
+msgid "nginx 配置检查失败："
+msgstr ""
+
+msgid "nginx reload 失败："
+msgstr ""
+
+msgid "安装失败（退出码 "
+msgstr ""
+
+msgid "dump 文件为空（mysqldump 无输出）"
+msgstr ""
+
+msgid "加密失败"
+msgstr ""
+
+msgid "视图不存在："
+msgstr ""
+
+msgid "数据库未初始化"
+msgstr ""
+
+msgid "还没有站点。"
+msgstr ""
+
+msgid "平台开通"
+msgstr ""
+
+msgid "创建后大约需要 1 分钟完成安装，页面会自动刷新状态。"
+msgstr ""
+
+msgid "缺少 config.php，请复制 config.example.php 并按实际填写。"
+msgstr ""
+
+msgid "入门"
+msgstr ""
+
+msgid "标准"
+msgstr ""
+
+msgid "专业"
+msgstr ""
+
+msgid "社区支持"
+msgstr ""
+
+msgid "邮件支持"
+msgstr ""
+
+msgid "优先支持"
+msgstr ""
+
+msgid "去除页脚标识"
+msgstr ""
+
+msgid "内容、页面、文章、商品——每一个站点都是独立的一套系统，独立数据库、独立空间、独立域名。"
+msgstr ""
+
+msgid "开通只要一分钟，之后你自己的内容自己管。"
+msgstr ""
+
+msgid "站点名称"
+msgstr ""
+
+msgid "站点标识"
+msgstr ""
+
+msgid "你的站点地址："
+msgstr ""
+
+msgid "这是接管进来的既有站点。暂停只放一个标记文件、由 nginx 直接返回 503，不改动任何代码与数据，随时可恢复； 删除会先整库备份再清空站点目录。"
+msgstr ""
+
+msgid "要删除这个站点，请输入标识"
+msgstr ""
+
+msgid "确认"
+msgstr ""
+
+msgid "还没有备份记录。备份包含数据库 dump、storage 上传文件与入口三件套，只写备份区，不动站点。"
+msgstr ""

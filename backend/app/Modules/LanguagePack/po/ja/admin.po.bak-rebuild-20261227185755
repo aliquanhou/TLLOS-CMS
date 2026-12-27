@@ -1,0 +1,5536 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TLLOS language-pack\n"
+"Domain: admin\n"
+"Language: ja"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin
+msgid "会员"
+msgstr "会員"
+
+#: admin
+msgid "文章"
+msgstr "記事"
+
+#: admin
+msgid "页面"
+msgstr "ページ"
+
+#: admin
+msgid "轮播图"
+msgstr "スライダー"
+
+#: admin
+msgid "链接类型"
+msgstr "リンク種別"
+
+#: admin
+msgid "模板名称"
+msgstr "テンプレート名"
+
+#: admin
+msgid "显示"
+msgstr "表示"
+
+#: admin
+msgid "平板"
+msgstr "タブレット"
+
+#: admin
+msgid "消息管理"
+msgstr "メッセージ管理"
+
+#: admin
+msgid "底部导航"
+msgstr "フッターナビ"
+
+#: admin
+msgid "最近订单"
+msgstr "最近の注文"
+
+#: admin
+msgid "文章标题"
+msgstr "記事タイトル"
+
+#: admin
+msgid "消息标题"
+msgstr "メッセージタイトル"
+
+#: admin
+msgid "PC列数"
+msgstr "PC 列数"
+
+#: admin
+msgid "手机列数"
+msgstr "スマホ列数"
+
+#: admin
+msgid "页面名称"
+msgstr "ページ名"
+
+#: admin
+msgid "申请地址："
+msgstr "申請先アドレス："
+
+#: admin
+msgid "元"
+msgstr "元"
+
+#: admin
+msgid "鉴权"
+msgstr "認証"
+
+#: admin
+msgid "内置"
+msgstr "ビルトイン"
+
+#: admin
+msgid "别名"
+msgstr "別名"
+
+#: admin
+msgid "隐藏"
+msgstr "非表示"
+
+#: admin
+msgid "指向"
+msgstr "リンク先"
+
+#: admin
+msgid "菜单"
+msgstr "メニュー"
+
+#: admin
+msgid "创建"
+msgstr "作成"
+
+#: admin
+msgid "发送"
+msgstr "送信"
+
+#: admin
+msgid "角色"
+msgstr "ロール"
+
+#: admin
+msgid "键值"
+msgstr "キー値"
+
+#: admin
+msgid "包邮"
+msgstr "送料無料"
+
+#: admin
+msgid "动作"
+msgstr "アクション"
+
+#: admin
+msgid "预检"
+msgstr "プリフライト"
+
+#: admin
+msgid "平台"
+msgstr "プラットフォーム"
+
+#: admin
+msgid "区域"
+msgstr "地域"
+
+#: admin
+msgid "域名"
+msgstr "ドメイン"
+
+#: admin
+msgid "默认"
+msgstr "既定"
+
+#: admin
+msgid "通过"
+msgstr "承認"
+
+#: admin
+msgid "拒绝"
+msgstr "却下"
+
+#: admin
+msgid "未命名"
+msgstr "名称未設定"
+
+#: admin
+msgid "按件数"
+msgstr "個数制"
+
+#: admin
+msgid "按重量"
+msgstr "重量制"
+
+#: admin
+msgid "文件名"
+msgstr "ファイル名"
+
+#: admin
+msgid "授权码"
+msgstr "ライセンスコード"
+
+#: admin
+msgid "会员折扣"
+msgstr "会員割引"
+
+#: admin
+msgid "导航图标"
+msgstr "ナビアイコン"
+
+#: admin
+msgid "用户总数"
+msgstr "ユーザー総数"
+
+#: admin
+msgid "订单总数"
+msgstr "注文総数"
+
+#: admin
+msgid "商品总数"
+msgstr "商品総数"
+
+#: admin
+msgid "分类管理"
+msgstr "カテゴリー管理"
+
+#: admin
+msgid "商城公告"
+msgstr "ショップお知らせ"
+
+#: admin
+msgid "商品采集"
+msgstr "商品取り込み"
+
+#: admin
+msgid "支付场景"
+msgstr "決済シーン"
+
+#: admin
+msgid "公告标题"
+msgstr "お知らせタイトル"
+
+#: admin
+msgid "系统公告"
+msgstr "システムお知らせ"
+
+#: admin
+msgid "活动公告"
+msgstr "キャンペーンお知らせ"
+
+#: admin
+msgid "公告内容"
+msgstr "お知らせ内容"
+
+#: admin
+msgid "素材名称"
+msgstr "素材名"
+
+#: admin
+msgid "系统通知"
+msgstr "システム通知"
+
+#: admin
+msgid "活动消息"
+msgstr "キャンペーンメッセージ"
+
+#: admin
+msgid "消息内容"
+msgstr "メッセージ内容"
+
+#: admin
+msgid "菜单名称"
+msgstr "メニュー名"
+
+#: admin
+msgid "跳转链接"
+msgstr "遷移リンク"
+
+#: admin
+msgid "回复内容"
+msgstr "返信内容"
+
+#: admin
+msgid "系统版本"
+msgstr "システムバージョン"
+
+#: admin
+msgid "新建菜单"
+msgstr "メニュー作成"
+
+#: admin
+msgid "商品详情"
+msgstr "商品詳細"
+
+#: admin
+msgid "链接ID"
+msgstr "リンク ID"
+
+#: admin
+msgid "新增导航"
+msgstr "ナビ追加"
+
+#: admin
+msgid "适用页面"
+msgstr "対象ページ"
+
+#: admin
+msgid "普通会员"
+msgstr "一般会員"
+
+#: admin
+msgid "角色名称"
+msgstr "ロール名"
+
+#: admin
+msgid "角色描述"
+msgstr "ロール説明"
+
+#: admin
+msgid "动作能力"
+msgstr "権限アクション"
+
+#: admin
+msgid "分配菜单"
+msgstr "メニュー割当"
+
+#: admin
+msgid "用户协议"
+msgstr "利用規約"
+
+#: admin
+msgid "隐私政策"
+msgstr "プライバシーポリシー"
+
+#: admin
+msgid "任务名称"
+msgstr "タスク名"
+
+#: admin
+msgid "计费方式"
+msgstr "課金方式"
+
+#: admin
+msgid "物流编码"
+msgstr "配送コード"
+
+#: admin
+msgid "场景名称"
+msgstr "シーン名"
+
+#: admin
+msgid "场景编码"
+msgstr "シーンコード"
+
+#: admin
+msgid "导出成功"
+msgstr "エクスポートしました"
+
+#: admin
+msgid "等级名称"
+msgstr "ランク名"
+
+#: admin
+msgid "调整积分"
+msgstr "ポイント調整"
+
+#: admin
+msgid "轮播图管理"
+msgstr "スライダー管理"
+
+#: admin
+msgid "公众号菜单"
+msgstr "公式アカウントメニュー"
+
+#: admin
+msgid "公众号回复"
+msgstr "公式アカウント返信"
+
+#: admin
+msgid "（无标题）"
+msgstr "（タイトルなし）"
+
+#: admin
+msgid "图片URL"
+msgstr "画像 URL"
+
+#: admin
+msgid "链接URL"
+msgstr "リンク URL"
+
+#: admin
+msgid "首件/首重"
+msgstr "初回/初重量"
+
+#: admin
+msgid "续件/续重"
+msgstr "追加/追加重量"
+
+#: admin
+msgid "发测试邮件"
+msgstr "テストメールを送信"
+
+#: admin
+msgid "安装并启用"
+msgstr "インストールして有効化"
+
+#: admin
+msgid "API 总成"
+msgstr "API 一覧"
+
+#: admin
+msgid "留空自动生成"
+msgstr "空欄なら自動生成"
+
+#: admin
+msgid "自定义URL"
+msgstr "カスタム URL"
+
+#: admin
+msgid "选择默认模板"
+msgstr "既定テンプレートを選択"
+
+#: admin
+msgid "预检请求失败"
+msgstr "プリフライト要求に失敗"
+
+#: admin
+msgid "支付回调地址"
+msgstr "決済コールバック URL"
+
+#: admin
+msgid "升级所需积分"
+msgstr "アップグレード必要ポイント"
+
+#: admin
+msgid "Cron表达式"
+msgstr "Cron 式"
+
+#: admin
+msgid "首页设备跳转配置"
+msgstr "トップのデバイス別遷移設定"
+
+#: admin
+msgid "键"
+msgstr "キー"
+
+#: admin
+msgid "折"
+msgstr "割"
+
+#: admin
+msgid "方法"
+msgstr "メソッド"
+
+#: admin
+msgid "主图"
+msgstr "メイン画像"
+
+#: admin
+msgid "重量"
+msgstr "重量"
+
+#: admin
+msgid "列表"
+msgstr "一覧"
+
+#: admin
+msgid "评价"
+msgstr "レビュー"
+
+#: admin
+msgid "品牌"
+msgstr "ブランド"
+
+#: admin
+msgid "订单"
+msgstr "注文"
+
+#: admin
+msgid "欢迎"
+msgstr "ようこそ"
+
+#: admin
+msgid "字段"
+msgstr "フィールド"
+
+#: admin
+msgid "主题"
+msgstr "テーマ"
+
+#: admin
+msgid "商户"
+msgstr "加盟店"
+
+#: admin
+msgid "公开"
+msgstr "公開"
+
+#: admin
+msgid "风险"
+msgstr "リスク"
+
+#: admin
+msgid "接口"
+msgstr "API"
+
+#: admin
+msgid "未测"
+msgstr "未検証"
+
+#: admin
+msgid "实测"
+msgstr "実測"
+
+#: admin
+msgid "淘宝"
+msgstr "タオバオ"
+
+#: admin
+msgid "京东"
+msgstr "JD"
+
+#: admin
+msgid "采集"
+msgstr "取り込み"
+
+#: admin
+msgid "段落"
+msgstr "段落"
+
+#: admin
+msgid "移除"
+msgstr "削除"
+
+#: admin
+msgid "不填"
+msgstr "未入力"
+
+#: admin
+msgid "对比"
+msgstr "比較"
+
+#: admin
+msgid "可空"
+msgstr "任意"
+
+#: admin
+msgid "必填"
+msgstr "必須"
+
+#: admin
+msgid "前台"
+msgstr "フロント"
+
+#: admin
+msgid "浏览"
+msgstr "閲覧"
+
+#: admin
+msgid "私有"
+msgstr "非公開"
+
+#: admin
+msgid "置顶"
+msgstr "固定表示"
+
+#: admin
+msgid "只读"
+msgstr "読み取り専用"
+
+#: admin
+msgid "顶级"
+msgstr "最上位"
+
+#: admin
+msgid "新建"
+msgstr "新規作成"
+
+#: admin
+msgid "客户"
+msgstr "顧客"
+
+#: admin
+msgid "评论"
+msgstr "コメント"
+
+#: admin
+msgid "上级"
+msgstr "上位"
+
+#: admin
+msgid "按钮"
+msgstr "ボタン"
+
+#: admin
+msgid "圆角"
+msgstr "角丸"
+
+#: admin
+msgid "新品"
+msgstr "新着"
+
+#: admin
+msgid "列数"
+msgstr "列数"
+
+#: admin
+msgid "滚动"
+msgstr "スクロール"
+
+#: admin
+msgid "领取"
+msgstr "受け取る"
+
+#: admin
+msgid "应用"
+msgstr "適用"
+
+#: admin
+msgid "次数"
+msgstr "回数"
+
+#: admin
+msgid "限频"
+msgstr "回数制限"
+
+#: admin
+msgid "已读"
+msgstr "既読"
+
+#: admin
+msgid "未读"
+msgstr "未読"
+
+#: admin
+msgid "档案"
+msgstr "プロフィール"
+
+#: admin
+msgid "处置"
+msgstr "対応"
+
+#: admin
+msgid "目录"
+msgstr "ディレクトリ"
+
+#: admin
+msgid "命令"
+msgstr "コマンド"
+
+#: admin
+msgid "执行"
+msgstr "実行"
+
+#: admin
+msgid "快递"
+msgstr "宅配便"
+
+#: admin
+msgid "自提"
+msgstr "店頭受取"
+
+#: admin
+msgid "同城"
+msgstr "市内配送"
+
+#: admin
+msgid "运费"
+msgstr "送料"
+
+#: admin
+msgid "首费"
+msgstr "初回送料"
+
+#: admin
+msgid "续费"
+msgstr "追加送料"
+
+#: admin
+msgid "排名"
+msgstr "順位"
+
+#: admin
+msgid "开始"
+msgstr "開始"
+
+#: admin
+msgid "结束"
+msgstr "終了"
+
+#: admin
+msgid "精度"
+msgstr "精度"
+
+#: admin
+msgid "未知"
+msgstr "不明"
+
+#: admin
+msgid "就位"
+msgstr "配置済み"
+
+#: admin
+msgid "缺失"
+msgstr "欠落"
+
+#: admin
+msgid "迁移"
+msgstr "マイグレーション"
+
+#: admin
+msgid "场景"
+msgstr "シーン"
+
+#: admin
+msgid "通道"
+msgstr "チャネル"
+
+#: admin
+msgid "变动"
+msgstr "変動"
+
+#: admin
+msgid "审核"
+msgstr "審査"
+
+#: admin
+msgid "打款"
+msgstr "送金"
+
+#: admin
+msgid "商品"
+msgstr "商品"
+
+#: admin
+msgid "最小化"
+msgstr "最小化"
+
+#: admin
+msgid "开发中"
+msgstr "開発中"
+
+#: admin
+msgid "依赖:"
+msgstr "依存:"
+
+#: admin
+msgid "登 录"
+msgstr "ログイン"
+
+#: admin
+msgid "会员态"
+msgstr "会員ビュー"
+
+#: admin
+msgid "商户态"
+msgstr "加盟店ビュー"
+
+#: admin
+msgid "并发数"
+msgstr "同時実行数"
+
+#: admin
+msgid "需人工"
+msgstr "手動対応要"
+
+#: admin
+msgid "已执行"
+msgstr "実行済み"
+
+#: admin
+msgid "覆盖率"
+msgstr "カバー率"
+
+#: admin
+msgid "浏览量"
+msgstr "閲覧数"
+
+#: admin
+msgid "拼多多"
+msgstr "Pinduoduo"
+
+#: admin
+msgid "已上架"
+msgstr "販売中"
+
+#: admin
+msgid "已下架"
+msgstr "販売終了"
+
+#: admin
+msgid "小程序"
+msgstr "ミニプログラム"
+
+#: admin
+msgid "菜单1"
+msgstr "メニュー1"
+
+#: admin
+msgid "（空）"
+msgstr "（空）"
+
+#: admin
+msgid "已回滚"
+msgstr "ロールバック済み"
+
+#: admin
+msgid "内容块"
+msgstr "コンテンツブロック"
+
+#: admin
+msgid "自定义"
+msgstr "カスタム"
+
+#: admin
+msgid "最小值"
+msgstr "最小値"
+
+#: admin
+msgid "最大值"
+msgstr "最大値"
+
+#: admin
+msgid "可排序"
+msgstr "並べ替え可"
+
+#: admin
+msgid "可搜索"
+msgstr "検索可"
+
+#: admin
+msgid "内容数"
+msgstr "コンテンツ数"
+
+#: admin
+msgid "数据库"
+msgstr "データベース"
+
+#: admin
+msgid "选内容"
+msgstr "コンテンツを選択"
+
+#: admin
+msgid "选词条"
+msgstr "用語を選択"
+
+#: admin
+msgid "新窗口"
+msgstr "新しいウィンドウ"
+
+#: admin
+msgid "次按钮"
+msgstr "副ボタン"
+
+#: admin
+msgid "无链接"
+msgstr "リンクなし"
+
+#: admin
+msgid "外边距"
+msgstr "外側余白"
+
+#: admin
+msgid "内边距"
+msgstr "内側余白"
+
+#: admin
+msgid "背景色"
+msgstr "背景色"
+
+#: admin
+msgid "副标题"
+msgstr "サブタイトル"
+
+#: admin
+msgid "字体族"
+msgstr "フォントファミリー"
+
+#: admin
+msgid "未保存"
+msgstr "未保存"
+
+#: admin
+msgid "组件库"
+msgstr "コンポーネントライブラリ"
+
+#: admin
+msgid "PC端"
+msgstr "PC"
+
+#: admin
+msgid "平板端"
+msgstr "タブレット"
+
+#: admin
+msgid "手机端"
+msgstr "スマホ"
+
+#: admin
+msgid "未使用"
+msgstr "未使用"
+
+#: admin
+msgid "分类页"
+msgstr "カテゴリーページ"
+
+#: admin
+msgid "账号数"
+msgstr "アカウント数"
+
+#: admin
+msgid "新注册"
+msgstr "新規登録"
+
+#: admin
+msgid "密码错"
+msgstr "パスワード誤り"
+
+#: admin
+msgid "已拦截"
+msgstr "遮断済み"
+
+#: admin
+msgid "客户端"
+msgstr "クライアント"
+
+#: admin
+msgid "发消息"
+msgstr "メッセージ送信"
+
+#: admin
+msgid "订单数"
+msgstr "注文数"
+
+#: admin
+msgid "负责人"
+msgstr "担当者"
+
+#: admin
+msgid "已禁用"
+msgstr "無効化済み"
+
+#: admin
+msgid "未配置"
+msgstr "未設定"
+
+#: admin
+msgid "→ 点"
+msgstr "→ 点"
+
+#: admin
+msgid "经纬度"
+msgstr "緯度経度"
+
+#: admin
+msgid "未引用"
+msgstr "未参照"
+
+#: admin
+msgid "模块数"
+msgstr "モジュール数"
+
+#: admin
+msgid "已最新"
+msgstr "最新です"
+
+#: admin
+msgid "选择表"
+msgstr "テーブルを選択"
+
+#: admin
+msgid "字段名"
+msgstr "フィールド名"
+
+#: admin
+msgid "允许空"
+msgstr "NULL 許可"
+
+#: admin
+msgid "变动前"
+msgstr "変更前"
+
+#: admin
+msgid "变动后"
+msgstr "変更後"
+
+#: admin
+msgid "无折扣"
+msgstr "割引なし"
+
+#: admin
+msgid "可登录"
+msgstr "ログイン可"
+
+#: admin
+msgid "无密码"
+msgstr "パスワードなし"
+
+#: admin
+msgid "新密码"
+msgstr "新しいパスワード"
+
+#: admin
+msgid "设密码"
+msgstr "パスワード設定"
+
+#: admin
+msgid "手续费"
+msgstr "手数料"
+
+#: admin
+msgid "复制失败"
+msgstr "コピーに失敗"
+
+#: admin
+msgid "显示字段"
+msgstr "表示フィールド"
+
+#: admin
+msgid "数据来源"
+msgstr "データソース"
+
+#: admin
+msgid "计算方式"
+msgstr "計算方式"
+
+#: admin
+msgid "页面说明"
+msgstr "ページ説明"
+
+#: admin
+msgid "字段说明"
+msgstr "フィールド説明"
+
+#: admin
+msgid "关联模块"
+msgstr "関連モジュール"
+
+#: admin
+msgid "被依赖:"
+msgstr "被依存:"
+
+#: admin
+msgid "当前状态"
+msgstr "現在の状態"
+
+#: admin
+msgid "快速操作"
+msgstr "クイック操作"
+
+#: admin
+msgid "上传失败"
+msgstr "アップロードに失敗"
+
+#: admin
+msgid "上传图片"
+msgstr "画像をアップロード"
+
+#: admin
+msgid "规格组合"
+msgstr "仕様の組み合わせ"
+
+#: admin
+msgid "规格名称"
+msgstr "仕様名"
+
+#: admin
+msgid "删除视频"
+msgstr "動画を削除"
+
+#: admin
+msgid "上传视频"
+msgstr "動画をアップロード"
+
+#: admin
+msgid "模块总览"
+msgstr "モジュール一覧"
+
+#: admin
+msgid "订单收款"
+msgstr "注文入金"
+
+#: admin
+msgid "商家结算"
+msgstr "加盟店精算"
+
+#: admin
+msgid "自动回复"
+msgstr "自動返信"
+
+#: admin
+msgid "菜单叠字"
+msgstr "メニュー重複"
+
+#: admin
+msgid "入驻申请"
+msgstr "出店申請"
+
+#: admin
+msgid "系统管理"
+msgstr "システム管理"
+
+#: admin
+msgid "销售总额"
+msgstr "売上総額"
+
+#: admin
+msgid "今日新增"
+msgstr "本日の新規"
+
+#: admin
+msgid "编辑内容"
+msgstr "コンテンツ編集"
+
+#: admin
+msgid "收货地址"
+msgstr "お届け先住所"
+
+#: admin
+msgid "渠道列表"
+msgstr "チャネル一覧"
+
+#: admin
+msgid "管理员态"
+msgstr "管理者ビュー"
+
+#: admin
+msgid "CEO态"
+msgstr "CEO ビュー"
+
+#: admin
+msgid "最近结果"
+msgstr "直近の結果"
+
+#: admin
+msgid "最近实测"
+msgstr "直近の実測"
+
+#: admin
+msgid "测试参数"
+msgstr "テストパラメータ"
+
+#: admin
+msgid "实测失败"
+msgstr "実測失敗"
+
+#: admin
+msgid "接口总数"
+msgstr "API 総数"
+
+#: admin
+msgid "报错待修"
+msgstr "修正待ちエラー"
+
+#: admin
+msgid "已知缺口"
+msgstr "既知の不足"
+
+#: admin
+msgid "新增公告"
+msgstr "お知らせ作成"
+
+#: admin
+msgid "文章内容"
+msgstr "記事内容"
+
+#: admin
+msgid "新增文章"
+msgstr "記事作成"
+
+#: admin
+msgid "采集来源"
+msgstr "取り込み元"
+
+#: admin
+msgid "选择平台"
+msgstr "プラットフォームを選択"
+
+#: admin
+msgid "商品链接"
+msgstr "商品リンク"
+
+#: admin
+msgid "商品名称"
+msgstr "商品名"
+
+#: admin
+msgid "开始采集"
+msgstr "取り込み開始"
+
+#: admin
+msgid "导入商城"
+msgstr "ショップへ取込"
+
+#: admin
+msgid "用户昵称"
+msgstr "ニックネーム"
+
+#: admin
+msgid "账户余额"
+msgstr "口座残高"
+
+#: admin
+msgid "累计充值"
+msgstr "累計チャージ"
+
+#: admin
+msgid "上传素材"
+msgstr "素材をアップロード"
+
+#: admin
+msgid "新增消息"
+msgstr "メッセージ作成"
+
+#: admin
+msgid "下载链接"
+msgstr "ダウンロードリンク"
+
+#: admin
+msgid "H5渠道"
+msgstr "H5 チャネル"
+
+#: admin
+msgid "H5域名"
+msgstr "H5 ドメイン"
+
+#: admin
+msgid "分享标题"
+msgstr "シェアタイトル"
+
+#: admin
+msgid "分享描述"
+msgstr "シェア説明"
+
+#: admin
+msgid "点击事件"
+msgstr "クリックイベント"
+
+#: admin
+msgid "新增菜单"
+msgstr "メニュー作成"
+
+#: admin
+msgid "新增回复"
+msgstr "返信作成"
+
+#: admin
+msgid "下载地址"
+msgstr "ダウンロード URL"
+
+#: admin
+msgid "开放平台"
+msgstr "オープンプラットフォーム"
+
+#: admin
+msgid "网页设置"
+msgstr "Web 設定"
+
+#: admin
+msgid "标题必填"
+msgstr "タイトルは必須"
+
+#: admin
+msgid "回滚版本"
+msgstr "バージョンを戻す"
+
+#: admin
+msgid "自动计算"
+msgstr "自動計算"
+
+#: admin
+msgid "编辑字段"
+msgstr "フィールド編集"
+
+#: admin
+msgid "添加字段"
+msgstr "フィールド追加"
+
+#: admin
+msgid "例：花宽"
+msgstr "例：柄幅"
+
+#: admin
+msgid "保存中…"
+msgstr "保存中…"
+
+#: admin
+msgid "例：案例"
+msgstr "例：事例"
+
+#: admin
+msgid "删除字段"
+msgstr "フィールド削除"
+
+#: admin
+msgid "删除类型"
+msgstr "型を削除"
+
+#: admin
+msgid "内容字段"
+msgstr "コンテンツフィールド"
+
+#: admin
+msgid "计算字段"
+msgstr "計算フィールド"
+
+#: admin
+msgid "编辑类型"
+msgstr "型を編集"
+
+#: admin
+msgid "有归档页"
+msgstr "アーカイブあり"
+
+#: admin
+msgid "定时发布"
+msgstr "予約公開"
+
+#: admin
+msgid "彻底删除"
+msgstr "完全削除"
+
+#: admin
+msgid "添加到「"
+msgstr "「に追加"
+
+#: admin
+msgid "取消编辑"
+msgstr "編集をキャンセル"
+
+#: admin
+msgid "暂无订单"
+msgstr "注文はありません"
+
+#: admin
+msgid "后端框架"
+msgstr "バックエンド"
+
+#: admin
+msgid "前端框架"
+msgstr "フロントエンド"
+
+#: admin
+msgid "多端支持"
+msgstr "マルチデバイス対応"
+
+#: admin
+msgid "媒体文件"
+msgstr "メディアファイル"
+
+#: admin
+msgid "库存预警"
+msgstr "在庫アラート"
+
+#: admin
+msgid "本月订单"
+msgstr "今月の注文"
+
+#: admin
+msgid "商城模块"
+msgstr "ショップモジュール"
+
+#: admin
+msgid "（顶级）"
+msgstr "（最上位）"
+
+#: admin
+msgid "打开方式"
+msgstr "開き方"
+
+#: admin
+msgid "当前窗口"
+msgstr "現在のウィンドウ"
+
+#: admin
+msgid "保存定制"
+msgstr "カスタムを保存"
+
+#: admin
+msgid "重新读取"
+msgstr "再読み込み"
+
+#: admin
+msgid "安装主题"
+msgstr "テーマをインストール"
+
+#: admin
+msgid "标题文字"
+msgstr "タイトル文字"
+
+#: admin
+msgid "覆盖版式"
+msgstr "レイアウト上書き"
+
+#: admin
+msgid "当前生效"
+msgstr "現在有効"
+
+#: admin
+msgid "在服务器"
+msgstr "サーバー上"
+
+#: admin
+msgid "组件类型"
+msgstr "コンポーネント種別"
+
+#: admin
+msgid "自动播放"
+msgstr "自動再生"
+
+#: admin
+msgid "PC高度"
+msgstr "PC 高さ"
+
+#: admin
+msgid "手机高度"
+msgstr "スマホ高さ"
+
+#: admin
+msgid "占位文字"
+msgstr "プレースホルダー"
+
+#: admin
+msgid "显示热词"
+msgstr "人気ワードを表示"
+
+#: admin
+msgid "分类ID"
+msgstr "カテゴリー ID"
+
+#: admin
+msgid "显示价格"
+msgstr "価格を表示"
+
+#: admin
+msgid "显示销量"
+msgstr "販売数を表示"
+
+#: admin
+msgid "排序方式"
+msgstr "並び順"
+
+#: admin
+msgid "显示领取"
+msgstr "受取を表示"
+
+#: admin
+msgid "发布确认"
+msgstr "公開確認"
+
+#: admin
+msgid "发布成功"
+msgstr "公開しました"
+
+#: admin
+msgid "发布失败"
+msgstr "公開に失敗"
+
+#: admin
+msgid "导出失败"
+msgstr "エクスポートに失敗"
+
+#: admin
+msgid "回滚失败"
+msgstr "ロールバックに失敗"
+
+#: admin
+msgid "全局设置"
+msgstr "全体設定"
+
+#: admin
+msgid "属性设置"
+msgstr "属性設定"
+
+#: admin
+msgid "基础信息"
+msgstr "基本情報"
+
+#: admin
+msgid "可见设备"
+msgstr "表示デバイス"
+
+#: admin
+msgid "样式设置"
+msgstr "スタイル設定"
+
+#: admin
+msgid "组件属性"
+msgstr "コンポーネント属性"
+
+#: admin
+msgid "添加图片"
+msgstr "画像を追加"
+
+#: admin
+msgid "发布状态"
+msgstr "公開状態"
+
+#: admin
+msgid "页面标识"
+msgstr "ページ識別子"
+
+#: admin
+msgid "初始内容"
+msgstr "初期コンテンツ"
+
+#: admin
+msgid "选择模板"
+msgstr "テンプレートを選択"
+
+#: admin
+msgid "默认首页"
+msgstr "既定のトップ"
+
+#: admin
+msgid "发布页面"
+msgstr "ページを公開"
+
+#: admin
+msgid "复制页面"
+msgstr "ページを複製"
+
+#: admin
+msgid "导入配置"
+msgstr "設定をインポート"
+
+#: admin
+msgid "删除页面"
+msgstr "ページを削除"
+
+#: admin
+msgid "空白页面"
+msgstr "空白ページ"
+
+#: admin
+msgid "点击上传"
+msgstr "クリックしてアップロード"
+
+#: admin
+msgid "页面类型"
+msgstr "ページ種別"
+
+#: admin
+msgid "编辑页面"
+msgstr "ページを編集"
+
+#: admin
+msgid "页面内容"
+msgstr "ページ内容"
+
+#: admin
+msgid "选中图标"
+msgstr "選択アイコン"
+
+#: admin
+msgid "页面模板"
+msgstr "ページテンプレート"
+
+#: admin
+msgid "新建模板"
+msgstr "テンプレート作成"
+
+#: admin
+msgid "已绑手机"
+msgstr "電話番号登録済み"
+
+#: admin
+msgid "未绑手机"
+msgstr "電話番号未登録"
+
+#: admin
+msgid "停用账号"
+msgstr "アカウント停止"
+
+#: admin
+msgid "恢复账号"
+msgstr "アカウント復帰"
+
+#: admin
+msgid "最近一次"
+msgstr "直近"
+
+#: admin
+msgid "登录次数"
+msgstr "ログイン回数"
+
+#: admin
+msgid "会员档案"
+msgstr "会員プロフィール"
+
+#: admin
+msgid "网站登录"
+msgstr "サイトログイン"
+
+#: admin
+msgid "下发时间"
+msgstr "送信日時"
+
+#: admin
+msgid "接收对象"
+msgstr "受信対象"
+
+#: admin
+msgid "会员结构"
+msgstr "会員構成"
+
+#: admin
+msgid "等级分布"
+msgstr "ランク分布"
+
+#: admin
+msgid "重置密码"
+msgstr "パスワード再設定"
+
+#: admin
+msgid "已付订单"
+msgstr "支払済み注文"
+
+#: admin
+msgid "实付金额"
+msgstr "実支払額"
+
+#: admin
+msgid "购得图案"
+msgstr "購入パターン"
+
+#: admin
+msgid "运营记录"
+msgstr "運用記録"
+
+#: admin
+msgid "保存记录"
+msgstr "記録を保存"
+
+#: admin
+msgid "全部会员"
+msgstr "全会員"
+
+#: admin
+msgid "预览人数"
+msgstr "プレビュー人数"
+
+#: admin
+msgid "组织管理"
+msgstr "組織管理"
+
+#: admin
+msgid "部门名称"
+msgstr "部署名"
+
+#: admin
+msgid "联系电话"
+msgstr "連絡先"
+
+#: admin
+msgid "岗位名称"
+msgstr "役職名"
+
+#: admin
+msgid "新增岗位"
+msgstr "役職追加"
+
+#: admin
+msgid "路由路径"
+msgstr "ルートパス"
+
+#: admin
+msgid "菜单权限"
+msgstr "メニュー権限"
+
+#: admin
+msgid "新增角色"
+msgstr "ロール追加"
+
+#: admin
+msgid "清除搜索"
+msgstr "検索をクリア"
+
+#: admin
+msgid "上次执行"
+msgstr "前回実行"
+
+#: admin
+msgid "执行命令"
+msgstr "コマンド実行"
+
+#: admin
+msgid "新增任务"
+msgstr "タスク追加"
+
+#: admin
+msgid "满额包邮"
+msgstr "一定額で送料無料"
+
+#: admin
+msgid "快递配送"
+msgstr "宅配便"
+
+#: admin
+msgid "到店自提"
+msgstr "店頭受取"
+
+#: admin
+msgid "同城配送"
+msgstr "市内配送"
+
+#: admin
+msgid "将跳转到"
+msgstr "遷移先"
+
+#: admin
+msgid "字典名称"
+msgstr "辞書名"
+
+#: admin
+msgid "字典编码"
+msgstr "辞書コード"
+
+#: admin
+msgid "字典类型"
+msgstr "辞書種別"
+
+#: admin
+msgid "字典数据"
+msgstr "辞書データ"
+
+#: admin
+msgid "新增数据"
+msgstr "データ追加"
+
+#: admin
+msgid "新增模板"
+msgstr "テンプレート追加"
+
+#: admin
+msgid "物流公司"
+msgstr "配送会社"
+
+#: admin
+msgid "文件预览"
+msgstr "ファイルプレビュー"
+
+#: admin
+msgid "上传文件"
+msgstr "ファイルをアップロード"
+
+#: admin
+msgid "操作系统"
+msgstr "OS"
+
+#: admin
+msgid "数据统计"
+msgstr "統計"
+
+#: admin
+msgid "商家总数"
+msgstr "加盟店総数"
+
+#: admin
+msgid "今日订单"
+msgstr "本日の注文"
+
+#: admin
+msgid "操作内容"
+msgstr "操作内容"
+
+#: admin
+msgid "启用邮件"
+msgstr "メールを有効化"
+
+#: admin
+msgid "快速填充"
+msgstr "クイック入力"
+
+#: admin
+msgid "IP定位"
+msgstr "IP 位置情報"
+
+#: admin
+msgid "地图定位"
+msgstr "地図位置情報"
+
+#: admin
+msgid "定位方式"
+msgstr "位置取得方法"
+
+#: admin
+msgid "测试定位"
+msgstr "位置情報テスト"
+
+#: admin
+msgid "全部类型"
+msgstr "すべての種別"
+
+#: admin
+msgid "删除媒体"
+msgstr "メディアを削除"
+
+#: admin
+msgid "媒体总数"
+msgstr "メディア総数"
+
+#: admin
+msgid "占用空间"
+msgstr "使用容量"
+
+#: admin
+msgid "无法预览"
+msgstr "プレビュー不可"
+
+#: admin
+msgid "收起上传"
+msgstr "アップロードを閉じる"
+
+#: admin
+msgid "上传整包"
+msgstr "パッケージをアップロード"
+
+#: admin
+msgid "静态产物"
+msgstr "静的成果物"
+
+#: admin
+msgid "装入时间"
+msgstr "導入日時"
+
+#: admin
+msgid "确认启用"
+msgstr "有効化を確認"
+
+#: admin
+msgid "确认停用"
+msgstr "無効化を確認"
+
+#: admin
+msgid "检查更新"
+msgstr "更新を確認"
+
+#: admin
+msgid "整包卸载"
+msgstr "パッケージを削除"
+
+#: admin
+msgid "安装模块"
+msgstr "モジュールをインストール"
+
+#: admin
+msgid "通知场景"
+msgstr "通知シーン"
+
+#: admin
+msgid "短信通知"
+msgstr "SMS 通知"
+
+#: admin
+msgid "通知模板"
+msgstr "通知テンプレート"
+
+#: admin
+msgid "新增场景"
+msgstr "シーン追加"
+
+#: admin
+msgid "积分汇率"
+msgstr "ポイントレート"
+
+#: admin
+msgid "短信签名"
+msgstr "SMS 署名"
+
+#: admin
+msgid "全部状态"
+msgstr "すべての状態"
+
+#: admin
+msgid "通道配置"
+msgstr "チャネル設定"
+
+#: admin
+msgid "刷新状态"
+msgstr "状態を更新"
+
+#: admin
+msgid "发送测试"
+msgstr "テスト送信"
+
+#: admin
+msgid "发送记录"
+msgstr "送信履歴"
+
+#: admin
+msgid "新增配置"
+msgstr "設定追加"
+
+#: admin
+msgid "存储方式"
+msgstr "保存方式"
+
+#: admin
+msgid "发布日期"
+msgstr "公開日"
+
+#: admin
+msgid "更新说明"
+msgstr "更新内容"
+
+#: admin
+msgid "当前版本"
+msgstr "現在のバージョン"
+
+#: admin
+msgid "立即升级"
+msgstr "今すぐ更新"
+
+#: admin
+msgid "基本信息"
+msgstr "基本情報"
+
+#: admin
+msgid "协议政策"
+msgstr "規約・ポリシー"
+
+#: admin
+msgid "导出类型"
+msgstr "エクスポート種別"
+
+#: admin
+msgid "订单数据"
+msgstr "注文データ"
+
+#: admin
+msgid "用户数据"
+msgstr "ユーザーデータ"
+
+#: admin
+msgid "商品数据"
+msgstr "商品データ"
+
+#: admin
+msgid "开始导出"
+msgstr "エクスポート開始"
+
+#: admin
+msgid "下载文件"
+msgstr "ファイルをダウンロード"
+
+#: admin
+msgid "生成代码"
+msgstr "コード生成"
+
+#: admin
+msgid "关联订单"
+msgstr "関連注文"
+
+#: admin
+msgid "真实姓名"
+msgstr "氏名"
+
+#: admin
+msgid "身份证号"
+msgstr "ID 番号"
+
+#: admin
+msgid "审核时间"
+msgstr "審査日時"
+
+#: admin
+msgid "审核通过"
+msgstr "承認"
+
+#: admin
+msgid "审核拒绝"
+msgstr "却下"
+
+#: admin
+msgid "当前人数"
+msgstr "現在の人数"
+
+#: admin
+msgid "层级序号"
+msgstr "階層番号"
+
+#: admin
+msgid "新增等级"
+msgstr "ランク追加"
+
+#: admin
+msgid "升级规则"
+msgstr "昇格ルール"
+
+#: admin
+msgid "只升不降"
+msgstr "降格なし"
+
+#: admin
+msgid "最后登录"
+msgstr "最終ログイン"
+
+#: admin
+msgid "从未登录"
+msgstr "未ログイン"
+
+#: admin
+msgid "编辑会员"
+msgstr "会員を編集"
+
+#: admin
+msgid "充值金额"
+msgstr "チャージ金額"
+
+#: admin
+msgid "用户充值"
+msgstr "ユーザーチャージ"
+
+#: admin
+msgid "提现金额"
+msgstr "出金額"
+
+#: admin
+msgid "实际到账"
+msgstr "実際の着金額"
+
+#: admin
+msgid "提现方式"
+msgstr "出金方法"
+
+#: admin
+msgid "收款账号"
+msgstr "受取口座"
+
+#: admin
+msgid "用户提现"
+msgstr "ユーザー出金"
+
+#: admin
+msgid "收藏时间"
+msgstr "お気に入り登録日時"
+
+#: admin
+msgid "启用多规格"
+msgstr "複数仕様を有効化"
+
+#: admin
+msgid "SKU编码"
+msgstr "SKU コード"
+
+#: admin
+msgid "可视化装修"
+msgstr "ビジュアル編集"
+
+#: admin
+msgid "读 / 写"
+msgstr "読取 / 書込"
+
+#: admin
+msgid "按模块覆盖"
+msgstr "モジュール単位で上書き"
+
+#: admin
+msgid "已采集商品"
+msgstr "取り込み済み商品"
+
+#: admin
+msgid "小程序渠道"
+msgstr "ミニプログラム"
+
+#: admin
+msgid "APP渠道"
+msgstr "APP"
+
+#: admin
+msgid "事件KEY"
+msgstr "イベント KEY"
+
+#: admin
+msgid "跳转URL"
+msgstr "遷移 URL"
+
+#: admin
+msgid "APP设置"
+msgstr "APP 設定"
+
+#: admin
+msgid "APP名称"
+msgstr "APP 名"
+
+#: admin
+msgid "APP图标"
+msgstr "APP アイコン"
+
+#: admin
+msgid "APP版本"
+msgstr "APP バージョン"
+
+#: admin
+msgid "小程序设置"
+msgstr "ミニプログラム設定"
+
+#: admin
+msgid "小程序名称"
+msgstr "ミニプログラム名"
+
+#: admin
+msgid "公众号设置"
+msgstr "公式アカウント設定"
+
+#: admin
+msgid "公众号名称"
+msgstr "公式アカウント名"
+
+#: admin
+msgid "自定义字段"
+msgstr "カスタムフィールド"
+
+#: admin
+msgid "编辑小工具"
+msgstr "ウィジェットを編集"
+
+#: admin
+msgid "添加小工具"
+msgstr "ウィジェットを追加"
+
+#: admin
+msgid "分类/标签"
+msgstr "カテゴリー/タグ"
+
+#: admin
+msgid "待发货订单"
+msgstr "発送待ち注文"
+
+#: admin
+msgid "快捷入口："
+msgstr "ショートカット："
+
+#: admin
+msgid "待处理事项"
+msgstr "対応待ち項目"
+
+#: admin
+msgid "新增菜单项"
+msgstr "メニュー項目追加"
+
+#: admin
+msgid "未填写描述"
+msgstr "説明未入力"
+
+#: admin
+msgid "选择主题包"
+msgstr "テーマパッケージを選択"
+
+#: admin
+msgid "未声明兼容"
+msgstr "互換性未申告"
+
+#: admin
+msgid "启用此主题"
+msgstr "このテーマを有効化"
+
+#: admin
+msgid "新增轮播图"
+msgstr "スライダー追加"
+
+#: admin
+msgid "已发布 v"
+msgstr "公開済み v"
+
+#: admin
+msgid "显示倒计时"
+msgstr "カウントダウン表示"
+
+#: admin
+msgid "页面背景色"
+msgstr "ページ背景色"
+
+#: admin
+msgid "自定义内容"
+msgstr "カスタムコンテンツ"
+
+#: admin
+msgid "从模板创建"
+msgstr "テンプレートから作成"
+
+#: admin
+msgid "图标URL"
+msgstr "アイコン URL"
+
+#: admin
+msgid "解除黑名单"
+msgstr "ブラックリスト解除"
+
+#: admin
+msgid "拉入黑名单"
+msgstr "ブラックリスト登録"
+
+#: admin
+msgid "新增管理员"
+msgstr "管理者追加"
+
+#: admin
+msgid "管理员部门"
+msgstr "管理者の部署"
+
+#: admin
+msgid "热门搜索："
+msgstr "人気の検索："
+
+#: admin
+msgid "运费(元)"
+msgstr "送料(元)"
+
+#: admin
+msgid "老板控制台"
+msgstr "オーナーコンソール"
+
+#: admin
+msgid "首费(元)"
+msgstr "初回送料(元)"
+
+#: admin
+msgid "续费(元)"
+msgstr "追加送料(元)"
+
+#: admin
+msgid "搜索关键词"
+msgstr "キーワード検索"
+
+#: admin
+msgid "新增关键词"
+msgstr "キーワード追加"
+
+#: admin
+msgid "PHP版本"
+msgstr "PHP バージョン"
+
+#: admin
+msgid "数据库版本"
+msgstr "DB バージョン"
+
+#: admin
+msgid "服务器软件"
+msgstr "サーバーソフト"
+
+#: admin
+msgid "今日销售额"
+msgstr "本日の売上"
+
+#: admin
+msgid "发件人名称"
+msgstr "差出人名"
+
+#: admin
+msgid "QQ 邮箱"
+msgstr "QQ メール"
+
+#: admin
+msgid "账号与授权"
+msgstr "アカウントとライセンス"
+
+#: admin
+msgid "被业务引用"
+msgstr "業務から参照中"
+
+#: admin
+msgid "未选择文件"
+msgstr "ファイル未選択"
+
+#: admin
+msgid "未配置清单"
+msgstr "未設定リスト"
+
+#: admin
+msgid "业务包整包"
+msgstr "業務パッケージ"
+
+#: admin
+msgid "小程序通知"
+msgstr "ミニプログラム通知"
+
+#: admin
+msgid "APP通知"
+msgstr "APP 通知"
+
+#: admin
+msgid "保存失败:"
+msgstr "保存に失敗:"
+
+#: admin
+msgid "测试失败:"
+msgstr "テスト失敗:"
+
+#: admin
+msgid "短信服务商"
+msgstr "SMS プロバイダー"
+
+#: admin
+msgid "模板 ID"
+msgstr "テンプレート ID"
+
+#: admin
+msgid "模板变量名"
+msgstr "テンプレート変数名"
+
+#: admin
+msgid "保存并生效"
+msgstr "保存して反映"
+
+#: admin
+msgid "折扣(%)"
+msgstr "割引(%)"
+
+#: admin
+msgid "登录名之一"
+msgstr "ログイン名の一つ"
+
+#: admin
+msgid "充值订单号"
+msgstr "チャージ注文番号"
+
+#: admin
+msgid "用户/账号"
+msgstr "ユーザー/アカウント"
+
+#: admin
+msgid "暂无技术文档"
+msgstr "技術ドキュメントはありません"
+
+#: admin
+msgid "暂无帮助文档"
+msgstr "ヘルプドキュメントはありません"
+
+#: admin
+msgid "❓ 帮助文档"
+msgstr "❓ ヘルプ"
+
+#: admin
+msgid "API 接口"
+msgstr "API"
+
+#: admin
+msgid "需人工/跳过"
+msgstr "手動対応/スキップ"
+
+#: admin
+msgid "缺参数/身份"
+msgstr "パラメータ/認証不足"
+
+#: admin
+msgid "按此参数实测"
+msgstr "このパラメータで実測"
+
+#: admin
+msgid "输入商品链接"
+msgstr "商品リンクを入力"
+
+#: admin
+msgid "昵称/手机号"
+msgstr "ニックネーム/電話番号"
+
+#: admin
+msgid "是否启用客服"
+msgstr "サポートを有効化"
+
+#: admin
+msgid "还没有内容块"
+msgstr "コンテンツブロックがありません"
+
+#: admin
+msgid "+ 添加一项"
+msgstr "+ 項目を追加"
+
+#: admin
+msgid "+ 添加一行"
+msgstr "+ 行を追加"
+
+#: admin
+msgid "尚无历史版本"
+msgstr "履歴バージョンはありません"
+
+#: admin
+msgid "还没有写说明"
+msgstr "説明が未入力です"
+
+#: admin
+msgid "新建内容类型"
+msgstr "コンテンツ種別を作成"
+
+#: admin
+msgid "编辑内容类型"
+msgstr "コンテンツ種別を編集"
+
+#: admin
+msgid "例：case"
+msgstr "例：case"
+
+#: admin
+msgid "+ 添加字段"
+msgstr "+ フィールドを追加"
+
+#: admin
+msgid "标题（可空）"
+msgstr "タイトル（任意）"
+
+#: admin
+msgid "Web服务器"
+msgstr "Web サーバー"
+
+#: admin
+msgid "例如：主导航"
+msgstr "例：メインナビ"
+
+#: admin
+msgid "还没有菜单。"
+msgstr "メニューがありません。"
+
+#: admin
+msgid "怎么加主题："
+msgstr "テーマの追加方法："
+
+#: admin
+msgid "简约电商首页"
+msgstr "シンプル EC トップ"
+
+#: admin
+msgid "如: 8px"
+msgstr "例: 8px"
+
+#: admin
+msgid "间隔(ms)"
+msgstr "間隔(ms)"
+
+#: admin
+msgid "HTML内容"
+msgstr "HTML 内容"
+
+#: admin
+msgid "全局样式设置"
+msgstr "全体スタイル設定"
+
+#: admin
+msgid "自定义CSS"
+msgstr "カスタム CSS"
+
+#: admin
+msgid "草稿保存成功"
+msgstr "下書きを保存しました"
+
+#: admin
+msgid "加载版本失败"
+msgstr "バージョン読込に失敗"
+
+#: admin
+msgid "新建装修页面"
+msgstr "編集ページを作成"
+
+#: admin
+msgid "如：关于我们"
+msgstr "例：会社概要"
+
+#: admin
+msgid "导入装修配置"
+msgstr "編集設定をインポート"
+
+#: admin
+msgid "导航图标管理"
+msgstr "ナビアイコン管理"
+
+#: admin
+msgid "暂无下发记录"
+msgstr "送信履歴はありません"
+
+#: admin
+msgid "给会员发消息"
+msgstr "会員へメッセージ送信"
+
+#: admin
+msgid "导出当前筛选"
+msgstr "現在の絞り込みを出力"
+
+#: admin
+msgid "暂无异常登录"
+msgstr "異常ログインはありません"
+
+#: admin
+msgid "查看全部日志"
+msgstr "すべてのログを見る"
+
+#: admin
+msgid "当前筛选结果"
+msgstr "現在の絞り込み結果"
+
+#: admin
+msgid "缓存清理成功"
+msgstr "キャッシュを削除しました"
+
+#: admin
+msgid "清理系统缓存"
+msgstr "システムキャッシュを削除"
+
+#: admin
+msgid "系统配置中心"
+msgstr "システム設定センター"
+
+#: admin
+msgid "新增配送方式"
+msgstr "配送方法を追加"
+
+#: admin
+msgid "启用自动跳转"
+msgstr "自動遷移を有効化"
+
+#: admin
+msgid "默认跳转地址"
+msgstr "既定の遷移先"
+
+#: admin
+msgid "当前设备类型"
+msgstr "現在のデバイス種別"
+
+#: admin
+msgid "自动跳转状态"
+msgstr "自動遷移の状態"
+
+#: admin
+msgid "加载配置失败"
+msgstr "設定の読込に失敗"
+
+#: admin
+msgid "配置保存成功"
+msgstr "設定を保存しました"
+
+#: admin
+msgid "新增字典类型"
+msgstr "辞書種別を追加"
+
+#: admin
+msgid "物流公司名称"
+msgstr "配送会社名"
+
+#: admin
+msgid "新增物流公司"
+msgstr "配送会社を追加"
+
+#: admin
+msgid "发送测试邮件"
+msgstr "テストメールを送信"
+
+#: admin
+msgid "定位测试结果"
+msgstr "位置情報テスト結果"
+
+#: admin
+msgid "同步跳转地址"
+msgstr "遷移先を同期"
+
+#: admin
+msgid "单笔最低积分"
+msgstr "1 回の最低ポイント"
+
+#: admin
+msgid "单笔最高积分"
+msgstr "1 回の最高ポイント"
+
+#: admin
+msgid "保存微信配置"
+msgstr "WeChat 設定を保存"
+
+#: admin
+msgid "测试支付连接"
+msgstr "決済接続をテスト"
+
+#: admin
+msgid "保存余额配置"
+msgstr "残高設定を保存"
+
+#: admin
+msgid "保存积分配置"
+msgstr "ポイント設定を保存"
+
+#: admin
+msgid "邀请奖励积分"
+msgstr "招待ボーナスポイント"
+
+#: admin
+msgid "请选择数据表"
+msgstr "データテーブルを選択"
+
+#: admin
+msgid "如 银卡会员"
+msgstr "例 シルバー会員"
+
+#: admin
+msgid "订单号/用户"
+msgstr "注文番号/ユーザー"
+
+#: admin
+msgid "📋 复制文档"
+msgstr "📋 ドキュメントをコピー"
+
+#: admin
+msgid "🐛 报告问题"
+msgstr "🐛 問題を報告"
+
+#: admin
+msgid "如：颜色、尺寸"
+msgstr "例：色、サイズ"
+
+#: admin
+msgid "SKU规格管理"
+msgstr "SKU 仕様管理"
+
+#: admin
+msgid "从路由同步台账"
+msgstr "ルートから台帳を同期"
+
+#: admin
+msgid "实测未验证接口"
+msgstr "未検証 API を実測"
+
+#: admin
+msgid "经典 HTML"
+msgstr "クラシック HTML"
+
+#: admin
+msgid "取值 / 公式"
+msgstr "値 / 計算式"
+
+#: admin
+msgid "搜索标题或别名"
+msgstr "タイトルまたは別名を検索"
+
+#: admin
+msgid "最近更新的内容"
+msgstr "最近更新されたコンテンツ"
+
+#: admin
+msgid "近7天销售趋势"
+msgstr "直近7日の売上推移"
+
+#: admin
+msgid "数字小的排前面"
+msgstr "数値の小さい順"
+
+#: admin
+msgid "如: 16px"
+msgstr "例: 16px"
+
+#: admin
+msgid "确定回滚到 v"
+msgstr "v へ戻す"
+
+#: admin
+msgid "中文 / EN"
+msgstr "中国語 / EN"
+
+#: admin
+msgid "EN / 中文"
+msgstr "EN / 中国語"
+
+#: admin
+msgid "PC端跳转地址"
+msgstr "PC の遷移先"
+
+#: admin
+msgid "手机端跳转地址"
+msgstr "スマホの遷移先"
+
+#: admin
+msgid "平板端跳转地址"
+msgstr "タブレットの遷移先"
+
+#: admin
+msgid "请选择字典类型"
+msgstr "辞書種別を選択"
+
+#: admin
+msgid "已配置，可发信"
+msgstr "設定済み・送信可能"
+
+#: admin
+msgid "不加密（25）"
+msgstr "暗号化なし（25）"
+
+#: admin
+msgid "高德地图Key"
+msgstr "Amap キー"
+
+#: admin
+msgid "腾讯地图Key"
+msgstr "Tencent マップキー"
+
+#: admin
+msgid "百度地图Key"
+msgstr "Baidu マップキー"
+
+#: admin
+msgid "没有匹配的媒体"
+msgstr "一致するメディアがありません"
+
+#: admin
+msgid "标识 / 版本"
+msgstr "識別子 / バージョン"
+
+#: admin
+msgid "文件 / 体积"
+msgstr "ファイル / サイズ"
+
+#: admin
+msgid "微信支付商户号"
+msgstr "WeChat 決済加盟店番号"
+
+#: admin
+msgid "API证书路径"
+msgstr "API 証明書パス"
+
+#: admin
+msgid "保存支付宝配置"
+msgstr "Alipay 設定を保存"
+
+#: admin
+msgid "短信通道已开通"
+msgstr "SMS チャネル有効"
+
+#: admin
+msgid "短信通道未开通"
+msgstr "SMS チャネル未開通"
+
+#: admin
+msgid "发一条测试短信"
+msgstr "テスト SMS を送信"
+
+#: admin
+msgid "允许使用优惠券"
+msgstr "クーポン利用を許可"
+
+#: admin
+msgid "注册需短信验证"
+msgstr "登録に SMS 認証を要求"
+
+#: admin
+msgid "登录需短信验证"
+msgstr "ログインに SMS 認証を要求"
+
+#: admin
+msgid "请输入审核备注"
+msgstr "審査メモを入力"
+
+#: admin
+msgid "请输入等级名称"
+msgstr "ランク名を入力"
+
+#: admin
+msgid "余额 / 积分"
+msgstr "残高 / ポイント"
+
+#: admin
+msgid "📝 编辑此文档"
+msgstr "📝 このドキュメントを編集"
+
+#: admin
+msgid "点模块名可筛台账"
+msgstr "モジュール名をクリックで絞り込み"
+
+#: admin
+msgid "+ 新建内容类型"
+msgstr "+ コンテンツ種別を作成"
+
+#: admin
+msgid "选项（一行一个，"
+msgstr "選択肢（1 行に 1 つ、"
+
+#: admin
+msgid "这个站点上有什么"
+msgstr "このサイトにあるもの"
+
+#: admin
+msgid "进入配置中心 →"
+msgstr "設定センターへ →"
+
+#: admin
+msgid "图标类名或URL"
+msgstr "アイコンクラス名または URL"
+
+#: admin
+msgid "加载登录日志失败"
+msgstr "ログインログの読込に失敗"
+
+#: admin
+msgid "近 30 天新增"
+msgstr "直近30日の新規"
+
+#: admin
+msgid "被反复尝试的账号"
+msgstr "繰り返し試行されたアカウント"
+
+#: admin
+msgid "当前访问设备测试"
+msgstr "現在のアクセス端末テスト"
+
+#: admin
+msgid "付款后发图到邮箱"
+msgstr "支払い後に画像をメール送信"
+
+#: admin
+msgid "不是邮箱登录密码"
+msgstr "メールのログインパスワードではありません"
+
+#: admin
+msgid "三步弄好发件邮箱"
+msgstr "3 ステップで送信元メールを設定"
+
+#: admin
+msgid "搜索文件名或路径"
+msgstr "ファイル名またはパスを検索"
+
+#: admin
+msgid "选择整包 zip"
+msgstr "パッケージ zip を選択"
+
+#: admin
+msgid "选择 zip 包"
+msgstr "zip を選択"
+
+#: admin
+msgid "是否启用余额支付"
+msgstr "残高払いを有効化"
+
+#: admin
+msgid "是否启用积分支付"
+msgstr "ポイント払いを有効化"
+
+#: admin
+msgid "获取支付配置失败"
+msgstr "決済設定の取得に失敗"
+
+#: admin
+msgid "下载功能(模拟)"
+msgstr "ダウンロード機能（シミュレーション）"
+
+#: admin
+msgid "数字越大级别越高"
+msgstr "数値が大きいほど上位"
+
+#: admin
+msgid "预检未通过，见下方原因"
+msgstr "プリフライト未通過。理由は以下"
+
+#: admin
+msgid "加载技术文档..."
+msgstr "技術ドキュメントを読み込み中..."
+
+#: admin
+msgid "加载帮助文档..."
+msgstr "ヘルプを読み込み中..."
+
+#: admin
+msgid "📚 查看完整文档"
+msgstr "📚 完全版を見る"
+
+#: admin
+msgid "📖 完整技术文档"
+msgstr "📖 技術ドキュメント全文"
+
+#: admin
+msgid "只有一个子项的分组"
+msgstr "子項目が 1 つだけのグループ"
+
+#: admin
+msgid "批量实测用谁的身份"
+msgstr "一括実測に使う権限"
+
+#: admin
+msgid "已通过（人工确认）"
+msgstr "合格（手動確認）"
+
+#: admin
+msgid "Android包名"
+msgstr "Android パッケージ名"
+
+#: admin
+msgid "针 / 色 / 克"
+msgstr "針 / 色 / グラム"
+
+#: admin
+msgid "关于/帮助等独立页"
+msgstr "会社概要/ヘルプなどの独立ページ"
+
+#: admin
+msgid "显示在导航上的文字"
+msgstr "ナビに表示するテキスト"
+
+#: admin
+msgid "下新建目录，放一份"
+msgstr "にディレクトリを作成して配置"
+
+#: admin
+msgid "目录覆盖同名视图。"
+msgstr "ディレクトリで同名ビューを上書き。"
+
+#: admin
+msgid "搜索页面名称/标识"
+msgstr "ページ名/識別子を検索"
+
+#: admin
+msgid "LOGO图片URL"
+msgstr "LOGO 画像 URL"
+
+#: admin
+msgid "未找到匹配的配置项"
+msgstr "一致する設定項目がありません"
+
+#: admin
+msgid "（自动跳转已禁用）"
+msgstr "（自動遷移は無効）"
+
+#: admin
+msgid "管理员/模块/内容"
+msgstr "管理者/モジュール/コンテンツ"
+
+#: admin
+msgid "TLLOS 花型库"
+msgstr "TLLOS パターンライブラリ"
+
+#: admin
+msgid "同 SMTP 账号"
+msgstr "SMTP アカウントと同じ"
+
+#: admin
+msgid "收件人看到的发件人"
+msgstr "受信者に表示される差出人"
+
+#: admin
+msgid "请输入百度地图AK"
+msgstr "Baidu マップ AK を入力"
+
+#: admin
+msgid "预检通过，可以安装"
+msgstr "プリフライト合格。インストール可能"
+
+#: admin
+msgid "区域 Region"
+msgstr "リージョン Region"
+
+#: admin
+msgid "给会员设置登录密码"
+msgstr "会員のログインパスワードを設定"
+
+#: admin
+msgid "TLLOS 站点平台"
+msgstr "TLLOS サイトプラットフォーム"
+
+#: admin
+msgid "TLLOS 管理后台"
+msgstr "TLLOS 管理画面"
+
+#: admin
+msgid "（仅已发布对外可见）"
+msgstr "（公開済みのみ外部表示）"
+
+#: admin
+msgid "清除密码（改为公开）"
+msgstr "パスワードを解除（公開に変更）"
+
+#: admin
+msgid "显示在块顶部的小标题"
+msgstr "ブロック上部の小見出し"
+
+#: admin
+msgid "先在左边选一个菜单。"
+msgstr "左側でメニューを選択してください。"
+
+#: admin
+msgid "输入自定义CSS样式"
+msgstr "カスタム CSS を入力"
+
+#: admin
+msgid "该组件暂无可编辑属性"
+msgstr "このコンポーネントに編集可能な属性はありません"
+
+#: admin
+msgid "例：会员等级权益说明"
+msgstr "例：会員ランク特典の説明"
+
+#: admin
+msgid "：在腾讯企业邮后台给"
+msgstr "：Tencent 企業メール管理画面で"
+
+#: admin
+msgid "邮件配置（SMTP）"
+msgstr "メール設定（SMTP）"
+
+#: admin
+msgid "请输入腾讯地图Key"
+msgstr "Tencent マップキーを入力"
+
+#: admin
+msgid "还没配置模块市场地址"
+msgstr "モジュールマーケットの URL が未設定"
+
+#: admin
+msgid "受保护，不可整体停用"
+msgstr "保護中のため全体無効化は不可"
+
+#: admin
+msgid "如：充值/消费/活动"
+msgstr "例：チャージ/利用/キャンペーン"
+
+#: admin
+msgid "文档内容已复制到剪贴板"
+msgstr "ドキュメントをクリップボードにコピーしました"
+
+#: admin
+msgid "接口配置 · 人工销账"
+msgstr "API 設定 · 手動消込"
+
+#: admin
+msgid "已设密码，留空则不修改"
+msgstr "設定済み。空欄なら変更しません"
+
+#: admin
+msgid "保存后该内容变回公开。"
+msgstr "保存すると公開に戻ります。"
+
+#: admin
+msgid "前台显示（生成参数表）"
+msgstr "フロント表示（パラメータ表を生成）"
+
+#: admin
+msgid "可筛选（前台出筛选项）"
+msgstr "絞り込み可（フロントに項目表示）"
+
+#: admin
+msgid "未找到匹配的功能或配置"
+msgstr "一致する機能・設定がありません"
+
+#: admin
+msgid "刷新本页即可看到新主题"
+msgstr "このページを再読込すると新テーマが表示されます"
+
+#: admin
+msgid "JSON格式的页面配置"
+msgstr "JSON 形式のページ設定"
+
+#: admin
+msgid "手机/邮箱/IP/昵称"
+msgstr "電話/メール/IP/ニックネーム"
+
+#: admin
+msgid "同一 IP 下多个账号"
+msgstr "同一 IP の複数アカウント"
+
+#: admin
+msgid "确定要清理系统缓存吗？"
+msgstr "システムキャッシュを削除しますか？"
+
+#: admin
+msgid "SSL（常用 465）"
+msgstr "SSL（通常 465）"
+
+#: admin
+msgid "TLS（常用 587）"
+msgstr "TLS（通常 587）"
+
+#: admin
+msgid "（不是 QQ 密码）。"
+msgstr "（QQ のパスワードではありません）。"
+
+#: admin
+msgid "应用ID(APPID)"
+msgstr "アプリ ID(APPID)"
+
+#: admin
+msgid "自定义 HTTP 网关"
+msgstr "カスタム HTTP ゲートウェイ"
+
+#: admin
+msgid "消费 1 元得 1 分"
+msgstr "1 元利用で 1 ポイント"
+
+#: admin
+msgid "请先添加规格名称和规格值"
+msgstr "先に仕様名と仕様値を追加してください"
+
+#: admin
+msgid "别名（URL 访问路径）"
+msgstr "別名（URL パス）"
+
+#: admin
+msgid "定时发布需要填写发布时间"
+msgstr "予約公開には公開日時の入力が必要"
+
+#: admin
+msgid "把现有 HTML 转成块"
+msgstr "既存 HTML をブロックに変換"
+
+#: admin
+msgid "已放置（按顺序从上到下）"
+msgstr "配置済み（上から順に）"
+
+#: admin
+msgid "手机 / 邮箱 / 昵称"
+msgstr "電話 / メール / ニックネーム"
+
+#: admin
+msgid "填你自己的邮箱，收到即通"
+msgstr "自分のメールを入力。受信できれば設定完了"
+
+#: admin
+msgid "全新架构 · 独立知识产权"
+msgstr "新設計 · 独自知的財産"
+
+#: admin
+msgid "这一版与当前内容完全一致。"
+msgstr "この版は現在の内容と完全に同一です。"
+
+#: admin
+msgid "如: 0 0 20px 0"
+msgstr "例: 0 0 20px 0"
+
+#: admin
+msgid "有未保存的修改，确定离开？"
+msgstr "未保存の変更があります。移動しますか？"
+
+#: admin
+msgid "将JSON文件拖到此处，或"
+msgstr "JSON ファイルをここにドロップ、または"
+
+#: admin
+msgid "17大模块 · 多商户商城"
+msgstr "17 モジュール · マルチ加盟店 EC"
+
+#: admin
+msgid "逗号分隔，如：老客户,批发"
+msgstr "カンマ区切り（例：既存客,卸売）"
+
+#: admin
+msgid "发布/编辑他人/删除/上传"
+msgstr "公開/他人編集/削除/アップロード"
+
+#: admin
+msgid "如：*/5 * * * *"
+msgstr "例：*/5 * * * *"
+
+#: admin
+msgid "接收测试的 11 位手机号"
+msgstr "テスト受信用の11桁電話番号"
+
+#: admin
+msgid "手机号 / 场景 / 原因"
+msgstr "電話番号 / シーン / 理由"
+
+#: admin
+msgid "同一时间只生效一条启用配置"
+msgstr "同時に有効な設定は 1 件のみ"
+
+#: admin
+msgid "手机号 / 邮箱 / 昵称"
+msgstr "電話番号 / メール / ニックネーム"
+
+#: admin
+msgid "路径 / 控制器 / 方法名"
+msgstr "パス / コントローラ / メソッド名"
+
+#: admin
+msgid "定制已保存，前台刷新即可看到"
+msgstr "カスタムを保存しました。フロントを再読込してください"
+
+#: admin
+msgid "点击中间预览区的组件进行编辑"
+msgstr "中央プレビューのコンポーネントをクリックして編集"
+
+#: admin
+msgid "暂无装修页面，点击右上角创建"
+msgstr "編集ページがありません。右上から作成してください"
+
+#: admin
+msgid "tllos.com 企业邮箱"
+msgstr "tllos.com 企業メール"
+
+#: admin
+msgid "留空表示不修改已保存的密钥。"
+msgstr "空欄の場合、保存済みの鍵は変更しません。"
+
+#: admin
+msgid "登录名之一，也是找回密码通道"
+msgstr "ログイン名の一つ。パスワード再設定にも使用"
+
+#: admin
+msgid "文档加载失败，请检查网络连接。"
+msgstr "ドキュメントの読込に失敗しました。ネットワークをご確認ください。"
+
+#: admin
+msgid "[tllos] 模块页面缺失："
+msgstr "[tllos] モジュールページが見つかりません："
+
+#: admin
+msgid "HTML 仍被旧前台/检索读取"
+msgstr "HTML は旧フロント/検索から参照中"
+
+#: admin
+msgid "例：pattern_width"
+msgstr "例：pattern_width"
+
+#: admin
+msgid "暂无组件，从左侧组件库点击添加"
+msgstr "コンポーネントがありません。左のライブラリから追加してください"
+
+#: admin
+msgid "如：about，用于URL访问"
+msgstr "例：about（URL アクセス用）"
+
+#: admin
+msgid "等级分布 · 近 30 天新增"
+msgstr "ランク分布 · 直近30日の新規"
+
+#: admin
+msgid "登录与风控 · 近 24 小时"
+msgstr "ログインと不正対策 · 直近24時間"
+
+#: admin
+msgid "出于安全不回显，要改就重填一次"
+msgstr "安全のため表示しません。変更時は再入力してください"
+
+#: admin
+msgid "请输入高德地图Web服务Key"
+msgstr "Amap Web サービスキーを入力"
+
+#: admin
+msgid "内容过长，只显示前 400 行。"
+msgstr "内容が長いため先頭 400 行のみ表示します。"
+
+#: admin
+msgid "已回滚到草稿，正在重新加载..."
+msgstr "下書きに戻しました。再読み込み中..."
+
+#: admin
+msgid "谁介绍来的、投诉记录、特殊约定…"
+msgstr "紹介者、苦情記録、特記事項…"
+
+#: admin
+msgid "无法识别设备类型时的默认跳转地址"
+msgstr "デバイス種別を判定できない場合の既定遷移先"
+
+#: admin
+msgid "配置地图Key后使用地图精确定位"
+msgstr "マップキー設定後は地図で高精度に位置取得"
+
+#: admin
+msgid "欢迎使用 TLLOS 商城管理系统"
+msgstr "TLLOS ショップ管理システムへようこそ"
+
+#: admin
+msgid "欢迎使用 TLLOS 站点管理后台"
+msgstr "TLLOS サイト管理画面へようこそ"
+
+#: admin
+msgid "。装好不会自动启用，先看配色再切。"
+msgstr "。インストール後は自動で有効になりません。配色を確認してから切り替えてください。"
+
+#: admin
+msgid "只能上传JSON格式的装修配置文件"
+msgstr "アップロードできるのは JSON 形式の編集設定ファイルのみです"
+
+#: admin
+msgid "配置后用户可精准定位并自动保存地址"
+msgstr "設定するとユーザーは正確に位置取得でき、住所が自動保存されます"
+
+#: admin
+msgid "配置格式验证通过，可以进行支付测试"
+msgstr "設定形式の検証に合格しました。決済テストを実行できます"
+
+#: admin
+msgid "6-64 位，告诉会员后让他自己改"
+msgstr "6〜64 文字。会員に伝えてご自身で変更してもらえます"
+
+#: admin
+msgid "为什么跳过、失败原因、依赖什么数据…"
+msgstr "スキップ理由、失敗原因、依存データ…"
+
+#: admin
+msgid "已设密码，不回显。填写新密码可替换。"
+msgstr "設定済みのため表示しません。新しいパスワードを入力すると置き換えます。"
+
+#: admin
+msgid "这个区域还空着，右边挑一个组件加进来"
+msgstr "この領域は空です。右側からコンポーネントを追加してください"
+
+#: admin
+msgid "整站内容与资源口径，不含商城交易数据"
+msgstr "サイト全体のコンテンツとリソース。EC 取引データは含みません"
+
+#: admin
+msgid "例如 primary（留空自动生成）"
+msgstr "例：primary（空欄なら自動生成）"
+
+#: admin
+msgid "上传主题包（.zip），包内顶层要有"
+msgstr "テーマパッケージ（.zip）をアップロード。最上位に必要なファイルを含めてください"
+
+#: admin
+msgid "开启后，访问根目录自动识别设备并跳转"
+msgstr "有効にすると、ルートアクセス時にデバイスを判定して遷移します"
+
+#: admin
+msgid "PC浏览器用户访问根目录时跳转的地址"
+msgstr "PC ブラウザでルートにアクセスした際の遷移先"
+
+#: admin
+msgid "平板浏览器用户访问根目录时跳转的地址"
+msgstr "タブレットでルートにアクセスした際の遷移先"
+
+#: admin
+msgid "开「客户端专用密码」，用它当授权码。"
+msgstr "「クライアント専用パスワード」を有効にし、それを認証コードとして使用します。"
+
+#: admin
+msgid "模板里验证码变量叫什么就填什么，默认"
+msgstr "テンプレートの認証コード変数名を入力。既定"
+
+#: admin
+msgid "未启用多规格，商品将使用统一价格和库存"
+msgstr "複数仕様を有効にしない場合、商品は共通の価格と在庫を使用します"
+
+#: admin
+msgid "如: 周一至周日 9:00-21:00"
+msgstr "例: 月〜日 9:00-21:00"
+
+#: admin
+msgid "到点后由后台调度器每分钟自动转为已发布"
+msgstr "時刻になるとバックグラウンド処理が毎分自動で公開に切り替えます"
+
+#: admin
+msgid "标识与类型不可改（改了就换了一个字段）"
+msgstr "識別子と型は変更できません（変更すると別フィールドになります）"
+
+#: admin
+msgid "例：pattern_width * 4"
+msgstr "例：pattern_width * 4"
+
+#: admin
+msgid "简洁大气的电商首页风格，适合综合类商城"
+msgstr "シンプルで上質な EC トップ風。総合ショップに適しています"
+
+#: admin
+msgid "短信后台审核通过的签名，如：福多多针织"
+msgstr "SMS 管理画面で承認済みの署名（例：福多多針織）"
+
+#: admin
+msgid "当前类型还没有数字字段，先加一个数字字段"
+msgstr "この型には数値フィールドがありません。先に数値フィールドを追加してください"
+
+#: admin
+msgid "请先填写AppID、应用私钥和支付宝公钥"
+msgstr "先に AppID、アプリ秘密鍵、Alipay 公開鍵を入力してください"
+
+#: admin
+msgid "整站接口总台账 · 逐条实测 · 逐一销账"
+msgstr "サイト全体の API 台帳 · 1 件ずつ実測 · 順次消込"
+
+#: admin
+msgid "标识用小写字母开头，只能小写字母数字下划线"
+msgstr "識別子は小文字英字で始まり、小文字英数字とアンダースコアのみ"
+
+#: admin
+msgid "确定发布当前草稿？发布后前台将显示最新配置"
+msgstr "現在の下書きを公開しますか？公開後、フロントに最新設定が表示されます"
+
+#: admin
+msgid "关掉后系统不发任何邮件，忘记密码只能找客服"
+msgstr "無効にすると一切のメールを送信しません。パスワード再設定はサポート対応のみになります"
+
+#: admin
+msgid "未配置地图Key时使用IP定位（精度较低）"
+msgstr "マップキー未設定時は IP による位置取得（精度低）"
+
+#: admin
+msgid "上传 zip → 先预检 → 通过后才落地"
+msgstr "zip をアップロード → プリフライト → 合格後に反映"
+
+#: admin
+msgid "支持 HTML；切到「内容块」可用结构化编辑"
+msgstr "HTML 対応。「コンテンツブロック」に切り替えると構造化編集が可能"
+
+#: admin
+msgid "尚无历史版本，保存一次后即可看到变化前的快照"
+msgstr "履歴はまだありません。1 回保存すると変更前のスナップショットが表示されます"
+
+#: admin
+msgid "Laravel 11 + Vue3 全新架构"
+msgstr "Laravel 11 + Vue3 の新設計"
+
+#: admin
+msgid "H5 + 小程序 + Flutter APK"
+msgstr "H5 + ミニプログラム + Flutter APK"
+
+#: admin
+msgid "只帮你填服务器和端口，账号和授权码仍要自己填"
+msgstr "サーバーとポートのみ自動入力。アカウントと認証コードはご自身で入力してください"
+
+#: admin
+msgid "发出的是真实短信，按你的短信服务商资费计费。"
+msgstr "実際の SMS を送信します。料金はご契約の SMS 事業者の規定によります。"
+
+#: admin
+msgid "/page/about 或 https://…"
+msgstr "/page/about または https://…"
+
+#: admin
+msgid "前台刷新即可看到；整页缓存会在保存时自动失效。"
+msgstr "フロントを再読込すると反映されます。ページキャッシュは保存時に自動で無効になります。"
+
+#: admin
+msgid "手机浏览器用户访问根目录时跳转的地址（H5端）"
+msgstr "スマホブラウザでルートにアクセスした際の遷移先（H5）"
+
+#: admin
+msgid "选择数据表，自动生成控制器、模型、迁移文件代码"
+msgstr "テーブルを選択すると、コントローラ・モデル・マイグレーションを自動生成します"
+
+#: admin
+msgid "设置后这个账号立刻能登录，旧登录状态全部失效。"
+msgstr "設定後すぐにログイン可能になり、既存のログイン状態はすべて無効になります。"
+
+#: admin
+msgid "私有内容不出现在前台列表、sitemap 与搜索"
+msgstr "非公開コンテンツはフロント一覧・sitemap・検索に表示されません"
+
+#: admin
+msgid "验证码模板 ID，如 SMS_123456789"
+msgstr "認証コードのテンプレート ID（例：SMS_123456789）"
+
+#: admin
+msgid "筛选"
+msgstr "絞り込み"
+
+#: admin
+msgid "分销"
+msgstr "アフィリエイト"
+
+#: admin
+msgid "分销商品"
+msgstr "アフィリエイト商品"
+
+#: admin
+msgid "分销概览"
+msgstr "アフィリエイト概要"
+
+#: admin
+msgid "分销申请"
+msgstr "アフィリエイト申請"
+
+#: admin
+msgid "分销等级"
+msgstr "アフィリエイトランク"
+
+#: admin
+msgid "分销订单"
+msgstr "アフィリエイト注文"
+
+#: admin
+msgid "分销设置"
+msgstr "アフィリエイト設定"
+
+#: admin
+msgid "分销商"
+msgstr "アフィリエイター"
+
+#: admin
+msgid "商家"
+msgstr "加盟店"
+
+#: admin
+msgid "商家分类"
+msgstr "加盟店分類"
+
+#: admin
+msgid "商家列表"
+msgstr "加盟店一覧"
+
+#: admin
+msgid "商家权限"
+msgstr "加盟店権限"
+
+#: admin
+msgid "商家等级"
+msgstr "加盟店ランク"
+
+#: admin
+msgid "商家菜单"
+msgstr "加盟店メニュー"
+
+#: admin
+msgid "拼团开团"
+msgstr "共同購入の開始"
+
+#: admin
+msgid "收款总览"
+msgstr "入金概要"
+
+#: admin
+msgid "旧版文章"
+msgstr "旧バージョン記事"
+
+#: admin
+msgid "结算记录"
+msgstr "精算履歴"
+
+#: admin
+msgid "营销"
+msgstr "マーケティング"
+
+#: admin
+msgid "订单售后"
+msgstr "注文アフターサービス"
+
+#: admin
+msgid "订单日志"
+msgstr "注文ログ"
+
+#: admin
+msgid "财务"
+msgstr "財務"
+
+#: admin
+msgid "退款记录"
+msgstr "返金履歴"
+
+#: admin
+msgid "下载凭证"
+msgstr "ダウンロード証明"
+
+#: admin
+msgid "商品SKU"
+msgstr "商品 SKU"
+
+#: admin
+msgid "商品类型"
+msgstr "商品タイプ"
+
+#: admin
+msgid "商品评价"
+msgstr "商品レビュー"
+
+#: admin
+msgid "待付款"
+msgstr "支払い待ち"
+
+#: admin
+msgid "待发货"
+msgstr "発送待ち"
+
+#: admin
+msgid "待收货"
+msgstr "配送待ち"
+
+#: admin
+msgid "待评价"
+msgstr "レビュー待ち"
+
+#: admin
+msgid "已完成"
+msgstr "完了"
+
+#: admin
+msgid "已发货"
+msgstr "発送済み"
+
+#: admin
+msgid "已签收"
+msgstr "受取済み"
+
+#: admin
+msgid "已关闭"
+msgstr "クローズ"
+
+#: admin
+msgid "已取消"
+msgstr "キャンセル済み"
+
+#: admin
+msgid "退款中"
+msgstr "返金中"
+
+#: admin
+msgid "已退款"
+msgstr "返金済み"
+
+#: admin
+msgid "退款申请"
+msgstr "返金申請"
+
+#: admin
+msgid "部分退款"
+msgstr "一部返金"
+
+#: admin
+msgid "已支付"
+msgstr "支払い済み"
+
+#: admin
+msgid "未支付"
+msgstr "未払い"
+
+#: admin
+msgid "已收货"
+msgstr "受取済み"
+
+#: admin
+msgid "待审核"
+msgstr "審査待ち"
+
+#: admin
+msgid "待审批"
+msgstr "承認待ち"
+
+#: admin
+msgid "已通过"
+msgstr "承認済み"
+
+#: admin
+msgid "已拒绝"
+msgstr "却下済み"
+
+#: admin
+msgid "已驳回"
+msgstr "差し戻し"
+
+#: admin
+msgid "已删除"
+msgstr "削除済み"
+
+#: admin
+msgid "已隐藏"
+msgstr "非表示"
+
+#: admin
+msgid "已停用"
+msgstr "無効"
+
+#: admin
+msgid "已启用"
+msgstr "有効"
+
+#: admin
+msgid "已发布"
+msgstr "公開済み"
+
+#: admin
+msgid "未发布"
+msgstr "未公開"
+
+#: admin
+msgid "待发布"
+msgstr "公開待ち"
+
+#: admin
+msgid "审核中"
+msgstr "審査中"
+
+#: admin
+msgid "未通过"
+msgstr "不合格"
+
+#: admin
+msgid "正常"
+msgstr "正常"
+
+#: admin
+msgid "异常"
+msgstr "異常"
+
+#: admin
+msgid "冻结"
+msgstr "凍結"
+
+#: admin
+msgid "已冻结"
+msgstr "凍結済み"
+
+#: admin
+msgid "已解冻"
+msgstr "凍結解除"
+
+#: admin
+msgid "待打款"
+msgstr "送金待ち"
+
+#: admin
+msgid "已打款"
+msgstr "送金済み"
+
+#: admin
+msgid "打款中"
+msgstr "送金処理中"
+
+#: admin
+msgid "待结算"
+msgstr "精算待ち"
+
+#: admin
+msgid "已结算"
+msgstr "精算済み"
+
+#: admin
+msgid "待提现"
+msgstr "出金待ち"
+
+#: admin
+msgid "已提现"
+msgstr "出金済み"
+
+#: admin
+msgid "待入账"
+msgstr "入金待ち"
+
+#: admin
+msgid "已入账"
+msgstr "入金済み"
+
+#: admin
+msgid "充值成功"
+msgstr "チャージ完了"
+
+#: admin
+msgid "充值失败"
+msgstr "チャージ失敗"
+
+#: admin
+msgid "全部"
+msgstr "すべて"
+
+#: admin
+msgid "全部订单"
+msgstr "すべての注文"
+
+#: admin
+msgid "全部商品"
+msgstr "すべての商品"
+
+#: admin
+msgid "批量删除"
+msgstr "一括削除"
+
+#: admin
+msgid "批量操作"
+msgstr "一括操作"
+
+#: admin
+msgid "确认删除"
+msgstr "削除の確認"
+
+#: admin
+msgid "删除成功"
+msgstr "削除しました"
+
+#: admin
+msgid "保存成功"
+msgstr "保存しました"
+
+#: admin
+msgid "操作成功"
+msgstr "操作に成功しました"
+
+#: admin
+msgid "提交成功"
+msgstr "送信しました"
+
+#: admin
+msgid "提交失败"
+msgstr "送信に失敗しました"
+
+#: admin
+msgid "更新成功"
+msgstr "更新しました"
+
+#: admin
+msgid "登录成功"
+msgstr "ログインしました"
+
+#: admin
+msgid "登录失败"
+msgstr "ログインに失敗しました"
+
+#: admin
+msgid "网络错误"
+msgstr "ネットワークエラー"
+
+#: admin
+msgid "请求失败"
+msgstr "リクエストに失敗しました"
+
+#: admin
+msgid "未知错误"
+msgstr "不明なエラー"
+
+#: admin
+msgid "无权限"
+msgstr "権限がありません"
+
+#: admin
+msgid "暂无数据"
+msgstr "データがありません"
+
+#: admin
+msgid "加载中..."
+msgstr "読み込み中..."
+
+#: admin
+msgid "加载中"
+msgstr "読み込み中"
+
+#: admin
+msgid "引用"
+msgstr "引用"
+
+#: admin
+msgid "商品信息"
+msgstr "商品情報"
+
+#: admin
+msgid "改价"
+msgstr "価格変更"
+
+#: admin
+msgid "推荐"
+msgstr "おすすめ"
+
+#: admin
+msgid "发货"
+msgstr "発送"
+
+#: admin
+msgid "会员列表"
+msgstr "会員一覧"
+
+#: admin
+msgid "会员总数"
+msgstr "会員総数"
+
+#: admin
+msgid "近7日新增"
+msgstr "直近7日の新規"
+
+#: admin
+msgid "7日登录活跃"
+msgstr "7日間のログイン状況"
+
+#: admin
+msgid "已绑邮箱"
+msgstr "メール登録済み"
+
+#: admin
+msgid "付费会员"
+msgstr "有料会員"
+
+#: admin
+msgid "累计消费额"
+msgstr "累計購入額"
+
+#: admin
+msgid "银卡会员"
+msgstr "シルバー会員"
+
+#: admin
+msgid "金卡会员"
+msgstr "ゴールド会員"
+
+#: admin
+msgid "合计"
+msgstr "合計"
+
+#: admin
+msgid "优惠券管理"
+msgstr "クーポン管理"
+
+#: admin
+msgid "优惠券总数"
+msgstr "クーポン総数"
+
+#: admin
+msgid "开启中"
+msgstr "有効中"
+
+#: admin
+msgid "总领取数"
+msgstr "総受取数"
+
+#: admin
+msgid "总使用数"
+msgstr "総利用数"
+
+#: admin
+msgid "发放/领取"
+msgstr "発行/受取"
+
+#: admin
+msgid "每人限领"
+msgstr "1 人あたりの上限"
+
+#: admin
+msgid "有效期"
+msgstr "有効期間"
+
+#: admin
+msgid "新客立减"
+msgstr "新規客割引"
+
+#: admin
+msgid "已使用"
+msgstr "利用済み"
+
+#: admin
+msgid "领取记录"
+msgstr "受取履歴"
+
+#: admin
+msgid "开启"
+msgstr "有効"
+
+#: admin
+msgid "待退货"
+msgstr "返品待ち"
+
+#: admin
+msgid "售后原因"
+msgstr "アフターサービス理由"
+
+#: admin
+msgid "退款金额"
+msgstr "返金額"
+
+#: admin
+msgid "退货物流"
+msgstr "返品配送"
+
+#: admin
+msgid "申请时间"
+msgstr "申請日時"
+
+#: admin
+msgid "退货退款"
+msgstr "返品返金"
+
+#: admin
+msgid "强制完成"
+msgstr "強制完了"
+
+#: admin
+msgid "地图配置"
+msgstr "マップ設定"
+
+#: admin
+msgid "会员中心"
+msgstr "会員センター"
+
+#: admin
+msgid "用户列表"
+msgstr "ユーザー一覧"
+
+#: admin
+msgid "商品分类"
+msgstr "商品カテゴリー"
+
+#: admin
+msgid "品牌管理"
+msgstr "ブランド管理"
+
+#: admin
+msgid "优惠券"
+msgstr "クーポン"
+
+#: admin
+msgid "限时秒杀"
+msgstr "タイムセール"
+
+#: admin
+msgid "拼团活动"
+msgstr "共同購入キャンペーン"
+
+#: admin
+msgid "入驻审核"
+msgstr "出店審査"
+
+#: admin
+msgid "提现管理"
+msgstr "出金管理"
+
+#: admin
+msgid "充值记录"
+msgstr "チャージ履歴"
+
+#: admin
+msgid "账户日志"
+msgstr "口座ログ"
+
+#: admin
+msgid "实名认证"
+msgstr "本人確認"
+
+#: admin
+msgid "用户积分"
+msgstr "ユーザーポイント"
+
+#: admin
+msgid "用户收藏"
+msgstr "ユーザーのお気に入り"
+
+#: admin
+msgid "媒体库"
+msgstr "メディアライブラリ"
+
+#: admin
+msgid "页面装修"
+msgstr "ページ編集"
+
+#: admin
+msgid "装修页面"
+msgstr "編集ページ"
+
+#: admin
+msgid "模板管理"
+msgstr "テンプレート管理"
+
+#: admin
+msgid "用户等级"
+msgstr "ユーザーランク"
+
+#: admin
+msgid "用户设置"
+msgstr "ユーザー設定"
+
+#: admin
+msgid "交易设置"
+msgstr "取引設定"
+
+#: admin
+msgid "订单设置"
+msgstr "注文設定"
+
+#: admin
+msgid "通知设置"
+msgstr "通知設定"
+
+#: admin
+msgid "基础配置"
+msgstr "基本設定"
+
+#: admin
+msgid "网站设置"
+msgstr "サイト設定"
+
+#: admin
+msgid "支付配置"
+msgstr "決済設定"
+
+#: admin
+msgid "物流配置"
+msgstr "物流設定"
+
+#: admin
+msgid "配送方式"
+msgstr "配送方法"
+
+#: admin
+msgid "快递模板"
+msgstr "配送テンプレート"
+
+#: admin
+msgid "短信配置"
+msgstr "SMS 設定"
+
+#: admin
+msgid "邮件配置"
+msgstr "メール設定"
+
+#: admin
+msgid "存储设置"
+msgstr "ストレージ設定"
+
+#: admin
+msgid "数据字典"
+msgstr "データ辞書"
+
+#: admin
+msgid "热门搜索"
+msgstr "人気の検索"
+
+#: admin
+msgid "地区管理"
+msgstr "地域管理"
+
+#: admin
+msgid "定时任务"
+msgstr "定期タスク"
+
+#: admin
+msgid "渠道配置"
+msgstr "チャネル設定"
+
+#: admin
+msgid "系统缓存"
+msgstr "システムキャッシュ"
+
+#: admin
+msgid "系统信息"
+msgstr "システム情報"
+
+#: admin
+msgid "系统升级"
+msgstr "システム更新"
+
+#: admin
+msgid "操作日志"
+msgstr "操作ログ"
+
+#: admin
+msgid "角色管理"
+msgstr "ロール管理"
+
+#: admin
+msgid "菜单管理"
+msgstr "メニュー管理"
+
+#: admin
+msgid "管理员"
+msgstr "管理者"
+
+#: admin
+msgid "岗位管理"
+msgstr "役職管理"
+
+#: admin
+msgid "部门管理"
+msgstr "部署管理"
+
+#: admin
+msgid "组织架构"
+msgstr "組織構成"
+
+#: admin
+msgid "代码生成器"
+msgstr "コード生成ツール"
+
+#: admin
+msgid "数据导出"
+msgstr "データ出力"
+
+#: admin
+msgid "文件管理"
+msgstr "ファイル管理"
+
+#: admin
+msgid "图文管理"
+msgstr "画像・記事管理"
+
+#: admin
+msgid "归属"
+msgstr "所属"
+
+#: admin
+msgid "依赖"
+msgstr "依存"
+
+#: admin
+msgid "单个开关"
+msgstr "個別スイッチ"
+
+#: admin
+msgid "平台功能"
+msgstr "プラットフォーム機能"
+
+#: admin
+msgid "商城"
+msgstr "ショップ"
+
+#: admin
+msgid "模块市场"
+msgstr "モジュールマーケット"
+
+#: admin
+msgid "版本与更新"
+msgstr "バージョンと更新"
+
+#: admin
+msgid "业务包"
+msgstr "業務パッケージ"
+
+#: admin
+msgid "模块明细"
+msgstr "モジュール明細"
+
+#: admin
+msgid "运行中"
+msgstr "稼働中"
+
+#: admin
+msgid "受保护"
+msgstr "保護中"
+
+#: admin
+msgid "来源"
+msgstr "ソース"
+
+#: admin
+msgid "标识"
+msgstr "識別子"
+
+#: admin
+msgid "启用中"
+msgstr "有効"
+
+#: admin
+msgid "版权信息"
+msgstr "著作権情報"
+
+#: admin
+msgid "模块与业务包"
+msgstr "モジュールとパッケージ"
+
+#: admin
+msgid "模块开发中"
+msgstr "モジュール開発中"
+
+#: admin
+msgid "待安装"
+msgstr "未インストール"
+
+#: admin
+msgid "可卸载"
+msgstr "削除可能"
+
+#: admin
+msgid "不兼容"
+msgstr "非互換"
+
+#: admin
+msgid "当前生效主题"
+msgstr "現在有効なテーマ"
+
+#: admin
+msgid "预览站点"
+msgstr "サイトをプレビュー"
+
+#: admin
+msgid "设备预览"
+msgstr "デバイスプレビュー"
+
+#: admin
+msgid "保存并发布"
+msgstr "保存して公開"
+
+#: admin
+msgid "保存草稿"
+msgstr "下書き保存"
+
+#: admin
+msgid "组件"
+msgstr "コンポーネント"
+
+#: admin
+msgid "布局"
+msgstr "レイアウト"
+
+#: admin
+msgid "区块"
+msgstr "ブロック"
+
+#: admin
+msgid "上移一层"
+msgstr "前面へ"
+
+#: admin
+msgid "下移一层"
+msgstr "背面へ"
+
+#: admin
+msgid "复制组件"
+msgstr "コンポーネントを複製"
+
+#: admin
+msgid "删除组件"
+msgstr "コンポーネントを削除"
+
+#: admin
+msgid "编辑组件"
+msgstr "コンポーネントを編集"
+
+#: admin
+msgid "添加组件"
+msgstr "コンポーネントを追加"
+
+#: admin
+msgid "页面设置"
+msgstr "ページ設定"
+
+#: admin
+msgid "站点设置"
+msgstr "サイト設定"
+
+#: admin
+msgid "主题设置"
+msgstr "テーマ設定"
+
+#: admin
+msgid "语言"
+msgstr "言語"
+
+#: admin
+msgid "语言切换"
+msgstr "言語切替"
+
+#: admin
+msgid "中文"
+msgstr "中国語"
+
+#: admin
+msgid "英文"
+msgstr "英語"
+
+#: admin
+msgid "已翻译"
+msgstr "翻訳済み"
+
+#: admin
+msgid "未翻译"
+msgstr "未翻訳"
+
+#: admin
+msgid "内容语言"
+msgstr "コンテンツ言語"
+
+#: admin
+msgid "默认语言"
+msgstr "既定の言語"
+
+#: admin
+msgid "必填项"
+msgstr "必須項目"
+
+#: admin
+msgid "选填项"
+msgstr "任意項目"
+
+#: admin
+msgid "字段值"
+msgstr "フィールド値"
+
+#: admin
+msgid "排序值"
+msgstr "並び順"
+
+#: admin
+msgid "权重"
+msgstr "重み"
+
+#: admin
+msgid "备注说明"
+msgstr "備考"
+
+#: admin
+msgid "保存全部"
+msgstr "すべて保存"
+
+#: admin
+msgid "全部保存"
+msgstr "すべて保存"
+
+#: admin
+msgid "装修"
+msgstr "編集"
+
+#: admin
+msgid "业务包是可整体摘除的功能集合。停用后相关模块的接口全部卸载，平台的内容、页面、导航、会员不受影响。"
+msgstr "業務パッケージはまとめて取り外せる機能セットです。無効化すると関連モジュールの API はすべて解除されますが、プラットフォームのコンテンツ・ページ・ナビ・会員には影響しません。"
+
+#: admin
+msgid "市场清单是空的，或还没配置清单地址。"
+msgstr "マーケットの一覧が空か、一覧 URL が未設定です。"
+
+#: admin
+msgid "这里只做比对，不会自动覆盖核心代码。真升级走服务器上的 php artisan tllos:update， 升级前先 tllos:backup。"
+msgstr "ここでは差分の比較のみを行い、コアコードは自動で上書きしません。実際の更新はサーバー上で php artisan tllos:update を実行してください。更新前に tllos:backup を実行してください。"
+
+#: admin
+msgid "一个 zip = 若干模块 + 迁移 + 静态产物"
+msgstr "1 つの zip = 複数モジュール + マイグレーション + 静的成果物"
+
+#: admin
+msgid "还没有装业务包。上传一个 zip，站点就多一套功能；卸掉回到纯内容站。"
+msgstr "業務パッケージは未インストールです。zip をアップロードすると機能が追加され、削除すると純粋なコンテンツサイトに戻ります。"
+
+#: admin
+msgid "预检会读出 module.json、检查依赖、扫描危险函数（exec/eval/system/反引号等直接拒装）、逐文件做 PHP 语法自检。 任何一项不过，服务器上的代码一行都不会变。"
+msgstr "プリフライトでは module.json を読み取り、依存関係を確認し、危険な関数（exec/eval/system/バッククォートなどは即時拒否）を走査し、全ファイルの PHP 構文チェックを行います。1 項目でも不合格の場合、サーバー上のコードは一切変更されません。"
+
+#: admin
+msgid "管理商城所有页面的装修配置，支持草稿/发布/版本管理"
+msgstr "ショップ全ページの編集設定を管理します。下書き・公開・バージョン管理に対応"
+
+#: admin
+msgid "这里是整站后台：内容、媒体、外观、用户、权限，以及作为模块挂载的商城。下方「站点概览」是整站口径，商城经营数据单独分区展示。"
+msgstr "ここはサイト全体の管理画面です。コンテンツ・メディア・外観・ユーザー・権限、およびモジュールとして組み込まれたショップを管理します。下部の「サイト概要」はサイト全体の指標で、ショップの営業データは別セクションに表示されます。"
+
+#: admin
+msgid "PC响应式 / 小程序 / Flutter APK"
+msgstr "PC レスポンシブ / ミニプログラム / Flutter APK"
+
+#: admin
+msgid "商品 · 订单 · 购物车 · 支付 · 退款 · 售后 · 库存 · 营销 · 分销 · 商户 · 店铺 · 财务"
+msgstr "商品 · 注文 · カート · 決済 · 返金 · アフターサービス · 在庫 · マーケティング · アフィリエイト · 加盟店 · 店舗 · 財務"
+
+#: admin
+msgid "内容 · 首页 · 会员 · 权限 · 系统 · 装修 · 渠道 · 工具（基础功能，不可整体停用）"
+msgstr "コンテンツ · トップ · 会員 · 権限 · システム · 編集 · チャネル · ツール（基本機能のため一括無効化は不可）"
+
+#: admin
+msgid "内核"
+msgstr "コア"
+
+#: admin
+msgid "后台入口"
+msgstr "管理画面入口"
+
+#: admin
+msgid "应用市场"
+msgstr "アプリマーケット"
+
+#: admin
+msgid "店铺中心"
+msgstr "店舗センター"
+
+#: admin
+msgid "店铺装修"
+msgstr "店舗編集"
+
+#: admin
+msgid "开发工具"
+msgstr "開発ツール"
+
+#: admin
+msgid "支付方式"
+msgstr "支払い方法"
+
+#: admin
+msgid "收银台"
+msgstr "レジ"
+
+#: admin
+msgid "公告"
+msgstr "お知らせ"
+
+#: admin
+msgid "内容"
+msgstr "コンテンツ"
+
+#: admin
+msgid "首页入口"
+msgstr "トップ入口"
+
+#: admin
+msgid "退款"
+msgstr "返金"
+
+#: admin
+msgid "购物车"
+msgstr "カート"
+
+#: admin
+msgid "生效"
+msgstr "有効"
+
+#: admin
+msgid "未生效"
+msgstr "無効"
+
+#: admin
+msgid "生效中"
+msgstr "有効"
+
+#: admin
+msgid "搜索功能或配置（如：商品、订单、支付、地图、短信、物流...）"
+msgstr "機能や設定を検索（例：商品、注文、決済、地図、SMS、物流...）"
+
+#: admin
+msgid "这里只做比对，不会自动覆盖核心代码"
+msgstr "ここでは比較のみ。コアコードは自動で上書きしません"
+
+#: admin
+msgid "真升级走服务器上的 php artisan tllos:update， 升级前先 tllos:backup"
+msgstr "実際の更新はサーバー上で php artisan tllos:update を実行。更新前に tllos:backup"
+
+#: admin
+msgid "业务包是可整体摘除的功能集合"
+msgstr "業務パッケージはまとめて取り外せる機能セットです"
+
+#: admin
+msgid "停用后相关模块的接口全部卸载，平台的内容、页面、导航、会员不受影响"
+msgstr "無効化すると関連モジュールの API はすべて解除されますが、コンテンツ・ページ・ナビ・会員には影響しません"
+
+#: admin
+msgid "市场清单是空的，或还没配置清单地址"
+msgstr "マーケットの一覧が空か、一覧 URL が未設定です"
+
+#: admin
+msgid "还没有配置更新清单地址（设置项 update_manifest_url）"
+msgstr "更新一覧の URL が未設定です（設定項目 update_manifest_url）"
+
+#: admin
+msgid "还没有装业务包"
+msgstr "業務パッケージは未インストールです"
+
+#: admin
+msgid "上传一个 zip，站点就多一套功能；卸掉回到纯内容站"
+msgstr "zip をアップロードすると機能が追加され、削除すると純粋なコンテンツサイトに戻ります"
+
+#: admin
+msgid "这里是整站后台：内容、媒体、外观、用户、权限，以及作为模块挂载的商城"
+msgstr "ここはサイト全体の管理画面です。コンテンツ・メディア・外観・ユーザー・権限、およびモジュールとして組み込まれたショップ"
+
+#: admin
+msgid "下方「站点概览」是整站口径，商城经营数据单独分区展示"
+msgstr "下部の「サイト概要」はサイト全体の指標で、ショップの営業データは別セクションに表示されます"
+
+#: admin
+msgid "站点默认语言"
+msgstr "サイトの既定言語"
+
+#: admin
+msgid "启用语言"
+msgstr "有効な言語"
+
+#: admin
+msgid "访客直接打开域名时看到的语言；其它语言带前缀访问，如 /en/"
+msgstr "ドメイン直アクセス時に表示される言語。他の言語は /en/ のようにプレフィックス付きでアクセスします"
+
+#: admin
+msgid "简体中文为兜底语言，始终启用；未启用的语言访问会直接 404，不会被搜索引擎收录"
+msgstr "簡体中文はフォールバック言語として常に有効です。無効な言語へのアクセスは 404 となり、検索エンジンにも登録されません"
+
+#: admin
+msgid "至少要启用一种语言"
+msgstr "少なくとも 1 つの言語を有効にしてください"
+
+#: admin
+msgid "仪表盘"
+msgstr "ダッシュボード"
+
+#: admin
+msgid "工作台"
+msgstr "ワークスペース"
+
+#: admin
+msgid "外观"
+msgstr "外観"
+
+#: admin
+msgid "用户"
+msgstr "ユーザー"
+
+#: admin
+msgid "设置"
+msgstr "設定"
+
+#: admin
+msgid "权限"
+msgstr "権限"
+
+#: admin
+msgid "工具"
+msgstr "ツール"
+
+#: admin
+msgid "模块"
+msgstr "モジュール"
+
+#: admin
+msgid "首页"
+msgstr "トップ"
+
+#: admin
+msgid "总览"
+msgstr "概要"
+
+#: admin
+msgid "概览"
+msgstr "概要"
+
+#: admin
+msgid "技术文档"
+msgstr "技術ドキュメント"
+
+#: admin
+msgid "帮助文档"
+msgstr "ヘルプ"
+
+#: admin
+msgid "小工具"
+msgstr "ウィジェット"
+
+#: admin
+msgid "站点概览"
+msgstr "サイト概要"
+
+#: admin
+msgid "站点定制"
+msgstr "サイトカスタマイズ"
+
+#: admin
+msgid "配置中心"
+msgstr "設定センター"
+
+#: admin
+msgid "系统配置"
+msgstr "システム設定"
+
+#: admin
+msgid "文章管理"
+msgstr "記事管理"
+
+#: admin
+msgid "文章资讯"
+msgstr "記事・ニュース"
+
+#: admin
+msgid "文章列表"
+msgstr "記事一覧"
+
+#: admin
+msgid "文章分类"
+msgstr "記事カテゴリー"
+
+#: admin
+msgid "文章标签"
+msgstr "記事タグ"
+
+#: admin
+msgid "内容管理"
+msgstr "コンテンツ管理"
+
+#: admin
+msgid "内容类型"
+msgstr "コンテンツ種別"
+
+#: admin
+msgid "导航管理"
+msgstr "ナビ管理"
+
+#: admin
+msgid "站点菜单"
+msgstr "サイトメニュー"
+
+#: admin
+msgid "素材管理"
+msgstr "素材管理"
+
+#: admin
+msgid "评论管理"
+msgstr "コメント管理"
+
+#: admin
+msgid "回收站"
+msgstr "ゴミ箱"
+
+#: admin
+msgid "版本历史"
+msgstr "バージョン履歴"
+
+#: admin
+msgid "商品管理"
+msgstr "商品管理"
+
+#: admin
+msgid "商品列表"
+msgstr "商品一覧"
+
+#: admin
+msgid "规格管理"
+msgstr "仕様管理"
+
+#: admin
+msgid "订单管理"
+msgstr "注文管理"
+
+#: admin
+msgid "订单列表"
+msgstr "注文一覧"
+
+#: admin
+msgid "售后管理"
+msgstr "アフターサービス管理"
+
+#: admin
+msgid "售后申请"
+msgstr "アフターサービス申請"
+
+#: admin
+msgid "退款管理"
+msgstr "返金管理"
+
+#: admin
+msgid "商户管理"
+msgstr "加盟店管理"
+
+#: admin
+msgid "商户列表"
+msgstr "加盟店一覧"
+
+#: admin
+msgid "商家入驻"
+msgstr "出店申請"
+
+#: admin
+msgid "营销管理"
+msgstr "マーケティング管理"
+
+#: admin
+msgid "秒杀活动"
+msgstr "タイムセール"
+
+#: admin
+msgid "分销管理"
+msgstr "アフィリエイト管理"
+
+#: admin
+msgid "充值管理"
+msgstr "チャージ管理"
+
+#: admin
+msgid "提现申请"
+msgstr "出金申請"
+
+#: admin
+msgid "运费模板"
+msgstr "送料テンプレート"
+
+#: admin
+msgid "用户管理"
+msgstr "ユーザー管理"
+
+#: admin
+msgid "会员等级"
+msgstr "会員ランク"
+
+#: admin
+msgid "用户地址"
+msgstr "ユーザー住所"
+
+#: admin
+msgid "用户实名认证"
+msgstr "ユーザー本人確認"
+
+#: admin
+msgid "用户账户日志"
+msgstr "ユーザー口座ログ"
+
+#: admin
+msgid "会员登录日志"
+msgstr "会員ログインログ"
+
+#: admin
+msgid "存储配置"
+msgstr "ストレージ設定"
+
+#: admin
+msgid "客服设置"
+msgstr "サポート設定"
+
+#: admin
+msgid "地图服务配置"
+msgstr "地図サービス設定"
+
+#: admin
+msgid "渠道设置"
+msgstr "チャネル設定"
+
+#: admin
+msgid "管理员管理"
+msgstr "管理者管理"
+
+#: admin
+msgid "新增"
+msgstr "追加"
+
+#: admin
+msgid "添加"
+msgstr "追加"
+
+#: admin
+msgid "编辑"
+msgstr "編集"
+
+#: admin
+msgid "删除"
+msgstr "削除"
+
+#: admin
+msgid "保存"
+msgstr "保存"
+
+#: admin
+msgid "保存设置"
+msgstr "設定を保存"
+
+#: admin
+msgid "保存配置"
+msgstr "設定を保存"
+
+#: admin
+msgid "保存修改"
+msgstr "変更を保存"
+
+#: admin
+msgid "取消"
+msgstr "キャンセル"
+
+#: admin
+msgid "确定"
+msgstr "確定"
+
+#: admin
+msgid "确认"
+msgstr "確認"
+
+#: admin
+msgid "提交"
+msgstr "送信"
+
+#: admin
+msgid "查询"
+msgstr "検索"
+
+#: admin
+msgid "搜索"
+msgstr "検索"
+
+#: admin
+msgid "重置"
+msgstr "リセット"
+
+#: admin
+msgid "刷新"
+msgstr "更新"
+
+#: admin
+msgid "关闭"
+msgstr "閉じる"
+
+#: admin
+msgid "返回"
+msgstr "戻る"
+
+#: admin
+msgid "上移"
+msgstr "上へ"
+
+#: admin
+msgid "下移"
+msgstr "下へ"
+
+#: admin
+msgid "排序"
+msgstr "並び替え"
+
+#: admin
+msgid "复制"
+msgstr "コピー"
+
+#: admin
+msgid "复制链接"
+msgstr "リンクをコピー"
+
+#: admin
+msgid "导出"
+msgstr "エクスポート"
+
+#: admin
+msgid "导出 CSV"
+msgstr "CSV 出力"
+
+#: admin
+msgid "导出 PDF"
+msgstr "PDF 出力"
+
+#: admin
+msgid "导入"
+msgstr "インポート"
+
+#: admin
+msgid "上传"
+msgstr "アップロード"
+
+#: admin
+msgid "下载"
+msgstr "ダウンロード"
+
+#: admin
+msgid "预览"
+msgstr "プレビュー"
+
+#: admin
+msgid "查看"
+msgstr "表示"
+
+#: admin
+msgid "查看全部"
+msgstr "すべて表示"
+
+#: admin
+msgid "详情"
+msgstr "詳細"
+
+#: admin
+msgid "展开"
+msgstr "展開"
+
+#: admin
+msgid "收起"
+msgstr "折りたたむ"
+
+#: admin
+msgid "更多"
+msgstr "もっと見る"
+
+#: admin
+msgid "启用"
+msgstr "有効化"
+
+#: admin
+msgid "停用"
+msgstr "無効化"
+
+#: admin
+msgid "禁用"
+msgstr "無効"
+
+#: admin
+msgid "安装"
+msgstr "インストール"
+
+#: admin
+msgid "卸载"
+msgstr "アンインストール"
+
+#: admin
+msgid "升级"
+msgstr "更新"
+
+#: admin
+msgid "回滚"
+msgstr "ロールバック"
+
+#: admin
+msgid "还原"
+msgstr "復元"
+
+#: admin
+msgid "发布"
+msgstr "公開"
+
+#: admin
+msgid "撤回"
+msgstr "取り下げ"
+
+#: admin
+msgid "登录"
+msgstr "ログイン"
+
+#: admin
+msgid "退出登录"
+msgstr "ログアウト"
+
+#: admin
+msgid "个人中心"
+msgstr "マイページ"
+
+#: admin
+msgid "记住我"
+msgstr "ログイン状態を保持"
+
+#: admin
+msgid "状态"
+msgstr "状態"
+
+#: admin
+msgid "操作"
+msgstr "操作"
+
+#: admin
+msgid "类型"
+msgstr "種別"
+
+#: admin
+msgid "标题"
+msgstr "タイトル"
+
+#: admin
+msgid "名称"
+msgstr "名称"
+
+#: admin
+msgid "创建时间"
+msgstr "作成日時"
+
+#: admin
+msgid "更新时间"
+msgstr "更新日時"
+
+#: admin
+msgid "上传时间"
+msgstr "アップロード日時"
+
+#: admin
+msgid "发布时间"
+msgstr "公開日時"
+
+#: admin
+msgid "下单时间"
+msgstr "注文日時"
+
+#: admin
+msgid "支付时间"
+msgstr "支払い日時"
+
+#: admin
+msgid "备注"
+msgstr "備考"
+
+#: admin
+msgid "说明"
+msgstr "説明"
+
+#: admin
+msgid "描述"
+msgstr "説明"
+
+#: admin
+msgid "关键词"
+msgstr "キーワード"
+
+#: admin
+msgid "分类"
+msgstr "カテゴリー"
+
+#: admin
+msgid "标签"
+msgstr "タグ"
+
+#: admin
+msgid "图片"
+msgstr "画像"
+
+#: admin
+msgid "视频"
+msgstr "動画"
+
+#: admin
+msgid "文件"
+msgstr "ファイル"
+
+#: admin
+msgid "大小"
+msgstr "サイズ"
+
+#: admin
+msgid "金额"
+msgstr "金額"
+
+#: admin
+msgid "价格"
+msgstr "価格"
+
+#: admin
+msgid "库存"
+msgstr "在庫"
+
+#: admin
+msgid "销量"
+msgstr "販売数"
+
+#: admin
+msgid "数量"
+msgstr "数量"
+
+#: admin
+msgid "单位"
+msgstr "単位"
+
+#: admin
+msgid "链接"
+msgstr "リンク"
+
+#: admin
+msgid "路径"
+msgstr "パス"
+
+#: admin
+msgid "编码"
+msgstr "コード"
+
+#: admin
+msgid "账号"
+msgstr "アカウント"
+
+#: admin
+msgid "密码"
+msgstr "パスワード"
+
+#: admin
+msgid "手机号"
+msgstr "電話番号"
+
+#: admin
+msgid "手机"
+msgstr "スマホ"
+
+#: admin
+msgid "邮箱"
+msgstr "メール"
+
+#: admin
+msgid "昵称"
+msgstr "ニックネーム"
+
+#: admin
+msgid "用户名"
+msgstr "ユーザー名"
+
+#: admin
+msgid "用户ID"
+msgstr "ユーザー ID"
+
+#: admin
+msgid "等级"
+msgstr "ランク"
+
+#: admin
+msgid "积分"
+msgstr "ポイント"
+
+#: admin
+msgid "余额"
+msgstr "残高"
+
+#: admin
+msgid "时间"
+msgstr "日時"
+
+#: admin
+msgid "版本"
+msgstr "バージョン"
+
+#: admin
+msgid "版本号"
+msgstr "バージョン番号"
+
+#: admin
+msgid "作者"
+msgstr "作成者"
+
+#: admin
+msgid "结果"
+msgstr "結果"
+
+#: admin
+msgid "方式"
+msgstr "方法"
+
+#: admin
+msgid "订单号"
+msgstr "注文番号"
+
+#: admin
+msgid "累计消费"
+msgstr "累計購入"
+
+#: admin
+msgid "注册时间"
+msgstr "登録日時"
+
+#: admin
+msgid "最近登录"
+msgstr "最終ログイン"
+
+#: admin
+msgid "省份"
+msgstr "都道府県"
+
+#: admin
+msgid "城市"
+msgstr "市区町村"
+
+#: admin
+msgid "区县"
+msgstr "区"
+
+#: admin
+msgid "详细地址"
+msgstr "番地"
+
+#: admin
+msgid "收货人"
+msgstr "受取人"
+
+#: admin
+msgid "省市区"
+msgstr "都道府県・市区"
+
+#: admin
+msgid "图标"
+msgstr "アイコン"
+
+#: admin
+msgid "摘要"
+msgstr "概要"
+
+#: admin
+msgid "正文"
+msgstr "本文"
+
+#: admin
+msgid "父级"
+msgstr "親"
+
+#: admin
+msgid "层级"
+msgstr "階層"
+
+#: admin
+msgid "草稿"
+msgstr "下書き"
+
+#: admin
+msgid "待支付"
+msgstr "支払い待ち"
+
+#: admin
+msgid "已保存"
+msgstr "保存済み"
+
+#: admin
+msgid "待验证"
+msgstr "未検証"
+
+#: admin
+msgid "使用中"
+msgstr "使用中"
+
+#: admin
+msgid "可升级"
+msgstr "更新可能"
+
+#: admin
+msgid "已是最新"
+msgstr "最新です"
+
+#: admin
+msgid "未安装"
+msgstr "未インストール"
+
+#: admin
+msgid "暂无"
+msgstr "なし"
+
+#: admin
+msgid "是"
+msgstr "はい"
+
+#: admin
+msgid "否"
+msgstr "いいえ"
+
+#: admin
+msgid "开"
+msgstr "オン"
+
+#: admin
+msgid "关"
+msgstr "オフ"
+
+#: admin
+msgid "成功"
+msgstr "成功"
+
+#: admin
+msgid "失败"
+msgstr "失敗"
+
+#: admin
+msgid "提示"
+msgstr "お知らせ"
+
+#: admin
+msgid "警告"
+msgstr "警告"
+
+#: admin
+msgid "错误"
+msgstr "エラー"
+
+#: admin
+msgid "保存失败"
+msgstr "保存に失敗しました"
+
+#: admin
+msgid "创建成功"
+msgstr "作成しました"
+
+#: admin
+msgid "确定删除？"
+msgstr "削除しますか？"
+
+#: admin
+msgid "请输入密码"
+msgstr "パスワードを入力してください"
+
+#: admin
+msgid "请输入标题"
+msgstr "タイトルを入力してください"
+
+#: admin
+msgid "请输入手机号/邮箱"
+msgstr "電話番号/メールを入力してください"
+
+#: admin
+msgid "简体中文"
+msgstr "簡体中国語"
+
+#: admin
+msgid "网站名称"
+msgstr "サイト名"
+
+#: admin
+msgid "网站LOGO"
+msgstr "サイト LOGO"
+
+#: admin
+msgid "网站描述"
+msgstr "サイト説明"
+
+#: admin
+msgid "网站地址"
+msgstr "サイト URL"
+
+#: admin
+msgid "客服电话"
+msgstr "サポート電話"
+
+#: admin
+msgid "客服邮箱"
+msgstr "サポートメール"
+
+#: admin
+msgid "客服微信"
+msgstr "WeChat サポート"
+
+#: admin
+msgid "客服QQ"
+msgstr "QQ サポート"
+
+#: admin
+msgid "工作时间"
+msgstr "受付時間"
+
+#: admin
+msgid "公司名称"
+msgstr "会社名"
+
+#: admin
+msgid "备案号"
+msgstr "届出番号"
+
+#: admin
+msgid "默认值"
+msgstr "既定値"
+
+#: admin
+msgid "默认用户等级"
+msgstr "既定のユーザーランク"
+
+#: admin
+msgid "允许用户注册"
+msgstr "ユーザー登録を許可"
+
+#: admin
+msgid "允许余额支付"
+msgstr "残高払いを許可"
+
+#: admin
+msgid "是否启用"
+msgstr "有効にする"
+
+#: admin
+msgid "积分抵扣比例"
+msgstr "ポイント充当率"
+
+#: admin
+msgid "积分=1元"
+msgstr "ポイント=1 元"
+
+#: admin
+msgid "订单自动取消时间(小时)"
+msgstr "注文の自動キャンセル（時間）"
+
+#: admin
+msgid "订单自动收货天数"
+msgstr "注文の自動受取（日）"
+
+#: admin
+msgid "订单自动完成天数"
+msgstr "注文の自動完了（日）"
+
+#: admin
+msgid "退款超时时间(小时)"
+msgstr "返金タイムアウト（時間）"
+
+#: admin
+msgid "售后申请有效期(天)"
+msgstr "アフターサービス申請期限（日）"
+
+#: admin
+msgid "单笔最低金额"
+msgstr "1 件あたり最低金額"
+
+#: admin
+msgid "单笔最高金额"
+msgstr "1 件あたり最高金額"
+
+#: admin
+msgid "最低下单金额(元)"
+msgstr "最低注文金額(元)"
+
+#: admin
+msgid "最高下单金额(元)"
+msgstr "最高注文金額(元)"
+
+#: admin
+msgid "满额包邮(元)"
+msgstr "一定額で送料無料(元)"
+
+#: admin
+msgid "支付宝"
+msgstr "Alipay"
+
+#: admin
+msgid "微信支付"
+msgstr "WeChat ペイ"
+
+#: admin
+msgid "余额支付"
+msgstr "残高払い"
+
+#: admin
+msgid "积分支付"
+msgstr "ポイント払い"
+
+#: admin
+msgid "阿里云OSS"
+msgstr "Alibaba Cloud OSS"
+
+#: admin
+msgid "腾讯云COS"
+msgstr "Tencent Cloud COS"
+
+#: admin
+msgid "七牛云"
+msgstr "Qiniu"
+
+#: admin
+msgid "本地存储"
+msgstr "ローカルストレージ"
+
+#: admin
+msgid "阿里云短信"
+msgstr "Alibaba Cloud SMS"
+
+#: admin
+msgid "腾讯云短信"
+msgstr "Tencent Cloud SMS"
+
+#: admin
+msgid "云片网"
+msgstr "Yunpian"
+
+#: admin
+msgid "发件邮箱"
+msgstr "送信元メール"
+
+#: admin
+msgid "收件邮箱"
+msgstr "受信メール"
+
+#: admin
+msgid "SMTP 账号"
+msgstr "SMTP アカウント"
+
+#: admin
+msgid "SMTP 服务器"
+msgstr "SMTP サーバー"
+
+#: admin
+msgid "发信服务器"
+msgstr "送信サーバー"
+
+#: admin
+msgid "发件身份"
+msgstr "差出人"
+
+#: admin
+msgid "端口 / 加密"
+msgstr "ポート / 暗号化"
+
+#: admin
+msgid "证书文件路径"
+msgstr "証明書ファイルのパス"
+
+#: admin
+msgid "地图服务商"
+msgstr "地図サービス事業者"
+
+#: admin
+msgid "高德地图"
+msgstr "Amap"
+
+#: admin
+msgid "腾讯地图"
+msgstr "Tencent マップ"
+
+#: admin
+msgid "百度地图"
+msgstr "Baidu マップ"
+
+#: admin
+msgid "API密钥"
+msgstr "API キー"
+
+#: admin
+msgid "支付宝公钥"
+msgstr "Alipay 公開鍵"
+
+#: admin
+msgid "支付宝网关"
+msgstr "Alipay ゲートウェイ"
+
+#: admin
+msgid "应用私钥"
+msgstr "アプリ秘密鍵"
+
+#: admin
+msgid "商户号(MCHID)"
+msgstr "加盟店番号(MCHID)"
+
+#: admin
+msgid "微信支付API密钥"
+msgstr "WeChat ペイ API キー"
+
+#: admin
+msgid "支付宝应用AppID"
+msgstr "Alipay アプリ AppID"
+
+#: admin
+msgid "微信应用AppID"
+msgstr "WeChat アプリ AppID"

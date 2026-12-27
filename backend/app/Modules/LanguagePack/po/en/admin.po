@@ -45,7 +45,7 @@ msgstr "Messages"
 
 #: admin
 msgid "底部导航"
-msgstr "Tab Bar"
+msgstr "Tab bar"
 
 #: admin
 msgid "最近订单"
@@ -281,7 +281,7 @@ msgstr "Applicable Pages"
 
 #: admin
 msgid "普通会员"
-msgstr "Standard Member"
+msgstr "Regular"
 
 #: admin
 msgid "角色名称"
@@ -825,7 +825,7 @@ msgstr "New Window"
 
 #: admin
 msgid "次按钮"
-msgstr "Sub Buttons"
+msgstr "Secondary button"
 
 #: admin
 msgid "无链接"
@@ -1361,15 +1361,15 @@ msgstr "Install Theme"
 
 #: admin
 msgid "标题文字"
-msgstr "Title Text"
+msgstr "Heading text"
 
 #: admin
 msgid "覆盖版式"
-msgstr "Layout Override"
+msgstr "Layout overrides"
 
 #: admin
 msgid "当前生效"
-msgstr "Active Now"
+msgstr "Active"
 
 #: admin
 msgid "在服务器"
@@ -1845,7 +1845,7 @@ msgstr "SMS Signature"
 
 #: admin
 msgid "全部状态"
-msgstr "All Statuses"
+msgstr "All statuses"
 
 #: admin
 msgid "通道配置"
@@ -2129,7 +2129,7 @@ msgstr "No Compatibility Declared"
 
 #: admin
 msgid "启用此主题"
-msgstr "Activate This Theme"
+msgstr "Activate theme"
 
 #: admin
 msgid "新增轮播图"
@@ -2201,7 +2201,7 @@ msgstr "Search Keywords"
 
 #: admin
 msgid "新增关键词"
-msgstr "New Keyword"
+msgstr "New keyword"
 
 #: admin
 msgid "PHP版本"
@@ -3449,7 +3449,7 @@ msgstr "Merchant Categories"
 
 #: admin
 msgid "商家列表"
-msgstr "Merchant List"
+msgstr "Merchants"
 
 #: admin
 msgid "商家权限"
@@ -3581,7 +3581,7 @@ msgstr "Received"
 
 #: admin
 msgid "待审核"
-msgstr "Pending Review"
+msgstr "Pending review"
 
 #: admin
 msgid "待审批"
@@ -3833,11 +3833,11 @@ msgstr "Total Spend"
 
 #: admin
 msgid "银卡会员"
-msgstr "Silver Member"
+msgstr "Silver"
 
 #: admin
 msgid "金卡会员"
-msgstr "Gold Member"
+msgstr "Gold"
 
 #: admin
 msgid "合计"
@@ -3933,7 +3933,7 @@ msgstr "User List"
 
 #: admin
 msgid "商品分类"
-msgstr "Categories"
+msgstr "Product categories"
 
 #: admin
 msgid "品牌管理"
@@ -4057,7 +4057,7 @@ msgstr "Dictionaries"
 
 #: admin
 msgid "热门搜索"
-msgstr "Hot Searches"
+msgstr "Hot searches"
 
 #: admin
 msgid "地区管理"
@@ -4269,11 +4269,11 @@ msgstr "Page Settings"
 
 #: admin
 msgid "站点设置"
-msgstr "Site Settings"
+msgstr "Site settings"
 
 #: admin
 msgid "主题设置"
-msgstr "Theme Settings"
+msgstr "Theme settings"
 
 #: admin
 msgid "语言"
@@ -4713,7 +4713,7 @@ msgstr "Users"
 
 #: admin
 msgid "会员等级"
-msgstr "Member Levels"
+msgstr "Membership levels"
 
 #: admin
 msgid "用户地址"
@@ -5217,7 +5217,7 @@ msgstr "Unverified"
 
 #: admin
 msgid "使用中"
-msgstr "In Use"
+msgstr "In use"
 
 #: admin
 msgid "可升级"
@@ -5534,3 +5534,2403 @@ msgstr "Alipay App ID"
 #: admin
 msgid "微信应用AppID"
 msgstr "WeChat App ID"
+
+#: admin
+msgid "多语言"
+msgstr "Multilingual"
+
+#: admin
+msgid "内容翻译"
+msgstr "Content Translation"
+
+#: admin
+msgid "站点语言"
+msgstr "Site languages"
+
+#: admin
+msgid "编译语言包"
+msgstr "Compile language packs"
+
+#: admin
+msgid "新增语言"
+msgstr "Add language"
+
+#: admin
+msgid "URL 段"
+msgstr "URL segment"
+
+#: admin
+msgid "方向"
+msgstr "Direction"
+
+#: admin
+msgid "从右到左"
+msgstr "Right to left"
+
+#: admin
+msgid "从左到右"
+msgstr "Left to right"
+
+#: admin
+msgid "未启用"
+msgstr "Disabled"
+
+#: admin
+msgid "界面词条覆盖率"
+msgstr "UI string coverage"
+
+#: admin
+msgid "设为默认"
+msgstr "Set as default"
+
+#: admin
+msgid "导出缺词"
+msgstr "Export missing strings"
+
+#: admin
+msgid "本地名"
+msgstr "Native name"
+
+#: admin
+msgid "中文名"
+msgstr "Chinese name"
+
+#: admin
+msgid "书写方向"
+msgstr "Writing direction"
+
+#: admin
+msgid "保存译文"
+msgstr "Save translation"
+
+#: admin
+msgid "翻译"
+msgstr "Translate"
+
+#: admin
+msgid "原文"
+msgstr "Source"
+
+#: admin
+msgid "原文（主表）"
+msgstr "Source (main table)"
+
+#: admin
+msgid "分类法术语"
+msgstr "Taxonomy terms"
+
+#: admin
+msgid "详情（HTML）"
+msgstr "Detail (HTML)"
+
+#: admin
+msgid "已译"
+msgstr "Translated"
+
+#: admin
+msgid "这种语言下这一类的条目已全部翻译完成。"
+msgstr "All items of this type are fully translated for this language."
+
+#: admin
+msgid "没有可翻译的条目。"
+msgstr "No items to translate."
+
+#: admin
+msgid "填写译文，留空则前台回落上一级语言"
+msgstr "Enter the translation; leave empty to fall back to the previous language"
+
+#: admin
+msgid "语言是一份数据，不是一个开关。启用一种语言，前台的 /<语言段>/ 路径、切换器、内容译文都会自动生效；界面词条来自该语言的 PO 语言包，内容译文在「内容翻译」页维护。"
+msgstr "A language is data, not a switch. Once enabled, the /<locale>/ routes, the switcher and content translations take effect automatically. UI strings come from that language's PO pack; content translations are maintained on the Content Translation page."
+
+#: admin
+msgid "这里是内容层的译文：商品名、副标题、描述、详情，分类名，文章标题正文，会员等级名。译文只存在译文表里，不动主表原文；某个字段没有译文时前台自动回落上一级语言。"
+msgstr "Content-layer translations: product name, subtitle, description and detail; category names; post titles and bodies; membership level names. Translations live only in the translation table — the main table keeps its original text. When a field has no translation, the front end falls back to the parent language."
+
+#: admin
+msgid "新增语言后系统会自动生成 PO 语言包骨架；译者只需填 msgstr，编译后前台立即可用。未翻译的词条会按 目标语言 → 英文 → 源语言 逐级回落，不会出现空白。"
+msgstr "Adding a language scaffolds its PO packs automatically; translators only fill msgstr, and the front end picks it up after compiling. Untranslated strings fall back in the order target language → English → source language."
+
+#: admin
+msgid "站点语言（源语言"
+msgstr "Site languages (source"
+
+#: admin
+msgid "源语言："
+msgstr "Source:"
+
+#: admin
+msgid "ja / pt-br（留空自动生成）"
+msgstr "ja / pt-br (auto-generated if left blank)"
+
+#: admin
+msgid "日本語（切换器上显示的名字）"
+msgstr "日本語 (name shown in the language switcher)"
+
+#: admin
+msgid "日语（后台列表显示）"
+msgstr "Japanese (shown in the admin list)"
+
+#: admin
+msgid "语言列表加载失败：{error}"
+msgstr "Failed to load languages: {error}"
+
+#: admin
+msgid "locale 和本地名必填"
+msgstr "locale and native name are required"
+
+#: admin
+msgid "语言已创建"
+msgstr "Language created"
+
+#: admin
+msgid "把 {name} 设为站点默认语言？原文内容将按该语言展示。"
+msgstr "Set {name} as the site default language? Original content will be shown in that language."
+
+#: admin
+msgid "默认语言已切换"
+msgstr "Default language switched"
+
+#: admin
+msgid "删除 {name}？该语言的语言包与内容译文会一并清理。"
+msgstr "Delete {name}? Its language pack and content translations will be removed as well."
+
+#: admin
+msgid "语言包已编译"
+msgstr "Language packs compiled"
+
+#: admin
+msgid "导出失败，可能没有缺词"
+msgstr "Export failed — there may be no missing strings"
+
+#: admin
+msgid "翻译 · #{id}"
+msgstr "Translation · #{id}"
+
+#: admin
+msgid "填写 {locale} 译文，留空则前台回落上一级语言"
+msgstr "Enter the {locale} translation; leave blank to fall back to the previous language"
+
+#: admin
+msgid "待译清单加载失败：{error}"
+msgstr "Failed to load the pending list: {error}"
+
+#: admin
+msgid "- 帮助文档"
+msgstr "- Help docs"
+
+#: admin
+msgid "- 技术文档"
+msgstr "- Technical docs"
+
+#: admin
+msgid "- 模块帮助"
+msgstr "- Module help"
+
+#: admin
+msgid "- 模块总览"
+msgstr "- Module overview"
+
+#: admin
+msgid "（云片不需要）"
+msgstr "(not needed for Yunpian)"
+
+#: admin
+msgid "{arg0} {arg1} 会真实写入生产库，确认执行？"
+msgstr "{arg0} {arg1} will really write to the production database. Continue?"
+
+#: admin
+msgid "{arg0} {arg1} 属于危险接口，会真实执行删除/退款类动作。 建议先在「测试参数」里把 _path.id 指向不存在的记录（如 999999），这样只验链路不伤数据。确认继续？"
+msgstr "{arg0} {arg1} is a dangerous endpoint and really performs delete/refund actions. Tip: point _path.id at a non-existent record (e.g. 999999) in Test params first, so only the pipeline is verified. Continue?"
+
+#: admin
+msgid "{arg0}成功"
+msgstr "{arg0} succeeded"
+
+#: admin
+msgid "{arg0}资料"
+msgstr "{arg0} details"
+
+#: admin
+msgid "&lt;会员密码&gt;"
+msgstr "&lt;member password&gt;"
+
+#: admin
+msgid "&lt;会员账号&gt;"
+msgstr "&lt;member account&gt;"
+
+#: admin
+msgid "{arg0} ({arg1}列)"
+msgstr "{arg0} ({arg1} columns)"
+
+#: admin
+msgid "{arg0} 新增 {arg1}"
+msgstr "{arg0}: {arg1} new"
+
+#: admin
+msgid "当前条件命中 {arg0} 位会员（仅启用状态）"
+msgstr "{arg0} members match the current filters (enabled only)"
+
+#: admin
+msgid "翻译 · #{arg0}"
+msgstr "Translation · #{arg0}"
+
+#: admin
+msgid "共导出 {arg0} 条数据"
+msgstr "Exported {arg0} rows"
+
+#: admin
+msgid "添加{arg0}值"
+msgstr "Add {arg0} value"
+
+#: admin
+msgid "填写 {arg0} 译文，留空则前台回落上一级语言"
+msgstr "Enter the {arg0} translation; leave blank to fall back to the previous language"
+
+#: admin
+msgid "<p>文档加载失败，请检查网络连接。</p>"
+msgstr "<p>Failed to load the document. Please check your network connection.</p>"
+
+#: admin
+msgid "<p>自定义内容</p>"
+msgstr "<p>Custom content</p>"
+
+#: admin
+msgid "1400xxxxxx（纯数字）"
+msgstr "1400xxxxxx (digits only)"
+
+#: admin
+msgid "安全"
+msgstr "Safe"
+
+#: admin
+msgid "安装失败"
+msgstr "Installation failed"
+
+#: admin
+msgid "安装提示（不影响使用，建议过一眼）"
+msgstr "Installation notices (harmless, worth a glance)"
+
+#: admin
+msgid "把 {arg0} 设为站点默认语言？原文内容将按该语言展示。"
+msgstr "Set {arg0} as the site default language? Original content will be shown in that language."
+
+#: admin
+msgid "版式"
+msgstr "Layout"
+
+#: admin
+msgid "保存并发布成功"
+msgstr "Saved and published"
+
+#: admin
+msgid "备注，可留空"
+msgstr "Note (optional)"
+
+#: admin
+msgid "备注名称"
+msgstr "Memo name"
+
+#: admin
+msgid "被限流"
+msgstr "Rate limited"
+
+#: admin
+msgid "编辑菜单项"
+msgstr "Edit menu item"
+
+#: admin
+msgid "编辑场景"
+msgstr "Edit scenario"
+
+#: admin
+msgid "编辑成功"
+msgstr "Updated"
+
+#: admin
+msgid "编辑导航"
+msgstr "Edit navigation"
+
+#: admin
+msgid "编辑等级"
+msgstr "Edit level"
+
+#: admin
+msgid "编辑分类"
+msgstr "Edit category"
+
+#: admin
+msgid "编辑岗位"
+msgstr "Edit position"
+
+#: admin
+msgid "编辑公告"
+msgstr "Edit announcement"
+
+#: admin
+msgid "编辑关键词"
+msgstr "Edit keyword"
+
+#: admin
+msgid "编辑管理员"
+msgstr "Edit administrator"
+
+#: admin
+msgid "编辑回复"
+msgstr "Edit reply"
+
+#: admin
+msgid "编辑角色"
+msgstr "Edit role"
+
+#: admin
+msgid "编辑轮播图"
+msgstr "Edit banner"
+
+#: admin
+msgid "编辑模板"
+msgstr "Edit template"
+
+#: admin
+msgid "编辑配送方式"
+msgstr "Edit delivery method"
+
+#: admin
+msgid "编辑配置"
+msgstr "Edit configuration"
+
+#: admin
+msgid "编辑任务"
+msgstr "Edit task"
+
+#: admin
+msgid "编辑文章"
+msgstr "Edit article"
+
+#: admin
+msgid "编辑物流公司"
+msgstr "Edit carrier"
+
+#: admin
+msgid "编辑消息"
+msgstr "Edit message"
+
+#: admin
+msgid "不修改请留空"
+msgstr "Leave blank to keep unchanged"
+
+#: admin
+msgid "采集任务已提交"
+msgstr "Collection task submitted"
+
+#: admin
+msgid "菜单名称必填"
+msgstr "Menu name is required"
+
+#: admin
+msgid "菜单权限决定能进哪些页面；动作能力决定页面上能做哪些操作。超级管理员固定为全量，不可修改。"
+msgstr "Menu permissions decide which pages can be opened; action capabilities decide what can be done on them. Super administrators always have full access and cannot be changed."
+
+#: admin
+msgid "操作日志查看"
+msgstr "View operation logs"
+
+#: admin
+msgid "操作失败"
+msgstr "Action failed"
+
+#: admin
+msgid "测试参数不是合法 JSON"
+msgstr "Test params are not valid JSON"
+
+#: admin
+msgid "测试短信已提交"
+msgstr "Test SMS submitted"
+
+#: admin
+msgid "查看和管理所有订单"
+msgstr "View and manage all orders"
+
+#: admin
+msgid "创建失败"
+msgstr "Creation failed"
+
+#: admin
+msgid "从市场安装「{arg0}」v{arg1}？会先校验 sha256 再走本地安装闸门；装好默认是启用状态。"
+msgstr "Install “{arg0}” v{arg1} from the market? The sha256 is verified first, then the local install gate runs; it is enabled once installed."
+
+#: admin
+msgid "存储"
+msgstr "Storage"
+
+#: admin
+msgid "存储方式配置"
+msgstr "Storage configuration"
+
+#: admin
+msgid "代码生成成功(模拟)"
+msgstr "Code generated (simulated)"
+
+#: admin
+msgid "待人工"
+msgstr "Needs review"
+
+#: admin
+msgid "待译清单加载失败："
+msgstr "Failed to load the pending list: "
+
+#: admin
+msgid "当前条件没有命中会员"
+msgstr "No members match the current filters"
+
+#: admin
+msgid "当前在回收站视图：内容不对外展示，可还原为草稿或彻底删除（不可恢复）"
+msgstr "You are in the trash view: content is not publicly visible. Restore it as a draft or delete it permanently (cannot be undone)."
+
+#: admin
+msgid "导出完成"
+msgstr "Export finished"
+
+#: admin
+msgid "导入成功"
+msgstr "Imported"
+
+#: admin
+msgid "导入失败"
+msgstr "Import failed"
+
+#: admin
+msgid "地图"
+msgstr "Maps"
+
+#: admin
+msgid "地图与位置"
+msgstr "Maps & location"
+
+#: admin
+msgid "登录已过期，请重新登录"
+msgstr "Your session has expired. Please sign in again."
+
+#: admin
+msgid "调整成功"
+msgstr "Adjusted"
+
+#: admin
+msgid "顶级页面"
+msgstr "Top-level page"
+
+#: admin
+msgid "订单规则与自动处理"
+msgstr "Order rules & automation"
+
+#: admin
+msgid "订单与用户"
+msgstr "Orders & users"
+
+#: admin
+msgid "定位失败"
+msgstr "Failed to locate"
+
+#: admin
+msgid "动作能力已保存"
+msgstr "Action capabilities saved"
+
+#: admin
+msgid "短信"
+msgstr "SMS"
+
+#: admin
+msgid "短信服务商配置"
+msgstr "SMS provider settings"
+
+#: admin
+msgid "发送失败"
+msgstr "Send failed"
+
+#: admin
+msgid "发现新版本 {arg0}"
+msgstr "New version {arg0} available"
+
+#: admin
+msgid "访问密码"
+msgstr "Access password"
+
+#: admin
+msgid "服务器信息、PHP版本"
+msgstr "Server info, PHP version"
+
+#: admin
+msgid "父级页面"
+msgstr "Parent page"
+
+#: admin
+msgid "副本"
+msgstr "Duplicate"
+
+#: admin
+msgid "高德、腾讯、百度地图Key配置"
+msgstr "Amap / Tencent / Baidu map keys"
+
+#: admin
+msgid "工作台 - 帮助文档"
+msgstr "Dashboard - Help docs"
+
+#: admin
+msgid "工作台 - 全局架构总纲"
+msgstr "Dashboard - Global architecture"
+
+#: admin
+msgid "共 {arg0} 个块 · 网页与 PDF 同一份结构"
+msgstr "{arg0} blocks · the web page and PDF share one structure"
+
+#: admin
+msgid "管理平台用户"
+msgstr "Manage platform users"
+
+#: admin
+msgid "管理所有商品，支持上下架、编辑"
+msgstr "Manage all products: publish, unpublish, edit"
+
+#: admin
+msgid "花型分类"
+msgstr "Pattern categories"
+
+#: admin
+msgid "花型商品"
+msgstr "Pattern products"
+
+#: admin
+msgid "缓存清理与管理"
+msgstr "Cache management"
+
+#: admin
+msgid "恢复"
+msgstr "Restore"
+
+#: admin
+msgid "回滚到 r{arg0}（{arg1}）？当前内容会先自动存为一个新版本，可再回滚回来。"
+msgstr "Roll back to r{arg0} ({arg1})? The current content is saved as a new revision first, so you can roll forward again."
+
+#: admin
+msgid "会员-{arg0}.csv"
+msgstr "members-{arg0}.csv"
+
+#: admin
+msgid "会员登录后在「会员中心 → 消息通知」看到这条内容"
+msgstr "Members see this in Member Center → Notifications after signing in"
+
+#: admin
+msgid "基础设置"
+msgstr "General settings"
+
+#: admin
+msgid "加载档案失败"
+msgstr "Failed to load the profile"
+
+#: admin
+msgid "加载失败"
+msgstr "Loading failed"
+
+#: admin
+msgid "加载台账失败"
+msgstr "Failed to load the ledger"
+
+#: admin
+msgid "加载页面失败"
+msgstr "Failed to load the page"
+
+#: admin
+msgid "检查失败"
+msgstr "Check failed"
+
+#: admin
+msgid "交易规则与手续费配置"
+msgstr "Transaction rules & fees"
+
+#: admin
+msgid "接口地址 URL"
+msgstr "Endpoint URL"
+
+#: admin
+msgid "谨慎"
+msgstr "Caution"
+
+#: admin
+msgid "经典 HTML 模式下保存会清空内容块，正文以 HTML 为准"
+msgstr "Saving in classic HTML mode clears content blocks; the HTML body wins."
+
+#: admin
+msgid "拉黑"
+msgstr "Block"
+
+#: admin
+msgid "留空 = 公开；填了 = 需密码才能看正文"
+msgstr "Blank = public; filled = password required to read the body"
+
+#: admin
+msgid "媒体"
+msgstr "Media"
+
+#: admin
+msgid "密码 6-64 位"
+msgstr "Password, 6–64 characters"
+
+#: admin
+msgid "密码需 6-64 位"
+msgstr "Password must be 6–64 characters"
+
+#: admin
+msgid "密码已设置，告诉会员用这个密码登录即可"
+msgstr "Password set. Tell the member to sign in with it."
+
+#: admin
+msgid "密码已重置，该会员需重新登录"
+msgstr "Password reset; the member must sign in again"
+
+#: admin
+msgid "名称必填"
+msgstr "Name is required"
+
+#: admin
+msgid "名称和标识都要填"
+msgstr "Both name and key are required"
+
+#: admin
+msgid "模块标识"
+msgstr "Module key"
+
+#: admin
+msgid "模块开发中..."
+msgstr "Module under development..."
+
+#: admin
+msgid "排序权重"
+msgstr "Sort weight"
+
+#: admin
+msgid "配色"
+msgstr "Color scheme"
+
+#: admin
+msgid "配送方式管理"
+msgstr "Delivery methods"
+
+#: admin
+msgid "品牌与标识"
+msgstr "Brand & identity"
+
+#: admin
+msgid "启用「{arg0}」？{arg1} 个模块的接口与后台菜单会重新挂载。"
+msgstr "Enable “{arg0}”? The APIs and admin menus of {arg1} modules will be re-mounted."
+
+#: admin
+msgid "启用「{arg0}」后，前台文章 / 页面 / 归档页会立即换成这套版式与配色。随时可以切回来。"
+msgstr "After enabling “{arg0}”, article / page / archive layouts and colors switch immediately. You can switch back at any time."
+
+#: admin
+msgid "清理系统缓存将清除所有缓存数据，包括配置缓存、数据缓存等。建议在系统空闲时操作。"
+msgstr "Clearing the cache removes all cached data, including config and data caches. Do it while the site is idle."
+
+#: admin
+msgid "请求失败（HTTP {arg0}）"
+msgstr "Request failed (HTTP {arg0})"
+
+#: admin
+msgid "请输入岗位名称"
+msgstr "Enter a position name"
+
+#: admin
+msgid "请输入公告标题"
+msgstr "Enter an announcement title"
+
+#: admin
+msgid "请输入公司名称"
+msgstr "Enter a company name"
+
+#: admin
+msgid "请输入关键词"
+msgstr "Enter keywords"
+
+#: admin
+msgid "请输入管理员账号"
+msgstr "Enter the administrator account"
+
+#: admin
+msgid "请输入角色名称"
+msgstr "Enter a role name"
+
+#: admin
+msgid "请输入名称"
+msgstr "Enter a name"
+
+#: admin
+msgid "请输入模板名称"
+msgstr "Enter a template name"
+
+#: admin
+msgid "请输入内容..."
+msgstr "Enter content..."
+
+#: admin
+msgid "请输入商品链接"
+msgstr "Enter a product link"
+
+#: admin
+msgid "请输入文章标题"
+msgstr "Enter an article title"
+
+#: admin
+msgid "请输入消息标题"
+msgstr "Enter a message title"
+
+#: admin
+msgid "请输入用户名"
+msgstr "Enter a username"
+
+#: admin
+msgid "请输入正确的 11 位手机号"
+msgstr "Enter a valid 11-digit mobile number"
+
+#: admin
+msgid "请填写标题"
+msgstr "Title is required"
+
+#: admin
+msgid "请填写链接"
+msgstr "Link is required"
+
+#: admin
+msgid "请填写内容"
+msgstr "Content is required"
+
+#: admin
+msgid "请填写完整"
+msgstr "Please fill in all fields"
+
+#: admin
+msgid "请填写页面名称和标识"
+msgstr "Enter the page name and key"
+
+#: admin
+msgid "请先保存内容再导出"
+msgstr "Save the content before exporting"
+
+#: admin
+msgid "请选择短信服务商"
+msgstr "Select an SMS provider"
+
+#: admin
+msgid "请选择指向的词条"
+msgstr "Select the target term"
+
+#: admin
+msgid "请选择指向的内容"
+msgstr "Select the target content"
+
+#: admin
+msgid "全屏展开"
+msgstr "Enter fullscreen"
+
+#: admin
+msgid "权限分配成功"
+msgstr "Permissions saved"
+
+#: admin
+msgid "缺参数/无记录"
+msgstr "Missing params / no record"
+
+#: admin
+msgid "确定回滚到 v{arg0}？回滚后会恢复到草稿，需手动发布"
+msgstr "Roll back to v{arg0}? It becomes a draft and must be published manually."
+
+#: admin
+msgid "确定删除分类「{arg0}」？"
+msgstr "Delete the category “{arg0}”?"
+
+#: admin
+msgid "确定删除该模板？"
+msgstr "Delete this template?"
+
+#: admin
+msgid "确定删除该字典数据？"
+msgstr "Delete this dictionary entry?"
+
+#: admin
+msgid "确定升级到版本 {arg0}？"
+msgstr "Upgrade to version {arg0}?"
+
+#: admin
+msgid "确定退出登录？"
+msgstr "Sign out?"
+
+#: admin
+msgid "确定要{arg0}该会员吗？"
+msgstr "Are you sure you want to {arg0} this member?"
+
+#: admin
+msgid "确认安装"
+msgstr "Confirm installation"
+
+#: admin
+msgid "确认切换主题"
+msgstr "Confirm theme switch"
+
+#: admin
+msgid "确认删除菜单"
+msgstr "Confirm menu deletion"
+
+#: admin
+msgid "确认卸载"
+msgstr "Confirm uninstall"
+
+#: admin
+msgid "确认卸载整包"
+msgstr "Confirm bundle uninstall"
+
+#: admin
+msgid "确认卸载主题"
+msgstr "Confirm theme removal"
+
+#: admin
+msgid "确认已打款？"
+msgstr "Confirm the payout has been made?"
+
+#: admin
+msgid "任务已执行"
+msgstr "Task executed"
+
+#: admin
+msgid "入驻商家管理"
+msgstr "Merchants"
+
+#: admin
+msgid "删除 {arg0}？该语言的语言包与内容译文会一并清理。"
+msgstr "Delete {arg0}? Its language pack and content translations will be removed as well."
+
+#: admin
+msgid "删除菜单「{arg0}」会连同它下面的 {arg1} 个菜单项一起删掉，前台页头会立即变空。"
+msgstr "Deleting the menu “{arg0}” also removes its {arg1} items; the site header will be empty immediately."
+
+#: admin
+msgid "删除菜单项「{arg0}」？它下面的子项会一起删掉。"
+msgstr "Delete the menu item “{arg0}”? Its children are removed too."
+
+#: admin
+msgid "删除分类"
+msgstr "Delete category"
+
+#: admin
+msgid "删除内容类型「{arg0}」会一起删掉它的字段定义，确定吗？"
+msgstr "Deleting the content type “{arg0}” also deletes its field definitions. Continue?"
+
+#: admin
+msgid "删除失败"
+msgstr "Delete failed"
+
+#: admin
+msgid "删除字段「{arg0}」会同时删掉所有内容在这个字段上填的值，确定吗？"
+msgstr "Deleting the field “{arg0}” also deletes every value stored in it. Continue?"
+
+#: admin
+msgid "商家管理"
+msgstr "Merchants"
+
+#: admin
+msgid "商品分类树管理"
+msgstr "Product category tree"
+
+#: admin
+msgid "上传安装"
+msgstr "Upload & install"
+
+#: admin
+msgid "上传文件管理"
+msgstr "Uploaded files"
+
+#: admin
+msgid "身份不足"
+msgstr "Insufficient role"
+
+#: admin
+msgid "升级到 {arg0} 成功(模拟)"
+msgstr "Upgraded to {arg0} (simulated)"
+
+#: admin
+msgid "省市区地区数据管理"
+msgstr "Province / city / district data"
+
+#: admin
+msgid "实测完成"
+msgstr "Test finished"
+
+#: admin
+msgid "市场清单拉取失败"
+msgstr "Failed to fetch the market index"
+
+#: admin
+msgid "视频上传成功"
+msgstr "Video uploaded"
+
+#: admin
+msgid "视频上传失败"
+msgstr "Video upload failed"
+
+#: admin
+msgid "收件邮箱格式不对"
+msgstr "Invalid recipient email"
+
+#: admin
+msgid "收起块类型"
+msgstr "Collapse block types"
+
+#: admin
+msgid "顺序已保存"
+msgstr "Order saved"
+
+#: admin
+msgid "搜索关键词管理"
+msgstr "Search keywords"
+
+#: admin
+msgid "搜索框"
+msgstr "Search box"
+
+#: admin
+msgid "搜索配置项（如：支付、地图、短信、物流、存储...）"
+msgstr "Search settings (payment, maps, SMS, shipping, storage...)"
+
+#: admin
+msgid "所有系统配置统一管理"
+msgstr "All system settings in one place"
+
+#: admin
+msgid "腾讯云 SecretKey"
+msgstr "Tencent Cloud SecretKey"
+
+#: admin
+msgid "添加成功"
+msgstr "Added"
+
+#: admin
+msgid "条链接"
+msgstr "links"
+
+#: admin
+msgid "停用「{arg0}」？{arg1} 个模块的接口会立即卸载，前台相关请求返回 404。平台的内容、页面、导航、会员不受影响。"
+msgstr "Disable “{arg0}”? The APIs of {arg1} modules are unmounted immediately and related front-end requests return 404. Platform content, pages, navigation and members are unaffected."
+
+#: admin
+msgid "同步失败"
+msgstr "Sync failed"
+
+#: admin
+msgid "退出全屏"
+msgstr "Exit fullscreen"
+
+#: admin
+msgid "退回"
+msgstr "Revert"
+
+#: admin
+msgid "网站"
+msgstr "Site"
+
+#: admin
+msgid "网站名称、LOGO、备案信息"
+msgstr "Site name, logo, ICP filing"
+
+#: admin
+msgid "危险"
+msgstr "Dangerous"
+
+#: admin
+msgid "危险接口实测"
+msgstr "Dangerous endpoint test"
+
+#: admin
+msgid "微信、支付宝、余额、积分支付"
+msgstr "WeChat Pay, Alipay, balance, points"
+
+#: admin
+msgid "微信、支付宝、余额、积分支付配置"
+msgstr "WeChat Pay, Alipay, balance & points"
+
+#: admin
+msgid "文档编辑功能开发中"
+msgstr "Document editing is under development"
+
+#: admin
+msgid "文档加载失败"
+msgstr "Failed to load the document"
+
+#: admin
+msgid "文档内容为空"
+msgstr "The document is empty"
+
+#: admin
+msgid "文件数"
+msgstr "Files"
+
+#: admin
+msgid "问题报告功能开发中"
+msgstr "Issue reporting is under development"
+
+#: admin
+msgid "我确认执行"
+msgstr "I confirm, run it"
+
+#: admin
+msgid "无"
+msgstr "None"
+
+#: admin
+msgid "物流"
+msgstr "Shipping"
+
+#: admin
+msgid "物流公司管理"
+msgstr "Carriers"
+
+#: admin
+msgid "物流设置"
+msgstr "Shipping settings"
+
+#: admin
+msgid "系统"
+msgstr "System"
+
+#: admin
+msgid "系统定时任务管理"
+msgstr "Scheduled tasks"
+
+#: admin
+msgid "系统基础参数设置"
+msgstr "System parameters"
+
+#: admin
+msgid "系统日志"
+msgstr "System logs"
+
+#: admin
+msgid "系统通知模板配置"
+msgstr "Notification templates"
+
+#: admin
+msgid "系统字典数据管理"
+msgstr "Dictionaries"
+
+#: admin
+msgid "先选一个类型"
+msgstr "Select a type first"
+
+#: admin
+msgid "相关"
+msgstr "Related"
+
+#: admin
+msgid "消息通知"
+msgstr "Notifications"
+
+#: admin
+msgid "小工具是页面上可以自己拼的组件块：侧栏、正文之后、页脚三栏。前台是服务端直出（有利于收录），改完刷新页面即生效。"
+msgstr "Widgets are blocks you assemble: sidebar, after-content and footer columns. They are server-rendered (good for indexing) and take effect on refresh."
+
+#: admin
+msgid "写接口实测"
+msgstr "Test a write endpoint"
+
+#: admin
+msgid "卸载「{arg0}」？会删除 app/Modules 下的模块目录与它的迁移副本，模块的数据库表不会自动删除。"
+msgstr "Uninstall “{arg0}”? Its directory under app/Modules and migration copies are deleted; database tables are kept."
+
+#: admin
+msgid "卸载「{arg0}」后它不再出现在主题列表，前台文件移到服务器回收目录，需要时可以人工取回。"
+msgstr "After removing “{arg0}” it disappears from the theme list; its files move to the server recycle folder and can be restored manually."
+
+#: admin
+msgid "卸载失败"
+msgstr "Uninstall failed"
+
+#: admin
+msgid "新菜单"
+msgstr "New menu"
+
+#: admin
+msgid "新建分类"
+msgstr "New category"
+
+#: admin
+msgid "选择或输入新建"
+msgstr "Select or type to create"
+
+#: admin
+msgid "选择未来的发布时间"
+msgstr "Pick a future publish time"
+
+#: admin
+msgid "页脚"
+msgstr "Footer"
+
+#: admin
+msgid "页面装修模板管理"
+msgstr "Page builder templates"
+
+#: admin
+msgid "移入回收站"
+msgstr "Move to trash"
+
+#: admin
+msgid "已安装 {arg0}（{arg1} 个文件、{arg2} 个迁移）"
+msgstr "Installed {arg0} ({arg1} files, {arg2} migrations)"
+
+#: admin
+msgid "已安装 {arg0}（{arg1} 个文件）"
+msgstr "Installed {arg0} ({arg1} files)"
+
+#: admin
+msgid "已保存 {arg0} 项，忽略 {arg1} 项不认识的字段"
+msgstr "Saved {arg0} fields, ignored {arg1} unknown fields"
+
+#: admin
+msgid "已保存，立即生效"
+msgstr "Saved, effective immediately"
+
+#: admin
+msgid "已彻底删除"
+msgstr "Permanently deleted"
+
+#: admin
+msgid "已创建"
+msgstr "Created"
+
+#: admin
+msgid "已发送，去查收"
+msgstr "Sent — check your inbox"
+
+#: admin
+msgid "已更新"
+msgstr "Updated"
+
+#: admin
+msgid "已还原为草稿"
+msgstr "Restored as a draft"
+
+#: admin
+msgid "已回滚到草稿"
+msgstr "Rolled back to draft"
+
+#: admin
+msgid "已切换到「{arg0}」"
+msgstr "Switched to “{arg0}”"
+
+#: admin
+msgid "已切换为中文"
+msgstr "Switched to Chinese"
+
+#: admin
+msgid "已设置，留空表示不修改"
+msgstr "Already set — leave blank to keep it"
+
+#: admin
+msgid "已是最新版本"
+msgstr "Already up to date"
+
+#: admin
+msgid "已添加"
+msgstr "Added"
+
+#: admin
+msgid "已同步"
+msgstr "Synced"
+
+#: admin
+msgid "已退回上一个主题"
+msgstr "Reverted to the previous theme"
+
+#: admin
+msgid "已显示"
+msgstr "Shown"
+
+#: admin
+msgid "已卸载"
+msgstr "Uninstalled"
+
+#: admin
+msgid "已卸载 {arg0}，站点回到无此业务包的状态"
+msgstr "Uninstalled {arg0}; the site no longer has this bundle"
+
+#: admin
+msgid "已卸载，清理迁移副本 {arg0} 个"
+msgstr "Uninstalled; removed {arg0} migration copies"
+
+#: admin
+msgid "已移入回收站"
+msgstr "Moved to trash"
+
+#: admin
+msgid "已转为 1 个文本块，可继续插入参数表、机台兼容等块"
+msgstr "Converted to 1 text block; you can keep adding parameter-table and machine-compatibility blocks"
+
+#: admin
+msgid "应用成功"
+msgstr "Applied"
+
+#: admin
+msgid "应用私钥格式不正确，需要包含 -----BEGIN RSA PRIVATE KEY-----"
+msgstr "Invalid app private key; it must contain -----BEGIN RSA PRIVATE KEY-----"
+
+#: admin
+msgid "用户注册与登录配置"
+msgstr "Registration & sign-in"
+
+#: admin
+msgid "邮箱后台拿到的授权码 / 客户端专用密码"
+msgstr "Authorization code / app-specific password from your mail provider"
+
+#: admin
+msgid "有 {arg0} 个模块标识冲突（内置优先），见模块明细分页"
+msgstr "{arg0} module keys conflict (built-in wins); see the module details tab"
+
+#: admin
+msgid "语言列表加载失败："
+msgstr "Failed to load languages: "
+
+#: admin
+msgid "预览失败"
+msgstr "Preview failed"
+
+#: admin
+msgid "云片 apikey"
+msgstr "Yunpian API key"
+
+#: admin
+msgid "运费模板配置"
+msgstr "Shipping templates"
+
+#: admin
+msgid "这个主题没有在 theme.json 里声明 supports，装上前无法判断它是否支持菜单、小工具、模板片段等能力（T-08）"
+msgstr "This theme does not declare supports in theme.json, so its menu, widget and template-part support cannot be verified before install (T-08)"
+
+#: admin
+msgid "这里管的是站点前台导航（页头菜单），不是商城 App 的底部导航。菜单项可以直接指向一篇内容、一个分类词条、作者页、日期归档、搜索页、归档总表，也可以填自定义链接。"
+msgstr "This manages the site's front-end navigation (header menu), not the mall app's tab bar. Items can point to a post, a term, an author page, a date archive, the search page, the archive index, or a custom link."
+
+#: admin
+msgid "整包安装失败"
+msgstr "Bundle installation failed"
+
+#: admin
+msgid "整包卸载「{arg0}」？会删除磁盘上的模块目录、迁移副本与静态产物。数据库表和数据不会被删除。"
+msgstr "Uninstall the whole bundle “{arg0}”? Module directories, migration copies and build artifacts are deleted from disk. Database tables and data are kept."
+
+#: admin
+msgid "整包卸载失败"
+msgstr "Bundle uninstall failed"
+
+#: admin
+msgid "之后注册"
+msgstr "registered after"
+
+#: admin
+msgid "支持 HTML，如 <p>段落</p>"
+msgstr "HTML supported, e.g. <p>paragraph</p>"
+
+#: admin
+msgid "支付"
+msgstr "Payment"
+
+#: admin
+msgid "支付宝公钥格式不正确，需要包含 -----BEGIN PUBLIC KEY-----"
+msgstr "Invalid Alipay public key; it must contain -----BEGIN PUBLIC KEY-----"
+
+#: admin
+msgid "支付场景与方式配置"
+msgstr "Payment scenarios & methods"
+
+#: admin
+msgid "支付设置"
+msgstr "Payment settings"
+
+#: admin
+msgid "知道了"
+msgstr "Got it"
+
+#: admin
+msgid "重置失败"
+msgstr "Reset failed"
+
+#: admin
+msgid "主题包必须是 .zip"
+msgstr "Theme package must be a .zip"
+
+#: admin
+msgid "主题决定前台的样子：服务端渲染的文章 / 页面 / 归档页版式，以及全站配色（导航、按钮、卡片）。内容、商品、订单数据与主题无关，换主题不动数据。"
+msgstr "The theme defines how the front end looks: server-rendered article / page / archive layouts and site-wide colors (nav, buttons, cards). Content, product and order data are unaffected — switching themes never touches data."
+
+#: admin
+msgid "装修管理"
+msgstr "Page builder"
+
+#: admin
+msgid "状态更新成功"
+msgstr "Status updated"
+
+#: admin
+msgid "字段值没存上（内容本身已保存，可在字段页检查字段定义）"
+msgstr "Field values were not saved (the content itself is saved; check the field definitions)"
+
+#: admin
+msgid "最大化"
+msgstr "Maximize"
+
+#: admin
+msgid "最多上传{arg0}张"
+msgstr "Up to {arg0} images"
+
+#: admin
+msgid "AKID 开头"
+msgstr "starts with AKID"
+
+#: admin
+msgid "Bearer Token（可选）"
+msgstr "Bearer token (optional)"
+
+#: admin
+msgid "low|低&#10;mid|中&#10;high|高"
+msgstr "low|Low&#10;mid|Medium&#10;high|High"
+
+#: admin
+msgid "OSS、COS、七牛云存储配置"
+msgstr "OSS / COS / Qiniu storage"
+
+#: admin
+msgid "OSS、COS、七牛云配置"
+msgstr "OSS / COS / Qiniu"
+
+#: admin
+msgid "PDF 导出失败"
+msgstr "PDF export failed"
+
+#: admin
+msgid "PDF 已导出"
+msgstr "PDF exported"
+
+#: admin
+msgid "SEO 标题"
+msgstr "SEO title"
+
+#: admin
+msgid "SEO 设置"
+msgstr "SEO settings"
+
+#: admin
+msgid "SMTP 服务器、SMTP 账号、发件邮箱三项必填"
+msgstr "SMTP host, SMTP account and sender address are required"
+
+#: admin
+msgid "The signature approved by the SMS provider, e.g. 福多多针织"
+msgstr "The signature approved by the SMS provider, e.g. Fuduoduo Knitting"
+
+#: admin
+msgid "导出失败："
+msgstr "Export failed: "
+
+#: admin
+msgid "潮流好物"
+msgstr "Trending Picks"
+
+#: admin
+msgid "潮流箱包"
+msgstr "Trendy Bags"
+
+#: admin
+msgid "电脑办公"
+msgstr "Computers & Office"
+
+#: admin
+msgid "耳机音频"
+msgstr "Headphones & Audio"
+
+#: admin
+msgid "分类导航"
+msgstr "Category nav"
+
+#: admin
+msgid "富文本"
+msgstr "Rich text"
+
+#: admin
+msgid "更多分类"
+msgstr "More categories"
+
+#: admin
+msgid "公告栏"
+msgstr "Notice board"
+
+#: admin
+msgid "滚动公告通知"
+msgstr "Scrolling notice"
+
+#: admin
+msgid "会员专享券"
+msgstr "Member coupon"
+
+#: admin
+msgid "家居生活"
+msgstr "Home & Living"
+
+#: admin
+msgid "经典箱包"
+msgstr "Classic Bags"
+
+#: admin
+msgid "精选好物 品质保障"
+msgstr "Selected picks, assured quality"
+
+#: admin
+msgid "科技感十足的深色风格，适合数码电子类商城"
+msgstr "A dark, high-tech look for electronics stores"
+
+#: admin
+msgid "科技臻选"
+msgstr "Tech Select"
+
+#: admin
+msgid "跨境好物"
+msgstr "Global Picks"
+
+#: admin
+msgid "跨境精选"
+msgstr "Global Selection"
+
+#: admin
+msgid "满299可用"
+msgstr "Valid over 299"
+
+#: admin
+msgid "满499可用"
+msgstr "Valid over 499"
+
+#: admin
+msgid "满99可用"
+msgstr "Valid over 99"
+
+#: admin
+msgid "每日10点开抢"
+msgstr "Doors open daily at 10:00"
+
+#: admin
+msgid "美妆个护"
+msgstr "Beauty & Care"
+
+#: admin
+msgid "母婴玩具"
+msgstr "Baby & Toys"
+
+#: admin
+msgid "年轻时尚的视觉风格，适合服饰箱包类商城"
+msgstr "A young, fashion-forward look for apparel and bag stores"
+
+#: admin
+msgid "欧盟认证商品，品质保障放心购"
+msgstr "EU-certified products, buy with confidence"
+
+#: admin
+msgid "配件周边"
+msgstr "Accessories"
+
+#: admin
+msgid "皮带"
+msgstr "Belts"
+
+#: admin
+msgid "品类优惠券"
+msgstr "Category coupon"
+
+#: admin
+msgid "品牌专区"
+msgstr "Brand zone"
+
+#: admin
+msgid "品牌A"
+msgstr "Brand A"
+
+#: admin
+msgid "品牌B"
+msgstr "Brand B"
+
+#: admin
+msgid "品牌C"
+msgstr "Brand C"
+
+#: admin
+msgid "品牌D"
+msgstr "Brand D"
+
+#: admin
+msgid "品牌Logo展示区域"
+msgstr "Brand logo area"
+
+#: admin
+msgid "钱包"
+msgstr "Wallets"
+
+#: admin
+msgid "秋冬新品"
+msgstr "Autumn & Winter"
+
+#: admin
+msgid "全场满199包邮，偏远地区除外"
+msgstr "Free shipping over 199 sitewide, remote areas excluded"
+
+#: admin
+msgid "热销榜单"
+msgstr "Best sellers"
+
+#: admin
+msgid "商品列表展示，支持排序"
+msgstr "Product list with sorting"
+
+#: admin
+msgid "商品搜索入口，支持热词"
+msgstr "Product search with trending keywords"
+
+#: admin
+msgid "商品网格"
+msgstr "Product grid"
+
+#: admin
+msgid "时尚潮流首页"
+msgstr "Fashion home"
+
+#: admin
+msgid "手提包"
+msgstr "Handbags"
+
+#: admin
+msgid "数码电子"
+msgstr "Electronics"
+
+#: admin
+msgid "数码科技首页"
+msgstr "Tech home"
+
+#: admin
+msgid "数码新品"
+msgstr "New in tech"
+
+#: admin
+msgid "双肩包"
+msgstr "Backpacks"
+
+#: admin
+msgid "丝巾"
+msgstr "Scarves"
+
+#: admin
+msgid "搜索商品"
+msgstr "Search products"
+
+#: admin
+msgid "图片导航"
+msgstr "Image nav"
+
+#: admin
+msgid "图片轮播展示，支持自动播放"
+msgstr "Image carousel with autoplay"
+
+#: admin
+msgid "为你推荐"
+msgstr "Recommended for you"
+
+#: admin
+msgid "限时抢购活动展示"
+msgstr "Flash sale showcase"
+
+#: admin
+msgid "限时特惠"
+msgstr "Limited-time offers"
+
+#: admin
+msgid "限时折扣"
+msgstr "Limited-time discount"
+
+#: admin
+msgid "箱包"
+msgstr "Bags"
+
+#: admin
+msgid "箱包配饰"
+msgstr "Bags & Accessories"
+
+#: admin
+msgid "箱包配饰首页"
+msgstr "Bags & Accessories home"
+
+#: admin
+msgid "新品上市"
+msgstr "New arrivals"
+
+#: admin
+msgid "新品首发"
+msgstr "First release"
+
+#: admin
+msgid "新人专享券"
+msgstr "New member coupon"
+
+#: admin
+msgid "新用户注册即送50元优惠券礼包"
+msgstr "New users get a CNY 50 coupon pack on sign-up"
+
+#: admin
+msgid "行李箱"
+msgstr "Suitcases"
+
+#: admin
+msgid "眼镜"
+msgstr "Eyewear"
+
+#: admin
+msgid "优惠券领取区域"
+msgstr "Coupon claim area"
+
+#: admin
+msgid "优雅精致的风格，适合箱包配饰类商城"
+msgstr "An elegant, refined look for bags and accessories stores"
+
+#: admin
+msgid "运动户外"
+msgstr "Sports & Outdoors"
+
+#: admin
+msgid "臻选箱包"
+msgstr "Curated Bags"
+
+#: admin
+msgid "智能穿戴"
+msgstr "Wearables"
+
+#: admin
+msgid "智能家居"
+msgstr "Smart Home"
+
+#: admin
+msgid "智能手表"
+msgstr "Smart watches"
+
+#: admin
+msgid "智能手机"
+msgstr "Smartphones"
+
+#: admin
+msgid "自定义HTML内容"
+msgstr "Custom HTML"
+
+#: admin
+msgid "{arg0}单"
+msgstr "{arg0} orders"
+
+#: admin
+msgid "{arg0}个"
+msgstr "{arg0}"
+
+#: admin
+msgid "{arg0}项"
+msgstr "{arg0}"
+
+#: admin
+msgid "{arg0}条"
+msgstr "{arg0}"
+
+#: admin
+msgid "{arg0}次"
+msgstr "{arg0}"
+
+#: admin
+msgid "{arg0}天"
+msgstr "{arg0} days"
+
+#: admin
+msgid "{arg0}人"
+msgstr "{arg0}"
+
+#: admin
+msgid "{arg0}件"
+msgstr "{arg0}"
+
+#: admin
+msgid "{arg0}篇"
+msgstr "{arg0}"
+
+#: admin
+msgid "{arg0}张"
+msgstr "{arg0}"
+
+#: admin
+msgid "{arg0}号"
+msgstr "No. {arg0}"
+
+#: admin
+msgid "{arg0}分钟前"
+msgstr "{arg0} min ago"
+
+#: admin
+msgid "{arg0}小时前"
+msgstr "{arg0} h ago"
+
+#: admin
+msgid "{arg0}天前"
+msgstr "{arg0} d ago"
+
+#: admin
+msgid "引用 {arg0}"
+msgstr "{arg0} reference(s)"
+
+#: admin
+msgid "下单即开通；「无密码」的号是历史订单自动建的，用户自己登录失败时在这里给个密码即可"
+msgstr "Accounts are provisioned on checkout; accounts marked “no password” were created automatically by past orders — set a password here if the user cannot sign in"
+
+#: admin
+msgid "合计 {arg0} 人"
+msgstr "{arg0} total"
+
+#: admin
+msgid "会员列表（共 {arg0} 人）"
+msgstr "Members (total {arg0})"
+
+#: admin
+msgid "消费 1 元 = 1 积分"
+msgstr "CNY 1 spent = 1 point"
+
+#: admin
+msgid "新增一级分类"
+msgstr "New top-level category"
+
+#: admin
+msgid "商品评价管理"
+msgstr "Product Reviews"
+
+#: admin
+msgid "评分"
+msgstr "Rating"
+
+#: admin
+msgid "商品评价总数"
+msgstr "Total reviews"
+
+#: admin
+msgid "平均评分"
+msgstr "Average rating"
+
+#: admin
+msgid "商品SKU管理"
+msgstr "Product SKUs"
+
+#: admin
+msgid "订单列表（共 {arg0} 单）"
+msgstr "Orders (total {arg0})"
+
+#: admin
+msgid "累计下载次数"
+msgstr "Total downloads"
+
+#: admin
+msgid "今日下载"
+msgstr "Downloads today"
+
+#: admin
+msgid "涉及订单"
+msgstr "Orders involved"
+
+#: admin
+msgid "涉及会员"
+msgstr "Members involved"
+
+#: admin
+msgid "下载凭证台账"
+msgstr "Download receipts"
+
+#: admin
+msgid "客户付款后在线下载得到的每个文件，系统都会在这里留一条记录，可作交付凭证"
+msgstr "Every file a customer downloads after paying leaves a record here, usable as proof of delivery"
+
+#: admin
+msgid "今日收款"
+msgstr "Collected today"
+
+#: admin
+msgid "{arg0} 笔 · 点开看明细"
+msgstr "{arg0} payments · click for details"
+
+#: admin
+msgid "昨日收款"
+msgstr "Collected yesterday"
+
+#: admin
+msgid "{arg0} 笔"
+msgstr "{arg0} payments"
+
+#: admin
+msgid "本月收款"
+msgstr "Collected this month"
+
+#: admin
+msgid "累计收款"
+msgstr "Collected in total"
+
+#: admin
+msgid "疑似掉单（24h内）"
+msgstr "Suspected lost payments (24h)"
+
+#: admin
+msgid "已发起未回调 · 点开看是哪几笔"
+msgstr "Initiated, no callback · click to see which"
+
+#: admin
+msgid "历史作废"
+msgstr "Voided"
+
+#: admin
+msgid "超24h未支付 · 点开看明细"
+msgstr "Unpaid over 24h · click for details"
+
+#: admin
+msgid "收款通道"
+msgstr "Payment channels"
+
+#: admin
+msgid "开关只影响前台是否展示，密钥不回显"
+msgstr "Toggles only control front-end visibility; keys are never echoed back"
+
+#: admin
+msgid "已配置"
+msgstr "Configured"
+
+#: admin
+msgid "平台公钥"
+msgstr "Platform public key"
+
+#: admin
+msgid "回调地址"
+msgstr "Callback URL"
+
+#: admin
+msgid "支付流水"
+msgstr "Payment records"
+
+#: admin
+msgid "当前筛选合计 {arg0}"
+msgstr "Filtered total {arg0}"
+
+#: admin
+msgid "日期"
+msgstr "Date"
+
+#: admin
+msgid "近 30 天每日收款"
+msgstr "Daily collections, last 30 days"
+
+#: admin
+msgid "柱子越高当天收款越多"
+msgstr "Taller bars mean more collected that day"
+
+#: admin
+msgid "按通道（近 30 天已支付）"
+msgstr "By channel (paid, last 30 days)"
+
+#: admin
+msgid "近 30 天暂无成功收款"
+msgstr "No successful collections in the last 30 days"
+
+#: admin
+msgid "新增活动"
+msgstr "New campaign"
+
+#: admin
+msgid "拼团开团记录"
+msgstr "Group-buy sessions"
+
+#: admin
+msgid "分销商总数"
+msgstr "Total distributors"
+
+#: admin
+msgid "活跃分销商"
+msgstr "Active distributors"
+
+#: admin
+msgid "累计佣金"
+msgstr "Total commission"
+
+#: admin
+msgid "最近分销订单"
+msgstr "Recent distribution orders"
+
+#: admin
+msgid "分销商排行榜"
+msgstr "Distributor leaderboard"
+
+#: admin
+msgid "分销商管理"
+msgstr "Distributors"
+
+#: admin
+msgid "是否开启分销"
+msgstr "Enable distribution"
+
+#: admin
+msgid "是否允许自购返利"
+msgstr "Allow self-purchase commission"
+
+#: admin
+msgid "最低提现金额(元)"
+msgstr "Minimum withdrawal (CNY)"
+
+#: admin
+msgid "提现手续费率"
+msgstr "Withdrawal fee rate"
+
+#: admin
+msgid "如0.01=1%"
+msgstr "e.g. 0.01 = 1%"
+
+#: admin
+msgid "结算天数"
+msgstr "Settlement days"
+
+#: admin
+msgid "订单完成后N天结算"
+msgstr "Settle N days after the order is completed"
+
+#: admin
+msgid "总商家"
+msgstr "Total merchants"
+
+#: admin
+msgid "商家账户日志"
+msgstr "Merchant account logs"
+
+#: admin
+msgid "商家端菜单"
+msgstr "Merchant menus"
+
+#: admin
+msgid "商家端权限"
+msgstr "Merchant permissions"
+
+#: admin
+msgid "商家管理员"
+msgstr "Merchant admins"
+
+#: admin
+msgid "商家角色"
+msgstr "Merchant roles"
+
+#: admin
+msgid "商家部门"
+msgstr "Merchant departments"
+
+#: admin
+msgid "商家岗位"
+msgstr "Merchant positions"
+
+#: admin
+msgid "收款总额"
+msgstr "Total collected"
+
+#: admin
+msgid "收款笔数"
+msgstr "Payments"
+
+#: admin
+msgid "今日笔数"
+msgstr "Today"
+
+#: admin
+msgid "退款总额"
+msgstr "Refunded total"
+
+#: admin
+msgid "退款笔数"
+msgstr "Refunds"
+
+#: admin
+msgid "待处理"
+msgstr "Pending"
+
+#: admin
+msgid "提现总额"
+msgstr "Withdrawn total"
+
+#: admin
+msgid "提现笔数"
+msgstr "Withdrawals"
+
+#: admin
+msgid "待审金额"
+msgstr "Awaiting approval"
+
+#: admin
+msgid "结算总额"
+msgstr "Settled total"
+
+#: admin
+msgid "结算单数"
+msgstr "Settlements"
+
+#: admin
+msgid "未配置短信通道"
+msgstr "No SMS provider configured"
+
+#: admin
+msgid "未开通时前台不会报错：忘记密码仍可用「订单号 + 新密码」，手机验证码入口会提示联系客服。填好下面配置保存即生效，不用改服务器、不用重启。"
+msgstr "If SMS is not enabled the front end never errors: password reset still works with “order number + new password”, and the SMS code entry tells users to contact support. Fill in the settings below and save — no server changes, no restart."
+
+#: admin
+msgid "买家付款成功即把 BMP 附件发到其绑定邮箱（没绑邮箱的不发）；图案多或体积大时改发下载链接"
+msgstr "After payment the BMP files are emailed to the buyer's bound address (skipped if none); when there are many or large files a download link is sent instead"
+
+#: admin
+msgid "腾讯企业邮"
+msgstr "Tencent Exmail"
+
+#: admin
+msgid "阿里企业邮"
+msgstr "Alibaba Exmail"
+
+#: admin
+msgid "QQ / 163 / 腾讯企业邮都用 SSL + 465"
+msgstr "QQ / 163 / Tencent Exmail all use SSL + 465"
+
+#: admin
+msgid "只记改动了数据的动作（登录、内容增删改、权限与模块变更），只读请求不进日志"
+msgstr "Only actions that change data are logged (sign-ins, content create/update/delete, permission and module changes). Read-only requests are not logged."
+
+#: admin
+msgid "这些项存在站点设置里，换主题不会丢；清空某一项就回到主题默认。"
+msgstr "These values live in site settings and survive theme changes; clear a field to fall back to the theme default."
+
+#: admin
+msgid "退回「{arg0}」"
+msgstr "Revert to “{arg0}”"
+
+#: admin
+msgid "默认主题"
+msgstr "Default theme"
+
+#: admin
+msgid "平台默认前台皮肤。服务端内容页（文章 / 页面 / 归档）与前台都读这套品牌色与标识位。"
+msgstr "The platform's default front-end skin. Server-rendered content pages (posts / pages / archives) and the front end both read these brand colors and identity slots."
+
+#: admin
+msgid "针织工业风"
+msgstr "Knit Industrial"
+
+#: admin
+msgid "深蓝工业配色，用于花型图库与内容站的品牌皮肤。"
+msgstr "Deep-blue industrial palette for the pattern gallery and content-site brand skin."
+
+#: admin
+msgid "正文侧栏"
+msgstr "Content sidebar"
+
+#: admin
+msgid "正文之后"
+msgstr "After content"
+
+#: admin
+msgid "页脚 第 1 栏"
+msgstr "Footer column 1"
+
+#: admin
+msgid "页脚 第 2 栏"
+msgstr "Footer column 2"
+
+#: admin
+msgid "页脚 第 3 栏"
+msgstr "Footer column 3"
+
+#: admin
+msgid "文章页 / 归档页右侧。建议 2–4 个，多了会压正文。侧栏为空时前台自动单栏，不留空白。"
+msgstr "Right rail on post and archive pages. 2–4 widgets recommended; more squeezes the body. An empty sidebar automatically renders single-column with no gap."
+
+#: admin
+msgid "最新内容"
+msgstr "Latest content"
+
+#: admin
+msgid "最新 {arg0} 条 · 文章"
+msgstr "Latest {arg0} · Posts"
+
+#: admin
+msgid "文本块"
+msgstr "Text block"
+
+#: admin
+msgid "嵌入内容"
+msgstr "Embedded content"
+
+#: admin
+msgid "一段纯文本，换行保留。适合简介、公告。"
+msgstr "Plain text, line breaks preserved. Good for intros and notices."
+
+#: admin
+msgid "添加到「{arg0}」"
+msgstr "Add to “{arg0}”"
+
+#: admin
+msgid "资讯、说明、教程类内容"
+msgstr "News, guides and tutorials"
+
+#: admin
+msgid "归档页 开"
+msgstr "Archive pages: On"
+
+#: admin
+msgid "归档页 关"
+msgstr "Archive pages: Off"
+
+#: admin
+msgid "菜单项"
+msgstr "Menu items"
+
+#: admin
+msgid "源语言：{arg0}"
+msgstr "Source: {arg0}"
+
+#: admin
+msgid "站点名称"
+msgstr "Site name"
+
+#: admin
+msgid "站点副标题"
+msgstr "Tagline"
+
+#: admin
+msgid "Logo 图片地址"
+msgstr "Logo image URL"
+
+#: admin
+msgid "Favicon 地址"
+msgstr "Favicon URL"
+
+#: admin
+msgid "主色"
+msgstr "Primary color"
+
+#: admin
+msgid "强调色"
+msgstr "Accent color"
+
+#: admin
+msgid "页面底色"
+msgstr "Page background"
+
+#: admin
+msgid "正文颜色"
+msgstr "Body text color"
+
+#: admin
+msgid "首页大标题"
+msgstr "Home hero title"
+
+#: admin
+msgid "首页按钮文字"
+msgstr "Home hero button label"
+
+#: admin
+msgid "显示首页头图区"
+msgstr "Show home hero banner"
+
+#: admin
+msgid "显示最新内容"
+msgstr "Show latest content"
+
+#: admin
+msgid "显示花型推荐"
+msgstr "Show pattern picks"
+
+#: admin
+msgid "显示归档入口"
+msgstr "Show archive links"
+
+#: admin
+msgid "页脚版权文字"
+msgstr "Footer copyright"
+
+#: admin
+msgid "页脚补充说明"
+msgstr "Footer note"
+
+#: admin
+msgid "列表每行列数"
+msgstr "Columns per row"
+
+#: admin
+msgid "内容最大宽度（px）"
+msgstr "Max content width (px)"
+
+#: admin
+msgid "怎么加主题：在服务器 backend/themes/ 下新建目录，放一份 theme.json（key / title / colors.primary / colors.accent / colors.background / colors.text），需要改版式时再加 views/ 目录覆盖同名视图。刷新本页即可看到新主题，无需重启。"
+msgstr "Adding a theme: create a directory under backend/themes/ on the server and put a theme.json in it (key / title / colors.primary / colors.accent / colors.background / colors.text). To override layouts, also add a views/ directory with same-named views. Refresh this page to see the new theme — no restart needed."
+
+#: admin
+msgid "{arg0} 笔 · {arg1}%"
+msgstr "{arg0} payments · {arg1}%"
+
+#: admin
+msgid "{arg0} 笔 · {arg1}"
+msgstr "{arg0} payments · {arg1}"
+
+#: admin
+msgid "商品列表（共 {arg0} 件）"
+msgstr "Products (total {arg0})"
+
+#: admin
+msgid "评论列表（共 {arg0} 条）"
+msgstr "Reviews (total {arg0})"
+
+#: admin
+msgid "合计 {arg0} 单"
+msgstr "{arg0} total"
+
+#: admin
+msgid "合计 {arg0} 条"
+msgstr "{arg0} total"
+
+#: admin
+msgid "共 {arg0} 条"
+msgstr "{arg0} total"
+
+#: admin
+msgid "共 {arg0} 人"
+msgstr "{arg0} total"
+
+#: admin
+msgid "共 {arg0} 单"
+msgstr "{arg0} total"
+
+#: admin
+msgid "共 {arg0} 项"
+msgstr "{arg0} total"
+
+#: admin
+msgid "共 {arg0} 个"
+msgstr "{arg0} total"
+
+#: admin
+msgid "今日新增 {arg0}"
+msgstr "{arg0} new today"
+
+#: admin
+msgid "{arg0} 待发货订单"
+msgstr "{arg0} orders to ship"
+
+#: admin
+msgid "{arg0} 件待处理"
+msgstr "{arg0} pending"
+
+#: admin
+msgid "还有 {arg0} 项"
+msgstr "{arg0} more"
+
+#: admin
+msgid "第 {arg0} 页"
+msgstr "Page {arg0}"
+
+#: admin
+msgid "第 {arg0} 步"
+msgstr "Step {arg0}"
+
+#: admin
+msgid "主导航"
+msgstr "Main navigation"
+
+#: admin
+msgid "菜单项：{arg0}"
+msgstr "Menu items: {arg0}"
+
+#: admin
+msgid "页脚导航"
+msgstr "Footer navigation"
+
+#: admin
+msgid "侧边栏"
+msgstr "Sidebar"
+
+#: admin
+msgid "灰"
+msgstr "Gray"
+
+msgid "超级管理员"
+msgstr "Super Admin"
+
+msgid "订阅者"
+msgstr "Subscriber"
+
+msgid "今日"
+msgstr "Today"
+
+msgid "昨日"
+msgstr "Yesterday"
+
+msgid "本月"
+msgstr "This month"
+
+msgid "本周"
+msgstr "This week"
+
+msgid "店铺"
+msgstr "Shop"
+
+msgid "销售额"
+msgstr "Sales"
+
+msgid "待审"
+msgstr "Pending"
+
+msgid "写接口（POST/PUT/DELETE）必须先在这里存好参数，否则只能空跑。"
+msgstr "Write APIs (POST/PUT/DELETE) require saved parameters here, otherwise they run empty."
+
+msgid "正文由内容块组成，网页、PDF 报价单读的是同一份结构，不会出现两边不一致。"
+msgstr "The body is built from content blocks; web pages and PDF quotes read the same structure, so they never diverge."
+
+msgid "设密码后，未解锁的访客只看到标题和密码框，正文、摘要、meta 描述都不会输出。"
+msgstr "Once password-protected, locked visitors see only the title and password box; body, excerpt and meta description are withheld."
+
+msgid "公式（只能用数字字段的标识、四则运算与 ceil/floor/round/abs/min/max/sqrt）"
+msgstr "Formula (only numeric field keys, arithmetic and ceil/floor/round/abs/min/max/sqrt)"
+
+msgid "配置说明：用户访问根目录 https://mall.tllos.com/ 时，系统自动识别设备类型并跳转到对应前端页面。"
+msgstr "Configuration: when a visitor opens https://mall.tllos.com/, the system detects the device type and redirects to the matching front end."
+
+msgid "语言是一份数据，不是一个开关。启用一种语言，前台的 <语言段> 路径、切换器、内容译文都会自动生效；界面词条来自该语言的 PO 语言包，内容译文在「内容翻译」页维护。"
+msgstr "A language is data, not a switch. Enabling one activates its /<locale>/ paths, switcher and content translations automatically; UI strings come from that language's PO pack, while content translations are managed on the Content Translation page."
+
+msgid "邮箱网页版「设置 → 账号」里开启 IMAP/SMTP 服务，拿到一串 16 位"
+msgstr "In webmail Settings → Accounts, enable IMAP/SMTP and copy the 16-character code"
+
+msgid "自动加积分，积分达到「升级所需积分」就自动升到该档，"
+msgstr "Points accrue automatically; reaching the “points to upgrade” threshold moves the member up automatically."
+
+msgid "如:SF=顺丰"
+msgstr "e.g. SF=SF Express"
+
+msgid "获取地图配置失败:"
+msgstr "Failed to load map settings:"
+
+msgid "100 = 不打折，95 = 95 折"
+msgstr "100 = no discount, 95 = 5% off"
+
+msgid "插入内容块"
+msgstr "Insert content block"
+
+msgid "确定删除\"{arg0}\"？"
+msgstr "Delete \"{arg0}\"?"
+
+msgid "保存并继续"
+msgstr "Save and continue"
+
+msgid "返回工作台"
+msgstr "Back to workbench"

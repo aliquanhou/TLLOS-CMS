@@ -41,7 +41,7 @@ msgstr "款花型在库"
 
 #: site
 msgid "layout.uniformPrice"
-msgstr "统一价"
+msgstr "低至"
 
 #: site
 msgid "layout.signupHint"
@@ -313,7 +313,7 @@ msgstr "今天就能上机"
 
 #: site
 msgid "home.heroDesc"
-msgstr "{total} 款提花 BMP 原文件，统一 ¥{price}。付款立刻下载，可直接导入 CAD 分解、生成机器文件。"
+msgstr "{total} 款提花 BMP 原文件，每款 ¥{price} 起。付款立刻下载，可直接导入 CAD 分解、生成机器文件。"
 
 #: site
 msgid "home.searchInputPlaceholder"
@@ -1293,7 +1293,7 @@ msgstr "款提花图案"
 
 #: site
 msgid "lib.flatRate"
-msgstr "统一"
+msgstr "低至"
 
 #: site
 msgid "lib.downloadAfterPay"

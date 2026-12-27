@@ -1,0 +1,2516 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TLLOS language-pack\n"
+"Domain: site\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: site
+msgid "nav.library"
+msgstr ""
+
+#: site
+msgid "nav.content"
+msgstr ""
+
+#: site
+msgid "nav.myPatterns"
+msgstr ""
+
+#: site
+msgid "nav.coupons"
+msgstr ""
+
+#: site
+msgid "nav.orderDownload"
+msgstr ""
+
+#: site
+msgid "nav.allPatterns"
+msgstr ""
+
+#: site
+msgid "nav.help"
+msgstr ""
+
+#: site
+msgid "layout.inStockSuffix"
+msgstr ""
+
+#: site
+msgid "layout.uniformPrice"
+msgstr ""
+
+#: site
+msgid "layout.signupHint"
+msgstr ""
+
+#: site
+msgid "layout.orderByNo"
+msgstr ""
+
+#: site
+msgid "layout.brandSub"
+msgstr ""
+
+#: site
+msgid "layout.searchPlaceholder"
+msgstr ""
+
+#: site
+msgid "layout.searchPlaceholderShort"
+msgstr ""
+
+#: site
+msgid "layout.searchShort"
+msgstr ""
+
+#: site
+msgid "layout.footerSlogan"
+msgstr ""
+
+#: site
+msgid "layout.footerSlogan2"
+msgstr ""
+
+#: site
+msgid "layout.f1Title"
+msgstr ""
+
+#: site
+msgid "layout.f1a"
+msgstr ""
+
+#: site
+msgid "layout.f1b"
+msgstr ""
+
+#: site
+msgid "layout.f1c"
+msgstr ""
+
+#: site
+msgid "layout.f1d"
+msgstr ""
+
+#: site
+msgid "layout.f2Title"
+msgstr ""
+
+#: site
+msgid "layout.f2a"
+msgstr ""
+
+#: site
+msgid "layout.f2b"
+msgstr ""
+
+#: site
+msgid "layout.f2c"
+msgstr ""
+
+#: site
+msgid "layout.f2d"
+msgstr ""
+
+#: site
+msgid "layout.f3Title"
+msgstr ""
+
+#: site
+msgid "layout.f3a"
+msgstr ""
+
+#: site
+msgid "layout.f3b"
+msgstr ""
+
+#: site
+msgid "layout.f3c"
+msgstr ""
+
+#: site
+msgid "layout.f3d"
+msgstr ""
+
+#: site
+msgid "layout.f4Title"
+msgstr ""
+
+#: site
+msgid "layout.f4a"
+msgstr ""
+
+#: site
+msgid "layout.f4b"
+msgstr ""
+
+#: site
+msgid "layout.f4d"
+msgstr ""
+
+#: site
+msgid "layout.copyright"
+msgstr ""
+
+#: site
+msgid "layout.noRefund"
+msgstr ""
+
+#: site
+msgid "layout.member"
+msgstr ""
+
+#: site
+msgid "layout.memberCenter"
+msgstr ""
+
+#: site
+msgid "layout.loginOrJoin"
+msgstr ""
+
+#: site
+msgid "layout.drawerTip"
+msgstr ""
+
+#: site
+msgid "layout.logoutDone"
+msgstr ""
+
+#: site
+msgid "layout.switchLang"
+msgstr ""
+
+#: site
+msgid "layout.byStyle"
+msgstr ""
+
+#: site
+msgid "layout.commonLinks"
+msgstr ""
+
+#: site
+msgid "common.home"
+msgstr ""
+
+#: site
+msgid "common.category"
+msgstr ""
+
+#: site
+msgid "common.cart"
+msgstr ""
+
+#: site
+msgid "common.user"
+msgstr ""
+
+#: site
+msgid "common.search"
+msgstr ""
+
+#: site
+msgid "common.login"
+msgstr ""
+
+#: site
+msgid "common.register"
+msgstr ""
+
+#: site
+msgid "common.logout"
+msgstr ""
+
+#: site
+msgid "common.confirm"
+msgstr ""
+
+#: site
+msgid "common.cancel"
+msgstr ""
+
+#: site
+msgid "common.save"
+msgstr ""
+
+#: site
+msgid "common.delete"
+msgstr ""
+
+#: site
+msgid "common.edit"
+msgstr ""
+
+#: site
+msgid "common.add"
+msgstr ""
+
+#: site
+msgid "common.buyNow"
+msgstr ""
+
+#: site
+msgid "common.all"
+msgstr ""
+
+#: site
+msgid "common.sales"
+msgstr ""
+
+#: site
+msgid "common.price"
+msgstr ""
+
+#: site
+msgid "common.newArrivals"
+msgstr ""
+
+#: site
+msgid "common.recommend"
+msgstr ""
+
+#: site
+msgid "common.hot"
+msgstr ""
+
+#: site
+msgid "common.loading"
+msgstr ""
+
+#: site
+msgid "common.noMore"
+msgstr ""
+
+#: site
+msgid "common.empty"
+msgstr ""
+
+#: site
+msgid "common.total"
+msgstr ""
+
+#: site
+msgid "common.checkout"
+msgstr ""
+
+#: site
+msgid "common.selectAll"
+msgstr ""
+
+#: site
+msgid "home.eyebrow"
+msgstr ""
+
+#: site
+msgid "home.heroTitle1"
+msgstr ""
+
+#: site
+msgid "home.heroTitle2"
+msgstr ""
+
+#: site
+msgid "home.heroDesc"
+msgstr ""
+
+#: site
+msgid "home.searchInputPlaceholder"
+msgstr ""
+
+#: site
+msgid "home.searchBtn"
+msgstr ""
+
+#: site
+msgid "home.statInStock"
+msgstr ""
+
+#: site
+msgid "home.statDownloads"
+msgstr ""
+
+#: site
+msgid "home.statReviews"
+msgstr ""
+
+#: site
+msgid "home.openOnOrder"
+msgstr ""
+
+#: site
+msgid "home.setOwnPassword"
+msgstr ""
+
+#: site
+msgid "home.byStyle"
+msgstr ""
+
+#: site
+msgid "home.byStyleSub"
+msgstr ""
+
+#: site
+msgid "home.allCount"
+msgstr ""
+
+#: site
+msgid "home.itemCount"
+msgstr ""
+
+#: site
+msgid "home.latestIn"
+msgstr ""
+
+#: site
+msgid "home.latestSub"
+msgstr ""
+
+#: site
+msgid "home.emptyTitle"
+msgstr ""
+
+#: site
+msgid "home.emptyDesc"
+msgstr ""
+
+#: site
+msgid "home.enterLibrary"
+msgstr ""
+
+#: site
+msgid "home.flowTitle"
+msgstr ""
+
+#: site
+msgid "home.flowSub"
+msgstr ""
+
+#: site
+msgid "home.flow1Title"
+msgstr ""
+
+#: site
+msgid "home.flow1Desc"
+msgstr ""
+
+#: site
+msgid "home.flow2Title"
+msgstr ""
+
+#: site
+msgid "home.flow2Desc"
+msgstr ""
+
+#: site
+msgid "home.flow3Title"
+msgstr ""
+
+#: site
+msgid "home.flow3Desc"
+msgstr ""
+
+#: site
+msgid "home.p1Title"
+msgstr ""
+
+#: site
+msgid "home.p1Desc"
+msgstr ""
+
+#: site
+msgid "home.p2Title"
+msgstr ""
+
+#: site
+msgid "home.p2Desc"
+msgstr ""
+
+#: site
+msgid "home.p3Title"
+msgstr ""
+
+#: site
+msgid "home.p3Desc"
+msgstr ""
+
+#: site
+msgid "home.p4Title"
+msgstr ""
+
+#: site
+msgid "home.p4Desc"
+msgstr ""
+
+#: site
+msgid "home.title"
+msgstr ""
+
+#: site
+msgid "home.mall"
+msgstr ""
+
+#: site
+msgid "home.searchPlaceholder"
+msgstr ""
+
+#: site
+msgid "home.search"
+msgstr ""
+
+#: site
+msgid "home.hotSearch"
+msgstr ""
+
+#: site
+msgid "home.account"
+msgstr ""
+
+#: site
+msgid "home.cart"
+msgstr ""
+
+#: site
+msgid "home.me"
+msgstr ""
+
+#: site
+msgid "home.category"
+msgstr ""
+
+#: site
+msgid "home.home"
+msgstr ""
+
+#: site
+msgid "home.allCategories"
+msgstr ""
+
+#: site
+msgid "home.newArrivals"
+msgstr ""
+
+#: site
+msgid "home.bestSellers"
+msgstr ""
+
+#: site
+msgid "home.flashSale"
+msgstr ""
+
+#: site
+msgid "home.freeShipping"
+msgstr ""
+
+#: site
+msgid "home.freeShippingDesc"
+msgstr ""
+
+#: site
+msgid "home.freeReturn"
+msgstr ""
+
+#: site
+msgid "home.freeReturnDesc"
+msgstr ""
+
+#: site
+msgid "home.securePayment"
+msgstr ""
+
+#: site
+msgid "home.securePaymentDesc"
+msgstr ""
+
+#: site
+msgid "home.support247"
+msgstr ""
+
+#: site
+msgid "home.support247Desc"
+msgstr ""
+
+#: site
+msgid "home.shopByCategory"
+msgstr ""
+
+#: site
+msgid "home.endsIn"
+msgstr ""
+
+#: site
+msgid "home.sold"
+msgstr ""
+
+#: site
+msgid "home.freeShip"
+msgstr ""
+
+#: site
+msgid "home.loadMore"
+msgstr ""
+
+#: site
+msgid "home.brandZone"
+msgstr ""
+
+#: site
+msgid "home.downloadApp"
+msgstr ""
+
+#: site
+msgid "home.appExclusive"
+msgstr ""
+
+#: site
+msgid "home.download"
+msgstr ""
+
+#: site
+msgid "home.addedToCart"
+msgstr ""
+
+#: site
+msgid "home.favorited"
+msgstr ""
+
+#: site
+msgid "home.unfavorited"
+msgstr ""
+
+#: site
+msgid "home.loadingMore"
+msgstr ""
+
+#: site
+msgid "home.newUserCoupon"
+msgstr ""
+
+#: site
+msgid "home.shopWithConfidence"
+msgstr ""
+
+#: site
+msgid "home.customerService"
+msgstr ""
+
+#: site
+msgid "home.myAccount"
+msgstr ""
+
+#: site
+msgid "home.myOrders"
+msgstr ""
+
+#: site
+msgid "home.aboutUs"
+msgstr ""
+
+#: site
+msgid "home.aboutCompany"
+msgstr ""
+
+#: site
+msgid "home.contactUs"
+msgstr ""
+
+#: site
+msgid "home.privacyPolicy"
+msgstr ""
+
+#: site
+msgid "home.followUs"
+msgstr ""
+
+#: site
+msgid "home.allRightsReserved"
+msgstr ""
+
+#: site
+msgid "home.loginRegister"
+msgstr ""
+
+#: site
+msgid "home.viewAll"
+msgstr ""
+
+#: site
+msgid "home.hotTag"
+msgstr ""
+
+#: site
+msgid "home.freeShippingTag"
+msgstr ""
+
+#: site
+msgid "home.hotProducts"
+msgstr ""
+
+#: site
+msgid "home.appDesc"
+msgstr ""
+
+#: site
+msgid "product.viewPattern"
+msgstr ""
+
+#: site
+msgid "product.downloadedTimes"
+msgstr ""
+
+#: site
+msgid "product.colorUnit"
+msgstr ""
+
+#: site
+msgid "product.colorUnitShort"
+msgstr ""
+
+#: site
+msgid "product.detail"
+msgstr ""
+
+#: site
+msgid "product.specs"
+msgstr ""
+
+#: site
+msgid "product.images"
+msgstr ""
+
+#: site
+msgid "product.description"
+msgstr ""
+
+#: site
+msgid "product.reviews"
+msgstr ""
+
+#: site
+msgid "product.related"
+msgstr ""
+
+#: site
+msgid "product.stock"
+msgstr ""
+
+#: site
+msgid "product.sold"
+msgstr ""
+
+#: site
+msgid "product.shipping"
+msgstr ""
+
+#: site
+msgid "product.home"
+msgstr ""
+
+#: site
+msgid "product.allProducts"
+msgstr ""
+
+#: site
+msgid "product.search"
+msgstr ""
+
+#: site
+msgid "product.category"
+msgstr ""
+
+#: site
+msgid "product.all"
+msgstr ""
+
+#: site
+msgid "product.priceRange"
+msgstr ""
+
+#: site
+msgid "product.resetFilter"
+msgstr ""
+
+#: site
+msgid "product.comprehensive"
+msgstr ""
+
+#: site
+msgid "product.sales"
+msgstr ""
+
+#: site
+msgid "product.price"
+msgstr ""
+
+#: site
+msgid "product.new"
+msgstr ""
+
+#: site
+msgid "product.total"
+msgstr ""
+
+#: site
+msgid "product.items"
+msgstr ""
+
+#: site
+msgid "product.filter"
+msgstr ""
+
+#: site
+msgid "product.hot"
+msgstr ""
+
+#: site
+msgid "product.newArrival"
+msgstr ""
+
+#: site
+msgid "product.noProducts"
+msgstr ""
+
+#: site
+msgid "product.browseAll"
+msgstr ""
+
+#: site
+msgid "product.reset"
+msgstr ""
+
+#: site
+msgid "product.confirm"
+msgstr ""
+
+#: site
+msgid "product.quantity"
+msgstr ""
+
+#: site
+msgid "product.addToCart"
+msgstr ""
+
+#: site
+msgid "product.buyNow"
+msgstr ""
+
+#: site
+msgid "product.favorite"
+msgstr ""
+
+#: site
+msgid "product.favorited"
+msgstr ""
+
+#: site
+msgid "product.authentic"
+msgstr ""
+
+#: site
+msgid "product.fastShipping"
+msgstr ""
+
+#: site
+msgid "product.return7days"
+msgstr ""
+
+#: site
+msgid "product.onlineService"
+msgstr ""
+
+#: site
+msgid "product.noDetail"
+msgstr ""
+
+#: site
+msgid "product.paramName"
+msgstr ""
+
+#: site
+msgid "product.paramValue"
+msgstr ""
+
+#: site
+msgid "product.anonymous"
+msgstr ""
+
+#: site
+msgid "product.noReviews"
+msgstr ""
+
+#: site
+msgid "product.cart"
+msgstr ""
+
+#: site
+msgid "product.loadFailed"
+msgstr ""
+
+#: site
+msgid "product.addCartSuccess"
+msgstr ""
+
+#: site
+msgid "product.addCartFailed"
+msgstr ""
+
+#: site
+msgid "product.favoriteSuccess"
+msgstr ""
+
+#: site
+msgid "product.cancelFavorite"
+msgstr ""
+
+#: site
+msgid "profile.user"
+msgstr ""
+
+#: site
+msgid "profile.myOrders"
+msgstr ""
+
+#: site
+msgid "profile.allOrders"
+msgstr ""
+
+#: site
+msgid "profile.afterSale"
+msgstr ""
+
+#: site
+msgid "profile.myAssets"
+msgstr ""
+
+#: site
+msgid "profile.coupons"
+msgstr ""
+
+#: site
+msgid "profile.points"
+msgstr ""
+
+#: site
+msgid "profile.balance"
+msgstr ""
+
+#: site
+msgid "profile.collects"
+msgstr ""
+
+#: site
+msgid "profile.promotion"
+msgstr ""
+
+#: site
+msgid "profile.applyDistribution"
+msgstr ""
+
+#: site
+msgid "profile.accountSettings"
+msgstr ""
+
+#: site
+msgid "profile.personalInfo"
+msgstr ""
+
+#: site
+msgid "profile.address"
+msgstr ""
+
+#: site
+msgid "profile.changePassword"
+msgstr ""
+
+#: site
+msgid "profile.logout"
+msgstr ""
+
+#: site
+msgid "profile.pendingPayment"
+msgstr ""
+
+#: site
+msgid "profile.pendingShipment"
+msgstr ""
+
+#: site
+msgid "profile.pendingReceipt"
+msgstr ""
+
+#: site
+msgid "profile.completed"
+msgstr ""
+
+#: site
+msgid "profile.cancelled"
+msgstr ""
+
+#: site
+msgid "profile.nickname"
+msgstr ""
+
+#: site
+msgid "profile.inputNickname"
+msgstr ""
+
+#: site
+msgid "profile.phone"
+msgstr ""
+
+#: site
+msgid "profile.email"
+msgstr ""
+
+#: site
+msgid "profile.inputEmail"
+msgstr ""
+
+#: site
+msgid "profile.gender"
+msgstr ""
+
+#: site
+msgid "profile.male"
+msgstr ""
+
+#: site
+msgid "profile.female"
+msgstr ""
+
+#: site
+msgid "profile.secret"
+msgstr ""
+
+#: site
+msgid "profile.birthday"
+msgstr ""
+
+#: site
+msgid "profile.selectBirthday"
+msgstr ""
+
+#: site
+msgid "profile.save"
+msgstr ""
+
+#: site
+msgid "profile.saveSuccess"
+msgstr ""
+
+#: site
+msgid "profile.confirmLogout"
+msgstr ""
+
+#: site
+msgid "profile.logoutSuccess"
+msgstr ""
+
+#: site
+msgid "profile.orderNo"
+msgstr ""
+
+#: site
+msgid "profile.total"
+msgstr ""
+
+#: site
+msgid "profile.payNow"
+msgstr ""
+
+#: site
+msgid "profile.confirmReceipt"
+msgstr ""
+
+#: site
+msgid "profile.confirmSuccess"
+msgstr ""
+
+#: site
+msgid "profile.review"
+msgstr ""
+
+#: site
+msgid "profile.viewDetail"
+msgstr ""
+
+#: site
+msgid "profile.noOrders"
+msgstr ""
+
+#: site
+msgid "profile.goShopping"
+msgstr ""
+
+#: site
+msgid "profile.underConstruction"
+msgstr ""
+
+#: site
+msgid "profile.payFeature"
+msgstr ""
+
+#: site
+msgid "profile.reviewFeature"
+msgstr ""
+
+#: site
+msgid "cart.title"
+msgstr ""
+
+#: site
+msgid "cart.empty"
+msgstr ""
+
+#: site
+msgid "cart.goShopping"
+msgstr ""
+
+#: site
+msgid "cart.selectAll"
+msgstr ""
+
+#: site
+msgid "cart.selected"
+msgstr ""
+
+#: site
+msgid "cart.items"
+msgstr ""
+
+#: site
+msgid "cart.delete"
+msgstr ""
+
+#: site
+msgid "cart.confirmDelete"
+msgstr ""
+
+#: site
+msgid "cart.deleteSuccess"
+msgstr ""
+
+#: site
+msgid "cart.deleteFailed"
+msgstr ""
+
+#: site
+msgid "cart.clearInvalid"
+msgstr ""
+
+#: site
+msgid "cart.offShelf"
+msgstr ""
+
+#: site
+msgid "cart.outOfStock"
+msgstr ""
+
+#: site
+msgid "cart.unitPrice"
+msgstr ""
+
+#: site
+msgid "cart.subtotal"
+msgstr ""
+
+#: site
+msgid "cart.orderSummary"
+msgstr ""
+
+#: site
+msgid "cart.itemCount"
+msgstr ""
+
+#: site
+msgid "cart.shipping"
+msgstr ""
+
+#: site
+msgid "cart.freeShipping"
+msgstr ""
+
+#: site
+msgid "cart.total"
+msgstr ""
+
+#: site
+msgid "cart.checkout"
+msgstr ""
+
+#: site
+msgid "cart.continueShopping"
+msgstr ""
+
+#: site
+msgid "cart.selectItemsFirst"
+msgstr ""
+
+#: site
+msgid "order.title"
+msgstr ""
+
+#: site
+msgid "order.all"
+msgstr ""
+
+#: site
+msgid "order.pending"
+msgstr ""
+
+#: site
+msgid "order.paid"
+msgstr ""
+
+#: site
+msgid "order.shipped"
+msgstr ""
+
+#: site
+msgid "order.completed"
+msgstr ""
+
+#: site
+msgid "order.refund"
+msgstr ""
+
+#: site
+msgid "order.orderNo"
+msgstr ""
+
+#: site
+msgid "order.createTime"
+msgstr ""
+
+#: site
+msgid "order.amount"
+msgstr ""
+
+#: site
+msgid "order.status"
+msgstr ""
+
+#: site
+msgid "user.title"
+msgstr ""
+
+#: site
+msgid "user.orders"
+msgstr ""
+
+#: site
+msgid "user.distribution"
+msgstr ""
+
+#: site
+msgid "user.settings"
+msgstr ""
+
+#: site
+msgid "user.address"
+msgstr ""
+
+#: site
+msgid "user.coupons"
+msgstr ""
+
+#: site
+msgid "user.favorites"
+msgstr ""
+
+#: site
+msgid "user.history"
+msgstr ""
+
+#: site
+msgid "user.customerService"
+msgstr ""
+
+#: site
+msgid "user.about"
+msgstr ""
+
+#: site
+msgid "user.loginFirst"
+msgstr ""
+
+#: site
+msgid "user.nickname"
+msgstr ""
+
+#: site
+msgid "user.mobile"
+msgstr ""
+
+#: site
+msgid "login.title"
+msgstr ""
+
+#: site
+msgid "login.mobile"
+msgstr ""
+
+#: site
+msgid "login.password"
+msgstr ""
+
+#: site
+msgid "login.smsCode"
+msgstr ""
+
+#: site
+msgid "login.getCode"
+msgstr ""
+
+#: site
+msgid "login.loginBtn"
+msgstr ""
+
+#: site
+msgid "login.registerBtn"
+msgstr ""
+
+#: site
+msgid "login.noAccount"
+msgstr ""
+
+#: site
+msgid "login.haveAccount"
+msgstr ""
+
+#: site
+msgid "login.remember"
+msgstr ""
+
+#: site
+msgid "login.forgotPassword"
+msgstr ""
+
+#: site
+msgid "lib.patternUnit"
+msgstr ""
+
+#: site
+msgid "lib.flatRate"
+msgstr ""
+
+#: site
+msgid "lib.downloadAfterPay"
+msgstr ""
+
+#: site
+msgid "lib.searchPlaceholder"
+msgstr ""
+
+#: site
+msgid "lib.filterStyle"
+msgstr ""
+
+#: site
+msgid "lib.filterWidth"
+msgstr ""
+
+#: site
+msgid "lib.filterColors"
+msgstr ""
+
+#: site
+msgid "lib.filterBits"
+msgstr ""
+
+#: site
+msgid "lib.resetAll"
+msgstr ""
+
+#: site
+msgid "lib.clearAll"
+msgstr ""
+
+#: site
+msgid "lib.itemUnit"
+msgstr ""
+
+#: site
+msgid "lib.keywordTag"
+msgstr ""
+
+#: site
+msgid "lib.emptyTitle"
+msgstr ""
+
+#: site
+msgid "lib.emptyDesc"
+msgstr ""
+
+#: site
+msgid "lib.loadMore"
+msgstr ""
+
+#: site
+msgid "lib.loading"
+msgstr ""
+
+#: site
+msgid "lib.viewCount"
+msgstr ""
+
+#: site
+msgid "lib.sortNew"
+msgstr ""
+
+#: site
+msgid "lib.sortCode"
+msgstr ""
+
+#: site
+msgid "lib.sortSales"
+msgstr ""
+
+#: site
+msgid "lib.sizeS"
+msgstr ""
+
+#: site
+msgid "lib.sizeM"
+msgstr ""
+
+#: site
+msgid "lib.sizeL"
+msgstr ""
+
+#: site
+msgid "lib.sizeXl"
+msgstr ""
+
+#: site
+msgid "lib.color256"
+msgstr ""
+
+#: site
+msgid "lib.colorMid"
+msgstr ""
+
+#: site
+msgid "lib.colorLow"
+msgstr ""
+
+#: site
+msgid "lib.colorNone"
+msgstr ""
+
+#: site
+msgid "lib.bitLow"
+msgstr ""
+
+#: site
+msgid "lib.chipKeyword"
+msgstr ""
+
+#: site
+msgid "pd.viewsCount"
+msgstr ""
+
+#: site
+msgid "pd.favCount"
+msgstr ""
+
+#: site
+msgid "pd.reviewCount"
+msgstr ""
+
+#: site
+msgid "pd.scoreUnit"
+msgstr ""
+
+#: site
+msgid "pd.tileHint2"
+msgstr ""
+
+#: site
+msgid "pd.singleHint"
+msgstr ""
+
+#: site
+msgid "pd.tileHint"
+msgstr ""
+
+#: site
+msgid "pd.rawHint"
+msgstr ""
+
+#: site
+msgid "pd.breadcrumb"
+msgstr ""
+
+#: site
+msgid "pd.tile"
+msgstr ""
+
+#: site
+msgid "pd.single"
+msgstr ""
+
+#: site
+msgid "pd.zoom"
+msgstr ""
+
+#: site
+msgid "pd.previewNote"
+msgstr ""
+
+#: site
+msgid "pd.inStock"
+msgstr ""
+
+#: site
+msgid "pd.subline"
+msgstr ""
+
+#: site
+msgid "pd.licenseLine"
+msgstr ""
+
+#: site
+msgid "pd.whLabel"
+msgstr ""
+
+#: site
+msgid "pd.whNote"
+msgstr ""
+
+#: site
+msgid "pd.colors"
+msgstr ""
+
+#: site
+msgid "pd.bits"
+msgstr ""
+
+#: site
+msgid "pd.format"
+msgstr ""
+
+#: site
+msgid "pd.fileSize"
+msgstr ""
+
+#: site
+msgid "pd.repeat"
+msgstr ""
+
+#: site
+msgid "pd.seamless"
+msgstr ""
+
+#: site
+msgid "pd.haveOrder"
+msgstr ""
+
+#: site
+msgid "pd.youGet"
+msgstr ""
+
+#: site
+msgid "pd.rawPixels"
+msgstr ""
+
+#: site
+msgid "pd.orderKept"
+msgstr ""
+
+#: site
+msgid "pd.saveYourself"
+msgstr ""
+
+#: site
+msgid "pd.accountFlow"
+msgstr ""
+
+#: site
+msgid "pd.licenseText"
+msgstr ""
+
+#: site
+msgid "pd.reviews"
+msgstr ""
+
+#: site
+msgid "pd.reply"
+msgstr ""
+
+#: site
+msgid "pd.moreReviews"
+msgstr ""
+
+#: site
+msgid "pd.noReviews"
+msgstr ""
+
+#: site
+msgid "pd.sameStyle"
+msgstr ""
+
+#: site
+msgid "pd.viewAllCat"
+msgstr ""
+
+#: site
+msgid "od.payToDownload"
+msgstr ""
+
+#: site
+msgid "od.title"
+msgstr ""
+
+#: site
+msgid "od.goPay"
+msgstr ""
+
+#: site
+msgid "od.pickPattern"
+msgstr ""
+
+#: site
+msgid "od.files"
+msgstr ""
+
+#: site
+msgid "od.fileNote"
+msgstr ""
+
+#: site
+msgid "od.subtotal"
+msgstr ""
+
+#: site
+msgid "od.delivery"
+msgstr ""
+
+#: site
+msgid "od.downloadLink"
+msgstr ""
+
+#: site
+msgid "od.onlineDownload"
+msgstr ""
+
+#: site
+msgid "od.paid"
+msgstr ""
+
+#: site
+msgid "od.orderInfo"
+msgstr ""
+
+#: site
+msgid "od.paidAt"
+msgstr ""
+
+#: site
+msgid "od.payMethod"
+msgstr ""
+
+#: site
+msgid "od.receiver"
+msgstr ""
+
+#: site
+msgid "od.note"
+msgstr ""
+
+#: site
+msgid "od.licenseText"
+msgstr ""
+
+#: site
+msgid "od.notFound"
+msgstr ""
+
+#: site
+msgid "od.notFoundDesc"
+msgstr ""
+
+#: site
+msgid "od.backLib"
+msgstr ""
+
+#: site
+msgid "od.backHome"
+msgstr ""
+
+#: site
+msgid "lg.brand"
+msgstr ""
+
+#: site
+msgid "lg.backLib"
+msgstr ""
+
+#: site
+msgid "lg.resetTitle"
+msgstr ""
+
+#: site
+msgid "lg.tabOrder"
+msgstr ""
+
+#: site
+msgid "lg.resetIntro"
+msgstr ""
+
+#: site
+msgid "lg.account"
+msgstr ""
+
+#: site
+msgid "lg.accountPh"
+msgstr ""
+
+#: site
+msgid "lg.orderNo"
+msgstr ""
+
+#: site
+msgid "lg.orderNoPh"
+msgstr ""
+
+#: site
+msgid "lg.newPwd"
+msgstr ""
+
+#: site
+msgid "lg.pwdLen"
+msgstr ""
+
+#: site
+msgid "lg.tabEmail"
+msgstr ""
+
+#: site
+msgid "lg.emailIntro"
+msgstr ""
+
+#: site
+msgid "lg.boundEmail"
+msgstr ""
+
+#: site
+msgid "lg.codePh"
+msgstr ""
+
+#: site
+msgid "lg.resendIn"
+msgstr ""
+
+#: site
+msgid "lg.sending"
+msgstr ""
+
+#: site
+msgid "lg.getCode"
+msgstr ""
+
+#: site
+msgid "lg.tabSms"
+msgstr ""
+
+#: site
+msgid "lg.smsIntro"
+msgstr ""
+
+#: site
+msgid "lg.mobilePh"
+msgstr ""
+
+#: site
+msgid "lg.smsOff"
+msgstr ""
+
+#: site
+msgid "lg.stuckLink"
+msgstr ""
+
+#: site
+msgid "lg.submitting"
+msgstr ""
+
+#: site
+msgid "lg.resetSubmit"
+msgstr ""
+
+#: site
+msgid "lg.heroTitle1"
+msgstr ""
+
+#: site
+msgid "lg.heroTitle2"
+msgstr ""
+
+#: site
+msgid "lg.heroDesc"
+msgstr ""
+
+#: site
+msgid "lg.f1t"
+msgstr ""
+
+#: site
+msgid "lg.f1d"
+msgstr ""
+
+#: site
+msgid "lg.f2t"
+msgstr ""
+
+#: site
+msgid "lg.f2d"
+msgstr ""
+
+#: site
+msgid "lg.f3t"
+msgstr ""
+
+#: site
+msgid "lg.f3d"
+msgstr ""
+
+#: site
+msgid "lg.tabPwd"
+msgstr ""
+
+#: site
+msgid "lg.tabOrderLogin"
+msgstr ""
+
+#: site
+msgid "lg.orderIntro"
+msgstr ""
+
+#: site
+msgid "lg.orderMobile"
+msgstr ""
+
+#: site
+msgid "lg.mobilePh2"
+msgstr ""
+
+#: site
+msgid "lg.checking"
+msgstr ""
+
+#: site
+msgid "lg.signInSee"
+msgstr ""
+
+#: site
+msgid "lg.unsure"
+msgstr ""
+
+#: site
+msgid "lg.browseFirst"
+msgstr ""
+
+#: site
+msgid "lg.forgotOrder1"
+msgstr ""
+
+#: site
+msgid "lg.forgotOrder2"
+msgstr ""
+
+#: site
+msgid "lg.noAccount"
+msgstr ""
+
+#: site
+msgid "lg.accountLabel"
+msgstr ""
+
+#: site
+msgid "lg.accountPh2"
+msgstr ""
+
+#: site
+msgid "lg.pwdPh"
+msgstr ""
+
+#: site
+msgid "lg.working"
+msgstr ""
+
+#: site
+msgid "lg.signInOpen"
+msgstr ""
+
+#: site
+msgid "lg.noPurchase"
+msgstr ""
+
+#: site
+msgid "lg.browseLib"
+msgstr ""
+
+#: site
+msgid "lg.tip"
+msgstr ""
+
+#: site
+msgid "lg.vAccount"
+msgstr ""
+
+#: site
+msgid "lg.vOrderNo"
+msgstr ""
+
+#: site
+msgid "lg.vNewPwd"
+msgstr ""
+
+#: site
+msgid "lg.vPwdLen"
+msgstr ""
+
+#: site
+msgid "lg.vEmail"
+msgstr ""
+
+#: site
+msgid "lg.vEmailFmt"
+msgstr ""
+
+#: site
+msgid "lg.vCode"
+msgstr ""
+
+#: site
+msgid "lg.vCodeLen"
+msgstr ""
+
+#: site
+msgid "lg.vMobile"
+msgstr ""
+
+#: site
+msgid "lg.vMobileFmt"
+msgstr ""
+
+#: site
+msgid "lg.wMobFirst"
+msgstr ""
+
+#: site
+msgid "lg.sCodeSentSms"
+msgstr ""
+
+#: site
+msgid "lg.eSend"
+msgstr ""
+
+#: site
+msgid "lg.sPwdReset"
+msgstr ""
+
+#: site
+msgid "lg.eResetSms"
+msgstr ""
+
+#: site
+msgid "lg.wEmailFirst"
+msgstr ""
+
+#: site
+msgid "lg.sCodeSent"
+msgstr ""
+
+#: site
+msgid "lg.eResetEmail"
+msgstr ""
+
+#: site
+msgid "lg.vOrderMobile"
+msgstr ""
+
+#: site
+msgid "lg.sOrderOk"
+msgstr ""
+
+#: site
+msgid "lg.eOrderMismatch"
+msgstr ""
+
+#: site
+msgid "lg.vAccount2"
+msgstr ""
+
+#: site
+msgid "lg.vAccountFmt"
+msgstr ""
+
+#: site
+msgid "lg.vPwd"
+msgstr ""
+
+#: site
+msgid "lg.supportTitle"
+msgstr ""
+
+#: site
+msgid "lg.supportHours"
+msgstr ""
+
+#: site
+msgid "lg.supportTip"
+msgstr ""
+
+#: site
+msgid "lg.supportBtn"
+msgstr ""
+
+#: site
+msgid "lg.gotIt"
+msgstr ""
+
+#: site
+msgid "lg.sWelcome"
+msgstr ""
+
+#: site
+msgid "lg.sSignIn"
+msgstr ""
+
+#: site
+msgid "lg.eSignIn"
+msgstr ""
+
+#: site
+msgid "uc.memberPrefix"
+msgstr ""
+
+#: site
+msgid "uc.memberNo"
+msgstr ""
+
+#: site
+msgid "uc.noMobile"
+msgstr ""
+
+#: site
+msgid "uc.memberId"
+msgstr ""
+
+#: site
+msgid "uc.profile"
+msgstr ""
+
+#: site
+msgid "uc.notSigned"
+msgstr ""
+
+#: site
+msgid "uc.notSignedDesc"
+msgstr ""
+
+#: site
+msgid "uc.patterns"
+msgstr ""
+
+#: site
+msgid "uc.orders"
+msgstr ""
+
+#: site
+msgid "uc.balance"
+msgstr ""
+
+#: site
+msgid "uc.spent"
+msgstr ""
+
+#: site
+msgid "uc.toNext"
+msgstr ""
+
+#: site
+msgid "uc.topLevel"
+msgstr ""
+
+#: site
+msgid "uc.points"
+msgstr ""
+
+#: site
+msgid "uc.notices"
+msgstr ""
+
+#: site
+msgid "uc.noticesNote"
+msgstr ""
+
+#: site
+msgid "uc.myPatterns"
+msgstr ""
+
+#: site
+msgid "uc.myPatternsNote"
+msgstr ""
+
+#: site
+msgid "uc.ordersNote"
+msgstr ""
+
+#: site
+msgid "uc.orderDownload"
+msgstr ""
+
+#: site
+msgid "uc.orderDownloadNote"
+msgstr ""
+
+#: site
+msgid "uc.support"
+msgstr ""
+
+#: site
+msgid "uc.help"
+msgstr ""
+
+#: site
+msgid "uc.helpNote"
+msgstr ""
+
+#: site
+msgid "uc.about"
+msgstr ""
+
+#: site
+msgid "uc.aboutNote"
+msgstr ""
+
+#: site
+msgid "uc.terms"
+msgstr ""
+
+#: site
+msgid "uc.foot"
+msgstr ""
+
+#: site
+msgid "uc.emptyNotices"
+msgstr ""
+
+#: site
+msgid "uc.markAll"
+msgstr ""
+
+#: site
+msgid "uc.wallet"
+msgstr ""
+
+#: site
+msgid "uc.available"
+msgstr ""
+
+#: site
+msgid "uc.walletStat"
+msgstr ""
+
+#: site
+msgid "uc.customAmount"
+msgstr ""
+
+#: site
+msgid "uc.rechargeNow"
+msgstr ""
+
+#: site
+msgid "uc.walletTip"
+msgstr ""
+
+#: site
+msgid "uc.balanceLog"
+msgstr ""
+
+#: site
+msgid "uc.emptyLog"
+msgstr ""
+
+#: site
+msgid "uc.signedOut"
+msgstr ""
+
+#: site
+msgid "uc.eNotices"
+msgstr ""
+
+#: site
+msgid "uc.sMarked"
+msgstr ""
+
+#: site
+msgid "uc.eOp"
+msgstr ""
+
+#: site
+msgid "uc.tRecharge"
+msgstr ""
+
+#: site
+msgid "uc.tSpend"
+msgstr ""
+
+#: site
+msgid "uc.tRefund"
+msgstr ""
+
+#: site
+msgid "uc.tAdjust"
+msgstr ""
+
+#: site
+msgid "uc.tChange"
+msgstr ""
+
+#: site
+msgid "uc.wMin"
+msgstr ""
+
+#: site
+msgid "uc.wMax"
+msgstr ""
+
+#: site
+msgid "uc.eCreate"
+msgstr ""
+
+#: site
+msgid "uc.sRecharged"
+msgstr ""
+
+#: site
+msgid "uc.eRecharge"
+msgstr ""
+
+#: site
+msgid "pf.crumb"
+msgstr ""
+
+#: site
+msgid "pf.title"
+msgstr ""
+
+#: site
+msgid "pf.desc"
+msgstr ""
+
+#: site
+msgid "pf.bound"
+msgstr ""
+
+#: site
+msgid "pf.mobileHint"
+msgstr ""
+
+#: site
+msgid "pf.bindMobile"
+msgstr ""
+
+#: site
+msgid "pf.mobilePh"
+msgstr ""
+
+#: site
+msgid "pf.orderNoPh"
+msgstr ""
+
+#: site
+msgid "pf.mobileIntro"
+msgstr ""
+
+#: site
+msgid "pf.binding"
+msgstr ""
+
+#: site
+msgid "pf.nicknamePh"
+msgstr ""
+
+#: site
+msgid "pf.emailPh"
+msgstr ""
+
+#: site
+msgid "pf.pwdConfirmPh"
+msgstr ""
+
+#: site
+msgid "pf.emailIntro"
+msgstr ""
+
+#: site
+msgid "pf.bindingEmail"
+msgstr ""
+
+#: site
+msgid "pf.bindEmail"
+msgstr ""
+
+#: site
+msgid "pf.saving"
+msgstr ""
+
+#: site
+msgid "pf.save"
+msgstr ""
+
+#: site
+msgid "pf.oldPwd"
+msgstr ""
+
+#: site
+msgid "pf.oldPwdPh"
+msgstr ""
+
+#: site
+msgid "pf.newPwd"
+msgstr ""
+
+#: site
+msgid "pf.newPwdPh"
+msgstr ""
+
+#: site
+msgid "pf.confirmPwd"
+msgstr ""
+
+#: site
+msgid "pf.confirmPh"
+msgstr ""
+
+#: site
+msgid "pf.submitting"
+msgstr ""
+
+#: site
+msgid "pf.updatePwd"
+msgstr ""
+
+#: site
+msgid "pf.dataTitle"
+msgstr ""
+
+#: site
+msgid "pf.dataDesc"
+msgstr ""
+
+#: site
+msgid "pf.privacy"
+msgstr ""
+
+#: site
+msgid "pf.genderNone"
+msgstr ""
+
+#: site
+msgid "pf.genderM"
+msgstr ""
+
+#: site
+msgid "pf.genderF"
+msgstr ""
+
+#: site
+msgid "pf.notBound"
+msgstr ""
+
+#: site
+msgid "pf.saved"
+msgstr ""
+
+#: site
+msgid "pf.eSave"
+msgstr ""
+
+#: site
+msgid "pf.wEmail"
+msgstr ""
+
+#: site
+msgid "pf.wPwdConfirm"
+msgstr ""
+
+#: site
+msgid "pf.sEmailBound"
+msgstr ""
+
+#: site
+msgid "pf.eBind"
+msgstr ""
+
+#: site
+msgid "pf.wMobile"
+msgstr ""
+
+#: site
+msgid "pf.wOrderNeeded"
+msgstr ""
+
+#: site
+msgid "pf.sMobileBound"
+msgstr ""
+
+#: site
+msgid "pf.wOldPwd"
+msgstr ""
+
+#: site
+msgid "pf.wNewLen"
+msgstr ""
+
+#: site
+msgid "pf.wMismatch"
+msgstr ""
+
+#: site
+msgid "pf.sPwdUpdated"
+msgstr ""
+
+#: site
+msgid "pf.eChange"
+msgstr ""
+
+#: site
+msgid "ol.sub"
+msgstr ""
+
+#: site
+msgid "ol.emptyTitle"
+msgstr ""
+
+#: site
+msgid "ol.emptyDesc"
+msgstr ""
+
+#: site
+msgid "ol.pickPattern"
+msgstr ""
+
+#: site
+msgid "ol.spec"
+msgstr ""
+
+#: site
+msgid "ol.count"
+msgstr ""
+
+#: site
+msgid "ol.cancel"
+msgstr ""
+
+#: site
+msgid "ol.pay"
+msgstr ""
+
+#: site
+msgid "ol.packing"
+msgstr ""
+
+#: site
+msgid "ol.downloadAll"
+msgstr ""
+
+#: site
+msgid "ol.viewPattern"
+msgstr ""
+
+#: site
+msgid "ol.refundedNote"
+msgstr ""
+
+#: site
+msgid "ol.closedNote"
+msgstr ""
+
+#: site
+msgid "ol.prev"
+msgstr ""
+
+#: site
+msgid "ol.next"
+msgstr ""
+
+#: site
+msgid "ol.notice"
+msgstr ""
+
+#: site
+msgid "ol.stAll"
+msgstr ""
+
+#: site
+msgid "ol.stWait"
+msgstr ""
+
+#: site
+msgid "ol.stPaid"
+msgstr ""
+
+#: site
+msgid "ol.stRefunded"
+msgstr ""
+
+#: site
+msgid "ol.stRefunding"
+msgstr ""
+
+#: site
+msgid "ol.stDone"
+msgstr ""
+
+#: site
+msgid "ol.stClosed"
+msgstr ""
+
+#: site
+msgid "ol.okDownload"
+msgstr ""
+
+#: site
+msgid "ol.patternFallback"
+msgstr ""
+
+#: site
+msgid "ol.cancelTitle"
+msgstr ""
+
+#: site
+msgid "ol.cancelMsg"
+msgstr ""
+
+#: site
+msgid "ol.cancelYes"
+msgstr ""
+
+#: site
+msgid "ol.cancelNo"
+msgstr ""
+
+#: site
+msgid "ol.sCancelled"
+msgstr ""
+
+#: site
+msgid "ol.eCancel"
+msgstr ""
+
+#: site
+msgid "ol.sDownloaded"
+msgstr ""
+
+#: site
+msgid "ol.wPartial"
+msgstr ""
+
+#: site
+msgid "ol.eDownload"
+msgstr ""

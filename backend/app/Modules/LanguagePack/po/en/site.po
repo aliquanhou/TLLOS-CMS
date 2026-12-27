@@ -41,7 +41,7 @@ msgstr "patterns in stock"
 
 #: site
 msgid "layout.uniformPrice"
-msgstr "flat rate"
+msgstr "from"
 
 #: site
 msgid "layout.signupHint"
@@ -313,7 +313,7 @@ msgstr "Run it on the machine today"
 
 #: site
 msgid "home.heroDesc"
-msgstr "{total} jacquard BMP master files, flat rate ¥{price}. Pay and download instantly — ready to import into CAD for layer breakdown or machine files."
+msgstr "{total} jacquard BMP master files, from ¥{price} each. Pay and download instantly — ready to import into CAD for layer breakdown or machine files."
 
 #: site
 msgid "home.searchInputPlaceholder"
@@ -1293,7 +1293,7 @@ msgstr "jacquard patterns"
 
 #: site
 msgid "lib.flatRate"
-msgstr "flat rate"
+msgstr "from"
 
 #: site
 msgid "lib.downloadAfterPay"
