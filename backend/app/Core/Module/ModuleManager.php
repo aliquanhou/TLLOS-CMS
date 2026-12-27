@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\File;
 /**
  * 模块内核（Module Kernel）
  *
- * 设计目标——「内核 / 模块 / 主题」三层，各管一件事：
+ * 设计目标——对标 WordPress 的「主题 / 插件 / 模块」三层：
  *   Core（本目录）：不可关停的地基，负责装配；
- *   Module：一个业务板块（会员、收银台、订单……），
+ *   Module：一个业务板块（会员、收银台、订单……），等价于 WordPress 插件，
  *           自带 module.json 契约 + Routes/*.php + 后台菜单声明，可独立启停；
  *   Theme：前台外观包，只换皮不动业务，见 ThemeManager。
  *
@@ -359,6 +359,20 @@ class ModuleManager
     {
         $out = [];
 
+        // 装入时间以安装记录（module_installs.installed_at）为准；目录 mtime 只做兜底。
+        // 目录一被 cp/rsync/改文件就会变，直接把它当「装入时间」会随运维动作漂移，
+        // 与安装记录、与真实装入时刻对不上。
+        $installedAt = [];
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('module_installs')) {
+                $installedAt = \Illuminate\Support\Facades\DB::table('module_installs')
+                    ->pluck('installed_at', 'key')
+                    ->toArray();
+            }
+        } catch (\Throwable $e) {
+            $installedAt = [];
+        }
+
         foreach ($this->modules as $key => $m) {
             if (($m['source'] ?? 'builtin') !== 'external' || empty($m['package'])) {
                 continue;
@@ -380,7 +394,8 @@ class ModuleManager
                     'version'     => (string) ($manifest['version'] ?? ''),
                     'description' => (string) ($manifest['description'] ?? ''),
                     'path'        => $dir,
-                    'installed_at' => @filemtime($dir) ? date('Y-m-d H:i:s', (int) filemtime($dir)) : null,
+                    'installed_at' => $installedAt[$pkg]
+                        ?? (@filemtime($dir) ? date('Y-m-d H:i:s', (int) filemtime($dir)) : null),
                     'modules'     => [],
                     'active'      => true,
                 ];
