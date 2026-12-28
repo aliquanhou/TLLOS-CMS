@@ -67,13 +67,18 @@ class ApiCache
             return $next($request);
         }
 
-        $cacheKey = 'api_cache:pub:' . md5($request->fullUrl());
+        // 键必须带上语言：同一 URL 用 Accept-Language 切换语言时不能串缓存
+        // 同时带商品数据代际：商品上下架/改价/改名后 product_list_version 递增，
+        // 公开接口缓存立即整体换键，避免下架商品在 TTL 内仍可读。
+        $version = (int) \Illuminate\Support\Facades\Cache::get('product_list_version', 1);
+        $cacheKey = 'api_cache:pub:v' . $version . ':' . md5($request->fullUrl() . '|' . (string) $request->header('Accept-Language', ''));
 
         if (Cache::has($cacheKey)) {
             $cached = Cache::get($cacheKey);
             return response()->json($cached)
                 ->header('X-Cache', 'HIT')
-                ->header('X-Cache-TTL', $this->cacheTime);
+                ->header('X-Cache-TTL', $this->cacheTime)
+                ->header('X-Cache-Version', (string) $version);
         }
 
         $response = $next($request);
