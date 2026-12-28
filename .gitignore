@@ -90,3 +90,6 @@ language-pack/_dist-*.json
 language-pack/_copy*.json
 language-pack/_missing.json
 language-pack/_vue-list.txt
+
+# 历史打包产物归档（不参与版本控制）
+/_archive/
