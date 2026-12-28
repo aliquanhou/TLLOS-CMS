@@ -50,7 +50,7 @@ class ContentModerationService
         if (self::$words === null) {
             try {
                 self::$words = Cache::remember('sensitive_words', 3600, function () {
-                    return DB::table('sensitive_words')->where('status', 1)->get()->toArray();
+                    return DB::table('sensitive_words')->where('status', 1)->get()->map(fn ($r) => (array) $r)->all();
                 });
             } catch (\Exception $e) {
                 self::$words = [];

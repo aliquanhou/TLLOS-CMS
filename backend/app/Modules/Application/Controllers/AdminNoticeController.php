@@ -11,7 +11,7 @@ class AdminNoticeController extends BaseController
         if ($request->keyword) $query->where('name', 'like', '%'.$request->keyword.'%');
         if ($request->status !== null) $query->where('status', $request->status);
         $list = $query->orderBy('id', 'desc')->paginate($request->limit ?? 20);
-        return $this->success(['list' => $list->items(), 'total' => $list->total(), 'page' => $list->currentPage(), 'limit' => $list->perPage()]);
+        return $this->success($this->pageData($list));
     }
     public function show($id)
     {

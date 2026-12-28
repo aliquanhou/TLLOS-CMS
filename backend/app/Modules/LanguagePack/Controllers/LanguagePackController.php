@@ -58,7 +58,9 @@ class LanguagePackController extends BaseController
             ],
         ])->setEtag(md5(json_encode($messages)))
             ->setPublic()
-            ->setMaxAge(604800);
+            // 以前是 7 天：改了 PO 编译出来，前台最多要等一周才更新。
+            // 现在浏览器每次最多缓存 60 秒，之后带 If-None-Match 回源校验，内容没变只走 304。
+            ->setMaxAge(60);
     }
 
     /** 后台：语言包总览 */

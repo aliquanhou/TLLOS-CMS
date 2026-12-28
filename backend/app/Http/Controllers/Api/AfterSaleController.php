@@ -47,6 +47,9 @@ class AfterSaleController extends Controller
         $list = DB::table('after_sales')->where('user_id', $user->id)
             ->orderBy('id', 'desc')
             ->paginate(10);
-        return response()->json(['code' => 200, 'data' => $list]);
+        return response()->json(['code' => 200, 'data' => [
+            'list' => $list->items(), 'total' => $list->total(),
+            'page' => $list->currentPage(), 'limit' => $list->perPage(), 'last_page' => $list->lastPage(),
+        ]]);
     }
 }

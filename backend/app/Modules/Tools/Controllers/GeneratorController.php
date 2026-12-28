@@ -57,7 +57,7 @@ class GeneratorController extends BaseController {
         try {
             $columns = DB::select("SHOW COLUMNS FROM `$table`");
             $data = DB::table($table)->paginate($request->input('limit', 20));
-            return $this->success(['columns' => $columns, 'list' => $data->items(), 'total' => $data->total()]);
+            return $this->success(array_merge(['columns' => $columns], $this->pageData($data)));
         } catch (\Exception $e) {
             return $this->error('表不存在或查询失败');
         }

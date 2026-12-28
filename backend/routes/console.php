@@ -13,7 +13,7 @@ Artisan::command('inspire', function () {
 | 平台调度器（地基 G-01）
 |--------------------------------------------------------------------------
 | 服务器只有一条入口 cron：
-|   * * * * * cd /var/www/mall/backend && php8.2 artisan schedule:run
+|   * * * * * cd /var/www/tllos/_saas/tenants/{SLUG} && php8.2 artisan schedule:run
 |
 | 所有定时任务必须在这里注册，否则 schedule:run 每分钟扫过去什么也不做。
 | 注册后可用 `php artisan schedule:list` 审计全站定时任务。

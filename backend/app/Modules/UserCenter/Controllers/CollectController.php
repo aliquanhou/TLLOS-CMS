@@ -9,7 +9,7 @@ class CollectController extends BaseController {
         $type = $request->get('type','goods');
         $query = DB::table('goods_collects as gc')->join('products as p','gc.goods_id','=','p.id')->where('gc.user_id',$userId)->select('gc.*','p.name','p.main_image','p.price','p.sales');
         $list = $query->orderBy('gc.id','desc')->paginate($request->get('limit',20));
-        return $this->success(['list'=>$list->items(),'total'=>$list->total()]);
+        return $this->success($this->pageData($list));
     }
     public function add(Request $request) {
         $v = $request->validate(['goods_id' => 'required|integer']);

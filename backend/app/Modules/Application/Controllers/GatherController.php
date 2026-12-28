@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 class GatherController extends BaseController {
     public function index(Request $request) {
         $list = DB::table('gathers')->orderBy('id','desc')->paginate($request->get('limit',20));
-        return $this->success(['list'=>$list->items(),'total'=>$list->total()]);
+        return $this->success($this->pageData($list));
     }
     public function store(Request $request) {
         $data = $request->only(['name','url','status']);

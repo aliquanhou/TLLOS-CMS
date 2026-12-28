@@ -24,6 +24,21 @@ trait ApiResponse
         ], $code);
     }
 
+    /**
+     * 分页数据统一成 {list,total,page,limit,last_page}。
+     * 兼容老前端：list / total 名字不变；新增 page / limit / last_page 便于调用方分页。
+     */
+    protected function pageData($paginator): array
+    {
+        return [
+            'list' => $paginator->items(),
+            'total' => $paginator->total(),
+            'page' => $paginator->currentPage(),
+            'limit' => $paginator->perPage(),
+            'last_page' => $paginator->lastPage(),
+        ];
+    }
+
     protected function paginated($data, string $message = 'success')
     {
         return response()->json([

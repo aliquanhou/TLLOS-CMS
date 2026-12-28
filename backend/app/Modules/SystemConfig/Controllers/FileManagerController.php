@@ -9,7 +9,7 @@ class FileManagerController extends BaseController {
         if ($request->category) $query->where('category', $request->category);
         if ($request->keyword) $query->where('name','like','%'.$request->keyword.'%');
         $list = $query->orderBy('id','desc')->paginate($request->limit ?? 20);
-        return $this->success(['list'=>$list->items(),'total'=>$list->total()]);
+        return $this->success($this->pageData($list));
     }
     public function destroy($id) {
         $file = DB::table('file_managers')->where('id',$id)->first();

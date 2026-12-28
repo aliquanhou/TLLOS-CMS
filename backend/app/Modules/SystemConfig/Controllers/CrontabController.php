@@ -15,7 +15,7 @@ class CrontabController extends BaseController {
     }
     public function index(Request $request) {
         $list = DB::table('crontab_tasks')->orderBy('id','desc')->paginate($request->limit ?? 20);
-        return $this->success(['list'=>$list->items(),'total'=>$list->total()]);
+        return $this->success($this->pageData($list));
     }
     public function store(Request $request) {
         $data = $this->payload($request);
