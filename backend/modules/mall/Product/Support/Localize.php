@@ -234,7 +234,8 @@ class Localize
             }
         }
 
-        if (self::has($obj, 'name_en') && empty($vals['name']) && trim((string) ($obj->name_en ?? '')) !== '') {
+        // 历史 name_en 列只给英文请求兜底；繁中 / 日文等语言没有译文时应保留中文原文
+        if (self::en() && self::has($obj, 'name_en') && empty($vals['name']) && trim((string) ($obj->name_en ?? '')) !== '') {
             $obj->name = $obj->name_en;
         }
 
@@ -282,7 +283,7 @@ class Localize
                     $obj->{$f} = $vals[$f];
                 }
             }
-            if (self::has($obj, 'name_en') && empty($vals['name']) && trim((string) ($obj->name_en ?? '')) !== '') {
+            if (self::en() && self::has($obj, 'name_en') && empty($vals['name']) && trim((string) ($obj->name_en ?? '')) !== '') {
                 $obj->name = $obj->name_en;
             }
         }

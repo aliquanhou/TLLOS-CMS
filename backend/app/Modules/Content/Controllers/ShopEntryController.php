@@ -4,8 +4,11 @@ namespace App\Modules\Content\Controllers;
 
 use App\Core\Module\ModuleManager;
 use App\Core\Theme\TemplateResolver;
+use App\Modules\Content\Support\SeoShell;
+use App\Modules\Product\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 /**
@@ -22,6 +25,10 @@ use Illuminate\Support\Facades\File;
  * 放在这里，后台点一下开关立刻生效，符合「平台管模块、模块不自作主张」的分工。
  *
  * 静态资源（/shop/assets/*.js 等）由 nginx 的 try_files 直接命中文件，不经过这里。
+ *
+ * 2026-12-29 增补（台账 W-016~W-023）：SPA 的壳对不跑 JS 的抓取方是一个空页，
+ * 所以商品详情页在这里把 title / og:* / canonical / ld+json / 静态正文按该商品真值填一遍。
+ * 这层只做「同一份数据的另一种呈现」，不加新字段、不改动前端构建链。
  */
 class ShopEntryController extends Controller
 {
@@ -46,8 +53,114 @@ class ShopEntryController extends Controller
             )->header('Content-Type', 'text/html; charset=utf-8');
         }
 
+        $html = File::get($index);
+
+        // 商品详情页：把壳填成一张能被读懂的页面
+        if (preg_match('~^/shop/pattern/(\d+)/?$~', $request->getPathInfo(), $m)) {
+            $seo = $this->patternSeo((int) $m[1]);
+
+            if ($seo === null) {
+                // 不存在或已下架：壳照常给前端（前端自己渲染 404 页），但状态码与索引策略如实
+                $html = SeoShell::render($html, [
+                    'title' => '花型不存在 · TLLOS 花型库',
+                    'description' => '该花型不存在或已下架，可在 TLLOS 花型库浏览全部在售提花 BMP。',
+                    'canonical' => url('/shop'),
+                    'image' => url('/og-default.jpg'),
+                    'robots' => 'noindex, follow',
+                ]);
+
+                return $this->htmlResponse($html, 404);
+            }
+
+            $html = SeoShell::render($html, $seo);
+        }
+
+        return $this->htmlResponse($html);
+    }
+
+    /**
+     * 一件商品的 SEO 上下文；查不到返回 null（由入口门转成 404 + noindex）。
+     */
+    protected function patternSeo(int $id): ?array
+    {
+        $p = Product::query()->where('id', $id)->where('status', 1)->first();
+
+        if (!$p) {
+            return null;
+        }
+
+        $meta = DB::table('pattern_files')->where('product_id', $id)->first();
+        $w = $meta->width ?? null;
+        $h = $meta->height ?? null;
+        $colors = $meta->colors_used ?? null;
+
+        $size = ($w && $h) ? ($w . '×' . $h . ' 像素') : '';
+        $colorTxt = $colors ? ('，' . $colors . ' 色') : '';
+
+        $img = (string) ($p->main_image ?: $p->cover_image ?: '');
+        $imgUrl = $img === ''
+            ? url('/og-default.jpg')
+            : (preg_match('~^https?://~i', $img) ? $img : url($img));
+
+        $desc = trim((string) ($p->subtitle ?: ''));
+        if ($desc === '') {
+            $desc = trim((string) preg_replace('~\s+~u', ' ', strip_tags((string) $p->description)));
+            $desc = mb_substr($desc, 0, 110);
+        }
+
+        $price = number_format((float) $p->price, 2, '.', '');
+        $canonical = url('/shop/pattern/' . $id);
+
+        $title = $p->name . ($size !== '' ? ' · ' . $size : '') . ' 针织提花 BMP 花型 | TLLOS 花型库';
+
+        $bits = array_values(array_filter(
+            [$p->name, $size . $colorTxt],
+            fn ($v) => trim((string) $v) !== ''
+        ));
+
+        $descFull = implode('，', $bits) . '。'
+            . ($desc !== '' ? $desc . '。' : '')
+            . '8bit BMP 原件，1 像素 = 1 针，付款即下载，可直接导入 CAD 分解。';
+
+        $body = '<div style="font:15px/1.7 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1b1b1b">'
+            . '<h1 style="font-size:20px;margin:0 0 10px">' . e($p->name) . '</h1>'
+            . '<p style="margin:0 0 6px">' . e(ltrim($size . $colorTxt, '，')) . ' · 8bit BMP 原件 · 1 像素 = 1 针</p>'
+            . '<p style="margin:0 0 6px">价格 ¥' . $price . '，付款即下载原文件，可直接导入 CAD 分解。</p>'
+            . ($desc !== '' ? '<p style="margin:0">' . e($desc) . '</p>' : '')
+            . '</div>';
+
+        return [
+            'title' => $title,
+            'description' => mb_substr($descFull, 0, 150),
+            'canonical' => $canonical,
+            'image' => $imgUrl,
+            'ogType' => 'product',
+            'robots' => 'index, follow',
+            'bodyHtml' => $body,
+            'jsonLd' => [
+                '@context' => 'https://schema.org',
+                '@type' => 'Product',
+                'name' => $p->name,
+                'image' => [$imgUrl],
+                'description' => mb_substr($descFull, 0, 300),
+                'sku' => 'TLLOS-P' . str_pad((string) $id, 6, '0', STR_PAD_LEFT),
+                'brand' => ['@type' => 'Brand', 'name' => 'TLLOS'],
+                'offers' => [
+                    '@type' => 'Offer',
+                    'url' => $canonical,
+                    'priceCurrency' => 'CNY',
+                    'price' => $price,
+                    'availability' => 'https://schema.org/InStock',
+                    'itemCondition' => 'https://schema.org/NewCondition',
+                ],
+            ],
+        ];
+    }
+
+    private function htmlResponse(string $html, int $status = 200)
+    {
         // 入口 HTML 绝不缓存：前端发版后旧 hash 资源会被清掉，缓存住就是白屏
-        return response(File::get($index))
+        return response($html, $status)
             ->header('Content-Type', 'text/html; charset=utf-8')
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate');
     }

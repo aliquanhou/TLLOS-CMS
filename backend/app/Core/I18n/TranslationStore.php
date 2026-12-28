@@ -22,11 +22,20 @@ use Throwable;
  */
 class TranslationStore
 {
-    /** 回落顺序（不含原文）：目标语言 → en */
+    /**
+     * 回落顺序（不含原文）：目标语言 → en
+     *
+     * 例外（2026-12-29）：中文语系不回落英文。
+     * 繁中 / 港台站没有译文时应显示简体原文，而不是英文。
+     * 原先 zh-TW 会落到 en，导致 568 件商品在繁体界面全部显示成
+     * "Pattern P01494 · 220×300" 这种占位编号——买家看得懂字，
+     * 但看不出这是什么花型，比中文原名信息量更低。
+     */
     protected function chain(string $locale): array
     {
         $chain = [$locale];
-        if ($locale !== 'en') {
+
+        if ($locale !== 'en' && ! str_starts_with($locale, 'zh')) {
             $chain[] = 'en';
         }
 

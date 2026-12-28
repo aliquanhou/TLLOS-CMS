@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\DB;
  * 站点地图与 robots（W-07）
  *
  * 只输出已发布（status=1）且未删除的内容；私有（5）与定时（4）一律不进 sitemap。
- * URL 规则与前台保持一致：文章/页面走 /post/{slug}、/page/{slug}，商品走 /product/{id}。
+ * URL 规则与前台保持一致：文章/页面走 /post/{slug}、/page/{slug}，
+ * 商品走 /shop/pattern/{id}（2026-12-29 修正：原 /product/{id} 是死路由，实测 404）。
  */
 class SitemapController extends Controller
 {
@@ -31,7 +32,7 @@ class SitemapController extends Controller
 
         foreach ($rows as $row) {
             if ($row->post_type === 'product') {
-                $loc = $base . '/product/' . $row->id;
+                $loc = $base . '/shop/pattern/' . $row->id;
                 $priority = '0.7';
                 $freq = 'daily';
             } elseif ($row->post_type === 'page') {
@@ -58,6 +59,14 @@ class SitemapController extends Controller
             'freq'     => 'daily',
             'priority' => '1.0',
         ]);
+
+        // 商城是独立频道，入口页必须自己进 sitemap，否则爬虫从首页探不到
+        array_splice($urls, 1, 0, [[
+            'loc'      => $base . '/shop',
+            'lastmod'  => date('c'),
+            'freq'     => 'daily',
+            'priority' => '0.9',
+        ]]);
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";

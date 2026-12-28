@@ -1,0 +1,121 @@
+<?php
+
+namespace App\Modules\Content\Support;
+
+/**
+ * SEO 壳注入（对应台账 W-016 / W-017 / W-018 / W-019 / W-020 / W-023）
+ *
+ * 商城是纯前端 SPA，public/shop/index.html 里只有一个空的 <div id="app">。
+ * 不跑 JS 的抓取方（搜索引擎、微信、QQ、任何第三方系统）拿到的是 25 字节空壳，
+ * 页面在世界上等于不存在——sitemap 修好了也没用，爬进去还是空页。
+ *
+ * 这里不引入 SSR（构建链零改动），只在服务端把壳填成一张能读的页面：
+ *   1. title / description / og:* / twitter:* / canonical / robots 换成这一页的真实值
+ *   2. 注入 Product 结构化数据（ld+json）
+ *   3. 在 #app 里放一份静态正文——Vue 挂载时清空它，用户看不到，爬虫读得到
+ *
+ * 原则：只做「同一份数据的另一种呈现」，不编造任何字段；查不到就返回 null，
+ * 由调用方给 404 + noindex，绝不让不存在的商品以 200 出现在索引里。
+ */
+class SeoShell
+{
+    /**
+     * @param string $html 原始 index.html
+     * @param array{
+     *   title:string, description:string, canonical:string, image:string,
+     *   robots?:string, ogType?:string, locale?:string, siteName?:string,
+     *   bodyHtml?:string, jsonLd?:array
+     * } $seo
+     */
+    public static function render(string $html, array $seo): string
+    {
+        $title = self::e($seo['title'] ?? '');
+        $newTitle = '<title>' . $title . '</title>';
+        if (preg_match('~<title>.*?</title>~is', $html)) {
+            $html = preg_replace('~<title>.*?</title>~is', $newTitle, $html, 1);
+        } else {
+            $html = str_replace('</head>', '  ' . $newTitle . "\n</head>", $html);
+        }
+
+        $metas = [
+            'name' => [
+                'description' => (string) ($seo['description'] ?? ''),
+                'robots' => (string) ($seo['robots'] ?? 'index, follow'),
+                'twitter:card' => 'summary_large_image',
+                'twitter:title' => (string) ($seo['title'] ?? ''),
+                'twitter:description' => (string) ($seo['description'] ?? ''),
+                'twitter:url' => (string) ($seo['canonical'] ?? ''),
+                'twitter:image' => (string) ($seo['image'] ?? ''),
+            ],
+            'property' => [
+                'og:type' => (string) ($seo['ogType'] ?? 'website'),
+                'og:title' => (string) ($seo['title'] ?? ''),
+                'og:description' => (string) ($seo['description'] ?? ''),
+                'og:url' => (string) ($seo['canonical'] ?? ''),
+                'og:image' => (string) ($seo['image'] ?? ''),
+                'og:site_name' => (string) ($seo['siteName'] ?? 'TLLOS 花型库'),
+                'og:locale' => (string) ($seo['locale'] ?? 'zh_CN'),
+            ],
+        ];
+
+        foreach ($metas as $attr => $pairs) {
+            foreach ($pairs as $key => $val) {
+                $html = self::setMeta($html, $attr, $key, $val);
+            }
+        }
+
+        $html = self::setCanonical($html, (string) ($seo['canonical'] ?? ''));
+
+        if (!empty($seo['jsonLd'])) {
+            $json = json_encode($seo['jsonLd'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            $html = str_replace(
+                '</head>',
+                '  <script type="application/ld+json">' . $json . "</script>\n</head>",
+                $html
+            );
+        }
+
+        if (!empty($seo['bodyHtml'])) {
+            $body = $seo['bodyHtml'];
+            if (preg_match('~<div id="app">\s*</div>~is', $html)) {
+                $html = preg_replace('~<div id="app">\s*</div>~is', '<div id="app">' . $body . '</div>', $html, 1);
+            } else {
+                // 兜底：把正文插在 #app 之外，仍然可读
+                $html = str_replace('<div id="app"></div>', '<div id="app">' . $body . '</div>', $html);
+            }
+        }
+
+        return $html;
+    }
+
+    /** 改写一条 <meta>，没有就补进 </head> */
+    private static function setMeta(string $html, string $attr, string $key, string $value): string
+    {
+        $tag = '<meta ' . $attr . '="' . $key . '" content="' . self::e($value) . '">';
+        $pattern = '~<meta\s+' . $attr . '="' . preg_quote($key, '~') . '"\s+content="[^"]*"\s*/?>~i';
+
+        if (preg_match($pattern, $html)) {
+            return preg_replace($pattern, $tag, $html, 1);
+        }
+
+        return str_replace('</head>', '  ' . $tag . "\n</head>", $html);
+    }
+
+    /** 改写 canonical */
+    private static function setCanonical(string $html, string $url): string
+    {
+        $tag = '<link rel="canonical" href="' . self::e($url) . '">';
+        $pattern = '~<link\s+rel="canonical"\s+href="[^"]*"\s*/?>~i';
+
+        if (preg_match($pattern, $html)) {
+            return preg_replace($pattern, $tag, $html, 1);
+        }
+
+        return str_replace('</head>', '  ' . $tag . "\n</head>", $html);
+    }
+
+    private static function e(string $v): string
+    {
+        return htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+}
