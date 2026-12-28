@@ -14,7 +14,7 @@
     </section>
 
     <div class="pt-container">
-      <div v-if="loading" class="mine-grid">
+      <div v-if="loading" class="mine-grid" v-masonry>
         <div v-for="n in 6" :key="n" class="mine-skeleton"></div>
       </div>
 
@@ -32,7 +32,7 @@
         <button class="pt-btn pt-btn--primary pt-btn--sm" @click="$router.push('/patterns')">{{ locale === 'en' ? 'Browse patterns' : '去挑花型' }}</button>
       </div>
 
-      <div v-else class="mine-grid">
+      <div v-else class="mine-grid" v-masonry>
         <article v-for="p in list" :key="p.product_id" class="mine-card" :style="{ '--ar': cardRatio(p) }">
           <router-link :to="'/pattern/' + p.product_id" class="mine-card__thumb pt-checker">
             <img :src="imageUrl(p)" :alt="p.name" loading="lazy" @error="onImgError" />
@@ -144,20 +144,21 @@ onMounted(load)
 .mine-head__stat span { font-size: 12px; color: rgba(255, 255, 255, .55); }
 
 .mine-grid {
+  /* 真瀑布流：与花型库同一套 grid + span 机制，见 directives/masonry.js */
   padding-top: 24px;
-  column-count: 4;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 8px;
   column-gap: 16px;
+  row-gap: 0;
+  align-items: start;
 }
 .mine-grid > * {
-  display: block;
-  width: 100%;
-  margin: 0 0 16px;
-  break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-  page-break-inside: avoid;
+  min-width: 0;
+  margin: 0;
 }
-@media (max-width: 1100px) { .mine-grid { column-count: 3; } }
-@media (max-width: 760px) { .mine-grid { column-count: 2; column-gap: 12px; } .mine-grid > * { margin-bottom: 12px; } }
+@media (max-width: 1100px) { .mine-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .mine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; } }
 .mine-card {
   background: #fff;
   border: 1px solid var(--pt-line);

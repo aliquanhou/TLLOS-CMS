@@ -87,25 +87,27 @@
   .pt-container { padding: 0 12px; }
 }
 
-/* 瀑布流（花型库 / 首页最新入库）：图片比例不同，按列排布，图片铺满卡片 */
+/* 瀑布流（花型库 / 首页最新入库）
+   用 grid + span 而不用 column-count：多列布局是先填满一列再填下一列，
+   看"最新"时整列堆在左边、阅读顺序是竖着走。grid 按行铺，顺序正确且高度错落。
+   行高 8px 由 src/directives/masonry.js 换算成每张卡片的 span。 */
 .pt-masonry {
-  column-count: 4;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 8px;
   column-gap: 18px;
+  row-gap: 0;
+  align-items: start;
 }
 .pt-masonry > * {
-  display: block;
-  width: 100%;
-  margin: 0 0 18px;
-  break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-  page-break-inside: avoid;
+  min-width: 0;
+  margin: 0;
 }
 @media (max-width: 1100px) {
-  .pt-masonry { column-count: 3; }
+  .pt-masonry { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .pt-masonry { column-count: 2; column-gap: 12px; }
-  .pt-masonry > * { margin-bottom: 12px; }
+  .pt-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
 }
 
 /* 按钮 */

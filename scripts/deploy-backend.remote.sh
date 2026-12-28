@@ -11,7 +11,7 @@ CORE=/var/www/tllos/_saas/core
 REL=/var/www/tllos/_saas/releases
 SNAP=/var/www/tllos/_saas/backups/code
 TENANTS=/var/www/tllos/_saas/tenants
-DIRS="app resources routes themes config database lang"
+DIRS="app resources routes themes config database lang modules"
 
 mkdir -p "$REL" "$SNAP"
 

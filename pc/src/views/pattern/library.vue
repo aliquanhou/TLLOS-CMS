@@ -121,7 +121,7 @@
         </div>
 
         <!-- 列表 -->
-        <div v-if="loading && !list.length" class="mason" :style="{ '--cols': density }">
+        <div v-if="loading && !list.length" class="mason" v-masonry :style="{ '--cols': density }">
           <div
             v-for="n in 12"
             :key="n"
@@ -130,7 +130,7 @@
           ></div>
         </div>
 
-        <div v-else-if="list.length" class="mason" :style="{ '--cols': density }">
+        <div v-else-if="list.length" class="mason" v-masonry :style="{ '--cols': density }">
           <PatternCard v-for="p in list" :key="p.id" :product="p" />
         </div>
 
@@ -578,14 +578,17 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 
 /* ========== 瀑布流（列数可调） ========== */
 .mason {
-  column-count: var(--cols, 4);
+  /* 真瀑布流：grid 按行铺，卡片按自身高度占 span，由 v-masonry 换算 */
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  grid-auto-rows: 8px;
   column-gap: 16px;
+  row-gap: 0;
+  align-items: start;
 }
 .mason > * {
-  display: block;
-  width: 100%;
-  margin: 0 0 16px;
-  break-inside: avoid;
+  min-width: 0;
+  margin: 0;
 }
 .skel {
   border-radius: var(--pt-r-md, 12px);
@@ -623,7 +626,8 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
   .lib__body { grid-template-columns: 1fr; gap: 0; padding-top: 14px; }
   .filters { display: none; }
   .lib__bar { padding-bottom: 10px; }
-  .mason { column-count: 2; column-gap: 10px; }
-  .mason > * { margin-bottom: 10px; }
+  /* 手机 2 列：这里必须用 grid-template-columns，写 column-count 对 grid 无效，会挤成 4 列 */
+  .mason { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
+  .mason > * { margin: 0; }
 }
 </style>

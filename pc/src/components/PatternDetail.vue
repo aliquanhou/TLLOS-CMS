@@ -186,7 +186,7 @@
             {{ $t('pd.viewAllCat') }} <el-icon :size="13"><ArrowRight /></el-icon>
           </router-link>
         </div>
-        <div class="pt-masonry">
+        <div class="pt-masonry" v-masonry>
           <PatternCard v-for="p in related" :key="p.id" :product="p" />
         </div>
       </template>
@@ -220,6 +220,7 @@ import { useRouter } from 'vue-router'
 import {
   ZoomIn, Lightning, ArrowRight, CircleCheck, RefreshRight, Lock, InfoFilled,
 } from '@element-plus/icons-vue'
+import { ElMessageBox, ElMessage } from 'element-plus'
 import PatternCard from '@/components/PatternCard.vue'
 import { getProductList } from '@/api/product'
 import { getProductComments } from '@/api/comment'
@@ -230,7 +231,7 @@ const props = defineProps({
 })
 
 const router = useRouter()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const zoom = ref(false)
 const mode = ref('single')
 const related = ref([])
@@ -252,10 +253,56 @@ const cadUrl = computed(() => {
   return id ? 'https://bmp.tllos.com/?shop=' + id : ''
 })
 /* 新窗口打不开（手机 WebView、弹窗拦截器）就当前页直开，保证一定到得了 CAD */
-function openCad(e) {
+/* 手机端要先告知：CAD 是电脑端制版工具，手机打开只会得到压缩的 PC 界面，
+   直接甩过去用户会以为"点了没反应/根本没这个功能"。 */
+const isPhone = computed(() => {
+  if (typeof window === 'undefined' || !window.matchMedia) return false
+  return window.matchMedia('(max-width: 760px)').matches
+})
+
+function copyText(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text)
+  } catch (_) {}
+  try {
+    const ta = document.createElement('textarea')
+    ta.value = text
+    ta.setAttribute('readonly', '')
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    document.execCommand('copy')
+    document.body.removeChild(ta)
+  } catch (_) {}
+  return Promise.resolve()
+}
+
+async function openCad(e) {
   const url = cadUrl.value
   if (!url) return
   e.preventDefault()
+  const en = String(locale.value || '').toLowerCase().startsWith('en')
+  if (isPhone.value) {
+    try {
+      await ElMessageBox.confirm(
+        en
+          ? 'CAD editing is a desktop tool. On a phone you only get a squeezed PC layout. Copy the link and open it on your computer for the real thing.'
+          : 'CAD 制版是电脑端工具，手机上只会看到一个压缩过的 PC 界面，操作不了。复制链接到电脑打开才能正常预览和编辑。',
+        en ? 'Open CAD on a computer' : 'CAD 请在电脑上打开',
+        {
+          confirmButtonText: en ? 'Copy link' : '复制链接',
+          cancelButtonText: en ? 'Open anyway' : '仍要打开',
+          type: 'info',
+        }
+      )
+      await copyText(url)
+      ElMessage.success(en ? 'Link copied — paste it into your computer browser' : '链接已复制，粘贴到电脑浏览器打开')
+    } catch (_) {
+      window.open(url, '_blank')
+    }
+    return
+  }
   let win = null
   try { win = window.open(url, '_blank') } catch (_) { win = null }
   if (win && !win.closed) { try { win.opener = null } catch (_) {} ; return }

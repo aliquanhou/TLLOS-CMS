@@ -85,7 +85,7 @@
         </router-link>
       </div>
 
-      <div class="pt-masonry" v-if="latest.length">
+      <div class="pt-masonry" v-masonry v-if="latest.length">
         <PatternCard v-for="p in latest" :key="p.id" :product="p" />
       </div>
       <div class="pt-empty" v-else>

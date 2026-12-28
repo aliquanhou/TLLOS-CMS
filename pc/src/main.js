@@ -4,6 +4,7 @@ import * as ElementPlusIconsVue from "@element-plus/icons-vue"
 import App from "./App.vue"
 import router from "./router"
 import i18n, { bootstrapLocale } from "./locales"
+import { masonry } from "./directives/masonry"
 import "./assets/design_system.css"
 import "./assets/main.css"
 import "./assets/responsive.css"
@@ -12,6 +13,8 @@ import "./assets/home-enhance.css"
 import "./assets/pattern.css"
 
 const app = createApp(App)
+// 真瀑布流指令：所有商品列表统一用它，避免 column-count 的竖排阅读顺序
+app.directive("masonry", masonry)
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(key, component)
 }
