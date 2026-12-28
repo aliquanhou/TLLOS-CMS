@@ -682,5 +682,21 @@ export default {
     sDownloaded: "Downloaded {n} files",
     wPartial: "{n} succeeded, the rest failed — try again later",
     eDownload: "Download failed — check the order is paid",
+  },
+  share: {
+    btn: "Share",
+    title: "Share this design",
+    copied: "Link copied — paste it anywhere:",
+    copy: "Copy",
+    close: "Close",
+    wechat: "WeChat",
+    moments: "Moments",
+    qzone: "Qzone",
+    hint: "Paste into WeChat / QQ. The receiver opens the link in a mobile browser.",
+    brand: "TLLOS Pattern Library",
+    colorUnit: " colors",
+    toastPaste: "Copied — paste into {app}",
+    toastCopied: "Copied",
+    toastFail: "Copy failed — long-press the link to copy",
   }
 }

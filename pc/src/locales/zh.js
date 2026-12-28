@@ -682,5 +682,21 @@ export default {
     sDownloaded: "已下载 {n} 个文件",
     wPartial: "{n} 个成功，其余失败，请稍后重试",
     eDownload: "下载失败，请确认订单已付款",
+  },
+  share: {
+    btn: "分享",
+    title: "分享这个花型",
+    copied: "链接已复制成功，去粘贴分享：",
+    copy: "复制",
+    close: "关闭",
+    wechat: "微信",
+    moments: "朋友圈",
+    qzone: "QQ空间",
+    hint: "复制后到微信 / QQ 粘贴发送；对方点开链接，用手机浏览器打开即可。",
+    brand: "TLLOS 花型库",
+    colorUnit: "色",
+    toastPaste: "已复制，去{app}粘贴发送",
+    toastCopied: "已复制",
+    toastFail: "复制失败，请长按链接手动复制",
   }
 }

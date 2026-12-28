@@ -96,6 +96,10 @@
                :href="cadUrl" target="_blank" rel="noopener" @click="openCad">
               {{ $t('pd.cadOpen') }}
             </a>
+            <button class="pt-btn pt-btn--ghost pd__share" type="button" @click="shareOpen = true">
+              <el-icon :size="15"><Share /></el-icon>
+              {{ $t('share.btn') }}
+            </button>
           </div>
 
           <!-- 买后得到什么 -->
@@ -201,8 +205,13 @@
       <a v-if="cadUrl" class="pt-btn pt-btn--ghost pd__mobilecad" :href="cadUrl" @click="openCad">
         {{ $t('pd.cadShort') }}
       </a>
+      <button class="pt-btn pt-btn--ghost pd__mobileshare" type="button" :aria-label="$t('share.btn')" @click="shareOpen = true">
+        <el-icon :size="17"><Share /></el-icon>
+      </button>
       <button class="pt-btn pt-btn--primary pt-btn--sm pd__mobilebuy" @click="buyNow">{{ $t('common.buyNow') }}</button>
     </div>
+
+    <ShareSheet v-model="shareOpen" :product="product" />
 
     <!-- 自绘轻提示（不依赖弹层组件，移动端不会错位） -->
     <transition name="pdtoast">
@@ -226,9 +235,10 @@ import { computed, ref, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import {
-  ZoomIn, Lightning, ArrowRight, CircleCheck, RefreshRight, Lock, InfoFilled,
+  ZoomIn, Lightning, ArrowRight, CircleCheck, RefreshRight, Lock, InfoFilled, Share,
 } from '@element-plus/icons-vue'
 import PatternCard from '@/components/PatternCard.vue'
+import ShareSheet from '@/components/ShareSheet.vue'
 import { getProductList } from '@/api/product'
 import { getProductComments } from '@/api/comment'
 import { imageUrl, tileUrl, patternNo, priceText, formatBytes, onImgError } from '@/utils/pattern'
@@ -243,6 +253,7 @@ const { t, locale } = useI18n()
 const zoom = ref(false)
 const mode = ref('single')
 const related = ref([])
+const shareOpen = ref(false)
 
 const img = computed(() => imageUrl(props.product))
 const tileImg = computed(() => tileUrl(props.product))
@@ -595,6 +606,11 @@ watch(() => props.product?.id, () => loadComments(true))
   display: inline-flex; align-items: center; justify-content: center;
   text-decoration: none;
 }
+/* 分享：和 CAD 同一排，等宽次级按钮 */
+.pd__share {
+  height: 42px; font-size: 13px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
 
 /* 交付清单 */
 .pd__deliver {
@@ -847,5 +863,10 @@ watch(() => props.product?.id, () => loadComments(true))
     white-space: nowrap;
   }
   .pd__mobilebuy { flex-shrink: 0; height: 40px; padding: 0 18px; font-size: 14px; border-radius: 999px; }
+  .pd__mobileshare {
+    flex-shrink: 0; width: 40px; height: 40px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+  }
 }
 </style>

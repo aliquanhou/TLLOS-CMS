@@ -1,6 +1,7 @@
 import { createI18n } from 'vue-i18n'
 import zh from './zh'
 import en from './en'
+import shareTw from './share-tw'
 
 // 语言判定（三层，按优先级）：
 //   1) URL 前缀 /en/… /ja/… —— 分享链接、搜索引擎收录用，一打开就是该语言
@@ -120,6 +121,10 @@ function ensureLocale(code) {
   if (i18n.global.availableLocales.includes(code)) return
   const skeleton = code === 'zh' ? zh : en
   i18n.global.setLocaleMessage(code, JSON.parse(JSON.stringify(skeleton)))
+  // 繁体骨架是英文，新功能不补会掉成英文；只补「分享」这一段，不动整份 zh_TW 语言包
+  if (code === 'zh-tw') {
+    i18n.global.mergeLocaleMessage(code, JSON.parse(JSON.stringify(shareTw)))
+  }
 }
 
 function applyLocale(code) {

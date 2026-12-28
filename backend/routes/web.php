@@ -35,6 +35,11 @@ Route::get('/download/apk', [\App\Http\Controllers\DownloadController::class, 'a
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index']);
 Route::get('/robots.txt', [\App\Http\Controllers\SitemapController::class, 'robots']);
 
+// 分享短链：/s/pnw → /shop/pattern/1484，发微信、QQ 时链接短、不被截断。
+// 必须放在 /{locale}/ 和站点通配之前，否则会被当成内容类型。
+Route::get('/s/{code}', [\App\Http\Controllers\ShortLinkController::class, 'go'])
+    ->where('code', '[A-Za-z0-9]{1,12}');
+
 // ---------------------------------------------------------------- B. 内容页（多语言）
 
 $site = require __DIR__ . '/site.php';
