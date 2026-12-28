@@ -1,0 +1,26 @@
+{
+  "key": "pattern",
+  "title": "花型图库",
+  "version": "1.0.0",
+  "author": "tllos",
+  "description": "面向提花花型销售的商城型首页：首屏先讲商品价值，花型图本身就是视觉主体，规格、价格、授权一屏可见。",
+  "supports": [
+    "menus",
+    "widgets",
+    "sidebar",
+    "footer-widgets",
+    "template-parts",
+    "customizer",
+    "block-styles",
+    "featured-image",
+    "site-logo"
+  ],
+  "colors": {
+    "primary": "#0f3d5c",
+    "accent": "#e2b04a",
+    "background": "#ffffff",
+    "text": "#0b1f2a"
+  },
+  "logo": "/logo.png",
+  "favicon": "/favicon.ico"
+}
