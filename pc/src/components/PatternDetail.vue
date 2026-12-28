@@ -204,6 +204,11 @@
       <button class="pt-btn pt-btn--primary pt-btn--sm pd__mobilebuy" @click="buyNow">{{ $t('common.buyNow') }}</button>
     </div>
 
+    <!-- 自绘轻提示（不依赖弹层组件，移动端不会错位） -->
+    <transition name="pdtoast">
+      <div v-if="cadToast" class="pd__toast">{{ cadToast }}</div>
+    </transition>
+
     <!-- 放大 -->
     <el-dialog v-model="zoom" width="92%" class="pd__dialog" align-center>
       <div v-if="mode === 'tile'" class="pd__zoomtile" :style="zoomTileStyle"></div>
@@ -223,7 +228,6 @@ import { useRouter } from 'vue-router'
 import {
   ZoomIn, Lightning, ArrowRight, CircleCheck, RefreshRight, Lock, InfoFilled,
 } from '@element-plus/icons-vue'
-import { ElMessageBox, ElMessage } from 'element-plus'
 import PatternCard from '@/components/PatternCard.vue'
 import { getProductList } from '@/api/product'
 import { getProductComments } from '@/api/comment'
@@ -263,48 +267,29 @@ const isPhone = computed(() => {
   return window.matchMedia('(max-width: 760px)').matches
 })
 
-function copyText(text) {
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text)
-  } catch (_) {}
-  try {
-    const ta = document.createElement('textarea')
-    ta.value = text
-    ta.setAttribute('readonly', '')
-    ta.style.position = 'fixed'
-    ta.style.opacity = '0'
-    document.body.appendChild(ta)
-    ta.select()
-    document.execCommand('copy')
-    document.body.removeChild(ta)
-  } catch (_) {}
-  return Promise.resolve()
+
+/* 自绘轻提示：Element Plus 的 MessageBox 在移动端浏览器里会错位成散字，
+   这里不用任何弹层组件，保证点了一定能打开、也有交代 */
+const cadToast = ref('')
+let toastTimer = null
+function showCadToast(msg) {
+  cadToast.value = msg
+  if (toastTimer) clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => { cadToast.value = '' }, 4600)
 }
 
-async function openCad(e) {
+function openCad(e) {
   const url = cadUrl.value
   if (!url) return
   e.preventDefault()
   const en = String(locale.value || '').toLowerCase().startsWith('en')
+  /* 手机端也直接进 CAD，不再用弹窗拦截；只补一句操作提示 */
   if (isPhone.value) {
-    try {
-      await ElMessageBox.confirm(
-        en
-          ? 'CAD editing is a desktop tool. On a phone you only get a squeezed PC layout. Copy the link and open it on your computer for the real thing.'
-          : 'CAD 制版是电脑端工具，手机上只会看到一个压缩过的 PC 界面，操作不了。复制链接到电脑打开才能正常预览和编辑。',
-        en ? 'Open CAD on a computer' : 'CAD 请在电脑上打开',
-        {
-          confirmButtonText: en ? 'Copy link' : '复制链接',
-          cancelButtonText: en ? 'Open anyway' : '仍要打开',
-          type: 'info',
-        }
-      )
-      await copyText(url)
-      ElMessage.success(en ? 'Link copied — paste it into your computer browser' : '链接已复制，粘贴到电脑浏览器打开')
-    } catch (_) {
-      window.open(url, '_blank')
-    }
-    return
+    showCadToast(
+      en
+        ? 'Opening desktop CAD — turn your phone sideways; editing is best on a computer'
+        : '正在打开电脑版 CAD · 手机建议横屏查看，编辑请用电脑'
+    )
   }
   let win = null
   try { win = window.open(url, '_blank') } catch (_) { win = null }
@@ -771,6 +756,27 @@ watch(() => props.product?.id, () => loadComments(true))
 }
 
 .pd__mobilebar { display: none; }
+
+/* 轻提示：固定在底部操作条上方，纯自绘，不参与弹层层叠 */
+.pd__toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(116px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 3000;
+  max-width: 86vw;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(16, 19, 25, .93);
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(16, 19, 25, .22);
+  pointer-events: none;
+}
+.pdtoast-enter-active, .pdtoast-leave-active { transition: opacity .2s ease, transform .2s ease; }
+.pdtoast-enter-from, .pdtoast-leave-to { opacity: 0; transform: translate(-50%, 8px); }
 
 @media (max-width: 900px) {
   .pd { padding-bottom: 168px; max-width: 100%; overflow-x: clip; }
