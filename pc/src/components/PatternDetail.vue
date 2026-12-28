@@ -92,6 +92,10 @@
             <router-link to="/download" class="pt-btn pt-btn--ghost pd__relookup">
               {{ $t('pd.haveOrder') }}
             </router-link>
+            <a v-if="cadUrl" class="pt-btn pt-btn--ghost pd__cad"
+               :href="cadUrl" target="_blank" rel="noopener" @click="openCad">
+              {{ $t('pd.cadOpen') }}
+            </a>
           </div>
 
           <!-- 买后得到什么 -->
@@ -239,6 +243,25 @@ const h = computed(() => Number(specs.value?.height) || 0)
 const colors = computed(() => Number(specs.value?.colors) || 0)
 const bits = computed(() => Number(specs.value?.bits) || 0)
 const no = computed(() => patternNo(props.product?.name))
+/* ---------- 直达 CAD 预览 ----------
+   商品详情 → CAD：CAD 用 ?shop={商品号} 自己取 preview.bmp 落画布，
+   用户先看真图再决定买不买，不经过下载、不消耗订单。 */
+const cadUrl = computed(() => {
+  if (typeof location === 'undefined' || location.hostname !== 'shop.tllos.com') return ''
+  const id = props.product?.id
+  return id ? 'https://bmp.tllos.com/?shop=' + id : ''
+})
+/* 新窗口打不开（手机 WebView、弹窗拦截器）就当前页直开，保证一定到得了 CAD */
+function openCad(e) {
+  const url = cadUrl.value
+  if (!url) return
+  e.preventDefault()
+  let win = null
+  try { win = window.open(url, '_blank') } catch (_) { win = null }
+  if (win && !win.closed) { try { win.opener = null } catch (_) {} ; return }
+  location.href = url
+}
+
 const categoryName = computed(() => props.product?.category?.name || '')
 const categoryId = computed(() => props.product?.category_id || props.product?.category?.id || '')
 const fileName = computed(() => props.product?.download_file || specs.value?.file || (no.value ? no.value + '.bmp' : 'pattern.bmp'))
@@ -509,6 +532,12 @@ watch(() => props.product?.id, () => loadComments(true))
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
 .pd__relookup {
+  height: 42px; font-size: 13px;
+  display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none;
+}
+/* 在 CAD 里打开：让买家先看真图再决定买不买 */
+.pd__cad {
   height: 42px; font-size: 13px;
   display: inline-flex; align-items: center; justify-content: center;
   text-decoration: none;
