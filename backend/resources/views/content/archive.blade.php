@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', $seoTitle . ' · TLLOS')
+@section('title', $seoTitle)
 
 @php
     // 防御：这个视图可能被分类归档、日期归档、搜索页当成模板命中（WordPress 语义里

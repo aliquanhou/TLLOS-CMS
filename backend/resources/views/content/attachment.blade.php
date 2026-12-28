@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', ($media->name ?: '附件') . ' · TLLOS')
+@section('title', ($media->name ?: '附件'))
 
 @section('content')
     @php

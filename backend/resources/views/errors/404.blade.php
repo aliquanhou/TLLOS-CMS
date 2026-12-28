@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', '页面不存在 · TLLOS')
+@section('title', '页面不存在')
 
 @section('content')
     <div class="sheet" style="padding:56px 32px;text-align:center">

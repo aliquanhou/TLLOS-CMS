@@ -32,7 +32,7 @@
     </script>
 @endpush
 
-@section('title', $seoTitle . ' · TLLOS')
+@section('title', $seoTitle)
 
 @section('content')
     <div class="crumb">

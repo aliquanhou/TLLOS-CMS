@@ -34,7 +34,7 @@
     </style>
 @endpush
 
-@section('title', $seoTitle . ' · TLLOS 针织')
+@section('title', $seoTitle)
 
 @section('content')
     <div class="crumb">

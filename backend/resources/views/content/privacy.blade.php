@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', ($page ? $page->title : '隐私政策') . ' · TLLOS')
+@section('title', ($page ? $page->title : '隐私政策'))
 
 @section('content')
     <article class="sheet" style="padding:28px 32px">
@@ -17,7 +17,7 @@
             <div style="line-height:1.85;font-size:15px;color:#2f3a44">
                 <p>本站还没有配置隐私政策页。</p>
                 <p style="color:#55616e;font-size:14px">
-                    做法：新建一篇「页面」写好政策正文，然后在站点设置里把
+                    做法和 WordPress 一样：新建一篇「页面」写好政策正文，然后在站点设置里把
                     <code style="background:#f4f6f8;padding:1px 5px;border-radius:4px">privacy_page_id</code>
                     设为该页面的 ID（或直接在后台把这篇页面标记为隐私政策页），这一页就会渲染它。
                 </p>

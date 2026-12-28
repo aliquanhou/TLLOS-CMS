@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', $listTitle . ' · TLLOS')
+@section('title', $listTitle)
 
 @php
     // 关键词高亮：先转义再加 <mark>，顺序不能反，否则用户输入里的尖括号会变成标签

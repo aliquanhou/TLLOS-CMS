@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', '归档 · TLLOS')
+@section('title', '归档')
 
 @section('content')
     <div class="crumb">

@@ -7,9 +7,16 @@
         // O-02 / O-03：每页的 meta 与结构化数据由 SeoBuilder 统一算，
         // 控制器传了 $seo 就用它的，没传就按当前页面类型推断。
         $seo = $seo ?? app(\App\Core\Seo\SeoBuilder::class)->resolve(request(), get_defined_vars());
-        // 子视图用 @section('title') 写过的标题优先（它比自动推断更准）
+        // 子视图用 @section('title') 写过的标题优先（它比自动推断更准）。
+        // 但子视图只负责说"这页叫什么"，品牌名一律在这里补——
+        // 过去各视图自己拼 ' · TLLOS'，站点改名后 title 里全是半截站名。
+        $__siteShort = (string) (setting('web.website_site_name') ?: setting('站点名称') ?: setting('site_name') ?: 'TLLOS');
+        // 首页这类视图自己已经把品牌写进 section title 了，按"品牌词"判断是否需要补，避免 "… · TLLOS 花型库" 重复
+        $__brandWord = trim((string) (explode(' ', $__siteShort)[0] ?? '')) ?: $__siteShort;
         $sectionTitle = trim((string) $__env->yieldContent('title'));
-        $seoTitle = $sectionTitle !== '' ? $sectionTitle : ($seo['title'] ?? ($seoTitle ?? 'TLLOS'));
+        $seoTitle = $sectionTitle !== ''
+            ? (str_contains($sectionTitle, $__brandWord) ? $sectionTitle : $sectionTitle . ' · ' . $__siteShort)
+            : ($seo['title'] ?? ($seoTitle ?? $__siteShort));
         $seoDesc = $seo['description'] ?? ($seoDesc ?? '');
         // 搜索页、预览页这类「同一内容有无数种入口」的页面，无论控制器传什么，一律不收录，
         // 否则搜索引擎会把参数组合当独立页面收进去，稀释权重。
@@ -34,7 +41,9 @@
         }
     @endphp
 
-    <title>@yield('title', $seoTitle)</title>
+    {{-- 标题一律走 $seoTitle：它已经合并了子视图的 section title 与品牌名，
+         再用 @yield 会让 section 原样顶掉品牌名（这就是 "归档" 孤零零出现在 <title> 里的原因） --}}
+    <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDesc }}">
     @if(!empty($seoKeywords))
         <meta name="keywords" content="{{ $seoKeywords }}">
