@@ -1,0 +1,12 @@
+{
+    "key": "pay",
+    "title": "支付方式",
+    "version": "1.0.0",
+    "description": "支付方式模块",
+    "enabled": true,
+    "order": 30,
+    "type": "business",
+    "requires": [],
+    "menus": [],
+    "bundle": "mall"
+}

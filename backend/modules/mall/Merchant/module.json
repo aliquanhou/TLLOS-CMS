@@ -1,0 +1,12 @@
+{
+    "key": "merchant",
+    "title": "商家",
+    "version": "1.0.0",
+    "description": "商家模块",
+    "enabled": true,
+    "order": 82,
+    "type": "business",
+    "requires": [],
+    "menus": [],
+    "bundle": "mall"
+}

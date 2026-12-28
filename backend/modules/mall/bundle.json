@@ -1,0 +1,46 @@
+{
+  "key": "mall",
+  "title": "商城",
+  "version": "1.1.1",
+  "description": "TLLOS 官方商城模块包：商品、订单、支付、退款、结算、营销、分销、商户、库存共 13 个模块，含针织花型数字商品的前台 SPA。整包安装/卸载，离开内容管理系统无法独立运行。",
+  "author": "TLLOS",
+  "license": "AGPL-3.0-only",
+  "bundle_type": "business",
+  "requires": {
+    "platform": ">=1.0.0"
+  },
+  "modules": [
+    "Order",
+    "Pay",
+    "Payment",
+    "Refund",
+    "Finance",
+    "Product",
+    "Cart",
+    "Marketing",
+    "Distribute",
+    "AfterSale",
+    "Merchant",
+    "ShopCenter",
+    "Inventory"
+  ],
+  "public": [
+    "shop"
+  ],
+  "admin": {
+    "title": "商城",
+    "path": "admin"
+  },
+  "database": {
+    "migrations": "migrations",
+    "schema": "schema",
+    "note": "安装时先执行 schema/*.sql 结构基线（IF NOT EXISTS，老站不撞表），再复制 migrations 为 module_mall_*.php 执行；卸载不回滚，数据表保留"
+  },
+  "frontend": {
+    "admin": "admin-src",
+    "pc": "frontend/pc",
+    "merchant": "frontend/merchant",
+    "base": "/shop/",
+    "note": "后台页面在 admin-src/（构建时由主仓 admin/module-src/mall 软链或复制），前台 SPA 在 frontend/；包内不含 node_modules"
+  }
+}

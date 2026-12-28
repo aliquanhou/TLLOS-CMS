@@ -9,7 +9,10 @@ backend/public/pc/
 backend/public/admin/
 backend/public/merchant/
 backend/public/assets/
-backend/modules/
+# modules：商城模块包后端代码必须进仓库留痕（曾整目录忽略，导致生产改动无历史）
+backend/modules/**/node_modules/
+backend/modules/**/dist/
+backend/modules/**/public/
 backend/public/index.html
 *.log
 backend/storage/logs/*

@@ -1,0 +1,21 @@
+{
+    "key": "product",
+    "title": "商品",
+    "version": "1.1.0",
+    "description": "商品模块",
+    "enabled": true,
+    "order": 50,
+    "type": "business",
+    "requires": [],
+    "menus": [],
+    "bundle": "mall",
+    "hooks": {
+        "actions": [
+            {
+                "name": "content.products.attach",
+                "handler": "App\\Modules\\Product\\Services\\ProductDataAttacher@attach",
+                "priority": 10
+            }
+        ]
+    }
+}

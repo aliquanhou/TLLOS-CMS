@@ -1,0 +1,12 @@
+{
+    "key": "shopcenter",
+    "title": "店铺中心",
+    "version": "1.0.0",
+    "description": "店铺中心模块",
+    "enabled": true,
+    "order": 83,
+    "type": "business",
+    "requires": [],
+    "menus": [],
+    "bundle": "mall"
+}

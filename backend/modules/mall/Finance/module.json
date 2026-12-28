@@ -1,0 +1,12 @@
+{
+    "key": "finance",
+    "title": "财务",
+    "version": "1.0.0",
+    "description": "财务模块",
+    "enabled": true,
+    "order": 40,
+    "type": "business",
+    "requires": [],
+    "menus": [],
+    "bundle": "mall"
+}

@@ -1,0 +1,12 @@
+{
+    "key": "marketing",
+    "title": "营销",
+    "version": "1.0.0",
+    "description": "营销模块",
+    "enabled": true,
+    "order": 60,
+    "type": "business",
+    "requires": [],
+    "menus": [],
+    "bundle": "mall"
+}

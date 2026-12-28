@@ -1,0 +1,14 @@
+{
+    "key": "aftersale",
+    "title": "售后",
+    "version": "1.0.0",
+    "description": "售后模块",
+    "enabled": true,
+    "order": 70,
+    "type": "business",
+    "requires": [
+        "payment"
+    ],
+    "menus": [],
+    "bundle": "mall"
+}

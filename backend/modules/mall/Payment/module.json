@@ -1,0 +1,14 @@
+{
+    "key": "payment",
+    "title": "收银台",
+    "version": "1.0.0",
+    "description": "收银台模块",
+    "enabled": true,
+    "order": 31,
+    "type": "business",
+    "requires": [
+        "order"
+    ],
+    "menus": [],
+    "bundle": "mall"
+}

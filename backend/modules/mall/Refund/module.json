@@ -1,0 +1,15 @@
+{
+    "key": "refund",
+    "title": "退款",
+    "version": "1.0.0",
+    "description": "退款模块",
+    "enabled": true,
+    "order": 32,
+    "type": "business",
+    "requires": [
+        "payment",
+        "order"
+    ],
+    "menus": [],
+    "bundle": "mall"
+}

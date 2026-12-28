@@ -1,0 +1,254 @@
+[
+  {
+    "path": "product/list",
+    "name": "ProductList",
+    "title": "商品列表",
+    "file": "product/list.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "product/category",
+    "name": "ProductCategory",
+    "title": "商品分类",
+    "file": "product/category.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "product/comment",
+    "name": "ProductComment",
+    "title": "商品评价",
+    "file": "product/comment.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "product/sku",
+    "name": "ProductSku",
+    "title": "商品SKU",
+    "file": "product/sku.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "product/brand",
+    "name": "ProductBrand",
+    "title": "品牌管理",
+    "file": "product/brand.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "product/type",
+    "name": "ProductType",
+    "title": "商品类型",
+    "file": "product/type.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "product/stock-warning",
+    "name": "StockWarning",
+    "title": "库存预警",
+    "file": "product/stock-warning.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "order/list",
+    "name": "OrderList",
+    "title": "订单列表",
+    "file": "order/list.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "order/after-sale",
+    "name": "OrderAfterSale",
+    "title": "订单售后",
+    "file": "order/after-sale.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "order/log",
+    "name": "OrderLog",
+    "title": "订单日志",
+    "file": "order/log.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "order/download-log",
+    "name": "OrderDownloadLog",
+    "title": "下载凭证",
+    "file": "order/download-log.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "merchant/list",
+    "name": "MerchantList",
+    "title": "商家列表",
+    "file": "merchant/list.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "merchant/audit",
+    "name": "MerchantAudit",
+    "title": "入驻审核",
+    "file": "merchant/audit.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "merchant/category",
+    "name": "MerchantCategory",
+    "title": "商家分类",
+    "file": "merchant/category.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "merchant/account-log",
+    "name": "MerchantAccountLog",
+    "title": "账户日志",
+    "file": "merchant/account-log.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "merchant/menu",
+    "name": "MerchantMenu",
+    "title": "商家菜单",
+    "file": "merchant/menu.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "merchant/permission",
+    "name": "MerchantPermission",
+    "title": "商家权限",
+    "file": "merchant/permission.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "merchant/level",
+    "name": "MerchantLevel",
+    "title": "商家等级",
+    "file": "merchant/level.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "cashier/index",
+    "name": "Cashier",
+    "title": "收银台",
+    "file": "cashier/index.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "distribute/overview",
+    "name": "DistributeOverview",
+    "title": "分销概览",
+    "file": "distribute/overview.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "distribute/goods",
+    "name": "DistributeGoods",
+    "title": "分销商品",
+    "file": "distribute/goods.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "distribute/order",
+    "name": "DistributeOrder",
+    "title": "分销订单",
+    "file": "distribute/order.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "distribute/level",
+    "name": "DistributeLevel",
+    "title": "分销等级",
+    "file": "distribute/level.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "distribute/agent",
+    "name": "DistributeAgent",
+    "title": "分销商",
+    "file": "distribute/agent.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "distribute/apply",
+    "name": "DistributeApply",
+    "title": "分销申请",
+    "file": "distribute/apply.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "distribute/setting",
+    "name": "DistributeSetting",
+    "title": "分销设置",
+    "file": "distribute/setting.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "marketing/coupon",
+    "name": "MarketingCoupon",
+    "title": "优惠券",
+    "file": "marketing/coupon.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "marketing/member-discount",
+    "name": "MemberDiscount",
+    "title": "会员折扣",
+    "file": "marketing/member-discount.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "marketing/seckill",
+    "name": "MarketingSeckill",
+    "title": "限时秒杀",
+    "file": "marketing/seckill.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "marketing/group",
+    "name": "MarketingGroup",
+    "title": "拼团活动",
+    "file": "marketing/group.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "marketing/pt-open",
+    "name": "MarketingPtOpen",
+    "title": "拼团开团",
+    "file": "marketing/pt-open.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "finance/income",
+    "name": "FinanceIncome",
+    "title": "订单收款",
+    "file": "finance/income.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "finance/refund",
+    "name": "FinanceRefund",
+    "title": "退款记录",
+    "file": "finance/refund.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "finance/withdraw",
+    "name": "FinanceWithdraw",
+    "title": "提现管理",
+    "file": "finance/withdraw.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "finance/settlement",
+    "name": "FinanceSettlement",
+    "title": "商家结算",
+    "file": "finance/settlement.vue",
+    "bundle": "mall"
+  },
+  {
+    "path": "finance/settlement-record",
+    "name": "FinanceSettlementRecord",
+    "title": "结算记录",
+    "file": "finance/settlement-record.vue",
+    "bundle": "mall"
+  }
+]

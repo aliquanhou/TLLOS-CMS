@@ -1,0 +1,14 @@
+{
+    "key": "cart",
+    "title": "购物车",
+    "version": "1.0.0",
+    "description": "购物车模块",
+    "enabled": true,
+    "order": 51,
+    "type": "business",
+    "requires": [
+        "product"
+    ],
+    "menus": [],
+    "bundle": "mall"
+}

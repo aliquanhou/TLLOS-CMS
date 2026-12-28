@@ -1,0 +1,12 @@
+{
+    "key": "distribute",
+    "title": "分销",
+    "version": "1.0.0",
+    "description": "分销模块",
+    "enabled": true,
+    "order": 61,
+    "type": "business",
+    "requires": [],
+    "menus": [],
+    "bundle": "mall"
+}

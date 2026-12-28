@@ -1,0 +1,12 @@
+{
+    "key": "inventory",
+    "title": "库存",
+    "version": "1.0.0",
+    "description": "库存模块",
+    "enabled": true,
+    "order": 84,
+    "type": "business",
+    "requires": [],
+    "menus": [],
+    "bundle": "mall"
+}
