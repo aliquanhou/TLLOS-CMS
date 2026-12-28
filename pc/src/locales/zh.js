@@ -419,6 +419,7 @@ export default {
     seamless: "四方连续",
     haveOrder: "已有订单？凭单号下载",
     cadOpen: "导入 CAD 看真图（先预览，满意再买）",
+    cadShort: "导入 CAD",
     youGet: "付款后你将获得",
     rawPixels: "原始像素",
     orderKept: "付款成功页面即可看到订单，记录长期保留",

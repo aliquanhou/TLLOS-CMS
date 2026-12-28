@@ -419,6 +419,7 @@ export default {
     seamless: "Seamless four-side repeat",
     haveOrder: "Already ordered? Download by order number",
     cadOpen: "Import to CAD (see the real file, buy when satisfied)",
+    cadShort: "Import CAD",
     youGet: "What you get after payment",
     rawPixels: "Raw pixels",
     orderKept: "The order appears right after payment and stays in your account",

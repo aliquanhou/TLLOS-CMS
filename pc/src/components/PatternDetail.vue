@@ -198,7 +198,10 @@
         <span class="pt-price"><i>¥</i>{{ priceText(product.price) }}</span>
         <span class="pt-mono">{{ w && h ? w + '×' + h + ' ' + $t('pd.needleUnit') : $t('pd.bmpFile') }}</span>
       </div>
-      <button class="pt-btn pt-btn--primary pt-btn--sm" @click="buyNow">{{ $t('common.buyNow') }}</button>
+      <a v-if="cadUrl" class="pt-btn pt-btn--ghost pd__mobilecad" :href="cadUrl" @click="openCad">
+        {{ $t('pd.cadShort') }}
+      </a>
+      <button class="pt-btn pt-btn--primary pt-btn--sm pd__mobilebuy" @click="buyNow">{{ $t('common.buyNow') }}</button>
     </div>
 
     <!-- 放大 -->
@@ -770,10 +773,25 @@ watch(() => props.product?.id, () => loadComments(true))
 .pd__mobilebar { display: none; }
 
 @media (max-width: 900px) {
-  .pd__crumb { padding: 12px 0; }
-  .pd__grid { grid-template-columns: 1fr; gap: 18px; }
+  .pd { padding-bottom: 168px; max-width: 100%; overflow-x: clip; }
+  .pd__grid, .pd__media, .pd__stage { max-width: 100%; }
+  .pd__crumb { padding: 10px 0 8px; font-size: 12px; }
+  .pd__grid { grid-template-columns: 1fr; gap: 14px; }
   .pd__media { position: static; }
-  .pd__stage { height: clamp(280px, 52vh, 480px); padding: 10px; }
+  /* 预览区：按屏宽定高并居中，平铺墙从中心铺开，避免图案被右边缘切半 */
+  .pd__stage {
+    height: min(88vw, 56vh);
+    min-height: 240px;
+    padding: 0;
+    border-radius: 14px;
+  }
+  .pd__stage.is-tile { padding: 0; }
+  .pd__tilewall { background-position: center center; background-size: auto; }
+  .pd__zoomtip { right: 10px; bottom: 10px; height: 28px; font-size: 11.5px; }
+  .pd__modes { gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .pd__modes button { height: 28px; padding: 0 12px; font-size: 12px; }
+  .pd__modes-hint { display: none; }
+  .pd__mediafoot { margin-top: 8px; font-size: 11px; }
   .pd__name { font-size: 20px; }
   .pd__price { font-size: 26px; }
   .pd__specs { grid-template-columns: repeat(2, 1fr); }
@@ -786,7 +804,7 @@ watch(() => props.product?.id, () => loadComments(true))
   .pd__rev-item { padding: 13px 0; }
   .pd__rev-time { margin-left: 0; width: 100%; }
   .pd__mobilebar {
-    display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; gap: 8px;
     position: fixed; left: 0; right: 0;
     bottom: calc(50px + env(safe-area-inset-bottom));
     padding: 8px 12px;
@@ -795,9 +813,15 @@ watch(() => props.product?.id, () => loadComments(true))
     box-shadow: 0 -4px 14px rgba(20, 24, 32, .06);
     backdrop-filter: blur(10px); z-index: 94;
   }
-  .pd__mobilebar-price { flex: 1; display: flex; flex-direction: column; }
+  .pd__mobilebar-price { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .pd__mobilebar-price .pt-price { font-size: 20px; }
   .pd__mobilebar-price span:last-child { font-size: 10.5px; color: var(--pt-muted, #9a978f); }
-  .pd { padding-bottom: 152px; }
+  /* 导入 CAD：手机端唯一入口，不能和桌面端一样被藏掉 */
+  .pd__mobilecad {
+    flex-shrink: 0; height: 40px; padding: 0 12px;
+    font-size: 12.5px; border-radius: 999px; text-decoration: none;
+    white-space: nowrap;
+  }
+  .pd__mobilebuy { flex-shrink: 0; height: 40px; padding: 0 18px; font-size: 14px; border-radius: 999px; }
 }
 </style>
