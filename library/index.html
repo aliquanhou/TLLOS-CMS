@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TLLOS 花型库 · 提花花型浏览与 CAD 导入</title>
+<meta name="description" content="TLLOS 原创针织提花花型库，在线浏览，一键导入 CAD 预览。">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --line:#e6e8ec;
+    --ink:#14181f; --ink2:#5b6472; --ink3:#8b95a5;
+    --brand:#1f6f7a; --brand2:#2fa3b3; --brand-soft:#e8f4f6;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:30;
+    background:rgba(255,255,255,.92); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{
+    max-width:1440px; margin:0 auto; padding:14px 22px;
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:10px; flex-shrink:0}
+  .mark{
+    width:30px;height:30px;border-radius:9px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--brand2),var(--brand));
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.5px;
+  }
+  .brand h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.2px}
+  .brand span{font-size:12px;color:var(--ink3);display:block;margin-top:-2px}
+
+  .search{position:relative;flex:1;min-width:220px;max-width:420px}
+  .search input{
+    width:100%;padding:10px 14px 10px 38px;border-radius:10px;
+    border:1px solid var(--line);background:#fff;font-size:14px;outline:none;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .search input:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(47,163,179,.13)}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.4}
+
+  .stat{font-size:13px;color:var(--ink3);white-space:nowrap}
+  .stat b{color:var(--brand);font-weight:650}
+
+  /* ---------- filters ---------- */
+  .filters{
+    max-width:1440px;margin:0 auto;padding:0 22px 14px;
+    display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  }
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink2);
+    padding:6px 13px;border-radius:999px;font-size:13px;
+    transition:.15s;
+  }
+  .chip:hover{border-color:var(--brand2);color:var(--brand)}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+  select{
+    border:1px solid var(--line);background:#fff;color:var(--ink2);
+    padding:6px 10px;border-radius:999px;font-size:13px;outline:none;cursor:pointer;
+  }
+
+  /* ---------- grid ---------- */
+  main{max-width:1440px;margin:0 auto;padding:8px 22px 80px}
+  .grid{
+    display:grid;gap:16px;
+    grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;cursor:pointer;transition:transform .16s,box-shadow .16s,border-color .16s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,30,45,.09);border-color:#d5dae1}
+  .thumb{
+    aspect-ratio:1;background:#f7f9fb;display:block;width:100%;
+    object-fit:contain;image-rendering:auto;
+  }
+  .card-body{padding:11px 13px 13px}
+  .card-name{
+    font-size:13.5px;font-weight:600;line-height:1.35;margin:0 0 6px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card-meta{font-size:12px;color:var(--ink3);display:flex;gap:8px;flex-wrap:wrap}
+  .card-meta i{font-style:normal;color:var(--brand2);font-weight:600}
+
+  .more{display:flex;justify-content:center;padding:34px 0}
+  .more button{
+    padding:10px 26px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink2);font-size:14px;
+  }
+  .more button:hover{border-color:var(--brand2);color:var(--brand)}
+
+  .empty{text-align:center;color:var(--ink3);padding:70px 0;font-size:14px}
+
+  /* ---------- detail ---------- */
+  .veil{
+    position:fixed;inset:0;background:rgba(15,20,28,.55);backdrop-filter:blur(3px);
+    z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;
+  }
+  .veil.on{opacity:1;pointer-events:auto}
+
+  .detail{
+    position:fixed;z-index:70;left:50%;top:50%;transform:translate(-50%,-48%) scale(.985);
+    width:min(1080px,94vw);max-height:92vh;overflow:auto;
+    background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(10,18,30,.3);
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  }
+  .detail.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .detail-inner{display:grid;grid-template-columns:1.25fr .95fr;gap:0}
+  @media(max-width:820px){.detail-inner{grid-template-columns:1fr}}
+
+  .stage{
+    background:
+      linear-gradient(45deg,#f0f3f6 25%,transparent 25%,transparent 75%,#f0f3f6 75%),
+      linear-gradient(45deg,#f0f3f6 25%,#fafbfc 25%,#fafbfc 75%,#f0f3f6 75%);
+    background-size:18px 18px;background-position:0 0,9px 9px;
+    padding:26px;display:grid;place-items:center;min-height:340px;border-radius:18px 0 0 18px;
+  }
+  @media(max-width:820px){.stage{border-radius:18px 18px 0 0;min-height:260px;padding:18px}}
+  .stage canvas{
+    max-width:100%;max-height:58vh;border-radius:6px;
+    box-shadow:0 4px 24px rgba(20,30,45,.14);
+    image-rendering:pixelated;
+  }
+  .stage .loading{color:var(--ink3);font-size:13px}
+
+  .info{padding:26px 26px 24px;display:flex;flex-direction:column;gap:16px}
+  .close{
+    position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;
+    border:none;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.1);
+    font-size:18px;line-height:1;color:var(--ink2);z-index:2;
+  }
+  .close:hover{background:#fff;color:var(--ink)}
+
+  .info h2{font-size:19px;margin:0;line-height:1.35;padding-right:34px}
+  .info .sub{font-size:12.5px;color:var(--ink3);margin-top:-8px}
+
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .spec{background:#f7f9fa;border-radius:10px;padding:10px 12px}
+  .spec b{display:block;font-size:17px;font-weight:650;color:var(--ink);line-height:1.2}
+  .spec span{font-size:11.5px;color:var(--ink3)}
+
+  .palette-label{font-size:12px;color:var(--ink3);margin-bottom:7px}
+  .palette{display:flex;gap:7px;flex-wrap:wrap}
+  .sw{width:26px;height:26px;border-radius:7px;border:1px solid rgba(0,0,0,.09);position:relative}
+  .sw::after{
+    content:attr(data-i);position:absolute;inset:0;display:grid;place-items:center;
+    font-size:9px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);font-weight:600;
+  }
+
+  .note{
+    font-size:12.5px;color:var(--ink2);background:var(--brand-soft);
+    border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+  }
+
+  .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;padding:12px 20px;border-radius:11px;
+    border:1px solid transparent;font-size:14.5px;font-weight:600;transition:.15s;
+  }
+  .btn-main{background:var(--brand);color:#fff;flex:1;justify-content:center}
+  .btn-main:hover{background:#175a63}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink2)}
+  .btn-ghost:hover{border-color:var(--brand2);color:var(--brand)}
+
+  footer{
+    max-width:1440px;margin:0 auto;padding:0 22px 50px;
+    font-size:12.5px;color:var(--ink3);line-height:1.9;
+  }
+  footer b{color:var(--ink2);font-weight:600}
+  .toast{
+    position:fixed;left:50%;bottom:38px;transform:translate(-50%,14px);
+    background:#14181f;color:#fff;padding:11px 20px;border-radius:10px;font-size:13.5px;
+    opacity:0;pointer-events:none;transition:.22s;z-index:99;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+/* ---- embed=1：被 CAD 站内弹层内嵌时，收掉品牌块与页脚，把空间让给花型 ---- */
+body.embed header .brand{display:none}
+body.embed header{padding-top:10px}
+body.embed footer{display:none}
+body.embed main{padding-bottom:24px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <div class="mark">TL</div>
+      <div>
+        <h1>TLLOS 花型库</h1>
+        <span>原创针织提花 · 在线浏览 · 导入 CAD</span>
+      </div>
+    </div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+      </svg>
+      <input id="q" type="search" placeholder="搜索花型名称，如：几何、花卉、涟漪…" autocomplete="off">
+    </div>
+    <div class="stat" id="stat"></div>
+  </div>
+  <div class="filters" id="filters"></div>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="more" id="more" hidden><button id="moreBtn">加载更多</button></div>
+  <div class="empty" id="empty" hidden>没有匹配的花型，换个条件试试</div>
+</main>
+
+<footer>
+  <b>关于</b>：本页为 TLLOS 原创提花花型库的外链浏览页。全部花型为 8bit 索引 BMP，<b>1 像素 = 1 针</b>，
+  调色板色号即针法色号，可直接导入针织 CAD 作二次开发。<br>
+  <b>说明</b>：页面下载的 BMP 为预览件，宽度比原件多 14 像素（右侧品牌条），原图像素与调色板完全一致；
+  需可直接上机的纯净原件，请在 TLLOS 商城购买后于订单页下载。<br>
+  <b>版权</b>：花型素材版权归 TLLOS 所有，转载请注明来源。
+</footer>
+
+<div class="veil" id="veil"></div>
+<div class="detail" id="detail">
+  <button class="close" id="close" aria-label="关闭">✕</button>
+  <div class="detail-inner">
+    <div class="stage" id="stage"><div class="loading">加载花型…</div></div>
+    <div class="info" id="info"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = '';
+const PAGE = 48;
+const state = { page: 1, pages: 1, q: '', cat: 0, wmin: '', wmax: '', cmax: '', items: [], loading: false };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1900); }
+
+/* ---------- 筛选栏 ---------- */
+const CATS = [
+  {id:0,name:'全部'},{id:105,name:'几何格纹'},{id:112,name:'花卉母题'},{id:117,name:'自然肌理'},
+  {id:124,name:'抽象纹理'},{id:115,name:'民族民俗'},{id:109,name:'斜纹条纹'},{id:474,name:'意境组'}
+];
+function renderFilters(){
+  const w = [
+    {k:'',label:'全部宽度'},{k:'0-64',label:'≤64 针'},{k:'65-128',label:'65–128 针'},
+    {k:'129-300',label:'129–300 针'},{k:'301-9999',label:'300 针以上'}
+  ];
+  const c = [{k:'',label:'全部色数'},{k:'3',label:'≤3 色'},{k:'5',label:'≤5 色'},{k:'8',label:'≤8 色'}];
+  $('#filters').innerHTML =
+    CATS.map(x=>`<button class="chip${x.id===state.cat?' on':''}" data-cat="${x.id}">${x.name}</button>`).join('') +
+    '<div class="sep"></div>' +
+    `<select id="wsel">${w.map(x=>`<option value="${x.k}">${x.label}</option>`).join('')}</select>` +
+    `<select id="csel">${c.map(x=>`<option value="${x.k}">${x.label}</option>`).join('')}</select>`;
+
+  $('#filters').querySelectorAll('[data-cat]').forEach(b=>{
+    b.onclick = () => { state.cat = +b.dataset.cat; state.page = 1; state.items = []; renderFilters(); load(); };
+  });
+  $('#wsel').onchange = e => {
+    const v = e.target.value; const [a,b] = v ? v.split('-') : ['',''];
+    state.wmin = a; state.wmax = b; state.page = 1; state.items = []; load();
+  };
+  $('#csel').onchange = e => { state.cmax = e.target.value; state.page = 1; state.items = []; load(); };
+}
+
+/* ---------- 列表 ---------- */
+async function load(){
+  if (state.loading) return;
+  state.loading = true;
+  const p = new URLSearchParams({ page: state.page, per_page: PAGE, sort: 'new' });
+  if (state.q) p.set('q', state.q);
+  if (state.cat) p.set('category_id', state.cat);
+  if (state.wmin !== '') p.set('width_min', state.wmin);
+  if (state.wmax !== '') p.set('width_max', state.wmax);
+  if (state.cmax) p.set('colors_max', state.cmax);
+
+  try {
+    const r = await fetch(API + '/api/v1/patterns/catalog?' + p);
+    const j = await r.json();
+    const d = j.data || {};
+    state.pages = d.pages || 1;
+    const list = d.list || [];
+    state.items = state.page === 1 ? list : state.items.concat(list);
+
+    $('#stat').innerHTML = `共 <b>${d.total || 0}</b> 件 · 第 ${state.page}/${state.pages} 页`;
+    renderGrid();
+    $('#more').hidden = state.page >= state.pages;
+    $('#empty').hidden = state.items.length > 0;
+  } catch (e) {
+    toast('加载失败，请稍后重试');
+  } finally {
+    state.loading = false;
+  }
+}
+
+function renderGrid(){
+  const g = $('#grid');
+  g.innerHTML = state.items.map(it => {
+    const big = it.thumb || '';
+    const small = big.replace(/\.jpg$/i, '-t.jpg');
+    return `
+    <div class="card" data-id="${it.id}">
+      <img class="thumb" src="${esc(small)}" data-big="${esc(big)}" alt="${esc(it.name)}"
+           loading="eager" decoding="async"
+           onerror="this.onerror=null;if(this.dataset.big)this.src=this.dataset.big;">
+      <div class="card-body">
+        <p class="card-name">${esc(it.name)}</p>
+        <div class="card-meta">
+          <span>${it.width}×${it.height} 针</span>
+          <span><i>${it.colors}</i> 色</span>
+          <span>${(it.bytes/1024).toFixed(0)}KB</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  g.querySelectorAll('.card').forEach(c => c.onclick = () => openDetail(+c.dataset.id));
+}
+
+/* ---------- 详情 ---------- */
+function openDetail(id){
+  $('#veil').classList.add('on');
+  $('#detail').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  history.replaceState(null, '', '?id=' + id);
+  loadDetail(id);
+}
+
+function closeDetail(){
+  $('#veil').classList.remove('on');
+  $('#detail').classList.remove('on');
+  document.body.style.overflow = '';
+  history.replaceState(null, '', location.pathname);
+}
+
+async function loadDetail(id){
+  $('#stage').innerHTML = '<div class="loading">加载花型…</div>';
+  $('#info').innerHTML = '';
+
+  let meta = null;
+  try {
+    const r = await fetch(API + '/api/v1/patterns/' + id + '/meta');
+    const j = await r.json();
+    meta = j.data;
+  } catch(e){ /* 继续尝试渲染 */ }
+
+  const name = meta?.name || ('花型 #' + id);
+  const w = meta?.width ?? 0, h = meta?.height ?? 0, colors = meta?.colors_used ?? 0;
+  const previewW = (meta?.preview_width) ?? (w + 14);
+  const palette = meta?.palette || {};
+  const bmpUrl = API + '/api/v1/patterns/' + id + '/preview.bmp';
+
+  // 重建信息区
+  const sws = Object.entries(palette).map(([k,v]) =>
+    `<div class="sw" data-i="${k}" style="background:${v}" title="色号 ${k} · ${v}"></div>`).join('');
+
+  $('#info').innerHTML = `
+    <div>
+      <h2>${esc(name)}</h2>
+      <div class="sub">${esc(meta?.unit || '1 像素 = 1 针')} · 8bit 索引 BMP</div>
+    </div>
+    <div class="specs">
+      <div class="spec"><b>${w}</b><span>花宽（针）</span></div>
+      <div class="spec"><b>${h}</b><span>花高（转）</span></div>
+      <div class="spec"><b>${colors}</b><span>用色数</span></div>
+    </div>
+    <div>
+      <div class="palette-label">调色板色号（CAD 内即为针法色号）</div>
+      <div class="palette">${sws || '<span style="font-size:13px;color:#8b95a5">—</span>'}</div>
+    </div>
+    <div class="note">
+      本页下载为<b>预览件</b>：宽度 ${previewW} 针（原件 ${w} 针 + 右侧 14 像素品牌条），
+      原图像素与调色板完全一致，可直接导入 CAD 参考与二次开发；需上机的纯净原件请到商城购买。
+      <br>画面为<b>四方连续</b>预览（就是铺开上机的样子），点一下可切到单花。
+    </div>
+    <div class="acts">
+      <button class="btn btn-main" id="importBtn">→ 导入这个 CAD</button>
+      <button class="btn btn-ghost" id="buyBtn">去商城购买原件</button>
+    </div>`;
+
+  $('#importBtn').onclick = () => importToCad(id, name, w, h, bmpUrl, $('#importBtn'));
+  $('#buyBtn').onclick = () => buyPattern(id);
+
+  // canvas 真实渲染 BMP
+  // 默认四方连续平铺：提花要看的就是「铺开之后接得上」，26×26 的小图
+  // 若按原始像素画就只是棋盘格里的一个小点，等于没预览。点击画面可在
+  // 「四方连续 / 单花」之间切换，单花也按整数倍放大，像素不糊。
+  try {
+    const buf = await (await fetch(bmpUrl)).arrayBuffer();
+    const dv = new DataView(buf);
+    const off = dv.getUint32(10, true);
+    const bw = dv.getUint32(18, true);
+    const bhRaw = dv.getInt32(22, true);
+    const bpp = dv.getUint16(28, true);
+    const BH = Math.abs(bhRaw);
+    if (bpp !== 8) throw new Error('非 8bit');
+
+    const pal = new Uint8Array(buf, 54, 1024);
+    const rowBytes = Math.ceil(bw / 4) * 4;
+    const tile = document.createElement('canvas');
+    tile.width = bw; tile.height = BH;
+    const tctx = tile.getContext('2d');
+    const img = tctx.createImageData(bw, BH);
+    const px = img.data;
+    const src = new Uint8Array(buf, off);
+
+    for (let y = 0; y < BH; y++) {
+      const sy = bhRaw > 0 ? (BH - 1 - y) : y;   // 自下而上存储
+      const rowBase = sy * rowBytes;
+      let o = y * bw * 4;
+      for (let x = 0; x < bw; x++) {
+        const idx = src[rowBase + x];
+        const p = idx * 4;
+        px[o]     = pal[p + 2];
+        px[o + 1] = pal[p + 1];
+        px[o + 2] = pal[p];
+        px[o + 3] = 255;
+        o += 4;
+      }
+    }
+    tctx.putImageData(img, 0, 0);
+
+    const stage = $('#stage');
+    stage.innerHTML = '';
+    const cv = document.createElement('canvas');
+    stage.appendChild(cv);
+
+    let tiling = true;
+    const paint = () => {
+      // stage 内边距桌面 26px、手机 18px，按实际计算值算可用区，不能写死
+      const cs = getComputedStyle(stage);
+      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      const availW = Math.max(80, stage.clientWidth - padX);
+      const availH = Math.max(80, stage.clientHeight - padY);
+      const c = cv.getContext('2d');
+      c.imageSmoothingEnabled = false;
+      if (tiling) {
+        // 平铺只铺整数倍，避免 CSS 再缩放造成「缝」
+        const cols = Math.max(1, Math.floor(availW / bw));
+        const rows = Math.max(1, Math.floor(availH / BH));
+        cv.width = bw * cols; cv.height = BH * rows;
+        c.imageSmoothingEnabled = false;
+        const pat = c.createPattern(tile, 'repeat');
+        c.fillStyle = pat;
+        c.fillRect(0, 0, cv.width, cv.height);
+      } else {
+        // 单花：整数倍放大到放得下，像素保持锐利
+        const k = Math.max(1, Math.floor(Math.min(availW / bw, availH / BH)));
+        cv.width = bw * k; cv.height = BH * k;
+        c.imageSmoothingEnabled = false;
+        c.drawImage(tile, 0, 0, cv.width, cv.height);
+      }
+    };
+    paint();
+    cv.style.cursor = 'zoom-in';
+    cv.title = '点击切换 四方连续 / 单花';
+    cv.addEventListener('click', () => { tiling = !tiling; paint(); });
+  } catch (e) {
+    // 渲染失败退回 jpg
+    $('#stage').innerHTML = `<img src="${esc(meta?.web_preview || '')}" style="max-width:100%;border-radius:6px">`;
+  }
+}
+
+/* ---------- 事件 ---------- */
+let qTimer;
+$('#q').addEventListener('input', e => {
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => {
+    state.q = e.target.value.trim();
+    state.page = 1; state.items = [];
+    load();
+  }, 320);
+});
+$('#moreBtn').onclick = () => { state.page++; load(); };
+$('#close').onclick = closeDetail;
+$('#veil').onclick = closeDetail;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
+/* ---------- 启动 ---------- */
+renderFilters();
+load().then(() => {
+  const id = new URLSearchParams(location.search).get('id');
+  if (id) openDetail(+id);
+});
+
+/* ---------- 跨站导入：被 CAD 站点内嵌时，把 BMP 字节直接递给父页 ---------- */
+const IN_FRAME = !!(window.parent && window.parent !== window);
+const PARENT_ORIGIN = (() => {
+  try { const o = new URL(document.referrer).origin; return o && o !== 'null' ? o : '*'; }
+  catch (e) { return '*'; }
+})();
+const EMBED = new URLSearchParams(location.search).get('embed') === '1';
+if (EMBED) document.body.classList.add('embed');
+
+async function importToCad(id, name, w, h, bmpUrl, btn){
+  const t = btn.textContent;
+  btn.disabled = true; btn.textContent = '读取花型…';
+  try {
+    const r = await fetch(bmpUrl, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const ab = await r.arrayBuffer();
+
+    if (!IN_FRAME){
+      // 独立打开本页：退化为下载，行为与之前一致
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ab], { type: 'image/bmp' }));
+      a.download = 'TLLOS-pattern-' + id + '-' + w + 'x' + h + '.bmp';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 6000);
+      btn.textContent = '已下载 BMP';
+    } else {
+      // 被 CAD 站内嵌：把原始 BMP 字节传过去，那边直接开成画布预览
+      const u8 = new Uint8Array(ab);
+      let bin = '';
+      const CH = 0x8000;
+      for (let i = 0; i < u8.length; i += CH) bin += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+      window.parent.postMessage({
+        source: 'tllos-gallery',
+        type: 'pattern-import',
+        pattern: { id: id, name: name, w: w, h: h, bpp: 8, format: 'bmp-indexed8', size: u8.length, bytesBase64: btoa(bin) }
+      }, PARENT_ORIGIN);
+      btn.textContent = '已送进 CAD 画布 ✓';
+    }
+  } catch(e){
+    btn.textContent = '失败：' + e.message;
+  }
+  setTimeout(() => { btn.textContent = t; btn.disabled = false; }, 1800);
+}
+
+function buyPattern(id){
+  // 直达该件商品详情页。
+  // 被 CAD 内嵌时不能在 iframe 里跳：iframe 是第三方上下文，登录态 Cookie 取不到，
+  // 下单会掉登录。改为把 buy 交给父页，由父页用新标签打开（第一方上下文，登录正常）。
+  const url = 'https://shop.tllos.com/shop/pattern/' + id;
+  if (IN_FRAME) {
+    try { window.parent.postMessage({ source: 'tllos-gallery', type: 'buy', url: url, id: id }, PARENT_ORIGIN); }
+    catch (e) { location.href = url; }
+    return;
+  }
+  location.href = url;
+}</script>
+</body>
+</html>
