@@ -458,6 +458,10 @@ load().then(() => {
 
 /* ---------- 跨站导入：被 CAD 站点内嵌时，把 BMP 字节直接递给父页 ---------- */
 const IN_FRAME = !!(window.parent && window.parent !== window);
+const PARENT_ORIGIN = (() => {
+  try { const o = new URL(document.referrer).origin; return o && o !== 'null' ? o : '*'; }
+  catch (e) { return '*'; }
+})();
 const EMBED = new URLSearchParams(location.search).get('embed') === '1';
 if (EMBED) document.body.classList.add('embed');
 
@@ -487,7 +491,7 @@ async function importToCad(id, name, w, h, bmpUrl, btn){
         source: 'tllos-gallery',
         type: 'pattern-import',
         pattern: { id: id, name: name, w: w, h: h, bpp: 8, format: 'bmp-indexed8', size: u8.length, bytesBase64: btoa(bin) }
-      }, '*');
+      }, PARENT_ORIGIN);
       btn.textContent = '已送进 CAD 画布 ✓';
     }
   } catch(e){
@@ -497,9 +501,16 @@ async function importToCad(id, name, w, h, bmpUrl, btn){
 }
 
 function buyPattern(id){
-  // 直接进该花型的商品详情页下单：嵌在 CAD 面板里就在面板内走，独立打开就在本页走，
-  // 不再另开标签页——用户点「购买」看到的就是要买的那一件。
-  location.href = '/shop/pattern/' + id;
+  // 直达该件商品详情页。
+  // 被 CAD 内嵌时不能在 iframe 里跳：iframe 是第三方上下文，登录态 Cookie 取不到，
+  // 下单会掉登录。改为把 buy 交给父页，由父页用新标签打开（第一方上下文，登录正常）。
+  const url = 'https://shop.tllos.com/shop/pattern/' + id;
+  if (IN_FRAME) {
+    try { window.parent.postMessage({ source: 'tllos-gallery', type: 'buy', url: url, id: id }, PARENT_ORIGIN); }
+    catch (e) { location.href = url; }
+    return;
+  }
+  location.href = url;
 }</script>
 </body>
 </html>

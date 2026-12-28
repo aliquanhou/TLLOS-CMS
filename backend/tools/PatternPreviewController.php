@@ -235,6 +235,7 @@ class PatternPreviewController extends BaseController
             "Content-Disposition"         => "attachment; filename=\"TLLOS-pattern-" . (int) $id . "-" . $w . "x" . $h . ".bmp\"",
             "Cache-Control"               => "public, max-age=3600",
             "Access-Control-Allow-Origin" => "*",
+            "Access-Control-Expose-Headers" => "X-Pattern-Width, X-Pattern-Height, X-Original-Width, Content-Disposition",
             "X-Pattern-Width"             => (string) $newW,
             "X-Pattern-Height"            => (string) $h,
             "X-Original-Width"            => (string) $w,
