@@ -50,6 +50,112 @@ class PatternPreviewController extends BaseController
         ], 200, ["Access-Control-Allow-Origin" => "*"]);
     }
 
+    /** 全目录：一次分页拿全花型清单（含元数据与预览地址） */
+    public function catalog(Request $request)
+    {
+        $page = max(1, (int) $request->input("page", 1));
+        $per  = min(100, max(1, (int) $request->input("per_page", 24)));
+        $q    = trim((string) $request->input("q", ""));
+
+        $base = DB::table("products as p")
+            ->join("pattern_files as f", "f.product_id", "=", "p.id")
+            ->where("p.status", 1)
+            ->whereNull("p.deleted_at")
+            ->where("f.cad_ready", 1);
+
+        if ($q !== "") {
+            $base->where(function ($w) use ($q) {
+                $w->where("p.name", "like", "%" . $q . "%")
+                  ->orWhere("p.name_en", "like", "%" . $q . "%");
+            });
+        }
+
+        // 分类：含全部子分类
+        $catId = (int) $request->input("category_id", 0);
+        $cats  = DB::table("product_categories")->get(["id", "parent_id", "name", "name_en", "level"]);
+        $byId  = [];
+        $children = [];
+        foreach ($cats as $c) {
+            $byId[(int) $c->id] = $c;
+            $children[(int) $c->parent_id][] = (int) $c->id;
+        }
+        $pathOf = function ($id) use ($byId) {
+            $names = [];
+            $guard = 0;
+            while (isset($byId[$id]) && $guard++ < 6) {
+                array_unshift($names, $byId[$id]->name);
+                $id = (int) $byId[$id]->parent_id;
+            }
+            return implode(" / ", $names);
+        };
+        if ($catId > 0) {
+            $ids = [$catId];
+            $stack = [$catId];
+            while ($stack) {
+                $cur = array_pop($stack);
+                foreach ($children[$cur] ?? [] as $ch) {
+                    if (!in_array($ch, $ids, true)) { $ids[] = $ch; $stack[] = $ch; }
+                }
+            }
+            $base->whereIn("p.category_id", $ids);
+        }
+
+        if ($request->filled("width_min"))  { $base->where("f.width", ">=", (int) $request->input("width_min")); }
+        if ($request->filled("width_max"))  { $base->where("f.width", "<=", (int) $request->input("width_max")); }
+        if ($request->filled("height_min")) { $base->where("f.height", ">=", (int) $request->input("height_min")); }
+        if ($request->filled("height_max")) { $base->where("f.height", "<=", (int) $request->input("height_max")); }
+        if ($request->filled("colors_max")) { $base->where("f.colors_used", "<=", (int) $request->input("colors_max")); }
+
+        $total = (clone $base)->count();
+
+        $sort = (string) $request->input("sort", "new");
+        switch ($sort) {
+            case "width_asc":  $base->orderBy("f.width", "asc"); break;
+            case "width_desc": $base->orderBy("f.width", "desc"); break;
+            case "colors":     $base->orderBy("f.colors_used", "asc")->orderBy("p.id", "desc"); break;
+            default:           $base->orderByDesc("p.id");
+        }
+
+        $rows = $base->forPage($page, $per)->get([
+            "p.id", "p.name", "p.name_en", "p.cover_image", "p.price", "p.category_id",
+            "f.width", "f.height", "f.colors_used", "f.bytes", "f.sha256", "f.cad_ready",
+        ]);
+
+        $host = "https://shop.tllos.com";
+        $list = [];
+        foreach ($rows as $r) {
+            $list[] = [
+                "id"          => (int) $r->id,
+                "name"        => $r->name,
+                "name_en"     => $r->name_en,
+                "thumb"       => $r->cover_image ? $host . $r->cover_image : null,
+                "price"       => $r->price,
+                "width"       => (int) $r->width,
+                "height"      => (int) $r->height,
+                "colors"      => (int) $r->colors_used,
+                "bytes"       => (int) $r->bytes,
+                "sha256"      => $r->sha256,
+                "cad_ready"   => (bool) $r->cad_ready,
+                "category_id" => (int) $r->category_id,
+                "category"    => $pathOf((int) $r->category_id),
+                "preview_bmp" => $host . "/api/v1/patterns/" . (int) $r->id . "/preview.bmp",
+                "meta_url"    => $host . "/api/v1/patterns/" . (int) $r->id . "/meta",
+                "detail_url"  => $host . "/shop/pattern/" . (int) $r->id,
+            ];
+        }
+
+        return response()->json([
+            "code" => 200,
+            "data" => [
+                "total"    => $total,
+                "page"     => $page,
+                "per_page" => $per,
+                "pages"    => (int) ceil($total / $per),
+                "list"     => $list,
+            ],
+        ], 200, ["Access-Control-Allow-Origin" => "*"]);
+    }
+
     public function previewBmp(Request $request, $id)
     {
         $row = DB::table("pattern_files")->where("product_id", (int) $id)->first();
