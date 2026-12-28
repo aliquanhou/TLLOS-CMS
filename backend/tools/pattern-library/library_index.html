@@ -185,6 +185,11 @@
     opacity:0;pointer-events:none;transition:.22s;z-index:99;
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
+/* ---- embed=1：被 CAD 站内弹层内嵌时，收掉品牌块与页脚，把空间让给花型 ---- */
+body.embed header .brand{display:none}
+body.embed header{padding-top:10px}
+body.embed footer{display:none}
+body.embed main{padding-bottom:24px}
 </style>
 </head>
 <body>
@@ -379,10 +384,13 @@ async function loadDetail(id){
       原图像素与调色板完全一致，可直接导入 CAD 参考与二次开发；需上机的纯净原件请到商城购买。
     </div>
     <div class="acts">
-      <a class="btn btn-main" href="${bmpUrl}" download>↓ 导入 CAD（下载 BMP）</a>
+      <button class="btn btn-main" id="importBtn">→ 导入这个 CAD</button>
       <button class="btn btn-ghost" id="copyBtn">复制 BMP 地址</button>
-      <a class="btn btn-ghost" href="${API}/shop/pattern/${id}" target="_blank" rel="noopener">去商城看</a>
+      <button class="btn btn-ghost" id="buyBtn">去商城购买原件</button>
     </div>`;
+
+  $('#importBtn').onclick = () => importToCad(id, name, w, h, bmpUrl, $('#importBtn'));
+  $('#buyBtn').onclick = () => buyPattern(id);
 
   $('#copyBtn').onclick = async () => {
     const abs = location.origin + bmpUrl;
@@ -454,6 +462,51 @@ load().then(() => {
   const id = new URLSearchParams(location.search).get('id');
   if (id) openDetail(+id);
 });
-</script>
+
+/* ---------- 跨站导入：被 CAD 站点内嵌时，把 BMP 字节直接递给父页 ---------- */
+const IN_FRAME = !!(window.parent && window.parent !== window);
+const EMBED = new URLSearchParams(location.search).get('embed') === '1';
+if (EMBED) document.body.classList.add('embed');
+
+async function importToCad(id, name, w, h, bmpUrl, btn){
+  const t = btn.textContent;
+  btn.disabled = true; btn.textContent = '读取花型…';
+  try {
+    const r = await fetch(bmpUrl, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const ab = await r.arrayBuffer();
+
+    if (!IN_FRAME){
+      // 独立打开本页：退化为下载，行为与之前一致
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ab], { type: 'image/bmp' }));
+      a.download = 'TLLOS-pattern-' + id + '-' + w + 'x' + h + '.bmp';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 6000);
+      btn.textContent = '已下载 BMP';
+    } else {
+      // 被 CAD 站内嵌：把原始 BMP 字节传过去，那边直接开成画布预览
+      const u8 = new Uint8Array(ab);
+      let bin = '';
+      const CH = 0x8000;
+      for (let i = 0; i < u8.length; i += CH) bin += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+      window.parent.postMessage({
+        source: 'tllos-gallery',
+        type: 'pattern-import',
+        pattern: { id: id, name: name, w: w, h: h, bpp: 8, format: 'bmp-indexed8', size: u8.length, bytesBase64: btoa(bin) }
+      }, '*');
+      btn.textContent = '已送进 CAD 画布 ✓';
+    }
+  } catch(e){
+    btn.textContent = '失败：' + e.message;
+  }
+  setTimeout(() => { btn.textContent = t; btn.disabled = false; }, 1800);
+}
+
+function buyPattern(id){
+  const url = location.origin + '/shop/pattern/' + id;
+  if (IN_FRAME) window.parent.postMessage({ source: 'tllos-gallery', type: 'buy', url: url }, '*');
+  else window.open(url, '_blank', 'noopener');
+}</script>
 </body>
 </html>
