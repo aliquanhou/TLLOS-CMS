@@ -35,7 +35,7 @@
       <div v-else class="mine-grid">
         <article v-for="p in list" :key="p.product_id" class="mine-card" :style="{ '--ar': cardRatio(p) }">
           <router-link :to="'/pattern/' + p.product_id" class="mine-card__thumb pt-checker">
-            <img :src="imageUrl(p)" :alt="p.name" loading="lazy" />
+            <img :src="imageUrl(p)" :alt="p.name" loading="lazy" @error="onImgError" />
             <span class="mine-card__no pt-mono">{{ patternNo(p.name) }}</span>
           </router-link>
           <div class="mine-card__body">
@@ -67,7 +67,7 @@ import { ElMessage } from 'element-plus'
 import { User, Picture, Download, InfoFilled } from '@element-plus/icons-vue'
 import { getMyPatterns, getPatternStats } from '@/api/pattern'
 import { downloadPattern } from '@/api/order'
-import { imageUrl, patternNo, specText, formatDate } from '@/utils/pattern'
+import { imageUrl, patternNo, specText, formatDate, onImgError } from '@/utils/pattern'
 import { useI18n } from 'vue-i18n'
 const { t, locale } = useI18n()
 

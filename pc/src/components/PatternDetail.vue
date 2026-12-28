@@ -20,7 +20,7 @@
           </div>
 
           <div class="pd__stage" :class="{ 'is-tile': mode === 'tile' }" @click="zoom = true">
-            <img v-if="mode === 'single'" :src="img" :alt="product.name" />
+            <img v-if="mode === 'single'" :src="img" :alt="product.name" @error="onImgError" />
             <div v-else class="pd__tilewall" :style="tileStyle"></div>
 
             <button class="pd__zoomtip" type="button" @click.stop="zoom = true">
@@ -204,7 +204,7 @@
     <!-- 放大 -->
     <el-dialog v-model="zoom" width="92%" class="pd__dialog" align-center>
       <div v-if="mode === 'tile'" class="pd__zoomtile" :style="zoomTileStyle"></div>
-      <img v-else :src="img" :alt="product.name" class="pd__zoomimg" />
+      <img v-else :src="img" :alt="product.name" class="pd__zoomimg" @error="onImgError" />
       <div class="pd__dialogfoot">
         <span class="pt-mono">{{ no }}{{ w ? ' · ' + w + '×' + h + ' px' : '' }}</span>
         <span>{{ mode === 'tile' ? $t('pd.tileHint') : $t('pd.rawHint') }}</span>
@@ -223,7 +223,7 @@ import {
 import PatternCard from '@/components/PatternCard.vue'
 import { getProductList } from '@/api/product'
 import { getProductComments } from '@/api/comment'
-import { imageUrl, tileUrl, patternNo, priceText, formatBytes } from '@/utils/pattern'
+import { imageUrl, tileUrl, patternNo, priceText, formatBytes, onImgError } from '@/utils/pattern'
 
 const props = defineProps({
   product: { type: Object, required: true },

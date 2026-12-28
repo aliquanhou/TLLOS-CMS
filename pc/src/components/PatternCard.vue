@@ -21,19 +21,25 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { thumbUrl, patternNo, shortSpec, priceText } from '@/utils/pattern'
+import { thumbUrl, imageUrl, patternNo, shortSpec, priceText } from '@/utils/pattern'
 
 const props = defineProps({
   product: { type: Object, required: true },
 })
 
-const broken = ref(false)
-const img = computed(() => (broken.value ? '/placeholder.svg' : thumbUrl(props.product)))
+// 图片三级降级：缩略图 → 原图 → 占位图。
+// 缩略图是异步生成的派生文件，新上架花型可能还没生成，
+// 直接置占位图会让整屏卡片看起来全部破图，所以先退回原图。
+const stage = ref(0)
+const img = computed(() => {
+  if (stage.value >= 2) return '/placeholder.svg'
+  return stage.value === 1 ? imageUrl(props.product) : thumbUrl(props.product)
+})
+const onErr = () => { stage.value += 1 }
 const no = computed(() => patternNo(props.product.name))
 const spec = computed(() => shortSpec(props.product.specs))
 const price = computed(() => priceText(props.product.price))
 const sold = computed(() => Number(props.product?.sales) || 0)
-const onErr = () => { broken.value = true }
 
 // 花型图是四方连续图案，裁掉哪一块都能接上，所以卡片不必为原图画幅让步：
 // 比例只保留“窗口友好”的错落区间（3:4 ~ 4:3），图片 cover 铺满即可，不会出现长条空卡。

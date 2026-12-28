@@ -19,6 +19,22 @@ const baseImageUrl = (input) => {
 
 export const imageUrl = (input) => withVer(baseImageUrl(input))
 
+/**
+ * 图片加载失败的统一兜底（绑到 <img @error>）。
+ * 派生图（-t / -tile）是异步生成的，新上架花型可能还没生成，
+ * 直接显示破图会让整屏卡片看起来全挂，所以按 缩略图 → 原图 → 占位图 逐级退。
+ */
+export const onImgError = (e) => {
+  const el = e && e.target
+  if (!el) return
+  const cur = el.getAttribute('src') || ''
+  if (/-(t|tile)\.jpg/.test(cur)) {
+    el.setAttribute('src', cur.replace(/-(t|tile)\.jpg/, '.jpg'))
+    return
+  }
+  if (!cur.includes('placeholder.svg')) el.setAttribute('src', '/placeholder.svg')
+}
+
 /** 列表/瀑布流用的缩略图（同一张预览的 420px 版本，省流量） */
 export const thumbUrl = (input) => {
   const full = baseImageUrl(input)
@@ -72,8 +88,7 @@ export const formatBytes = (bytes) => {
   return (n / 1024 / 1024).toFixed(2) + ' MB'
 }
 
-/** 1 元这种整数价显示为 1，非整数保留两位 */
-export const priceText = (v) => {
+/** 1 元这种整数价显示为 1，非整数保留两位 */export const priceText = (v) => {
   const n = Number(v || 0)
   return Number.isInteger(n) ? String(n) : n.toFixed(2)
 }

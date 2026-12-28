@@ -4,13 +4,13 @@
     <section class="hero">
       <div class="hero__wall" aria-hidden="true">
         <div class="hero__row">
-          <img v-for="(p, i) in wallA" :key="'a' + i" :src="thumbUrl(p)" alt="" loading="eager" decoding="async" />
+          <img v-for="(p, i) in wallA" :key="'a' + i" :src="thumbUrl(p)" alt="" loading="eager" decoding="async" @error="onImgError" />
         </div>
         <div class="hero__row hero__row--rev">
-          <img v-for="(p, i) in wallB" :key="'b' + i" :src="thumbUrl(p)" alt="" loading="eager" decoding="async" />
+          <img v-for="(p, i) in wallB" :key="'b' + i" :src="thumbUrl(p)" alt="" loading="eager" decoding="async" @error="onImgError" />
         </div>
         <div class="hero__row hero__row--slow">
-          <img v-for="(p, i) in wallC" :key="'c' + i" :src="thumbUrl(p)" alt="" loading="lazy" decoding="async" />
+          <img v-for="(p, i) in wallC" :key="'c' + i" :src="thumbUrl(p)" alt="" loading="lazy" decoding="async" @error="onImgError" />
         </div>
       </div>
       <div class="hero__veil"></div>
@@ -163,7 +163,7 @@ import {
 import PatternCard from '@/components/PatternCard.vue'
 import { getProductList } from '@/api/product'
 import { getPatternCategories, getPatternStats } from '@/api/pattern'
-import { thumbUrl, priceText } from '@/utils/pattern'
+import { thumbUrl, priceText, onImgError } from '@/utils/pattern'
 import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
