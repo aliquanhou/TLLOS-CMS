@@ -385,18 +385,11 @@ async function loadDetail(id){
     </div>
     <div class="acts">
       <button class="btn btn-main" id="importBtn">→ 导入这个 CAD</button>
-      <button class="btn btn-ghost" id="copyBtn">复制 BMP 地址</button>
       <button class="btn btn-ghost" id="buyBtn">去商城购买原件</button>
     </div>`;
 
   $('#importBtn').onclick = () => importToCad(id, name, w, h, bmpUrl, $('#importBtn'));
   $('#buyBtn').onclick = () => buyPattern(id);
-
-  $('#copyBtn').onclick = async () => {
-    const abs = location.origin + bmpUrl;
-    try { await navigator.clipboard.writeText(abs); toast('已复制：' + abs); }
-    catch(e){ toast('复制失败，请手动选中地址'); }
-  };
 
   // canvas 真实渲染 BMP
   try {
