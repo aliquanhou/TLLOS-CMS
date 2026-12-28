@@ -99,3 +99,5 @@ language-pack/_vue-list.txt
 
 # 数据库备份与对账清单（体积大、含全站数据，只在本机留档）
 /backups/
+_tmp/
+new-i18n-*.tsv
