@@ -88,6 +88,26 @@ class SitemapController extends Controller
             'priority' => '0.9',
         ]]);
 
+        // 公开内容页：这些页已有独立标题与自指 canonical（ShopEntryController::pageSeo），
+        // 不列进来就只能靠内链被发现。中英各一份，与 hreflang 对应。
+        $staticPages = ['home', 'help', 'about', 'contact', 'agreement/user', 'agreement/privacy'];
+        $staticUrls = [];
+        foreach ($staticPages as $slug) {
+            $staticUrls[] = [
+                'loc'      => $base . '/shop/' . $slug,
+                'lastmod'  => date('c'),
+                'freq'     => 'weekly',
+                'priority' => '0.5',
+            ];
+            $staticUrls[] = [
+                'loc'      => $base . '/en/shop/' . $slug,
+                'lastmod'  => date('c'),
+                'freq'     => 'weekly',
+                'priority' => '0.5',
+            ];
+        }
+        array_splice($urls, 3, 0, $staticUrls);
+
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
         foreach ($urls as $u) {

@@ -105,9 +105,126 @@ class ShopEntryController extends Controller
         // 否则爬虫进来只有空 #app（列表页是整站的入口，比详情页更该先修）
         if (preg_match('~^/shop(/patterns)?/?$~', $inner)) {
             $html = SeoShell::render($html, $this->listSeo($en));
+
+            return $this->htmlResponse($html);
+        }
+
+        // 其余页面（首页/帮助/关于/联系/协议，以及需登录的功能页）：
+        // 之前这些页的 canonical 一律指向 /shop/，等于自己声明「我是首页的副本」，
+        // 搜索引擎会把它们合并掉——英文内页永远进不了索引。这里逐页给标题与自指 canonical。
+        $page = $this->pageSeo($inner, $en);
+        if ($page !== null) {
+            $html = SeoShell::render($html, $page);
         }
 
         return $this->htmlResponse($html);
+    }
+
+    /**
+     * 公开内容页与功能页的 SEO 上下文；不认识的路径返回 null（保持原样交给前端 404）。
+     * canonical 一律自指，公开页给出中英 hreflang 互指。
+     */
+    protected function pageSeo(string $inner, bool $en): ?array
+    {
+        $only = '/' . trim($inner, '/');
+        if ($only === '/') {
+            $only = '/shop';
+        }
+
+        // 需登录或属于交易流程：给壳给标题，但不进索引（免得索引出一堆登录页）
+        $private = [
+            '/shop/login' => ['登录', 'Sign in'],
+            '/shop/downloads' => ['订单下载', 'Order download'],
+            '/shop/my-patterns' => ['我的图案', 'My patterns'],
+            '/shop/coupons' => ['领券中心', 'Coupons'],
+            '/shop/user' => ['我的账户', 'My account'],
+            '/shop/orders' => ['我的订单', 'My orders'],
+            '/shop/order' => ['订单详情', 'Order detail'],
+            '/shop/checkout' => ['确认订单', 'Checkout'],
+            '/shop/pay' => ['支付', 'Payment'],
+        ];
+        foreach ($private as $prefix => $names) {
+            if ($only === $prefix || str_starts_with($only, $prefix . '/')) {
+                return [
+                    'title' => $names[$en ? 1 : 0] . ($en ? ' · TLLOS Pattern Library' : ' · TLLOS 花型库'),
+                    'description' => $en
+                        ? 'Sign in or use your order number to reach your patterns and downloads.'
+                        : '登录或用订单号查看花型与下载记录。',
+                    'canonical' => url(($en ? '/en' : '') . $only),
+                    'image' => url('/og-default.jpg'),
+                    'robots' => 'noindex, follow',
+                    'lang' => $en ? 'en' : null,
+                    'siteName' => $en ? 'TLLOS Pattern Library' : null,
+                    'locale' => $en ? 'en_US' : null,
+                ];
+            }
+        }
+
+        $pages = [
+            '/shop/home' => [
+                'zh' => ['TLLOS 花型库 - 针织提花 BMP 图案下载', '针织提花 BMP 花型库：8bit 索引 BMP，1 像素 = 1 针，付款即下载，可直接导入 CAD 分解。'],
+                'en' => ['TLLOS Pattern Library · Jacquard BMP Patterns', 'Jacquard BMP patterns for circular knitting machines. 8-bit indexed BMP, 1 px = 1 needle, instant download after payment, ready to import into knit CAD.'],
+            ],
+            '/shop/help' => [
+                'zh' => ['使用帮助：如何把 BMP 花型导入 CAD · TLLOS 花型库', '下单、付款、下载与导入 CAD 的完整步骤，含 BMP 位深、色数与花宽对齐机台的注意事项。'],
+                'en' => ['How to import a BMP pattern into knit CAD · TLLOS', 'Step-by-step: order, pay, download, then load the BMP into your knit CAD. Notes on bit depth, colour count and matching pattern width to machine width.'],
+            ],
+            '/shop/about' => [
+                'zh' => ['关于我们 · TLLOS 花型库', 'TLLOS 花型库由福多多针织圆机厂出品，专售原创针织提花 BMP 源文件。'],
+                'en' => ['About TLLOS · TLLOS Pattern Library', 'TLLOS Pattern Library is run by Fuduoduo circular knitting machine works. We sell original jacquard BMP source files.'],
+            ],
+            '/shop/contact' => [
+                'zh' => ['联系我们 · TLLOS 花型库', '电话 0532-85501573，邮箱 service@tllos.com，工作日 9:00–18:00。'],
+                'en' => ['Contact us · TLLOS Pattern Library', 'Phone +86 532 8550 1573, email service@tllos.com, Monday to Friday 9:00–18:00 (UTC+8).'],
+            ],
+            '/shop/agreement/user' => [
+                'zh' => ['用户协议 · TLLOS 花型库', '花型文件的使用许可范围：可用于自有产品的打样与生产，不得转售或再分发源文件。'],
+                'en' => ['Terms of Service · TLLOS Pattern Library', 'Licence scope for pattern files: use in your own sampling and production; resale or redistribution of the source file is not permitted.'],
+            ],
+            '/shop/agreement/privacy' => [
+                'zh' => ['隐私政策 · TLLOS 花型库', '我们收集哪些信息、用于什么目的、保存多久，以及你如何要求删除。'],
+                'en' => ['Privacy Policy · TLLOS Pattern Library', 'What we collect, why we collect it, how long we keep it, and how to ask us to delete it.'],
+            ],
+        ];
+
+        if (!isset($pages[$only])) {
+            return null;
+        }
+
+        $copy = $pages[$only][$en ? 'en' : 'zh'];
+        $zhUrl = url($only);
+        $enUrl = url('/en' . $only);
+
+        $body = $en
+            ? '<div style="font:15px/1.7 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1b1b1b">'
+                . '<h1 style="font-size:22px;margin:0 0 10px">' . e($copy[0]) . '</h1>'
+                . '<p style="margin:0 0 14px">' . e($copy[1]) . '</p>'
+                . '<p style="margin:0"><a href="' . e(url('/en/shop/patterns')) . '" style="color:#0b6b33">Browse all jacquard BMP patterns</a>'
+                . ' · <a href="' . e(url('/en/shop/pattern/1494')) . '" style="color:#0b6b33">Sample pattern</a></p>'
+                . '</div>'
+            : '<div style="font:15px/1.7 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1b1b1b">'
+                . '<h1 style="font-size:22px;margin:0 0 10px">' . e($copy[0]) . '</h1>'
+                . '<p style="margin:0 0 14px">' . e($copy[1]) . '</p>'
+                . '<p style="margin:0"><a href="' . e(url('/shop/patterns')) . '" style="color:#0b6b33">浏览全部提花 BMP 花型</a>'
+                . ' · <a href="' . e(url('/shop/pattern/1494')) . '" style="color:#0b6b33">看一件样例</a></p>'
+                . '</div>';
+
+        return [
+            'title' => $copy[0],
+            'description' => $copy[1],
+            'canonical' => $en ? $enUrl : $zhUrl,
+            'image' => url('/og-default.jpg'),
+            'ogType' => 'website',
+            'robots' => 'index, follow',
+            'bodyHtml' => $body,
+            'lang' => $en ? 'en' : null,
+            'siteName' => $en ? 'TLLOS Pattern Library' : null,
+            'locale' => $en ? 'en_US' : null,
+            'keywords' => $en
+                ? 'TLLOS, jacquard BMP pattern, circular knitting machine, knit CAD, import BMP'
+                : null,
+            'alternates' => ['zh-CN' => $zhUrl, 'en' => $enUrl, 'x-default' => $zhUrl],
+        ];
     }
 
     /**
