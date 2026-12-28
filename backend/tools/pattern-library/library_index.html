@@ -497,9 +497,9 @@ async function importToCad(id, name, w, h, bmpUrl, btn){
 }
 
 function buyPattern(id){
-  const url = location.origin + '/shop/pattern/' + id;
-  if (IN_FRAME) window.parent.postMessage({ source: 'tllos-gallery', type: 'buy', url: url }, '*');
-  else window.open(url, '_blank', 'noopener');
+  // 直接进该花型的商品详情页下单：嵌在 CAD 面板里就在面板内走，独立打开就在本页走，
+  // 不再另开标签页——用户点「购买」看到的就是要买的那一件。
+  location.href = '/shop/pattern/' + id;
 }</script>
 </body>
 </html>
