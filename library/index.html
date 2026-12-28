@@ -69,7 +69,31 @@
   }
   .chip:hover{border-color:var(--brand2);color:var(--brand)}
   .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .chip i.n{font-style:normal;font-size:10px;opacity:.5;margin-left:3px}
+  .chip.on i.n{opacity:.85}
   .sep{flex:0 0 auto;width:1px;height:20px;background:var(--line);margin:0 2px}
+
+  /* ---------- 全部分类抽屉 ---------- */
+  .catsheet{position:fixed;inset:0;z-index:70;display:none}
+  .catsheet.on{display:block}
+  .catsheet .veil2{position:absolute;inset:0;background:rgba(12,20,28,.45)}
+  .cs-card{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;
+    max-height:74vh;display:flex;flex-direction:column;box-shadow:0 -10px 32px rgba(0,0,0,.2)}
+  .cs-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;
+    border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);flex:0 0 auto}
+  .cs-head b{font-weight:600}
+  .cs-head .x{width:28px;height:28px;border:0;border-radius:50%;background:#f1f4f6;color:#5b6672;font-size:13px}
+  .cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;
+    padding:12px 14px 24px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .cs-item{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:10px;
+    padding:9px 9px;font-size:12.5px;line-height:1.3;text-align:left;
+    display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .cs-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cs-item i{font-style:normal;font-size:10.5px;color:#95a1ad;flex:0 0 auto}
+  .cs-item.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .cs-item.on i{color:rgba(255,255,255,.85)}
+  body.lock{overflow:hidden}
+  .grid.busy{opacity:.45;transition:opacity .15s}
   select{
     flex:0 0 auto;
     border:1px solid var(--line);background:#fff;color:var(--ink2);
@@ -258,6 +282,14 @@ body.embed main{padding-bottom:24px}
 
 <div class="toast" id="toast"></div>
 
+<div class="catsheet" id="catsheet">
+  <div class="veil2" onclick="closeCats()"></div>
+  <div class="cs-card">
+    <div class="cs-head"><b>全部分类</b><button class="x" onclick="closeCats()">✕</button></div>
+    <div class="cs-grid" id="csGrid"></div>
+  </div>
+</div>
+
 <script>
 const API = '';
 const PAGE = 48;
@@ -268,25 +300,38 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1900); }
 
 /* ---------- 筛选栏 ---------- */
-const CATS = [
-  {id:0,name:'全部'},{id:105,name:'几何格纹'},{id:112,name:'花卉母题'},{id:117,name:'自然肌理'},
-  {id:124,name:'抽象纹理'},{id:115,name:'民族民俗'},{id:109,name:'斜纹条纹'},{id:474,name:'意境组'}
-];
+const TOPCAT = 11;
+state.cats = [];
+function catChip(x){
+  return `<button class="chip${x.id===state.cat?' on':''}" data-cat="${x.id}">${esc(x.name)}<i class="n">${x.count}</i></button>`;
+}
 function renderFilters(){
+  const cats = state.cats || [];
+  const total = cats.reduce((s,x)=>s+(x.count||0),0);
+  let head = cats.slice(0, TOPCAT);
+  if (state.cat && !head.some(c=>c.id===state.cat)){
+    const cur = cats.find(c=>c.id===state.cat);
+    if (cur) head = [cur].concat(head);
+  }
   const w = [
     {k:'',label:'全部宽度'},{k:'0-64',label:'≤64 针'},{k:'65-128',label:'65–128 针'},
     {k:'129-300',label:'129–300 针'},{k:'301-9999',label:'300 针以上'}
   ];
   const c = [{k:'',label:'全部色数'},{k:'3',label:'≤3 色'},{k:'5',label:'≤5 色'},{k:'8',label:'≤8 色'}];
+  const wcur = state.wmin === '' ? '' : (state.wmin + '-' + state.wmax);
+  const ccur = state.cmax || '';
   $('#filters').innerHTML =
-    CATS.map(x=>`<button class="chip${x.id===state.cat?' on':''}" data-cat="${x.id}">${x.name}</button>`).join('') +
+    catChip({id:0,name:'全部',count:total}) +
+    (cats.length > TOPCAT ? `<button class="chip" id="btnMore">更多分类 ⋯</button>` : '') +
+    head.map(catChip).join('') +
     '<div class="sep"></div>' +
-    `<select id="wsel">${w.map(x=>`<option value="${x.k}">${x.label}</option>`).join('')}</select>` +
-    `<select id="csel">${c.map(x=>`<option value="${x.k}">${x.label}</option>`).join('')}</select>`;
+    `<select id="wsel">${w.map(x=>`<option value="${x.k}"${x.k===wcur?' selected':''}>${x.label}</option>`).join('')}</select>` +
+    `<select id="csel">${c.map(x=>`<option value="${x.k}"${x.k===ccur?' selected':''}>${x.label}</option>`).join('')}</select>`;
 
   $('#filters').querySelectorAll('[data-cat]').forEach(b=>{
     b.onclick = () => { state.cat = +b.dataset.cat; state.page = 1; state.items = []; renderFilters(); load(); };
   });
+  const bm = $('#btnMore'); if (bm) bm.onclick = openCats;
   $('#wsel').onchange = e => {
     const v = e.target.value; const [a,b] = v ? v.split('-') : ['',''];
     state.wmin = a; state.wmax = b; state.page = 1; state.items = []; load();
@@ -294,9 +339,42 @@ function renderFilters(){
   $('#csel').onchange = e => { state.cmax = e.target.value; state.page = 1; state.items = []; load(); };
 }
 
+/* 分类来自接口，覆盖全部有货子类（原先写死 7 个，漏掉八成商品） */
+async function loadCats(){
+  try{
+    const r = await fetch(API + '/api/v1/patterns/categories');
+    const j = await r.json();
+    const rows = (j.data || []).filter(x => (x.count || 0) > 0);
+    rows.sort((a,b) => (b.count || 0) - (a.count || 0));
+    state.cats = rows;
+    renderFilters();
+  }catch(e){}
+}
+function openCats(){
+  const cats = state.cats || [];
+  const total = cats.reduce((s,x)=>s+(x.count||0),0);
+  $('#csGrid').innerHTML =
+    `<button class="cs-item${state.cat===0?' on':''}" data-cat="0"><span>全部花型</span><i>${total}</i></button>` +
+    cats.map(x=>`<button class="cs-item${x.id===state.cat?' on':''}" data-cat="${x.id}"><span>${esc(x.name)}</span><i>${x.count}</i></button>`).join('');
+  $('#csGrid').querySelectorAll('[data-cat]').forEach(b=>{
+    b.onclick = () => {
+      state.cat = +b.dataset.cat; state.page = 1; state.items = [];
+      closeCats(); renderFilters(); load();
+    };
+  });
+  $('#catsheet').classList.add('on');
+  document.body.classList.add('lock');
+}
+function closeCats(){
+  $('#catsheet').classList.remove('on');
+  document.body.classList.remove('lock');
+}
+
 /* ---------- 列表 ---------- */
+/* 用序号丢弃过期响应：切分类/搜索时上一轮还在飞，不能让旧结果覆盖新结果 */
+let reqSeq = 0;
 async function load(){
-  if (state.loading) return;
+  const my = ++reqSeq;
   state.loading = true;
   const p = new URLSearchParams({ page: state.page, per_page: PAGE, sort: 'new' });
   if (state.q) p.set('q', state.q);
@@ -306,8 +384,11 @@ async function load(){
   if (state.cmax) p.set('colors_max', state.cmax);
 
   try {
+    const grid = $('#grid');
+    grid.classList.add('busy');
     const r = await fetch(API + '/api/v1/patterns/catalog?' + p);
     const j = await r.json();
+    if (my !== reqSeq) return;
     const d = j.data || {};
     state.pages = d.pages || 1;
     const list = d.list || [];
@@ -318,9 +399,9 @@ async function load(){
     $('#more').hidden = state.page >= state.pages;
     $('#empty').hidden = state.items.length > 0;
   } catch (e) {
-    toast('加载失败，请稍后重试');
+    if (my === reqSeq) toast('加载失败，请稍后重试');
   } finally {
-    state.loading = false;
+    if (my === reqSeq) { state.loading = false; $('#grid').classList.remove('busy'); }
   }
 }
 
@@ -537,6 +618,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(
 
 /* ---------- 启动 ---------- */
 renderFilters();
+loadCats();
 load().then(() => {
   const id = new URLSearchParams(location.search).get('id');
   if (id) openDetail(+id);
