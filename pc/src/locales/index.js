@@ -141,9 +141,10 @@ function applyLocale(code) {
   } catch (e) {
     // 隐私模式可能禁写，忽略即可
   }
-  // 写根域 cookie，bmp.tllos.com（CAD）那边选了语言也会落到同一处，
-  // 用户在任一端切换，另一端打开就是同一种语言
-  writeLangCookie(next)
+  // 注意：这里不再写根域 cookie。
+  // 浏览某语言的页面 ≠ 用户选了这门语言：从搜索结果点进 /en/… 的英文用户，
+  // 不能因此被钉成英文（回头访问中文链接会被 cookie 带到英文页）。
+  // cookie 只由「语言切换器」显式写入（见 PcLayout.pickLang），代表用户的真实选择。
   return next
 }
 
@@ -172,8 +173,21 @@ export async function bootstrapLocale() {
     }
     return siteDefaultCode
   }
-  const code = pick(pathLocale, localeFromQuery(), readLangCookie())
+  const code = pick(pathLocale, localeFromQuery())
   const applied = applyLocale(code)
+
+  // 无 URL 语言信号（既没前缀、也没 ?lang=）时，看用户是否在语言切换器里
+  // 明确选过别的语言（根域 cookie）。选过就跳到该语言的规范前缀地址：
+  // 语言永远由 URL 决定，cookie 只负责「把你送到该去的那条 URL」，
+  // 绝不就地换语言渲染——否则同一 URL 对不同访客返回不同语言，收录必失真。
+  if (!pathLocale && !localeFromQuery()) {
+    const preferred = pick(readLangCookie())
+    const path = typeof window !== 'undefined' ? window.location.pathname : ''
+    if (preferred !== siteDefaultCode && path && path !== '/') {
+      window.location.replace('/' + preferred + path + window.location.search)
+      return preferred
+    }
+  }
 
   // 再从语言包模块取这一语言的 site 域词条，覆盖内置文案。
   // 改词条只需改服务器 PO，不必重新发前端包；接口不可用时内置文案照常工作。

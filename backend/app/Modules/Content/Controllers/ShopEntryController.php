@@ -55,9 +55,23 @@ class ShopEntryController extends Controller
 
         $html = File::get($index);
 
+        // 语言前缀：/en/shop/… 是英文站，/shop/… 是默认语言（中文）
+        $path = (string) $request->getPathInfo();
+        $locale = $this->pathLocale($path);
+        // 前缀占了 "/en" 三个字符（含前导斜杠），别只减语言码长度
+        $inner = $locale === null ? $path : (rtrim(substr($path, strlen($locale) + 1), '/') ?: '/');
+        $en = ($locale === 'en');
+
+        // 无前缀却显式要英文（分享链接带 ?lang=en）：301 到 /en 规范地址，
+        // 不让同一份内容以两个 URL 出现，否则 canonical 与 hreflang 互相打架
+        if ($locale === null
+            && preg_match('~^/shop/pattern/\d+/?$~', $inner)
+            && str_starts_with(strtolower((string) $request->query('lang', '')), 'en')) {
+            return redirect('/en' . $path, 301);
+        }
+
         // 商品详情页：把壳填成一张能被读懂的页面
-        if (preg_match('~^/shop/pattern/(\d+)/?$~', $request->getPathInfo(), $m)) {
-            $en = $this->wantEnglish($request);
+        if (preg_match('~^/shop/pattern/(\d+)/?$~', $inner, $m)) {
             $seo = $this->patternSeo((int) $m[1], $en);
 
             if ($seo === null) {
@@ -65,7 +79,7 @@ class ShopEntryController extends Controller
                 $html = SeoShell::render($html, $en ? [
                     'title' => 'Pattern not found · TLLOS Pattern Library',
                     'description' => 'This pattern does not exist or has been delisted. Browse all jacquard BMP patterns at the TLLOS Pattern Library.',
-                    'canonical' => url('/shop'),
+                    'canonical' => url('/en/shop'),
                     'image' => url('/og-default.jpg'),
                     'robots' => 'noindex, follow',
                     'lang' => 'en',
@@ -83,31 +97,104 @@ class ShopEntryController extends Controller
             }
 
             $html = SeoShell::render($html, $seo);
+
+            return $this->htmlResponse($html);
+        }
+
+        // 商城首页与花型列表页：给一份真实标题与可读正文，
+        // 否则爬虫进来只有空 #app（列表页是整站的入口，比详情页更该先修）
+        if (preg_match('~^/shop(/patterns)?/?$~', $inner)) {
+            $html = SeoShell::render($html, $this->listSeo($en));
         }
 
         return $this->htmlResponse($html);
     }
 
     /**
-     * 请求方要不要英文页：?lang=en 优先，其次 Accept-Language 的首选语言是 en。
-     * 只认第一语言标签，避免 "en;q=0.1, zh-CN;q=0.9" 这种把中文用户判成英文。
+     * URL 首段是不是语言前缀（与前端口径一致：2–3 字母，可带 -xx）。
+     * /shop /api /admin /articles 这类站点路径都是 4 个字母以上，不会误判。
      */
-    protected function wantEnglish(Request $request): bool
+    protected function pathLocale(string $path): ?string
     {
-        $q = strtolower(trim((string) $request->query('lang', '')));
-        if ($q !== '') {
-            return str_starts_with($q, 'en');
+        if (preg_match('~^/([a-z]{2,3}(?:-[a-z]{2,4})?)(?=/|$)~i', $path, $m)) {
+            return strtolower($m[1]);
         }
 
-        $al = strtolower((string) $request->header('Accept-Language', ''));
-        if ($al === '') {
-            return false;
+        return null;
+    }
+
+    /**
+     * 商城首页 / 列表页的 SEO 上下文：标题 + 一段真实可读的清单。
+     * 拿在售商品的前 24 件铺成静态列表，爬虫与分享预览都能读到东西。
+     */
+    protected function listSeo(bool $en): array
+    {
+        $base = DB::table('products')->where('status', 1)->whereNull('deleted_at');
+
+        $total = (clone $base)->count();
+
+        $items = (clone $base)->orderByDesc('id')->limit(24)->get(['id', 'name', 'name_en']);
+
+        $rows = '';
+        foreach ($items as $it) {
+            $name = $en && trim((string) $it->name_en) !== '' ? (string) $it->name_en : (string) $it->name;
+            $href = ($en ? '/en' : '') . '/shop/pattern/' . $it->id;
+            $rows .= '<li style="margin:0 0 5px"><a href="' . e($href) . '" style="color:#0b6b33;text-decoration:none">'
+                . e($name) . '</a></li>';
         }
 
-        $first = trim(explode(',', $al)[0]);
-        $first = trim(explode(';', $first)[0]);
+        $alternates = [
+            'zh-CN' => url('/shop'),
+            'en' => url('/en/shop'),
+            'x-default' => url('/shop'),
+        ];
 
-        return str_starts_with($first, 'en');
+        if ($en) {
+            $desc = $total . ' jacquard BMP patterns for circular knitting machines. 8-bit indexed BMP, '
+                . '1 px = 1 needle, instant download after payment, ready to import into knit CAD.';
+
+            $body = '<div style="font:15px/1.7 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1b1b1b">'
+                . '<h1 style="font-size:22px;margin:0 0 10px">Pattern Library</h1>'
+                . '<p style="margin:0 0 12px">' . $total . ' jacquard BMP patterns on sale. 8-bit indexed BMP, '
+                . '1 px = 1 needle. Instant download after payment, ready to import into knit CAD.</p>'
+                . '<ul style="margin:0;padding-left:18px;line-height:1.9">' . $rows . '</ul>'
+                . '</div>';
+
+            return [
+                'title' => 'Pattern Library · ' . $total . ' Jacquard BMP Patterns | TLLOS Pattern Library',
+                'description' => $desc,
+                'canonical' => url('/en/shop'),
+                'image' => url('/og-default.jpg'),
+                'ogType' => 'website',
+                'robots' => 'index, follow',
+                'bodyHtml' => $body,
+                'lang' => 'en',
+                'siteName' => 'TLLOS Pattern Library',
+                'locale' => 'en_US',
+                'keywords' => 'TLLOS, pattern library, jacquard pattern, BMP pattern, circular knitting machine patterns, knitting design, knit CAD',
+                'alternates' => $alternates,
+            ];
+        }
+
+        $desc = $total . ' 款在售针织提花 BMP 花型，8bit 索引格式，1 像素 = 1 针，付款即下载，可直接导入 CAD 分解。';
+
+        $body = '<div style="font:15px/1.7 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1b1b1b">'
+            . '<h1 style="font-size:22px;margin:0 0 10px">花型库</h1>'
+            . '<p style="margin:0 0 12px">' . $total . ' 款在售针织提花 BMP 花型，8bit 索引格式，'
+            . '1 像素 = 1 针，付款即下载，可直接导入 CAD 分解。</p>'
+            . '<ul style="margin:0;padding-left:18px;line-height:1.9">' . $rows . '</ul>'
+            . '</div>';
+
+        return [
+            'title' => '花型库 · ' . $total . ' 款针织提花 BMP 花型 | TLLOS 花型库',
+            'description' => $desc,
+            'canonical' => url('/shop'),
+            'image' => url('/og-default.jpg'),
+            'ogType' => 'website',
+            'robots' => 'index, follow',
+            'bodyHtml' => $body,
+            'alternates' => $alternates,
+        ];
     }
 
     /**
@@ -145,7 +232,11 @@ class ShopEntryController extends Controller
             : (preg_match('~^https?://~i', $img) ? $img : url($img));
 
         $price = number_format((float) $p->price, 2, '.', '');
-        $canonical = url('/shop/pattern/' . $id);
+        $zhUrl = url('/shop/pattern/' . $id);
+        $enUrl = url('/en/shop/pattern/' . $id);
+        $canonical = $en ? $enUrl : $zhUrl;
+        // 中英两版互指，搜索引擎才知道这是同一件花型的两副面孔（W-015）
+        $alternates = ['zh-CN' => $zhUrl, 'en' => $enUrl, 'x-default' => $zhUrl];
 
         if ($en) {
             $size = ($w && $h) ? ($w . '×' . $h . ' px') : '';
@@ -175,6 +266,7 @@ class ShopEntryController extends Controller
                 'siteName' => 'TLLOS Pattern Library',
                 'locale' => 'en_US',
                 'keywords' => 'TLLOS, pattern library, jacquard pattern, BMP pattern, circular knitting machine patterns, knitting design, knit CAD',
+                'alternates' => $alternates,
                 'jsonLd' => [
                     '@context' => 'https://schema.org',
                     '@type' => 'Product',
@@ -231,6 +323,7 @@ class ShopEntryController extends Controller
             'ogType' => 'product',
             'robots' => 'index, follow',
             'bodyHtml' => $body,
+            'alternates' => $alternates,
             'jsonLd' => [
                 '@context' => 'https://schema.org',
                 '@type' => 'Product',

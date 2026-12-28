@@ -25,13 +25,28 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import PatternDetail from '@/components/PatternDetail.vue'
 import { getProductDetail } from '@/api/product'
 
 const route = useRoute()
+const { locale } = useI18n()
 const product = ref(null)
 const loading = ref(true)
 const error = ref(false)
+
+// 浏览器标题必须与 SEO 壳一致（含商品名），否则执行 JS 的爬虫（Googlebot）会读到「Pattern detail」
+const applyTitle = (p) => {
+  if (!p) return
+  const w = p.specs && p.specs.width
+  const h = p.specs && p.specs.height
+  const size = w && h ? `${w}×${h} px` : ''
+  const head = size ? `${p.name} · ${size}` : `${p.name}`
+  const en = String(locale.value || '').toLowerCase().startsWith('en')
+  document.title = en
+    ? `${head} Jacquard BMP Pattern | TLLOS Pattern Library`
+    : `${head} 针织提花 BMP 花型 | TLLOS 花型库`
+}
 
 const load = async (id) => {
   loading.value = true
@@ -42,6 +57,7 @@ const load = async (id) => {
     const data = res.data || res
     if (data && (data.id || data.name)) {
       product.value = data
+      applyTitle(data)
     } else {
       error.value = true
     }
@@ -51,6 +67,8 @@ const load = async (id) => {
     loading.value = false
   }
 }
+
+watch(locale, () => { if (route.params.id) load(route.params.id) })
 
 watch(
   () => route.params.id,

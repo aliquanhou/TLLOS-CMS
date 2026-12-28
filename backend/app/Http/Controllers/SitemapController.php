@@ -31,11 +31,26 @@ class SitemapController extends Controller
             ->get(['id', 'post_type', 'slug', 'updated_at']);
 
         foreach ($rows as $row) {
+            $lastmod = $row->updated_at ? date('c', strtotime($row->updated_at)) : null;
+
             if ($row->post_type === 'product') {
-                $loc = $base . '/shop/pattern/' . $row->id;
-                $priority = '0.7';
-                $freq = 'daily';
-            } elseif ($row->post_type === 'page') {
+                // 同一件花型有中英两个规范地址，两个都要能被单独抓取（W-014）
+                $urls[] = [
+                    'loc'      => $base . '/shop/pattern/' . $row->id,
+                    'lastmod'  => $lastmod,
+                    'freq'     => 'daily',
+                    'priority' => '0.7',
+                ];
+                $urls[] = [
+                    'loc'      => $base . '/en/shop/pattern/' . $row->id,
+                    'lastmod'  => $lastmod,
+                    'freq'     => 'daily',
+                    'priority' => '0.6',
+                ];
+                continue;
+            }
+
+            if ($row->post_type === 'page') {
                 $loc = $base . '/page/' . $row->slug;
                 $priority = '0.6';
                 $freq = 'weekly';
@@ -47,7 +62,7 @@ class SitemapController extends Controller
 
             $urls[] = [
                 'loc'      => $loc,
-                'lastmod'  => $row->updated_at ? date('c', strtotime($row->updated_at)) : null,
+                'lastmod'  => $lastmod,
                 'freq'     => $freq,
                 'priority' => $priority,
             ];
@@ -63,6 +78,11 @@ class SitemapController extends Controller
         // 商城是独立频道，入口页必须自己进 sitemap，否则爬虫从首页探不到
         array_splice($urls, 1, 0, [[
             'loc'      => $base . '/shop',
+            'lastmod'  => date('c'),
+            'freq'     => 'daily',
+            'priority' => '0.9',
+        ], [
+            'loc'      => $base . '/en/shop',
             'lastmod'  => date('c'),
             'freq'     => 'daily',
             'priority' => '0.9',

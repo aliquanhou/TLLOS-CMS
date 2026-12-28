@@ -83,6 +83,23 @@ class SeoShell
 
         $html = self::setCanonical($html, (string) ($seo['canonical'] ?? ''));
 
+        // 语言互标：同一件花型的中英文地址互为 alternate（W-015）
+        if (!empty($seo['alternates']) && is_array($seo['alternates'])) {
+            $tags = '';
+            foreach ($seo['alternates'] as $hreflang => $href) {
+                if ($href === '') {
+                    continue;
+                }
+                $tags .= '  <link rel="alternate" hreflang="' . self::e((string) $hreflang)
+                    . '" href="' . self::e((string) $href) . "\">\n";
+            }
+            if ($tags !== '') {
+                // 先清掉模板里可能已有的 alternate，避免重复标注
+                $html = preg_replace('~\s*<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*/?>~i', '', $html);
+                $html = str_replace('</head>', $tags . '</head>', $html);
+            }
+        }
+
         if (!empty($seo['jsonLd'])) {
             $json = json_encode($seo['jsonLd'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             $html = str_replace(
