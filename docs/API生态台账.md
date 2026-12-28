@@ -2,7 +2,7 @@
 
 > 目标：生态里每一个能力都要有机器可调用的 API 与机器可读的契约，不留"只有人点表单才能做"的死角。
 > 本台账只记**生态层缺口**；租户站内部 759 条接口的逐条实测与销账在 `docs/API总成台账.md`（api_endpoints 表 + 六分级），本文件不重复。
-> 更新：2026-12-28（第四批收口：响应字段自动标注 + SDK 引号 bug 修复 + SDK 直出修复，30 项全部闭合）
+> 更新：2026-12-28（第五批：新增统一网关 G-01，一个域名一个令牌驱动全生态；31 项全部闭合）
 
 ## 一、现状（2026-12-28 实测）
 
@@ -27,6 +27,7 @@
 
 | ID | 层 | 事项 | 状态 | 证据 / 剩余项 |
 |---|---|---|---|---|
+| G-01 | 统一入口 | 一个域名一个令牌驱动平台与租户站 | 已闭合 | 新增 `platform/src/Gateway.php` + `patch_gateway.php`：`ANY https://app.tllos.com/api/v1/gateway/shop/{path}` 用平台令牌转发到 `shop.tllos.com/api/v1/*`，服务端注入专用服务令牌（`runtime/shop-service-token`，640），响应含文件流原样透传；白名单首段（products/patterns/admin/orders/guest/cart/auth 等 20 个）+ 拒绝 `..` + 拒绝敏感路径，越界 403；逐条写 `logs/gateway.log` 审计。实测：读商品 200、读后台商品 200、缺字段 POST 返回 422 且未产生脏数据（商品仍 582）、白名单外 403、穿越 403、无令牌 401；契约已含 `/api/v1/gateway/shop/{path}` 五个方法（ANY 展开），契约 39 路径 0 非法方法 |
 | L0-01 | 契约 | 租户站全量路由 → OpenAPI 3.0.3 | 已闭合 | `backend/tools/build_openapi.php`；759 操作；`storage/app/openapi-full.json` |
 | L0-02 | 契约 | 公开契约对外托管（剔除后台/商户域） | 已闭合 | `GET /api/openapi.json` 200，254KB；151 操作 |
 | L0-03 | 契约 | 契约文档页（Swagger UI 自托管） | 已闭合 | `GET /api/docs/` 200；`swagger-ui-bundle.js` 本地 1.4MB |
@@ -125,3 +126,5 @@
 
 - 2026-12-28（第四批，本次）：L5-01 闭合。① `scan_rules.php` 扫描根从 `core/app` 扩到 `[core/app, core/modules]`（商城控制器在 `modules/mall/**`，此前被整片漏掉），请求字段 98/312 → **167 操作 / 673 字段**。② 新增 `scan_response_schema.php`，静态抽取 `success([...])` 的数组字面量键，响应字段 **381 操作 / 1111 字段**；直接返回模型/变量的方法记 `x-response-dynamic`，不猜结构。③ 契约新增 `x-response-fields` / `x-response-branches` / `x-response-dynamic`，`x-schema-status` 细分四档（response-partial 289 / request+response-partial 92 / request-only 75 / pending 303）。④ 发版闸门扩到四道关（多一道响应字段重扫），正向 exit 0、负向改契约版本 exit 1、恢复 exit 0，已实测。
 - 2026-12-28（第四批，本次修掉两个真 bug）：① `gen_sdk.php` 生成带路径参数的 PHP 方法时，把 `' . rawurlencode(...) . '` 拼进双引号字面量里，URL 变成本地字面量 `{id}` 原样发出——改为按占位切段用 `.` 拼接（`'/api/v1/products/' . rawurlencode((string) $id)`），实测 `getApiV1ProductsId('1381')` 返回 200。② 租户站 `location ~ \.php` 把 `/api/sdk/tllos-api.php` 当脚本执行，下载回来 0 字节——已加 `location ^~ /api/sdk/` 纯文本直出（js 单独给 `application/javascript`），现 56572 字节可下载、`php -l` 通过、可直接实调。
+
+- 2026-12-28（第五批）：新增统一网关 G-01。起因是"能不能一个 token 驱动全部测试"——原先平台与租户站是两套鉴权（platform_api_tokens / Sanctum），调用方要拿 2~3 个令牌。现改为：`ANY /api/v1/gateway/shop/{path}`，用平台令牌认证，服务端注入专用租户站服务令牌转发，响应（含 BMP 文件流）原样透传。边界：首段白名单 20 个、拒绝 `..`、拒绝敏感路径、逐条审计到 `logs/gateway.log`。同时修契约生成：`ANY` 不再直接写成非法方法，展开为 get/post/put/patch/delete（改前契约里出现 1 处 `any`，改后 0 处非法方法）。

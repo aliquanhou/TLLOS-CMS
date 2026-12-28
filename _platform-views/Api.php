@@ -46,6 +46,14 @@ class Api
 
     private static function route(string $path, string $method): void
     {
+        // 统一网关：平台令牌 + 一个域名即可驱动租户站，不必再单独领一套令牌
+        if (str_starts_with($path, '/api/v1/gateway/')) {
+            $auth = self::requireAuth();
+            self::enforceScope($auth, $method, $path);
+            Gateway::dispatch(substr($path, strlen('/api/v1/gateway')), $method);
+            return;
+        }
+
         // 公开
         if ($path === '/api/v1/openapi.json' && $method === 'GET') {
             self::spec();
@@ -1479,6 +1487,7 @@ class Api
     {
         return [
             ['method' => 'GET', 'path' => '/api/v1/meta', 'auth' => false, 'desc' => '本接口自描述'],
+            ['method' => 'ANY', 'path' => '/api/v1/gateway/shop/{path}', 'auth' => true, 'desc' => '统一网关：用平台令牌转发到租户站 /api/v1/*（原始响应透传，含文件下载）'],
             ['method' => 'GET', 'path' => '/api/v1/health', 'auth' => false, 'desc' => '平台健康与租户统计'],
             ['method' => 'POST', 'path' => '/api/v1/auth/login', 'auth' => false, 'desc' => '账号密码换令牌'],
             ['method' => 'GET', 'path' => '/api/v1/auth/me', 'auth' => true, 'desc' => '当前身份'],
@@ -1581,7 +1590,19 @@ class Api
                 ];
             }
 
-            $paths[$p][$m] = $op;
+            // ANY 是内部记账用的通配方法，OpenAPI 不认，展开成五个真实方法
+            $methods = $m === 'any' ? ['get', 'post', 'put', 'patch', 'delete'] : [$m];
+            foreach ($methods as $mm) {
+                $op2 = $op;
+                $op2['operationId'] = $mm . '_' . trim(preg_replace('/[^a-z0-9]+/', '_', strtolower($p)), '_');
+                if (in_array($mm, ['post', 'put', 'patch'], true) && !isset($op2['requestBody'])) {
+                    $op2['requestBody'] = [
+                        'required' => false,
+                        'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/GenericPayload']]],
+                    ];
+                }
+                $paths[$p][$mm] = $op2;
+            }
         }
         ksort($paths);
 
