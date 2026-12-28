@@ -60,14 +60,15 @@
         </div>
         <div class="styles__grid">
           <router-link
-            v-for="c in categories.slice(0, 8)"
+            v-for="c in categories"
             :key="c.id"
             :to="'/patterns?category_id=' + c.id"
             class="stylecard"
+            :title="c.name"
           >
             <div class="stylecard__top">
               <span class="stylecard__name">{{ c.name }}</span>
-              <el-icon :size="13" class="stylecard__arrow"><ArrowRight /></el-icon>
+              <el-icon :size="12" class="stylecard__arrow"><ArrowRight /></el-icon>
             </div>
             <div class="stylecard__count pt-mono">{{ $t('home.itemCount', { n: c.count }) }}</div>
           </router-link>
@@ -200,7 +201,10 @@ const load = async () => {
       getProductList({ is_virtual: 1, sort: 'new', limit: 28 }).catch(() => null),
     ])
     if (statRes?.data) stats.value = { ...stats.value, ...statRes.data }
-    if (catRes?.data) categories.value = catRes.data.filter((c) => Number(c.count) > 0)
+    if (catRes?.data) categories.value = catRes.data
+      .filter((c) => Number(c.count) > 0)
+      // 按款数降序：大组排前面，客户一眼看到货最多的系列，且各卡款数相加正好等于总数
+      .sort((a, b) => Number(b.count) - Number(a.count))
     pool.value = pick(listRes)
   } catch (e) {
     console.error('首页数据加载失败', e)
@@ -334,26 +338,31 @@ onMounted(load)
 .styles__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
-  gap: 10px;
+  gap: 9px;
 }
+@media (min-width: 900px) { .styles__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .stylecard {
-  display: flex; flex-direction: column; gap: 10px;
-  padding: 16px 14px;
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 12px 12px 11px;
   background: #fff;
   border: 1px solid var(--pt-line, #e8e5dd);
   border-radius: var(--pt-r-md, 12px);
   text-decoration: none;
   transition: .18s;
+  min-width: 0;
 }
 .stylecard:hover {
   border-color: var(--pt-line-strong, #d5d1c7);
   transform: translateY(-2px);
   box-shadow: var(--pt-shadow, 0 6px 18px rgba(16, 20, 26, .07));
 }
-.stylecard__top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.stylecard__name { font-size: 14px; font-weight: 700; color: var(--pt-text, #1a1d24); }
-.stylecard__arrow { color: var(--pt-muted, #9a978f); }
-.stylecard__count { font-size: 11.5px; color: var(--pt-muted, #9a978f); }
+.stylecard__top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
+.stylecard__name {
+  font-size: 13px; font-weight: 700; color: var(--pt-text, #1a1d24);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.stylecard__arrow { color: var(--pt-muted, #9a978f); flex: 0 0 auto; }
+.stylecard__count { font-size: 10.5px; color: var(--pt-muted, #9a978f); }
 
 .more-line { display: flex; justify-content: center; padding: 34px 0 6px; }
 .more-line .pt-btn { text-decoration: none; }

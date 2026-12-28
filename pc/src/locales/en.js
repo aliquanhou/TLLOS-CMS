@@ -95,7 +95,7 @@ export default {
     byStyle: 'Browse by style',
     byStyleSub: 'Pick a style first, or search by code directly',
     allCount: 'All {n}',
-    itemCount: '{n}',
+    itemCount: '{n} designs',
     latestIn: 'Latest additions',
     latestSub: 'Higher numbers are newer · double-click for the repeat preview',
     emptyTitle: 'Patterns are being added',
