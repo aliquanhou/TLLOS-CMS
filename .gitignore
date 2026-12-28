@@ -96,3 +96,6 @@ language-pack/_vue-list.txt
 
 # 历史打包产物归档（不参与版本控制）
 /_archive/
+
+# 数据库备份与对账清单（体积大、含全站数据，只在本机留档）
+/backups/
