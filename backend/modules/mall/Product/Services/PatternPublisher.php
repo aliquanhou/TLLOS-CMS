@@ -209,6 +209,11 @@ class PatternPublisher
         // ---- 6. 分类词条名回写：syncTerms 读的是旧 categories 表，名字可能对不上
         $this->fixTerm($categoryId, (string) $cat->name);
 
+        // ---- 7. 花型源文件元数据入库
+        // CAD 侧 /api/v1/patterns/{id}/meta 与 preview.bmp 只读 pattern_files，
+        // 这张表不写，买家点「导入 CAD」就永远取不到花型（历史漏写导致新上架商品全部失败）。
+        $this->syncPatternFile($id, $destBmp);
+
         return [
             'id' => $id,
             'code' => $code,
@@ -237,6 +242,80 @@ class PatternPublisher
             ['entity_type' => 'product', 'entity_id' => $id, 'locale' => 'en', 'field' => $field],
             ['value' => $value, 'created_at' => now(), 'updated_at' => now()]
         );
+    }
+
+    /**
+     * 把 BMP 的物理事实写进 pattern_files：CAD 预览与元数据只认这张表。
+     * 宽/高/位深/压缩/真实色数/调色板/字节数/sha256 全部现扫现算，不信任调用方自报。
+     */
+    private function syncPatternFile(int $productId, string $path): void
+    {
+        try {
+            $raw = @file_get_contents($path);
+            if ($raw === false || strlen($raw) < 54 || substr($raw, 0, 2) !== 'BM') {
+                return;
+            }
+            $dataOff = unpack('V', substr($raw, 10, 4))[1];
+            $hs      = unpack('V', substr($raw, 14, 4))[1];
+            $w       = unpack('l', substr($raw, 18, 4))[1];
+            $hRaw    = unpack('l', substr($raw, 22, 4))[1];
+            $bits    = unpack('v', substr($raw, 28, 2))[1];
+            $comp    = unpack('V', substr($raw, 30, 4))[1];
+            $clrUsed = unpack('V', substr($raw, 46, 4))[1];
+            if ($w <= 0 || $hRaw === 0 || $bits !== 8 || $comp !== 0) {
+                return;
+            }
+            $h = abs($hRaw);
+
+            // 调色板：紧跟文件头（biSize 可能是 40/108/124，按它算起点才不会读错）
+            $palStart = 14 + $hs;
+            $palN = $clrUsed ?: 256;
+            $pal = [];
+            for ($i = 0; $i < $palN; $i++) {
+                $o = $palStart + $i * 4;
+                if ($o + 3 >= strlen($raw)) break;
+                $pal[$i] = sprintf('#%02X%02X%02X', ord($raw[$o + 2]), ord($raw[$o + 1]), ord($raw[$o]));
+            }
+
+            // 真实用到哪些色号：BMP 每行按 4 字节对齐，必须按 stride 跨行
+            $stride = (int) (((($w * 8 + 31) >> 5)) * 4);
+            $rows = min($h, 2000);
+            $used = [];
+            for ($y = 0; $y < $rows; $y++) {
+                $off = $dataOff + $y * $stride;
+                if ($off + $w > strlen($raw)) break;
+                for ($x = 0; $x < $w; $x++) {
+                    $used[ord($raw[$off + $x])] = true;
+                }
+            }
+            ksort($used);
+            $map = [];
+            foreach (array_keys($used) as $idx) {
+                if (isset($pal[$idx])) {
+                    $map[(string) $idx] = $pal[$idx];
+                }
+            }
+
+            DB::table('pattern_files')->updateOrInsert(
+                ['product_id' => $productId],
+                [
+                    'file_name'    => basename($path),
+                    'width'        => $w,
+                    'height'       => $h,
+                    'bpp'          => $bits,
+                    'compression'  => $comp,
+                    'colors_used'  => count($used) ?: 1,
+                    'palette_json' => json_encode($map, JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT),
+                    'bytes'        => strlen($raw),
+                    'sha256'       => hash('sha256', $raw),
+                    'cad_ready'    => 1,
+                    'scanned_at'   => now(),
+                ]
+            );
+        } catch (\Throwable $e) {
+            // 元数据写失败不该让商品上架失败，但会留下痕迹方便排查
+            @error_log('[pattern_files] product ' . $productId . ' sync failed: ' . $e->getMessage());
+        }
     }
 
     private function fixTerm(int $categoryId, string $name): void
