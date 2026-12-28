@@ -1,0 +1,2516 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TLLOS language-pack\n"
+"Domain: site\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: site
+msgid "nav.library"
+msgstr "花型庫"
+
+#: site
+msgid "nav.content"
+msgstr "內容"
+
+#: site
+msgid "nav.myPatterns"
+msgstr "我的圖案"
+
+#: site
+msgid "nav.coupons"
+msgstr "領券中心"
+
+#: site
+msgid "nav.orderDownload"
+msgstr "訂單下載"
+
+#: site
+msgid "nav.allPatterns"
+msgstr "全部花型"
+
+#: site
+msgid "nav.help"
+msgstr "幫助"
+
+#: site
+msgid "layout.inStockSuffix"
+msgstr "款花型在庫"
+
+#: site
+msgid "layout.uniformPrice"
+msgstr "低至"
+
+#: site
+msgid "layout.signupHint"
+msgstr "填手機號或郵箱 + 密碼，下單即開通"
+
+#: site
+msgid "layout.orderByNo"
+msgstr "已有訂單？憑單號直接下載"
+
+#: site
+msgid "layout.brandSub"
+msgstr "花型庫"
+
+#: site
+msgid "layout.searchPlaceholder"
+msgstr "搜尋花型編號或關鍵詞，如 J007 / 幾何"
+
+#: site
+msgid "layout.searchPlaceholderShort"
+msgstr "花型編號 / 關鍵詞"
+
+#: site
+msgid "layout.searchShort"
+msgstr "搜"
+
+#: site
+msgid "layout.footerSlogan"
+msgstr "針織提花 BMP 圖案原檔案庫"
+
+#: site
+msgid "layout.footerSlogan2"
+msgstr "挑款 · 付款 · 立即下載 · 直接上機"
+
+#: site
+msgid "layout.f1Title"
+msgstr "圖案說明"
+
+#: site
+msgid "layout.f1a"
+msgstr "BMP 原始畫素"
+
+#: site
+msgid "layout.f1b"
+msgstr "8 / 16 / 256 色"
+
+#: site
+msgid "layout.f1c"
+msgstr "四方連續可迴圈"
+
+#: site
+msgid "layout.f1d"
+msgstr "標註花寬 × 花高"
+
+#: site
+msgid "layout.f2Title"
+msgstr "購買與下載"
+
+#: site
+msgid "layout.f2a"
+msgstr "下單與下載流程"
+
+#: site
+msgid "layout.f2b"
+msgstr "支付方式說明"
+
+#: site
+msgid "layout.f2c"
+msgstr "憑訂單號下載"
+
+#: site
+msgid "layout.f2d"
+msgstr "我的圖案"
+
+#: site
+msgid "layout.f3Title"
+msgstr "授權範圍"
+
+#: site
+msgid "layout.f3a"
+msgstr "可用於生產打樣"
+
+#: site
+msgid "layout.f3b"
+msgstr "可用於自有產品"
+
+#: site
+msgid "layout.f3c"
+msgstr "不得轉售原檔案"
+
+#: site
+msgid "layout.f3d"
+msgstr "不得二次分發"
+
+#: site
+msgid "layout.f4Title"
+msgstr "支援"
+
+#: site
+msgid "layout.f4a"
+msgstr "匯入 CAD 教程"
+
+#: site
+msgid "layout.f4b"
+msgstr "常見問題"
+
+#: site
+msgid "layout.f4d"
+msgstr "使用者協議"
+
+#: site
+msgid "layout.copyright"
+msgstr "© 2026 TLLOS 花型庫"
+
+#: site
+msgid "layout.noRefund"
+msgstr "數字內容商品，檔案交付後不支援退換"
+
+#: site
+msgid "layout.member"
+msgstr "會員"
+
+#: site
+msgid "layout.memberCenter"
+msgstr "會員中心"
+
+#: site
+msgid "layout.loginOrJoin"
+msgstr "登入 / 開通會員"
+
+#: site
+msgid "layout.drawerTip"
+msgstr "下單時填手機號或郵箱 + 密碼即開通；已有賬號可直接登入"
+
+#: site
+msgid "layout.logoutDone"
+msgstr "已退出登入"
+
+#: site
+msgid "layout.switchLang"
+msgstr "切換語言"
+
+#: site
+msgid "layout.byStyle"
+msgstr "按風格"
+
+#: site
+msgid "layout.commonLinks"
+msgstr "常用"
+
+#: site
+msgid "common.home"
+msgstr "首頁"
+
+#: site
+msgid "common.category"
+msgstr "分類"
+
+#: site
+msgid "common.cart"
+msgstr "購物車"
+
+#: site
+msgid "common.user"
+msgstr "我的"
+
+#: site
+msgid "common.search"
+msgstr "搜尋"
+
+#: site
+msgid "common.login"
+msgstr "登入"
+
+#: site
+msgid "common.register"
+msgstr "註冊"
+
+#: site
+msgid "common.logout"
+msgstr "退出登入"
+
+#: site
+msgid "common.confirm"
+msgstr "確定"
+
+#: site
+msgid "common.cancel"
+msgstr "取消"
+
+#: site
+msgid "common.save"
+msgstr "儲存"
+
+#: site
+msgid "common.delete"
+msgstr "刪除"
+
+#: site
+msgid "common.edit"
+msgstr "編輯"
+
+#: site
+msgid "common.add"
+msgstr "加入購物車"
+
+#: site
+msgid "common.buyNow"
+msgstr "立即購買"
+
+#: site
+msgid "common.all"
+msgstr "全部"
+
+#: site
+msgid "common.sales"
+msgstr "銷量"
+
+#: site
+msgid "common.price"
+msgstr "價格"
+
+#: site
+msgid "common.newArrivals"
+msgstr "新品"
+
+#: site
+msgid "common.recommend"
+msgstr "推薦"
+
+#: site
+msgid "common.hot"
+msgstr "熱銷"
+
+#: site
+msgid "common.loading"
+msgstr "載入中..."
+
+#: site
+msgid "common.noMore"
+msgstr "沒有更多了"
+
+#: site
+msgid "common.empty"
+msgstr "暫無資料"
+
+#: site
+msgid "common.total"
+msgstr "合計"
+
+#: site
+msgid "common.checkout"
+msgstr "去結算"
+
+#: site
+msgid "common.selectAll"
+msgstr "全選"
+
+#: site
+msgid "home.eyebrow"
+msgstr "TLLOS · 針織提花花型庫"
+
+#: site
+msgid "home.heroTitle1"
+msgstr "挑一個花型"
+
+#: site
+msgid "home.heroTitle2"
+msgstr "今天就能上機"
+
+#: site
+msgid "home.heroDesc"
+msgstr "{total} 款提花 BMP 原檔案，每款 ¥{price} 起。付款立刻下載，可直接匯入 CAD 分解、生成機器檔案。"
+
+#: site
+msgid "home.searchInputPlaceholder"
+msgstr "輸入花型編號或關鍵詞，如 J007 / 幾何"
+
+#: site
+msgid "home.searchBtn"
+msgstr "查詢花型"
+
+#: site
+msgid "home.statInStock"
+msgstr "款在庫"
+
+#: site
+msgid "home.statDownloads"
+msgstr "次下載"
+
+#: site
+msgid "home.statReviews"
+msgstr "條評價"
+
+#: site
+msgid "home.openOnOrder"
+msgstr "下單即開通"
+
+#: site
+msgid "home.setOwnPassword"
+msgstr "賬號密碼自己設"
+
+#: site
+msgid "home.byStyle"
+msgstr "按風格挑"
+
+#: site
+msgid "home.byStyleSub"
+msgstr "先定風格，再看款；也可以直接搜編號"
+
+#: site
+msgid "home.allCount"
+msgstr "全部 {n} 款"
+
+#: site
+msgid "home.itemCount"
+msgstr "{n} 款"
+
+#: site
+msgid "home.latestIn"
+msgstr "最新入庫"
+
+#: site
+msgid "home.latestSub"
+msgstr "編號越大越新 · 雙擊可看迴圈平鋪效果"
+
+#: site
+msgid "home.emptyTitle"
+msgstr "花型正在入庫"
+
+#: site
+msgid "home.emptyDesc"
+msgstr "稍後重新整理即可看到最新圖案"
+
+#: site
+msgid "home.enterLibrary"
+msgstr "進入花型庫，看全部 {n} 款"
+
+#: site
+msgid "home.flowTitle"
+msgstr "從挑款到上機，三步"
+
+#: site
+msgid "home.flowSub"
+msgstr "全程線上，沒有發貨，沒有等待"
+
+#: site
+msgid "home.flow1Title"
+msgstr "按圖挑款"
+
+#: site
+msgid "home.flow1Desc"
+msgstr "預覽按花型真實畫幅展示，可切換迴圈平鋪看四方連續效果。每款標註花寬 × 花高（針/轉）與色數。"
+
+#: site
+msgid "home.flow2Title"
+msgstr "填賬號密碼下單"
+
+#: site
+msgid "home.flow2Desc"
+msgstr "結算頁填手機號或郵箱 + 自設密碼，支付完成即開通會員，以後隨時登入取回檔案。"
+
+#: site
+msgid "home.flow3Title"
+msgstr "下載 BMP 上機"
+
+#: site
+msgid "home.flow3Desc"
+msgstr "付款後當即下載 BMP 原件，請及時儲存。原件無損，匯入 CAD 即可分解出花板。"
+
+#: site
+msgid "home.p1Title"
+msgstr "原始 BMP"
+
+#: site
+msgid "home.p1Desc"
+msgstr "畫素級原檔案，不壓縮不縮放"
+
+#: site
+msgid "home.p2Title"
+msgstr "線上交付"
+
+#: site
+msgid "home.p2Desc"
+msgstr "付款後立即下載 BMP 原件"
+
+#: site
+msgid "home.p3Title"
+msgstr "賬單留存"
+
+#: site
+msgid "home.p3Desc"
+msgstr "買過的記錄長期存在賬號裡"
+
+#: site
+msgid "home.p4Title"
+msgstr "上機支援"
+
+#: site
+msgid "home.p4Desc"
+msgstr "匯入或分解遇到問題可找我們"
+
+#: site
+msgid "home.title"
+msgstr "TLLOS Mall"
+
+#: site
+msgid "home.mall"
+msgstr "商城"
+
+#: site
+msgid "home.searchPlaceholder"
+msgstr "搜尋商品、品牌、分類"
+
+#: site
+msgid "home.search"
+msgstr "搜尋"
+
+#: site
+msgid "home.hotSearch"
+msgstr "熱門搜尋"
+
+#: site
+msgid "home.account"
+msgstr "我的賬戶"
+
+#: site
+msgid "home.cart"
+msgstr "購物車"
+
+#: site
+msgid "home.me"
+msgstr "我的"
+
+#: site
+msgid "home.category"
+msgstr "分類"
+
+#: site
+msgid "home.home"
+msgstr "首頁"
+
+#: site
+msgid "home.allCategories"
+msgstr "全部分類"
+
+#: site
+msgid "home.newArrivals"
+msgstr "新品上架"
+
+#: site
+msgid "home.bestSellers"
+msgstr "熱銷榜單"
+
+#: site
+msgid "home.flashSale"
+msgstr "限時秒殺"
+
+#: site
+msgid "home.freeShipping"
+msgstr "免費配送"
+
+#: site
+msgid "home.freeShippingDesc"
+msgstr "滿99元包郵"
+
+#: site
+msgid "home.freeReturn"
+msgstr "免費退貨"
+
+#: site
+msgid "home.freeReturnDesc"
+msgstr "7天無理由退換"
+
+#: site
+msgid "home.securePayment"
+msgstr "安全支付"
+
+#: site
+msgid "home.securePaymentDesc"
+msgstr "多種支付方式"
+
+#: site
+msgid "home.support247"
+msgstr "7x24客服"
+
+#: site
+msgid "home.support247Desc"
+msgstr "全天候線上服務"
+
+#: site
+msgid "home.shopByCategory"
+msgstr "按分類購物"
+
+#: site
+msgid "home.endsIn"
+msgstr "距結束"
+
+#: site
+msgid "home.sold"
+msgstr "已售"
+
+#: site
+msgid "home.freeShip"
+msgstr "包郵"
+
+#: site
+msgid "home.loadMore"
+msgstr "載入更多"
+
+#: site
+msgid "home.brandZone"
+msgstr "品牌專區"
+
+#: site
+msgid "home.downloadApp"
+msgstr "下載APP"
+
+#: site
+msgid "home.appExclusive"
+msgstr "APP專屬優惠"
+
+#: site
+msgid "home.download"
+msgstr "下載"
+
+#: site
+msgid "home.addedToCart"
+msgstr "已加入購物車"
+
+#: site
+msgid "home.favorited"
+msgstr "已收藏"
+
+#: site
+msgid "home.unfavorited"
+msgstr "已取消收藏"
+
+#: site
+msgid "home.loadingMore"
+msgstr "正在載入更多..."
+
+#: site
+msgid "home.newUserCoupon"
+msgstr "新使用者註冊即送50元優惠券"
+
+#: site
+msgid "home.shopWithConfidence"
+msgstr "安心購物"
+
+#: site
+msgid "home.customerService"
+msgstr "客戶服務"
+
+#: site
+msgid "home.myAccount"
+msgstr "我的賬戶"
+
+#: site
+msgid "home.myOrders"
+msgstr "我的訂單"
+
+#: site
+msgid "home.aboutUs"
+msgstr "關於我們"
+
+#: site
+msgid "home.aboutCompany"
+msgstr "公司簡介"
+
+#: site
+msgid "home.contactUs"
+msgstr "聯絡我們"
+
+#: site
+msgid "home.privacyPolicy"
+msgstr "隱私政策"
+
+#: site
+msgid "home.followUs"
+msgstr "關注我們"
+
+#: site
+msgid "home.allRightsReserved"
+msgstr "版權所有"
+
+#: site
+msgid "home.loginRegister"
+msgstr "登入"
+
+#: site
+msgid "home.viewAll"
+msgstr "檢視全部"
+
+#: site
+msgid "home.hotTag"
+msgstr "熱銷"
+
+#: site
+msgid "home.freeShippingTag"
+msgstr "包郵"
+
+#: site
+msgid "home.hotProducts"
+msgstr "熱門商品"
+
+#: site
+msgid "home.appDesc"
+msgstr "下載APP，隨時隨地購物"
+
+#: site
+msgid "product.viewPattern"
+msgstr "檢視花型"
+
+#: site
+msgid "product.downloadedTimes"
+msgstr "已下載 {n} 次"
+
+#: site
+msgid "product.colorUnit"
+msgstr "{n} 色"
+
+#: site
+msgid "product.colorUnitShort"
+msgstr "{n}色"
+
+#: site
+msgid "product.detail"
+msgstr "商品詳情"
+
+#: site
+msgid "product.specs"
+msgstr "規格"
+
+#: site
+msgid "product.images"
+msgstr "商品圖片"
+
+#: site
+msgid "product.description"
+msgstr "商品詳情"
+
+#: site
+msgid "product.reviews"
+msgstr "評價"
+
+#: site
+msgid "product.related"
+msgstr "猜你喜歡"
+
+#: site
+msgid "product.stock"
+msgstr "庫存"
+
+#: site
+msgid "product.sold"
+msgstr "已售"
+
+#: site
+msgid "product.shipping"
+msgstr "配送"
+
+#: site
+msgid "product.home"
+msgstr "首頁"
+
+#: site
+msgid "product.allProducts"
+msgstr "全部商品"
+
+#: site
+msgid "product.search"
+msgstr "搜尋"
+
+#: site
+msgid "product.category"
+msgstr "分類"
+
+#: site
+msgid "product.all"
+msgstr "全部"
+
+#: site
+msgid "product.priceRange"
+msgstr "價格區間"
+
+#: site
+msgid "product.resetFilter"
+msgstr "重置篩選"
+
+#: site
+msgid "product.comprehensive"
+msgstr "綜合"
+
+#: site
+msgid "product.sales"
+msgstr "銷量"
+
+#: site
+msgid "product.price"
+msgstr "價格"
+
+#: site
+msgid "product.new"
+msgstr "新品"
+
+#: site
+msgid "product.total"
+msgstr "共"
+
+#: site
+msgid "product.items"
+msgstr "件商品"
+
+#: site
+msgid "product.filter"
+msgstr "篩選"
+
+#: site
+msgid "product.hot"
+msgstr "熱銷"
+
+#: site
+msgid "product.newArrival"
+msgstr "新品"
+
+#: site
+msgid "product.noProducts"
+msgstr "暫無商品"
+
+#: site
+msgid "product.browseAll"
+msgstr "瀏覽全部"
+
+#: site
+msgid "product.reset"
+msgstr "重置"
+
+#: site
+msgid "product.confirm"
+msgstr "確定"
+
+#: site
+msgid "product.quantity"
+msgstr "數量"
+
+#: site
+msgid "product.addToCart"
+msgstr "加入購物車"
+
+#: site
+msgid "product.buyNow"
+msgstr "立即購買"
+
+#: site
+msgid "product.favorite"
+msgstr "收藏"
+
+#: site
+msgid "product.favorited"
+msgstr "已收藏"
+
+#: site
+msgid "product.authentic"
+msgstr "正品保障"
+
+#: site
+msgid "product.fastShipping"
+msgstr "極速配送"
+
+#: site
+msgid "product.return7days"
+msgstr "7天無理由退換"
+
+#: site
+msgid "product.onlineService"
+msgstr "線上客服"
+
+#: site
+msgid "product.noDetail"
+msgstr "暫無商品詳情"
+
+#: site
+msgid "product.paramName"
+msgstr "引數名稱"
+
+#: site
+msgid "product.paramValue"
+msgstr "引數值"
+
+#: site
+msgid "product.anonymous"
+msgstr "匿名使用者"
+
+#: site
+msgid "product.noReviews"
+msgstr "暫無評價，快來搶沙發吧~"
+
+#: site
+msgid "product.cart"
+msgstr "購物車"
+
+#: site
+msgid "product.loadFailed"
+msgstr "載入失敗"
+
+#: site
+msgid "product.addCartSuccess"
+msgstr "加入購物車成功"
+
+#: site
+msgid "product.addCartFailed"
+msgstr "加入購物車失敗"
+
+#: site
+msgid "product.favoriteSuccess"
+msgstr "收藏成功"
+
+#: site
+msgid "product.cancelFavorite"
+msgstr "已取消收藏"
+
+#: site
+msgid "profile.user"
+msgstr "使用者"
+
+#: site
+msgid "profile.myOrders"
+msgstr "我的訂單"
+
+#: site
+msgid "profile.allOrders"
+msgstr "全部訂單"
+
+#: site
+msgid "profile.afterSale"
+msgstr "售後管理"
+
+#: site
+msgid "profile.myAssets"
+msgstr "我的資產"
+
+#: site
+msgid "profile.coupons"
+msgstr "優惠券"
+
+#: site
+msgid "profile.points"
+msgstr "我的積分"
+
+#: site
+msgid "profile.balance"
+msgstr "賬戶餘額"
+
+#: site
+msgid "profile.collects"
+msgstr "我的收藏"
+
+#: site
+msgid "profile.promotion"
+msgstr "推廣中心"
+
+#: site
+msgid "profile.applyDistribution"
+msgstr "申請分銷"
+
+#: site
+msgid "profile.accountSettings"
+msgstr "賬戶設定"
+
+#: site
+msgid "profile.personalInfo"
+msgstr "個人資料"
+
+#: site
+msgid "profile.address"
+msgstr "收貨地址"
+
+#: site
+msgid "profile.changePassword"
+msgstr "修改密碼"
+
+#: site
+msgid "profile.logout"
+msgstr "退出登入"
+
+#: site
+msgid "profile.pendingPayment"
+msgstr "待付款"
+
+#: site
+msgid "profile.pendingShipment"
+msgstr "待發貨"
+
+#: site
+msgid "profile.pendingReceipt"
+msgstr "待收貨"
+
+#: site
+msgid "profile.completed"
+msgstr "已完成"
+
+#: site
+msgid "profile.cancelled"
+msgstr "已取消"
+
+#: site
+msgid "profile.nickname"
+msgstr "暱稱"
+
+#: site
+msgid "profile.inputNickname"
+msgstr "請輸入暱稱"
+
+#: site
+msgid "profile.phone"
+msgstr "手機號"
+
+#: site
+msgid "profile.email"
+msgstr "郵箱"
+
+#: site
+msgid "profile.inputEmail"
+msgstr "請輸入郵箱"
+
+#: site
+msgid "profile.gender"
+msgstr "性別"
+
+#: site
+msgid "profile.male"
+msgstr "男"
+
+#: site
+msgid "profile.female"
+msgstr "女"
+
+#: site
+msgid "profile.secret"
+msgstr "保密"
+
+#: site
+msgid "profile.birthday"
+msgstr "生日"
+
+#: site
+msgid "profile.selectBirthday"
+msgstr "請選擇生日"
+
+#: site
+msgid "profile.save"
+msgstr "儲存"
+
+#: site
+msgid "profile.saveSuccess"
+msgstr "儲存成功"
+
+#: site
+msgid "profile.confirmLogout"
+msgstr "確定要退出登入嗎？"
+
+#: site
+msgid "profile.logoutSuccess"
+msgstr "退出成功"
+
+#: site
+msgid "profile.orderNo"
+msgstr "訂單號"
+
+#: site
+msgid "profile.total"
+msgstr "合計"
+
+#: site
+msgid "profile.payNow"
+msgstr "立即付款"
+
+#: site
+msgid "profile.confirmReceipt"
+msgstr "確認收貨"
+
+#: site
+msgid "profile.confirmSuccess"
+msgstr "確認成功"
+
+#: site
+msgid "profile.review"
+msgstr "評價"
+
+#: site
+msgid "profile.viewDetail"
+msgstr "檢視詳情"
+
+#: site
+msgid "profile.noOrders"
+msgstr "暫無訂單"
+
+#: site
+msgid "profile.goShopping"
+msgstr "去購物"
+
+#: site
+msgid "profile.underConstruction"
+msgstr "功能開發中，敬請期待"
+
+#: site
+msgid "profile.payFeature"
+msgstr "支付功能開發中"
+
+#: site
+msgid "profile.reviewFeature"
+msgstr "評價功能開發中"
+
+#: site
+msgid "cart.title"
+msgstr "我的購物車"
+
+#: site
+msgid "cart.empty"
+msgstr "購物車空空如也~"
+
+#: site
+msgid "cart.goShopping"
+msgstr "去逛逛"
+
+#: site
+msgid "cart.selectAll"
+msgstr "全選"
+
+#: site
+msgid "cart.selected"
+msgstr "已選"
+
+#: site
+msgid "cart.items"
+msgstr "件"
+
+#: site
+msgid "cart.delete"
+msgstr "刪除"
+
+#: site
+msgid "cart.confirmDelete"
+msgstr "確定刪除該商品嗎？"
+
+#: site
+msgid "cart.deleteSuccess"
+msgstr "刪除成功"
+
+#: site
+msgid "cart.deleteFailed"
+msgstr "刪除失敗"
+
+#: site
+msgid "cart.clearInvalid"
+msgstr "清除失效商品"
+
+#: site
+msgid "cart.offShelf"
+msgstr "已下架"
+
+#: site
+msgid "cart.outOfStock"
+msgstr "已售罄"
+
+#: site
+msgid "cart.unitPrice"
+msgstr "單價"
+
+#: site
+msgid "cart.subtotal"
+msgstr "小計"
+
+#: site
+msgid "cart.orderSummary"
+msgstr "訂單摘要"
+
+#: site
+msgid "cart.itemCount"
+msgstr "商品件數"
+
+#: site
+msgid "cart.shipping"
+msgstr "運費"
+
+#: site
+msgid "cart.freeShipping"
+msgstr "免運費"
+
+#: site
+msgid "cart.total"
+msgstr "合計"
+
+#: site
+msgid "cart.checkout"
+msgstr "去結算"
+
+#: site
+msgid "cart.continueShopping"
+msgstr "繼續購物"
+
+#: site
+msgid "cart.selectItemsFirst"
+msgstr "請先選擇商品"
+
+#: site
+msgid "order.title"
+msgstr "我的訂單"
+
+#: site
+msgid "order.all"
+msgstr "全部"
+
+#: site
+msgid "order.pending"
+msgstr "待付款"
+
+#: site
+msgid "order.paid"
+msgstr "待發貨"
+
+#: site
+msgid "order.shipped"
+msgstr "待收貨"
+
+#: site
+msgid "order.completed"
+msgstr "已完成"
+
+#: site
+msgid "order.refund"
+msgstr "退款/售後"
+
+#: site
+msgid "order.orderNo"
+msgstr "訂單號"
+
+#: site
+msgid "order.createTime"
+msgstr "下單時間"
+
+#: site
+msgid "order.amount"
+msgstr "訂單金額"
+
+#: site
+msgid "order.status"
+msgstr "訂單狀態"
+
+#: site
+msgid "user.title"
+msgstr "個人中心"
+
+#: site
+msgid "user.orders"
+msgstr "我的訂單"
+
+#: site
+msgid "user.distribution"
+msgstr "申請分銷"
+
+#: site
+msgid "user.settings"
+msgstr "設定"
+
+#: site
+msgid "user.address"
+msgstr "收貨地址"
+
+#: site
+msgid "user.coupons"
+msgstr "優惠券"
+
+#: site
+msgid "user.favorites"
+msgstr "收藏"
+
+#: site
+msgid "user.history"
+msgstr "瀏覽記錄"
+
+#: site
+msgid "user.customerService"
+msgstr "客服"
+
+#: site
+msgid "user.about"
+msgstr "關於我們"
+
+#: site
+msgid "user.loginFirst"
+msgstr "請先登入"
+
+#: site
+msgid "user.nickname"
+msgstr "暱稱"
+
+#: site
+msgid "user.mobile"
+msgstr "手機號"
+
+#: site
+msgid "login.title"
+msgstr "登入"
+
+#: site
+msgid "login.mobile"
+msgstr "手機號"
+
+#: site
+msgid "login.password"
+msgstr "密碼"
+
+#: site
+msgid "login.smsCode"
+msgstr "驗證碼"
+
+#: site
+msgid "login.getCode"
+msgstr "獲取驗證碼"
+
+#: site
+msgid "login.loginBtn"
+msgstr "登入"
+
+#: site
+msgid "login.registerBtn"
+msgstr "註冊"
+
+#: site
+msgid "login.noAccount"
+msgstr "沒有賬號？"
+
+#: site
+msgid "login.haveAccount"
+msgstr "已有賬號？"
+
+#: site
+msgid "login.remember"
+msgstr "記住我"
+
+#: site
+msgid "login.forgotPassword"
+msgstr "忘記密碼？"
+
+#: site
+msgid "lib.patternUnit"
+msgstr "款提花圖案"
+
+#: site
+msgid "lib.flatRate"
+msgstr "低至"
+
+#: site
+msgid "lib.downloadAfterPay"
+msgstr "付款後下載 BMP 原檔案"
+
+#: site
+msgid "lib.searchPlaceholder"
+msgstr "編號或關鍵詞，如 J007 / 幾何"
+
+#: site
+msgid "lib.filterStyle"
+msgstr "風格"
+
+#: site
+msgid "lib.filterWidth"
+msgstr "花幅寬度"
+
+#: site
+msgid "lib.filterColors"
+msgstr "色數"
+
+#: site
+msgid "lib.filterBits"
+msgstr "位深"
+
+#: site
+msgid "lib.resetAll"
+msgstr "清除全部篩選"
+
+#: site
+msgid "lib.clearAll"
+msgstr "全部清除"
+
+#: site
+msgid "lib.itemUnit"
+msgstr "款"
+
+#: site
+msgid "lib.keywordTag"
+msgstr "關鍵詞「{kw}」"
+
+#: site
+msgid "lib.emptyTitle"
+msgstr "沒有匹配的花型"
+
+#: site
+msgid "lib.emptyDesc"
+msgstr "換個條件，或看看全部圖案"
+
+#: site
+msgid "lib.loadMore"
+msgstr "載入更多（還有 {n} 款）"
+
+#: site
+msgid "lib.loading"
+msgstr "載入中…"
+
+#: site
+msgid "lib.viewCount"
+msgstr "檢視 {n} 款"
+
+#: site
+msgid "lib.sortNew"
+msgstr "最新"
+
+#: site
+msgid "lib.sortCode"
+msgstr "編號倒序"
+
+#: site
+msgid "lib.sortSales"
+msgstr "熱銷"
+
+#: site
+msgid "lib.sizeS"
+msgstr "100 針以內"
+
+#: site
+msgid "lib.sizeM"
+msgstr "101 – 200 針"
+
+#: site
+msgid "lib.sizeL"
+msgstr "201 – 300 針"
+
+#: site
+msgid "lib.sizeXl"
+msgstr "300 針以上"
+
+#: site
+msgid "lib.color256"
+msgstr "256 色"
+
+#: site
+msgid "lib.colorMid"
+msgstr "17 – 255 色"
+
+#: site
+msgid "lib.colorLow"
+msgstr "16 色及以下"
+
+#: site
+msgid "lib.colorNone"
+msgstr "未標註"
+
+#: site
+msgid "lib.bitLow"
+msgstr "4 bit 及以下"
+
+#: site
+msgid "lib.chipKeyword"
+msgstr "關鍵詞：{kw}"
+
+#: site
+msgid "pd.viewsCount"
+msgstr "{n} 人看過"
+
+#: site
+msgid "pd.favCount"
+msgstr "{n} 人收藏"
+
+#: site
+msgid "pd.reviewCount"
+msgstr "{n} 條評價"
+
+#: site
+msgid "pd.scoreUnit"
+msgstr "{n} 分"
+
+#: site
+msgid "pd.tileHint2"
+msgstr "四方連續鋪開，就是上機後的樣子"
+
+#: site
+msgid "pd.singleHint"
+msgstr "看單個花型完整形態"
+
+#: site
+msgid "pd.tileHint"
+msgstr "平鋪示意，接縫處即為上機迴圈點"
+
+#: site
+msgid "pd.rawHint"
+msgstr "預覽為壓縮示意，下載件為原始 BMP"
+
+#: site
+msgid "pd.breadcrumb"
+msgstr "花型庫"
+
+#: site
+msgid "pd.tile"
+msgstr "迴圈平鋪"
+
+#: site
+msgid "pd.single"
+msgstr "單花檢視"
+
+#: site
+msgid "pd.zoom"
+msgstr "放大看細節"
+
+#: site
+msgid "pd.previewNote"
+msgstr "預覽為壓縮示意圖，原件為畫素級 BMP，無損不縮放"
+
+#: site
+msgid "pd.inStock"
+msgstr "在庫可下載"
+
+#: site
+msgid "pd.subline"
+msgstr "針織提花 BMP 原檔案 · 付款後立即下載 · 可直接匯入 CAD 分解"
+
+#: site
+msgid "pd.licenseLine"
+msgstr "單款授權 · 線上下載"
+
+#: site
+msgid "pd.whLabel"
+msgstr "花寬 × 花高"
+
+#: site
+msgid "pd.whNote"
+msgstr "按 1 畫素 = 1 針 · 1 行 = 1 轉"
+
+#: site
+msgid "pd.colors"
+msgstr "色數"
+
+#: site
+msgid "pd.bits"
+msgstr "位深"
+
+#: site
+msgid "pd.format"
+msgstr "格式"
+
+#: site
+msgid "pd.fileSize"
+msgstr "檔案大小"
+
+#: site
+msgid "pd.repeat"
+msgstr "迴圈方式"
+
+#: site
+msgid "pd.seamless"
+msgstr "四方連續"
+
+#: site
+msgid "pd.haveOrder"
+msgstr "已有訂單？憑單號下載"
+
+#: site
+msgid "pd.youGet"
+msgstr "付款後你將獲得"
+
+#: site
+msgid "pd.rawPixels"
+msgstr "原始畫素"
+
+#: site
+msgid "pd.orderKept"
+msgstr "付款成功頁面即可看到訂單，記錄長期保留"
+
+#: site
+msgid "pd.saveYourself"
+msgstr "付款後當場下載 BMP 原件，請自行儲存"
+
+#: site
+msgid "pd.accountFlow"
+msgstr "填手機號或郵箱 + 密碼，一次開通會員，付款後立即下載"
+
+#: site
+msgid "pd.licenseText"
+msgstr "授權範圍：可自行用於生產打樣與自有產品；不得轉售、二次分發或作為素材包公開傳播。"
+
+#: site
+msgid "pd.reviews"
+msgstr "買家評價"
+
+#: site
+msgid "pd.reply"
+msgstr "店家回覆"
+
+#: site
+msgid "pd.moreReviews"
+msgstr "檢視更多評價"
+
+#: site
+msgid "pd.noReviews"
+msgstr "還沒有人評價。買下它，你的評價會是第一條。"
+
+#: site
+msgid "pd.sameStyle"
+msgstr "同風格花型"
+
+#: site
+msgid "pd.viewAllCat"
+msgstr "檢視該類全部"
+
+#: site
+msgid "od.payToDownload"
+msgstr "完成支付後即可下載全部圖案檔案。"
+
+#: site
+msgid "od.title"
+msgstr "訂單詳情"
+
+#: site
+msgid "od.goPay"
+msgstr "去支付"
+
+#: site
+msgid "od.pickPattern"
+msgstr "去挑花型"
+
+#: site
+msgid "od.files"
+msgstr "圖案檔案"
+
+#: site
+msgid "od.fileNote"
+msgstr "BMP 原始畫素 · 可匯入 CAD 分解"
+
+#: site
+msgid "od.subtotal"
+msgstr "圖案小計"
+
+#: site
+msgid "od.delivery"
+msgstr "交付方式"
+
+#: site
+msgid "od.downloadLink"
+msgstr "下載連結（無物流）"
+
+#: site
+msgid "od.onlineDownload"
+msgstr "線上下載"
+
+#: site
+msgid "od.paid"
+msgstr "實付"
+
+#: site
+msgid "od.orderInfo"
+msgstr "訂單資訊"
+
+#: site
+msgid "od.paidAt"
+msgstr "支付時間"
+
+#: site
+msgid "od.payMethod"
+msgstr "支付方式"
+
+#: site
+msgid "od.receiver"
+msgstr "接收手機號"
+
+#: site
+msgid "od.note"
+msgstr "備註"
+
+#: site
+msgid "od.licenseText"
+msgstr "授權範圍：可將該花型用於自有生產、打樣與自有產品；不得轉售、二次分發原檔案或作為素材庫再授權。"
+
+#: site
+msgid "od.notFound"
+msgstr "這個圖案沒找到"
+
+#: site
+msgid "od.notFoundDesc"
+msgstr "可能已下架，或者連結不完整。"
+
+#: site
+msgid "od.backLib"
+msgstr "回花型庫"
+
+#: site
+msgid "od.backHome"
+msgstr "回首頁"
+
+#: site
+msgid "lg.brand"
+msgstr "TLLOS 花型庫"
+
+#: site
+msgid "lg.backLib"
+msgstr "進入花型庫 →"
+
+#: site
+msgid "lg.resetTitle"
+msgstr "忘記密碼 · 自助重置"
+
+#: site
+msgid "lg.tabOrder"
+msgstr "訂單號重置"
+
+#: site
+msgid "lg.resetIntro"
+msgstr "用下單時的賬號 + 任意一筆訂單號就能自己重設密碼，不用等客服。訂單號在支付成功頁或支付寶賬單裡能找到。"
+
+#: site
+msgid "lg.account"
+msgstr "賬號（手機號或郵箱）"
+
+#: site
+msgid "lg.accountPh"
+msgstr "下單時填的手機號或郵箱"
+
+#: site
+msgid "lg.orderNo"
+msgstr "任意一筆訂單號"
+
+#: site
+msgid "lg.orderNoPh"
+msgstr "如 TLL2026122115301234"
+
+#: site
+msgid "lg.newPwd"
+msgstr "設定新密碼"
+
+#: site
+msgid "lg.pwdLen"
+msgstr "6-64 位"
+
+#: site
+msgid "lg.tabEmail"
+msgstr "郵箱驗證碼"
+
+#: site
+msgid "lg.emailIntro"
+msgstr "給賬號繫結的郵箱發 6 位驗證碼，收到就能改密碼。郵箱沒綁過？登入後在「會員中心 → 資料」裡綁一下，以後找回更方便。"
+
+#: site
+msgid "lg.boundEmail"
+msgstr "繫結郵箱"
+
+#: site
+msgid "lg.codePh"
+msgstr "6 位數字"
+
+#: site
+msgid "lg.resendIn"
+msgstr "{n}s 後重發"
+
+#: site
+msgid "lg.sending"
+msgstr "傳送中…"
+
+#: site
+msgid "lg.getCode"
+msgstr "獲取驗證碼"
+
+#: site
+msgid "lg.tabSms"
+msgstr "手機驗證碼"
+
+#: site
+msgid "lg.smsIntro"
+msgstr "給會員手機號發 6 位驗證碼，收到就能改密碼，不用等客服。"
+
+#: site
+msgid "lg.mobilePh"
+msgstr "登入用的 11 位手機號"
+
+#: site
+msgid "lg.smsOff"
+msgstr "簡訊通道暫未開通，請用「訂單號重置」或「郵箱驗證碼」。"
+
+#: site
+msgid "lg.stuckLink"
+msgstr "都走不通？聯絡客服 0532-85501573"
+
+#: site
+msgid "lg.submitting"
+msgstr "提交中…"
+
+#: site
+msgid "lg.resetSubmit"
+msgstr "重設密碼"
+
+#: site
+msgid "lg.heroTitle1"
+msgstr "登入即會員，"
+
+#: site
+msgid "lg.heroTitle2"
+msgstr "買過的花型都在這裡"
+
+#: site
+msgid "lg.heroDesc"
+msgstr "輸入手機號或郵箱、設一個密碼就夠了 —— 第一次登入自動開通會員，不用單獨註冊。會員中心裡能看到全部已購圖案和訂單記錄。"
+
+#: site
+msgid "lg.f1t"
+msgstr "BMP 原始畫素"
+
+#: site
+msgid "lg.f1d"
+msgstr "1 畫素 = 1 針，匯入 CAD 直接分解"
+
+#: site
+msgid "lg.f2t"
+msgstr "已購圖案集中管理"
+
+#: site
+msgid "lg.f2d"
+msgstr "換電腦、換手機都不用重新買"
+
+#: site
+msgid "lg.f3t"
+msgstr "不看就不買"
+
+#: site
+msgid "lg.f3d"
+msgstr "每款都有清晰預覽，認準了再下單"
+
+#: site
+msgid "lg.tabPwd"
+msgstr "手機 / 郵箱登入"
+
+#: site
+msgid "lg.tabOrderLogin"
+msgstr "憑訂單號登入"
+
+#: site
+msgid "lg.orderIntro"
+msgstr "沒設過密碼也能進：用下單時的手機號 + 任意一筆訂單號，兩樣一起填，就能登進來看到全部已購圖案和訂單記錄。"
+
+#: site
+msgid "lg.orderMobile"
+msgstr "下單手機號"
+
+#: site
+msgid "lg.mobilePh2"
+msgstr "11 位手機號"
+
+#: site
+msgid "lg.checking"
+msgstr "校驗中…"
+
+#: site
+msgid "lg.signInSee"
+msgstr "登入看我的圖案"
+
+#: site
+msgid "lg.unsure"
+msgstr "還不確定買哪個？"
+
+#: site
+msgid "lg.browseFirst"
+msgstr "先逛花型庫，不用登入 →"
+
+#: site
+msgid "lg.forgotOrder1"
+msgstr "忘了訂單號：用下單手機號聯絡客服即可查到；已付款訂單也可直接在"
+
+#: site
+msgid "lg.forgotOrder2"
+msgstr "憑單號取檔案。"
+
+#: site
+msgid "lg.noAccount"
+msgstr "沒有賬號？不用單獨註冊 —— 填手機號或郵箱、設個密碼，首次提交即自動開通會員。"
+
+#: site
+msgid "lg.accountLabel"
+msgstr "手機號 / 郵箱"
+
+#: site
+msgid "lg.accountPh2"
+msgstr "手機號或郵箱"
+
+#: site
+msgid "lg.pwdPh"
+msgstr "請輸入密碼"
+
+#: site
+msgid "lg.working"
+msgstr "處理中…"
+
+#: site
+msgid "lg.signInOpen"
+msgstr "登入 / 自動開通會員"
+
+#: site
+msgid "lg.noPurchase"
+msgstr "還沒買過？"
+
+#: site
+msgid "lg.browseLib"
+msgstr "先逛花型庫 →"
+
+#: site
+msgid "lg.tip"
+msgstr "建議用郵箱註冊，忘記密碼時找回更快；登入後到「資料」繫結手機號，核對身份更省事。"
+
+#: site
+msgid "lg.vAccount"
+msgstr "請輸入下單時的手機號或郵箱"
+
+#: site
+msgid "lg.vOrderNo"
+msgstr "請輸入任意一筆訂單號"
+
+#: site
+msgid "lg.vNewPwd"
+msgstr "請設定新密碼"
+
+#: site
+msgid "lg.vPwdLen"
+msgstr "密碼 6-64 位"
+
+#: site
+msgid "lg.vEmail"
+msgstr "請輸入賬號繫結的郵箱"
+
+#: site
+msgid "lg.vEmailFmt"
+msgstr "郵箱格式不正確"
+
+#: site
+msgid "lg.vCode"
+msgstr "請輸入驗證碼"
+
+#: site
+msgid "lg.vCodeLen"
+msgstr "驗證碼是 6 位數字"
+
+#: site
+msgid "lg.vMobile"
+msgstr "請輸入會員手機號"
+
+#: site
+msgid "lg.vMobileFmt"
+msgstr "手機號應為 11 位數字"
+
+#: site
+msgid "lg.wMobFirst"
+msgstr "先填對手機號再點獲取驗證碼"
+
+#: site
+msgid "lg.sCodeSentSms"
+msgstr "驗證碼已發出，請查收簡訊"
+
+#: site
+msgid "lg.eSend"
+msgstr "傳送失敗"
+
+#: site
+msgid "lg.sPwdReset"
+msgstr "密碼已重置，請用新密碼登入"
+
+#: site
+msgid "lg.eResetSms"
+msgstr "重置失敗，請核對手機號和驗證碼"
+
+#: site
+msgid "lg.wEmailFirst"
+msgstr "先填對郵箱再點獲取驗證碼"
+
+#: site
+msgid "lg.sCodeSent"
+msgstr "驗證碼已發出，請查收"
+
+#: site
+msgid "lg.eResetEmail"
+msgstr "重置失敗，請核對郵箱和驗證碼"
+
+#: site
+msgid "lg.vOrderMobile"
+msgstr "請輸入下單時填的手機號"
+
+#: site
+msgid "lg.sOrderOk"
+msgstr "登入成功，已為你歸攏歷史訂單"
+
+#: site
+msgid "lg.eOrderMismatch"
+msgstr "訂單號與手機號不匹配"
+
+#: site
+msgid "lg.vAccount2"
+msgstr "請輸入手機號或郵箱"
+
+#: site
+msgid "lg.vAccountFmt"
+msgstr "請輸入正確的手機號或郵箱"
+
+#: site
+msgid "lg.vPwd"
+msgstr "請設定或輸入密碼"
+
+#: site
+msgid "lg.supportTitle"
+msgstr "① 報下單賬號（手機號或郵箱） + 任意一筆訂單號，客服核對後當場重置。"
+
+#: site
+msgid "lg.supportHours"
+msgstr "客服電話 0532-85501573，工作時間 9:00-18:00。"
+
+#: site
+msgid "lg.supportTip"
+msgstr "建議以後用郵箱下單，忘記密碼時更容易找回；登入後到「會員中心」繫結郵箱/手機號。"
+
+#: site
+msgid "lg.supportBtn"
+msgstr "找客服重置密碼"
+
+#: site
+msgid "lg.gotIt"
+msgstr "知道了"
+
+#: site
+msgid "lg.sWelcome"
+msgstr "歡迎加入，已為你自動開通會員"
+
+#: site
+msgid "lg.sSignIn"
+msgstr "登入成功"
+
+#: site
+msgid "lg.eSignIn"
+msgstr "登入失敗"
+
+#: site
+msgid "uc.memberPrefix"
+msgstr "會員{n}"
+
+#: site
+msgid "uc.memberNo"
+msgstr "會員"
+
+#: site
+msgid "uc.noMobile"
+msgstr "未繫結手機"
+
+#: site
+msgid "uc.memberId"
+msgstr "會員編號"
+
+#: site
+msgid "uc.profile"
+msgstr "資料"
+
+#: site
+msgid "uc.notSigned"
+msgstr "未登入"
+
+#: site
+msgid "uc.notSignedDesc"
+msgstr "不登入也能買 —— 挑好圖案填手機號即下單"
+
+#: site
+msgid "uc.patterns"
+msgstr "已購圖案"
+
+#: site
+msgid "uc.orders"
+msgstr "訂單"
+
+#: site
+msgid "uc.balance"
+msgstr "餘額"
+
+#: site
+msgid "uc.spent"
+msgstr "累計消費"
+
+#: site
+msgid "uc.toNext"
+msgstr "距 {name} 還差 {n} 積分"
+
+#: site
+msgid "uc.topLevel"
+msgstr "已是最高等級"
+
+#: site
+msgid "uc.points"
+msgstr "當前積分 {n}"
+
+#: site
+msgid "uc.notices"
+msgstr "訊息通知"
+
+#: site
+msgid "uc.noticesNote"
+msgstr "等級、積分、訂單動態"
+
+#: site
+msgid "uc.myPatterns"
+msgstr "我的圖案"
+
+#: site
+msgid "uc.myPatternsNote"
+msgstr "已購 BMP 原檔案 · 發貨記錄"
+
+#: site
+msgid "uc.ordersNote"
+msgstr "訂單記錄與付款狀態"
+
+#: site
+msgid "uc.orderDownload"
+msgstr "訂單下載"
+
+#: site
+msgid "uc.orderDownloadNote"
+msgstr "憑手機號 + 訂單號取檔案"
+
+#: site
+msgid "uc.support"
+msgstr "支援"
+
+#: site
+msgid "uc.help"
+msgstr "使用幫助"
+
+#: site
+msgid "uc.helpNote"
+msgstr "下載、匯入 CAD、授權範圍"
+
+#: site
+msgid "uc.about"
+msgstr "關於 TLLOS"
+
+#: site
+msgid "uc.aboutNote"
+msgstr "花型庫與製版軟體"
+
+#: site
+msgid "uc.terms"
+msgstr "使用者協議"
+
+#: site
+msgid "uc.foot"
+msgstr "TLLOS 花型庫 · 數字內容商品，檔案交付後不支援退換"
+
+#: site
+msgid "uc.emptyNotices"
+msgstr "暫無訊息"
+
+#: site
+msgid "uc.markAll"
+msgstr "全部標記已讀"
+
+#: site
+msgid "uc.wallet"
+msgstr "我的錢包"
+
+#: site
+msgid "uc.available"
+msgstr "可用餘額"
+
+#: site
+msgid "uc.walletStat"
+msgstr "累計充值 ¥{a} · 累計消費 ¥{b}"
+
+#: site
+msgid "uc.customAmount"
+msgstr "自定義金額"
+
+#: site
+msgid "uc.rechargeNow"
+msgstr "立即充值"
+
+#: site
+msgid "uc.walletTip"
+msgstr "當前為測試通道，充值即時到賬；單筆上限 1000 元。"
+
+#: site
+msgid "uc.balanceLog"
+msgstr "餘額明細"
+
+#: site
+msgid "uc.emptyLog"
+msgstr "暫無餘額變動"
+
+#: site
+msgid "uc.signedOut"
+msgstr "已退出"
+
+#: site
+msgid "uc.eNotices"
+msgstr "訊息載入失敗"
+
+#: site
+msgid "uc.sMarked"
+msgstr "已全部標記已讀"
+
+#: site
+msgid "uc.eOp"
+msgstr "操作失敗"
+
+#: site
+msgid "uc.tRecharge"
+msgstr "充值"
+
+#: site
+msgid "uc.tSpend"
+msgstr "消費"
+
+#: site
+msgid "uc.tRefund"
+msgstr "退款"
+
+#: site
+msgid "uc.tAdjust"
+msgstr "調整"
+
+#: site
+msgid "uc.tChange"
+msgstr "變動"
+
+#: site
+msgid "uc.wMin"
+msgstr "充值金額至少 1 元"
+
+#: site
+msgid "uc.wMax"
+msgstr "單筆上限 1000 元"
+
+#: site
+msgid "uc.eCreate"
+msgstr "充值單建立失敗"
+
+#: site
+msgid "uc.sRecharged"
+msgstr "充值成功"
+
+#: site
+msgid "uc.eRecharge"
+msgstr "充值失敗"
+
+#: site
+msgid "pf.crumb"
+msgstr "資料"
+
+#: site
+msgid "pf.title"
+msgstr "賬號資料"
+
+#: site
+msgid "pf.desc"
+msgstr "郵箱用於自助找回密碼，手機號用於核對身份。兩個都填上，以後出問題找回最快。"
+
+#: site
+msgid "pf.bound"
+msgstr "已繫結"
+
+#: site
+msgid "pf.mobileHint"
+msgstr "如需更換手機號，請聯絡客服 0532-85501573 人工核實後處理。"
+
+#: site
+msgid "pf.bindMobile"
+msgstr "繫結手機號"
+
+#: site
+msgid "pf.mobilePh"
+msgstr "常用手機號"
+
+#: site
+msgid "pf.orderNoPh"
+msgstr "該手機號下任意一筆訂單號"
+
+#: site
+msgid "pf.mobileIntro"
+msgstr "沒有簡訊驗證，改用訂單自證：填一筆用這個手機號下過的訂單號即可繫結。繫結後該號碼下的歷史訂單會一起歸到你名下。"
+
+#: site
+msgid "pf.binding"
+msgstr "繫結中…"
+
+#: site
+msgid "pf.nicknamePh"
+msgstr "給自己起個名字（選填）"
+
+#: site
+msgid "pf.emailPh"
+msgstr "常用郵箱，如 name@example.com"
+
+#: site
+msgid "pf.pwdConfirmPh"
+msgstr "當前登入密碼（確認身份）"
+
+#: site
+msgid "pf.emailIntro"
+msgstr "繫結後可以用郵箱登入，忘記密碼時也更好找回。手機號註冊的賬號特別建議綁一個。"
+
+#: site
+msgid "pf.bindingEmail"
+msgstr "繫結中…"
+
+#: site
+msgid "pf.bindEmail"
+msgstr "繫結郵箱"
+
+#: site
+msgid "pf.saving"
+msgstr "儲存中…"
+
+#: site
+msgid "pf.save"
+msgstr "儲存資料"
+
+#: site
+msgid "pf.oldPwd"
+msgstr "當前密碼"
+
+#: site
+msgid "pf.oldPwdPh"
+msgstr "輸入現在的密碼"
+
+#: site
+msgid "pf.newPwd"
+msgstr "新密碼"
+
+#: site
+msgid "pf.newPwdPh"
+msgstr "至少 6 位"
+
+#: site
+msgid "pf.confirmPwd"
+msgstr "確認新密碼"
+
+#: site
+msgid "pf.confirmPh"
+msgstr "再輸入一次"
+
+#: site
+msgid "pf.submitting"
+msgstr "提交中…"
+
+#: site
+msgid "pf.updatePwd"
+msgstr "更新密碼"
+
+#: site
+msgid "pf.dataTitle"
+msgstr "關於你的資料"
+
+#: site
+msgid "pf.dataDesc"
+msgstr "本站只儲存下單手機號、訂單與發貨記錄，用於關聯你買過的圖案。不收集收貨地址（不發貨），不做使用者畫像，不傳送營銷簡訊。"
+
+#: site
+msgid "pf.privacy"
+msgstr "檢視隱私政策 →"
+
+#: site
+msgid "pf.genderNone"
+msgstr "不填"
+
+#: site
+msgid "pf.genderM"
+msgstr "男"
+
+#: site
+msgid "pf.genderF"
+msgstr "女"
+
+#: site
+msgid "pf.notBound"
+msgstr "未繫結"
+
+#: site
+msgid "pf.saved"
+msgstr "已儲存"
+
+#: site
+msgid "pf.eSave"
+msgstr "儲存失敗"
+
+#: site
+msgid "pf.wEmail"
+msgstr "請輸入正確的郵箱"
+
+#: site
+msgid "pf.wPwdConfirm"
+msgstr "請輸入當前登入密碼確認身份"
+
+#: site
+msgid "pf.sEmailBound"
+msgstr "郵箱已繫結，以後可用郵箱登入"
+
+#: site
+msgid "pf.eBind"
+msgstr "繫結失敗"
+
+#: site
+msgid "pf.wMobile"
+msgstr "請輸入正確的手機號"
+
+#: site
+msgid "pf.wOrderNeeded"
+msgstr "請填一筆該手機號下過的訂單號"
+
+#: site
+msgid "pf.sMobileBound"
+msgstr "手機號已繫結"
+
+#: site
+msgid "pf.wOldPwd"
+msgstr "請輸入當前密碼"
+
+#: site
+msgid "pf.wNewLen"
+msgstr "新密碼至少 6 位"
+
+#: site
+msgid "pf.wMismatch"
+msgstr "兩次輸入的新密碼不一致"
+
+#: site
+msgid "pf.sPwdUpdated"
+msgstr "密碼已更新，請重新登入"
+
+#: site
+msgid "pf.eChange"
+msgstr "修改失敗"
+
+#: site
+msgid "ol.sub"
+msgstr "圖案訂單不涉及發貨與收貨，付款成功後檔案即刻可取。"
+
+#: site
+msgid "ol.emptyTitle"
+msgstr "還沒有訂單"
+
+#: site
+msgid "ol.emptyDesc"
+msgstr "花型庫共數百款 BMP 圖案，按款計價，付款即可下載原檔案。"
+
+#: site
+msgid "ol.pickPattern"
+msgstr "去挑花型"
+
+#: site
+msgid "ol.spec"
+msgstr "BMP 原檔案 · {s}"
+
+#: site
+msgid "ol.count"
+msgstr "共 {n} 款 應付"
+
+#: site
+msgid "ol.cancel"
+msgstr "取消訂單"
+
+#: site
+msgid "ol.pay"
+msgstr "去支付"
+
+#: site
+msgid "ol.packing"
+msgstr "打包中…"
+
+#: site
+msgid "ol.downloadAll"
+msgstr "下載全部"
+
+#: site
+msgid "ol.viewPattern"
+msgstr "檢視圖案"
+
+#: site
+msgid "ol.refundedNote"
+msgstr "已按原路退回，款項到賬以支付寶為準"
+
+#: site
+msgid "ol.closedNote"
+msgstr "訂單已關閉，如已扣款請聯絡客服"
+
+#: site
+msgid "ol.prev"
+msgstr "上一頁"
+
+#: site
+msgid "ol.next"
+msgstr "下一頁"
+
+#: site
+msgid "ol.notice"
+msgstr "數字內容商品，檔案交付後不支援退換；如遇檔案損壞無法匯入，請聯絡客服免費重新傳送。"
+
+#: site
+msgid "ol.stAll"
+msgstr "全部"
+
+#: site
+msgid "ol.stWait"
+msgstr "待支付"
+
+#: site
+msgid "ol.stPaid"
+msgstr "已付款"
+
+#: site
+msgid "ol.stRefunded"
+msgstr "已退款"
+
+#: site
+msgid "ol.stRefunding"
+msgstr "退款中"
+
+#: site
+msgid "ol.stDone"
+msgstr "已完成"
+
+#: site
+msgid "ol.stClosed"
+msgstr "已關閉"
+
+#: site
+msgid "ol.okDownload"
+msgstr "已付款 · 可下載"
+
+#: site
+msgid "ol.patternFallback"
+msgstr "圖案"
+
+#: site
+msgid "ol.cancelTitle"
+msgstr "取消訂單"
+
+#: site
+msgid "ol.cancelMsg"
+msgstr "確定取消這筆訂單嗎？"
+
+#: site
+msgid "ol.cancelYes"
+msgstr "確定取消"
+
+#: site
+msgid "ol.cancelNo"
+msgstr "再想想"
+
+#: site
+msgid "ol.sCancelled"
+msgstr "訂單已取消"
+
+#: site
+msgid "ol.eCancel"
+msgstr "取消失敗"
+
+#: site
+msgid "ol.sDownloaded"
+msgstr "已下載 {n} 個檔案"
+
+#: site
+msgid "ol.wPartial"
+msgstr "{n} 個成功，其餘失敗，請稍後重試"
+
+#: site
+msgid "ol.eDownload"
+msgstr "下載失敗，請確認訂單已付款"

@@ -11,6 +11,59 @@ import en from './en'
 const pathMatch = typeof window !== 'undefined' ? /^\/([a-z]{2}(?:-[a-z]{2,4})?)(\/|$)/.exec(window.location.pathname) : null
 const pathLocale = pathMatch ? pathMatch[1] : null
 
+/* ---------- 跨站语言同步 ----------
+   shop.tllos.com 与 bmp.tllos.com（CAD）是两个子域，localStorage 不互通。
+   两边都用 .tllos.com 下的 cookie 记语言选择：任一站点选过，另一个站点
+   打开就是同一种语言。CAD 端同时认 ?lang= 参数，所以从商城跳过去时
+   直接带参，双保险。 */
+const LANG_COOKIE = 'tllos_lang'
+
+function readLangCookie() {
+  if (typeof document === 'undefined' || !document.cookie) return ''
+  const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + LANG_COOKIE + '=([^;]*)'))
+  return m ? decodeURIComponent(m[1]) : ''
+}
+
+export function writeLangCookie(code) {
+  if (typeof document === 'undefined' || !code) return
+  try {
+    const host = location.hostname
+    // 根域共享（.tllos.com）；本地 / IP 访问不能设 domain，否则浏览器直接丢弃
+    const domain = /(^|\.)tllos\.com$/i.test(host) ? ';domain=.tllos.com' : ''
+    const secure = location.protocol === 'https:' ? ';secure' : ''
+    document.cookie =
+      LANG_COOKIE + '=' + encodeURIComponent(code) +
+      ';path=/;max-age=31536000;samesite=lax' + domain + secure
+  } catch (e) {
+    // 隐私模式或第三方上下文禁写，忽略
+  }
+}
+
+/** 把各种来源的语言标识收敛成本站 code：zh-CN→zh，zh-TW→zh-tw，en-US→en */
+export function normalizeLang(v) {
+  const s = String(v || '').trim().toLowerCase().replace(/_/g, '-')
+  if (!s) return ''
+  if (s === 'zh' || s === 'zh-cn' || s === 'cn' || s === 'zh-hans' || s === 'zh-sg') return 'zh'
+  if (s === 'zh-tw' || s === 'zh-hk' || s === 'zh-mo' || s === 'zh-hant' || s === 'tw') return 'zh-tw'
+  return s.split('-')[0]
+}
+
+/** 本站 code → CAD 端语言 id（CAD 用 zh-CN / zh-TW 这种大小写形式） */
+export function langForBmp(code) {
+  if (code === 'zh') return 'zh-CN'
+  if (code === 'zh-tw') return 'zh-TW'
+  return code
+}
+
+function localeFromQuery() {
+  if (typeof window === 'undefined') return ''
+  try {
+    return new URLSearchParams(window.location.search).get('lang') || ''
+  } catch (e) {
+    return ''
+  }
+}
+
 const i18n = createI18n({
   legacy: false,
   locale: pathLocale || 'zh',
@@ -74,7 +127,7 @@ function applyLocale(code) {
   ensureLocale(next)
   i18n.global.locale.value = next
   if (typeof document !== 'undefined') {
-    document.documentElement.lang = next === 'zh' ? 'zh-CN' : next
+    document.documentElement.lang = langForBmp(next)
     const meta = available.find((l) => l.code === next)
     document.documentElement.dir = meta && meta.direction === 'rtl' ? 'rtl' : 'ltr'
   }
@@ -83,6 +136,9 @@ function applyLocale(code) {
   } catch (e) {
     // 隐私模式可能禁写，忽略即可
   }
+  // 写根域 cookie，bmp.tllos.com（CAD）那边选了语言也会落到同一处，
+  // 用户在任一端切换，另一端打开就是同一种语言
+  writeLangCookie(next)
   return next
 }
 
@@ -97,8 +153,21 @@ export async function bootstrapLocale() {
   siteDefaultCode = site.defaultCode
   if (site.languages.length > 0) available = site.languages
 
-  // URL 带前缀时一律以前缀为准（/en/、/ja/ 都是显式指定语言）
-  const code = pathLocale || siteDefaultCode
+  // 优先级：URL 语言前缀 > ?lang= > .tllos.com cookie > 站点默认语言
+  //   前缀 /en/ 是显式语言（分享链接、搜索引擎收录用），永远最优先；
+  //   ?lang= 是跨站跳转带过来的（CAD 那边跳回来时就靠它）；
+  //   cookie 是用户在任一子站手动选过语言后留下的记录，两端共享。
+  // 只认已启用的语言：后台关掉的语言即使 cookie 里还留着也不能用，
+  // 否则会拿英文骨架渲染出半英半中的页面。
+  const enabled = available.map((l) => l.code)
+  const pick = (...candidates) => {
+    for (const c of candidates) {
+      const n = normalizeLang(c)
+      if (n && enabled.includes(n)) return n
+    }
+    return siteDefaultCode
+  }
+  const code = pick(pathLocale, localeFromQuery(), readLangCookie())
   const applied = applyLocale(code)
 
   // 再从语言包模块取这一语言的 site 域词条，覆盖内置文案。

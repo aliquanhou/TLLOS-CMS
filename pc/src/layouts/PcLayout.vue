@@ -50,9 +50,28 @@
           <router-link to="/user" class="hdr__account">
             <el-icon :size="15"><User /></el-icon> {{ $t('common.user') }}
           </router-link>
-          <button class="lang-switch" type="button" @click="toggleLang" :title="$t('layout.switchLang')">
-            {{ nextLangName }}
-          </button>
+          <!-- 语言选择：弹出式单选列表（与 CAD 端一致），不用循环切换 -->
+          <div class="langpick">
+            <button class="lang-switch" type="button" @click.stop="langOpen = !langOpen" :title="$t('layout.switchLang')">
+              {{ curLangName }}
+              <span class="langpick__caret">▾</span>
+            </button>
+            <transition name="langfade">
+              <div v-if="langOpen" class="langpick__panel">
+                <button
+                  v-for="l in langList"
+                  :key="l.code"
+                  type="button"
+                  class="langpick__item"
+                  :class="{ 'is-active': l.code === locale }"
+                  @click.stop="pickLang(l.code)"
+                >
+                  <span class="langpick__native">{{ l.native }}</span>
+                  <span class="langpick__tick" v-if="l.code === locale">✓</span>
+                </button>
+              </div>
+            </transition>
+          </div>
         </nav>
       </div>
     </header>
@@ -170,9 +189,27 @@
         <div class="mdrawer__head">
           <span class="brand__mark">T</span>
           <b>TLLOS {{ $t('layout.brandSub') }}</b>
-          <button class="lang-switch lang-switch--drawer" type="button" @click="toggleLang" :title="$t('layout.switchLang')">
-            {{ nextLangName }}
-          </button>
+          <div class="langpick langpick--drawer">
+            <button class="lang-switch lang-switch--drawer" type="button" @click.stop="langOpen = !langOpen" :title="$t('layout.switchLang')">
+              {{ curLangName }}
+              <span class="langpick__caret">▾</span>
+            </button>
+            <transition name="langfade">
+              <div v-if="langOpen" class="langpick__panel langpick__panel--drawer">
+                <button
+                  v-for="l in langList"
+                  :key="l.code"
+                  type="button"
+                  class="langpick__item"
+                  :class="{ 'is-active': l.code === locale }"
+                  @click.stop="pickLang(l.code)"
+                >
+                  <span class="langpick__native">{{ l.native }}</span>
+                  <span class="langpick__tick" v-if="l.code === locale">✓</span>
+                </button>
+              </div>
+            </transition>
+          </div>
         </div>
         <div class="mdrawer__search">
           <input v-model="kw" :placeholder="$t('layout.searchPlaceholderShort')" @keyup.enter="doSearch" />
@@ -233,25 +270,27 @@ import {
 } from '@element-plus/icons-vue'
 import { getPatternCategories, getPatternStats } from '@/api/pattern'
 import { useUserStore } from '@/stores/user'
-import { localePrefix, availableLocales, nextLocale } from '@/locales'
+import { localePrefix, availableLocales, writeLangCookie, langForBmp } from '@/locales'
 
 const router = useRouter()
 const route = useRoute()
 const userStore = useUserStore()
 const { t, locale } = useI18n()
 
-// 语言切换：按后台启用的语言清单循环（zh → en → ja → …），
-// URL 前缀按「站点默认语言」决定 —— 默认语言不带前缀，其它语言带 /en、/ja。
-// 改完整页跳转，保证分享出去的链接语言一致。
-const nextLang = computed(() => nextLocale(locale.value))
-const nextLangName = computed(() => {
-  const hit = availableLocales().find((l) => l.code === nextLang.value)
-  return hit ? hit.native : String(nextLang.value).toUpperCase()
+// 语言选择：弹出列表里直接点某一种，不再"点一下切下一个"——
+// 站点启用 9 种语言时循环切换要连点 8 次才能到目标语言，没法用。
+// 选中后：剥掉当前语言前缀 → 按目标语言重加 → 整页跳转，
+// 保证分享出去的链接语言和页面语言一致。
+const langOpen = ref(false)
+const langList = computed(() => availableLocales())
+const curLangName = computed(() => {
+  const hit = availableLocales().find((l) => l.code === locale.value)
+  return hit ? hit.native : String(locale.value || 'zh').toUpperCase()
 })
 
-const toggleLang = () => {
-  const next = nextLang.value
-  if (!next || next === locale.value) return
+function pickLang(code) {
+  langOpen.value = false
+  if (!code || code === locale.value) return
 
   // 先剥掉当前语言前缀，再按目标语言重新加
   let bare = window.location.pathname
@@ -259,14 +298,19 @@ const toggleLang = () => {
     if (bare === '/' + l.code) { bare = '/'; break }
     if (bare.startsWith('/' + l.code + '/')) { bare = bare.slice(l.code.length + 1); break }
   }
-  const target = localePrefix(next) + bare
+  const target = localePrefix(code) + bare
 
-  locale.value = next
-  try { localStorage.setItem('tllos_locale', next) } catch (e) { /* 隐私模式下忽略 */ }
-  document.documentElement.lang = next === 'zh' ? 'zh-CN' : next
+  locale.value = code
+  try { localStorage.setItem('tllos_locale', code) } catch (e) { /* 隐私模式下忽略 */ }
+  // 写根域 cookie：CAD 那边（bmp.tllos.com）也读这一份，跨子域语言一致
+  writeLangCookie(code)
+  document.documentElement.lang = langForBmp(code)
 
   if (target !== window.location.pathname) window.location.href = target + window.location.search
 }
+
+// 点空白处收起语言列表
+function onDocClick() { langOpen.value = false }
 
 const isMobile = ref(window.innerWidth < 768)
 const drawer = ref(false)
@@ -309,11 +353,15 @@ watch(() => route.fullPath, () => { drawer.value = false })
 
 onMounted(() => {
   window.addEventListener('resize', onResize)
+  document.addEventListener('click', onDocClick)
   loadMeta()
   // 首屏偶发拿不到统计（并发抢跑/缓存冷启），补一次兜底，避免顶条一直显示“—”
   setTimeout(() => { if (!stats.value.total) loadMeta() }, 1500)
 })
-onBeforeUnmount(() => window.removeEventListener('resize', onResize))
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', onResize)
+  document.removeEventListener('click', onDocClick)
+})
 </script>
 
 <style scoped>
@@ -341,6 +389,47 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 }
 .lang-switch:hover { background: rgba(16, 19, 25, .06); border-color: rgba(16, 19, 25, .3); }
 .lang-switch--drawer { margin-left: auto; }
+
+/* ---------- 语言选择下拉 ---------- */
+.langpick { position: relative; display: inline-flex; }
+.langpick--drawer { margin-left: auto; }
+.langpick__caret { margin-left: 5px; font-size: 9px; opacity: .5; }
+.langpick__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 184px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid rgba(16, 19, 25, .1);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(16, 19, 25, .16);
+}
+.langpick__panel--drawer { right: auto; left: 0; }
+.langpick__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--pt-ink, #101319);
+  text-align: left;
+  cursor: pointer;
+}
+.langpick__item:hover { background: rgba(16, 19, 25, .05); }
+.langpick__item.is-active { background: rgba(16, 19, 25, .06); font-weight: 600; }
+.langpick__tick { font-size: 12px; color: #12805c; }
+.langfade-enter-active, .langfade-leave-active { transition: opacity .14s ease, transform .14s ease; }
+.langfade-enter-from, .langfade-leave-to { opacity: 0; transform: translateY(-4px); }
 
 /* ---------- 顶部状态条 ---------- */
 .topstrip {

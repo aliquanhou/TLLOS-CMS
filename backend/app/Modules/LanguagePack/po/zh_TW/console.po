@@ -1,0 +1,684 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TLLOS language-pack\n"
+"Domain: console\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: console
+msgid "站点"
+msgstr "站點"
+
+#: console
+msgid "域名"
+msgstr "域名"
+
+#: console
+msgid "状态"
+msgstr "狀態"
+
+#: console
+msgid "占用"
+msgstr "佔用"
+
+#: console
+msgid "创建"
+msgstr "建立"
+
+#: console
+msgid "操作"
+msgstr "操作"
+
+#: console
+msgid "标识"
+msgstr "標識"
+
+#: console
+msgid "来源"
+msgstr "來源"
+
+#: console
+msgid "运维"
+msgstr "運維"
+
+#: console
+msgid "登记"
+msgstr "登記"
+
+#: console
+msgid "显示"
+msgstr "顯示"
+
+#: console
+msgid "退出"
+msgstr "退出"
+
+#: console
+msgid "登录"
+msgstr "登入"
+
+#: console
+msgid "账号"
+msgstr "賬號"
+
+#: console
+msgid "密码"
+msgstr "密碼"
+
+#: console
+msgid "称呼"
+msgstr "稱呼"
+
+#: console
+msgid "邮箱"
+msgstr "郵箱"
+
+#: console
+msgid "数据库"
+msgstr "資料庫"
+
+#: console
+msgid "免费"
+msgstr "免費"
+
+#: console
+msgid "/月"
+msgstr "/月"
+
+#: console
+msgid "开始"
+msgstr "開始"
+
+#: console
+msgid "(无标题)"
+msgstr "(無標題)"
+
+#: console
+msgid "未知错误"
+msgstr "未知錯誤"
+
+#: console
+msgid "出错了"
+msgstr "出錯了"
+
+#: console
+msgid "页面不存在"
+msgstr "頁面不存在"
+
+#: console
+msgid "页面已过期，请返回重新提交。"
+msgstr "頁面已過期，請返回重新提交。"
+
+#: console
+msgid "有时候网速慢，稍等几秒再刷新。"
+msgstr "有時候網速慢，稍等幾秒再重新整理。"
+
+#: console
+msgid "可以把这个信息发给平台管理员排查。"
+msgstr "可以把這個資訊發給平臺管理員排查。"
+
+#: console
+msgid "刚刚"
+msgstr "剛剛"
+
+#: console
+msgid "分钟前"
+msgstr "分鐘前"
+
+#: console
+msgid "小时前"
+msgstr "小時前"
+
+#: console
+msgid "天前"
+msgstr "天前"
+
+#: console
+msgid "建目录"
+msgstr "建目錄"
+
+#: console
+msgid "站点根"
+msgstr "站點根"
+
+#: console
+msgid "建数据库"
+msgstr "建資料庫"
+
+#: console
+msgid "安装站点"
+msgstr "安裝站點"
+
+#: console
+msgid "设置权限"
+msgstr "設定許可權"
+
+#: console
+msgid "写环境配置"
+msgstr "寫環境配置"
+
+#: console
+msgid "写入口脚本"
+msgstr "寫入口指令碼"
+
+#: console
+msgid "链接静态资源"
+msgstr "連結靜態資源"
+
+#: console
+msgid "▶ 签发证书"
+msgstr "▶ 簽發證書"
+
+#: console
+msgid "✓ 签发证书"
+msgstr "✓ 簽發證書"
+
+#: console
+msgid "▶ 启用 HTTPS"
+msgstr "▶ 啟用 HTTPS"
+
+#: console
+msgid "✓ 启用 HTTPS"
+msgstr "✓ 啟用 HTTPS"
+
+#: console
+msgid "▶ 写 nginx（HTTP）"
+msgstr "▶ 寫 nginx（HTTP）"
+
+#: console
+msgid "✓ 写 nginx（HTTP）"
+msgstr "✓ 寫 nginx（HTTP）"
+
+#: console
+msgid "✓ 开通完成"
+msgstr "✓ 開通完成"
+
+#: console
+msgid "✓ 开通完成（HTTPS 待补签）"
+msgstr "✓ 開通完成（HTTPS 待補籤）"
+
+#: console
+msgid "! 跳过证书签发"
+msgstr "! 跳過證書籤發"
+
+#: console
+msgid "! HTTPS 未完成："
+msgstr "! HTTPS 未完成："
+
+#: console
+msgid "检查中…"
+msgstr "檢查中…"
+
+#: console
+msgid "正在安装…"
+msgstr "正在安裝…"
+
+#: console
+msgid "✓ 正常"
+msgstr "✓ 正常"
+
+#: console
+msgid "✗ 异常"
+msgstr "✗ 異常"
+
+#: console
+msgid "开通中"
+msgstr "開通中"
+
+#: console
+msgid "运行中"
+msgstr "執行中"
+
+#: console
+msgid "已暂停"
+msgstr "已暫停"
+
+#: console
+msgid "已删除"
+msgstr "已刪除"
+
+#: console
+msgid "开通失败"
+msgstr "開通失敗"
+
+#: console
+msgid "开通完成"
+msgstr "開通完成"
+
+#: console
+msgid "TLLOS 建站平台"
+msgstr "TLLOS 建站平臺"
+
+#: console
+msgid "建站平台"
+msgstr "建站平臺"
+
+#: console
+msgid "我的站点"
+msgstr "我的站點"
+
+#: console
+msgid "免费开站"
+msgstr "免費開站"
+
+#: console
+msgid "免费注册"
+msgstr "免費註冊"
+
+#: console
+msgid "注册账号"
+msgstr "註冊賬號"
+
+#: console
+msgid "注册并继续"
+msgstr "註冊並繼續"
+
+#: console
+msgid "直接登录"
+msgstr "直接登入"
+
+#: console
+msgid "已有账号，登录"
+msgstr "已有賬號，登入"
+
+#: console
+msgid "已有账号？"
+msgstr "已有賬號？"
+
+#: console
+msgid "还没有账号？"
+msgstr "還沒有賬號？"
+
+#: console
+msgid "免费开一个站点"
+msgstr "免費開一個站點"
+
+#: console
+msgid "开通第一个"
+msgstr "開通第一個"
+
+#: console
+msgid "开通新站点"
+msgstr "開通新站點"
+
+#: console
+msgid "＋ 开通新站点"
+msgstr "＋ 開通新站點"
+
+#: console
+msgid "创建站点"
+msgstr "建立站點"
+
+#: console
+msgid "一分钟开通"
+msgstr "一分鐘開通"
+
+#: console
+msgid "一句话建站，"
+msgstr "一句話建站，"
+
+#: console
+msgid "剩下的交给它"
+msgstr "剩下的交給它"
+
+#: console
+msgid "独立，不是合租"
+msgstr "獨立，不是合租"
+
+#: console
+msgid "想搬走随时搬"
+msgstr "想搬走隨時搬"
+
+#: console
+msgid "站点由 TLLOS CMS 驱动"
+msgstr "站點由 TLLOS CMS 驅動"
+
+#: console
+msgid "记住我"
+msgstr "記住我"
+
+#: console
+msgid "邮箱或用户名"
+msgstr "郵箱或使用者名稱"
+
+#: console
+msgid "账号或密码不对"
+msgstr "賬號或密碼不對"
+
+#: console
+msgid "账号已被停用"
+msgstr "賬號已被停用"
+
+#: console
+msgid "邮箱格式不对"
+msgstr "郵箱格式不對"
+
+#: console
+msgid "密码至少 8 位"
+msgstr "密碼至少 8 位"
+
+#: console
+msgid "至少 8 位"
+msgstr "至少 8 位"
+
+#: console
+msgid "这个邮箱已经注册过了"
+msgstr "這個郵箱已經註冊過了"
+
+#: console
+msgid "昵称需要 2–40 个字"
+msgstr "暱稱需要 2–40 個字"
+
+#: console
+msgid "请输入账号"
+msgstr "請輸入賬號"
+
+#: console
+msgid "回到首页"
+msgstr "回到首頁"
+
+#: console
+msgid "选一个起步"
+msgstr "選一個起步"
+
+#: console
+msgid "填两个字段就行，系统会自动建库、装好后台、配好证书。"
+msgstr "填兩個欄位就行，系統會自動建庫、裝好後臺、配好證書。"
+
+#: console
+msgid "填个名字，系统自动建库、建目录、装好后台、签好证书。开完直接能登录写文章。"
+msgstr "填個名字，系統自動建庫、建目錄、裝好後臺、簽好證書。開完直接能登入寫文章。"
+
+#: console
+msgid "建库、装后台、配证书，通常 1 分钟内完成。这个页面会自动刷新。"
+msgstr "建庫、裝後臺、配證書，通常 1 分鐘內完成。這個頁面會自動重新整理。"
+
+#: console
+msgid "注册后可开通站点。一个账号可以管多个站点。"
+msgstr "註冊後可開通站點。一個賬號可以管多個站點。"
+
+#: console
+msgid "每个站点是独立的一套系统，互不干扰。"
+msgstr "每個站點是獨立的一套系統，互不干擾。"
+
+#: console
+msgid "每个站点一个数据库、一份存储。别人的站点出问题，不会牵连到你；你的数据也只有你自己能碰。"
+msgstr "每個站點一個資料庫、一份儲存。別人的站點出問題，不會牽連到你；你的資料也只有你自己能碰。"
+
+#: console
+msgid "底层是开源的 TLLOS CMS。哪天不想用了，整站可以迁到你自己的服务器，代码一样跑。"
+msgstr "底層是開源的 TLLOS CMS。哪天不想用了，整站可以遷到你自己的伺服器，程式碼一樣跑。"
+
+#: console
+msgid "显示在站点标题上的名字"
+msgstr "顯示在站點標題上的名字"
+
+#: console
+msgid "例如：福多多针织"
+msgstr "例如：福多多針織"
+
+#: console
+msgid "例如：fuduoduo"
+msgstr "例如：fuduoduo"
+
+#: console
+msgid "只能用小写字母、数字、连字符，3–24 位。开通后不建议改。"
+msgstr "只能用小寫字母、數字、連字元，3–24 位。開通後不建議改。"
+
+#: console
+msgid "标识只能是 3–24 位小写字母、数字或连字符，且以字母开头"
+msgstr "標識只能是 3–24 位小寫字母、數字或連字元，且以字母開頭"
+
+#: console
+msgid "标识不能有连续连字符，也不能以连字符结尾"
+msgstr "標識不能有連續連字元，也不能以連字元結尾"
+
+#: console
+msgid "」是系统保留标识，换一个"
+msgstr "」是系統保留標識，換一個"
+
+#: console
+msgid "库名不合法："
+msgstr "庫名不合法："
+
+#: console
+msgid "← 返回我的站点"
+msgstr "← 返回我的站點"
+
+#: console
+msgid "站点地址"
+msgstr "站點地址"
+
+#: console
+msgid "访问 ↗"
+msgstr "訪問 ↗"
+
+#: console
+msgid "后台地址"
+msgstr "後臺地址"
+
+#: console
+msgid "管理 →"
+msgstr "管理 →"
+
+#: console
+msgid "后台账号"
+msgstr "後臺賬號"
+
+#: console
+msgid "后台密码"
+msgstr "後臺密碼"
+
+#: console
+msgid "后台账号（留空不改）"
+msgstr "後臺賬號（留空不改）"
+
+#: console
+msgid "后台密码（留空不改）"
+msgstr "後臺密碼（留空不改）"
+
+#: console
+msgid "平台只做登记，不会去改站点里真实的登录密码。"
+msgstr "平臺只做登記，不會去改站點裡真實的登入密碼。"
+
+#: console
+msgid "还没登记。把该站后台的账号密码填进来，以后在这里随时能查到。"
+msgstr "還沒登記。把該站後臺的賬號密碼填進來，以後在這裡隨時能查到。"
+
+#: console
+msgid "立即备份"
+msgstr "立即備份"
+
+#: console
+msgid "健康检查"
+msgstr "健康檢查"
+
+#: console
+msgid "占用空间"
+msgstr "佔用空間"
+
+#: console
+msgid "创建时间"
+msgstr "建立時間"
+
+#: console
+msgid "暂停站点"
+msgstr "暫停站點"
+
+#: console
+msgid "恢复站点"
+msgstr "恢復站點"
+
+#: console
+msgid "删除站点"
+msgstr "刪除站點"
+
+#: console
+msgid "接管站点"
+msgstr "接管站點"
+
+#: console
+msgid "接管既有站点"
+msgstr "接管既有站點"
+
+#: console
+msgid "暂停后站点会显示 503，数据与代码不动。确定？"
+msgstr "暫停後站點會顯示 503，資料與程式碼不動。確定？"
+
+#: console
+msgid "删除会先备份数据库再清空站点目录，之后不可恢复。确定删除？"
+msgstr "刪除會先備份資料庫再清空站點目錄，之後不可恢復。確定刪除？"
+
+#: console
+msgid "备份失败，已中止删除以免数据丢失"
+msgstr "備份失敗，已中止刪除以免資料丟失"
+
+#: console
+msgid "（数据库尚未删除，可重试）"
+msgstr "（資料庫尚未刪除，可重試）"
+
+#: console
+msgid "站点已可用，但 HTTPS 还没配好"
+msgstr "站點已可用，但 HTTPS 還沒配好"
+
+#: console
+msgid "站点现在是 HTTP 访问状态。把这个信息发给平台管理员补签证书："
+msgstr "站點現在是 HTTP 訪問狀態。把這個資訊發給平臺管理員補簽證書："
+
+#: console
+msgid "未申请证书（跳过签发，站点暂时只能走 HTTP）"
+msgstr "未申請證書（跳過簽發，站點暫時只能走 HTTP）"
+
+#: console
+msgid "写入失败："
+msgstr "寫入失敗："
+
+#: console
+msgid "无法创建目录："
+msgstr "無法建立目錄："
+
+#: console
+msgid "检查失败："
+msgstr "檢查失敗："
+
+#: console
+msgid "数据库备份失败："
+msgstr "資料庫備份失敗："
+
+#: console
+msgid "站点目录删除失败："
+msgstr "站點目錄刪除失敗："
+
+#: console
+msgid "证书签发失败："
+msgstr "證書籤發失敗："
+
+#: console
+msgid "nginx 配置检查失败："
+msgstr "nginx 配置檢查失敗："
+
+#: console
+msgid "nginx reload 失败："
+msgstr "nginx reload 失敗："
+
+#: console
+msgid "安装失败（退出码 "
+msgstr "安裝失敗（退出碼 "
+
+#: console
+msgid "dump 文件为空（mysqldump 无输出）"
+msgstr "dump 檔案為空（mysqldump 無輸出）"
+
+#: console
+msgid "加密失败"
+msgstr "加密失敗"
+
+#: console
+msgid "视图不存在："
+msgstr "檢視不存在："
+
+#: console
+msgid "数据库未初始化"
+msgstr "資料庫未初始化"
+
+#: console
+msgid "还没有站点。"
+msgstr "還沒有站點。"
+
+#: console
+msgid "平台开通"
+msgstr "平臺開通"
+
+#: console
+msgid "创建后大约需要 1 分钟完成安装，页面会自动刷新状态。"
+msgstr "建立後大約需要 1 分鐘完成安裝，頁面會自動重新整理狀態。"
+
+#: console
+msgid "缺少 config.php，请复制 config.example.php 并按实际填写。"
+msgstr "缺少 config.php，請複製 config.example.php 並按實際填寫。"
+
+#: console
+msgid "入门"
+msgstr "入門"
+
+#: console
+msgid "标准"
+msgstr "標準"
+
+#: console
+msgid "专业"
+msgstr "專業"
+
+#: console
+msgid "社区支持"
+msgstr "社群支援"
+
+#: console
+msgid "邮件支持"
+msgstr "郵件支援"
+
+#: console
+msgid "优先支持"
+msgstr "優先支援"
+
+#: console
+msgid "去除页脚标识"
+msgstr "去除頁尾標識"
+
+#: console
+msgid "内容、页面、文章、商品——每一个站点都是独立的一套系统，独立数据库、独立空间、独立域名。"
+msgstr "內容、頁面、文章、商品——每一個站點都是獨立的一套系統，獨立資料庫、獨立空間、獨立域名。"
+
+#: console
+msgid "开通只要一分钟，之后你自己的内容自己管。"
+msgstr "開通只要一分鐘，之後你自己的內容自己管。"
+
+#: console
+msgid "站点名称"
+msgstr "站點名稱"
+
+#: console
+msgid "站点标识"
+msgstr "站點標識"
+
+#: console
+msgid "你的站点地址："
+msgstr "你的站點地址："
+
+#: console
+msgid "这是接管进来的既有站点。暂停只放一个标记文件、由 nginx 直接返回 503，不改动任何代码与数据，随时可恢复； 删除会先整库备份再清空站点目录。"
+msgstr "這是接管進來的既有站點。暫停只放一個標記檔案、由 nginx 直接返回 503，不改動任何程式碼與資料，隨時可恢復； 刪除會先整庫備份再清空站點目錄。"
+
+#: console
+msgid "要删除这个站点，请输入标识"
+msgstr "要刪除這個站點，請輸入標識"
+
+#: console
+msgid "确认"
+msgstr "確認"
+
+#: console
+msgid "还没有备份记录。备份包含数据库 dump、storage 上传文件与入口三件套，只写备份区，不动站点。"
+msgstr "還沒有備份記錄。備份包含資料庫 dump、storage 上傳檔案與入口三件套，只寫備份區，不動站點。"

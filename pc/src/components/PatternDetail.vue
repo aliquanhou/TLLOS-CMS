@@ -232,6 +232,7 @@ import PatternCard from '@/components/PatternCard.vue'
 import { getProductList } from '@/api/product'
 import { getProductComments } from '@/api/comment'
 import { imageUrl, tileUrl, patternNo, priceText, formatBytes, onImgError } from '@/utils/pattern'
+import { langForBmp } from '@/locales'
 
 const props = defineProps({
   product: { type: Object, required: true },
@@ -254,17 +255,34 @@ const no = computed(() => patternNo(props.product?.name))
 /* ---------- 直达 CAD 预览 ----------
    商品详情 → CAD：CAD 用 ?shop={商品号} 自己取 preview.bmp 落画布，
    用户先看真图再决定买不买，不经过下载、不消耗订单。 */
-const cadUrl = computed(() => {
-  if (typeof location === 'undefined' || location.hostname !== 'shop.tllos.com') return ''
-  const id = props.product?.id
-  return id ? 'https://bmp.tllos.com/?shop=' + id : ''
-})
-/* 新窗口打不开（手机 WebView、弹窗拦截器）就当前页直开，保证一定到得了 CAD */
-/* 手机端要先告知：CAD 是电脑端制版工具，手机打开只会得到压缩的 PC 界面，
-   直接甩过去用户会以为"点了没反应/根本没这个功能"。 */
+/* 手机判定：CAD 两个版本差别很实在，入口要按设备分流 */
 const isPhone = computed(() => {
   if (typeof window === 'undefined' || !window.matchMedia) return false
   return window.matchMedia('(max-width: 760px)').matches
+})
+
+/* vue-i18n 的 locale 可能是 en-US 这种带地区的写法，收敛成站内短码 */
+function normalizeLocaleCode(v) {
+  const s = String(v || '').toLowerCase()
+  if (s.startsWith('zh-tw') || s.startsWith('zh-hk')) return 'zh-tw'
+  if (s.startsWith('zh')) return 'zh'
+  return s.split('-')[0] || 'zh'
+}
+
+/* ---------- 直达 CAD 预览 ----------
+   商品详情 → CAD：CAD 用 ?shop={商品号} 自己取 preview.bmp 落画布，
+   用户先看真图再决定买不买，不经过下载、不消耗订单。
+
+   · 手机 → h5.html：九种语言齐全（?lang= 生效），触摸界面，同样能接 ?shop= 载入花型
+   · 桌面 → 桌面版：完整制版能力（导出/分解/滤镜），但它只有中文界面，?lang= 不生效
+   两个都带上 lang：能识别的一端跟随语言，识别不了的一端也不会因此出错。 */
+const cadUrl = computed(() => {
+  if (typeof location === 'undefined' || location.hostname !== 'shop.tllos.com') return ''
+  const id = props.product?.id
+  if (!id) return ''
+  const lang = langForBmp(normalizeLocaleCode(locale.value))
+  const base = isPhone.value ? 'https://bmp.tllos.com/h5.html' : 'https://bmp.tllos.com/'
+  return base + '?shop=' + id + '&lang=' + encodeURIComponent(lang)
 })
 
 
@@ -283,12 +301,12 @@ function openCad(e) {
   if (!url) return
   e.preventDefault()
   const en = String(locale.value || '').toLowerCase().startsWith('en')
-  /* 手机端也直接进 CAD，不再用弹窗拦截；只补一句操作提示 */
+  /* 手机端直接进手机版 CAD（多语言、能载入花型），只补一句交代 */
   if (isPhone.value) {
     showCadToast(
       en
-        ? 'Opening desktop CAD — turn your phone sideways; editing is best on a computer'
-        : '正在打开电脑版 CAD · 手机建议横屏查看，编辑请用电脑'
+        ? 'Opening mobile CAD — preview the real file here; export on desktop'
+        : '正在打开手机版 CAD · 可查看真图，导出请用电脑版'
     )
   }
   let win = null
