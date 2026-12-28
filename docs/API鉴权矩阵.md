@@ -60,3 +60,29 @@ curl -H "Authorization: Bearer <平台令牌>" "https://app.tllos.com/api/v1/gat
 ```
 
 返回 `{"code":200,...,"list":[...]}` 即通。返回 `{"ok":false,"error":{"code":"unauthorized"}}` 说明没带 Bearer 头（不是令牌失效）。
+## 七、日志与痕迹（2026-12-28 起）
+
+平台层每个请求都会落一行到 `platform/logs/access.log`（JSON Lines，含鉴权失败），字段：
+
+| 字段 | 含义 |
+|---|---|
+| `ts` | 时间（ISO8601，带时区） |
+| `ip` / `ua` | 来源 IP 与 UA |
+| `method` / `path` | 方法与原样路径 |
+| `token` / `uid` | 令牌 id 与用户 id（**不记令牌明文**） |
+| `status` / `note` | 最终状态码与失败原因码（`invalid_token`、`unauthorized`、`insufficient_scope` …） |
+| `ms` | 耗时毫秒 |
+
+实例：
+
+```
+{"ts":"2026-12-28T11:48:24+08:00","ip":"127.0.0.1","ua":"curl/7.81.0","method":"GET","path":"/api/v1/tenants","token":13,"uid":1,"status":200,"ms":3,"note":null}
+{"ts":"2026-12-28T11:48:24+08:00","ip":"127.0.0.1","ua":"curl/7.81.0","method":"GET","path":"/api/v1/tenants","token":null,"uid":null,"status":401,"ms":1,"note":"invalid_token"}
+```
+
+用途：
+- 以前 401 不落任何应用层日志，只能去翻 nginx；现在查联调痕迹直接看这一个文件。
+- `path` 是原样路径，脚本把 BASE 写错（如 `/api/v1/api/v1/...`）会原样留在这里，一眼可见。
+- 轮转：`/etc/logrotate.d/tllos-platform`，daily / 保留 30 份 / compress。
+
+网关日志与访问日志的分工：`logs/gateway.log` 只记经网关转发到租户站的调用，`logs/access.log` 记平台层所有请求（含网关入口本身）。

@@ -18,6 +18,9 @@ class Api
     /** @var array{user:array,token_id:?int,scopes:string}|null */
     private static ?array $auth = null;
 
+    /** 请求级访问日志（含鉴权失败），shutdown 时落一行 JSON */
+    private static array $access = [];
+
     private const TENANT_FIELDS = [
         'id', 'slug', 'name', 'status', 'origin', 'plan_id', 'admin_email',
         'provisioned_at', 'expires_at', 'created_at', 'updated_at', 'last_error',
@@ -26,6 +29,29 @@ class Api
 
     public static function handle(string $path, string $method): void
     {
+        $t0 = microtime(true);
+        self::$access = [
+            'ts' => date('c'),
+            'ip' => $_SERVER['REMOTE_ADDR'] ?? '',
+            'ua' => mb_substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 120),
+            'method' => strtoupper($method),
+            'path' => $path,
+            'token' => null,
+            'uid' => null,
+            'status' => 200,
+            'ms' => 0,
+            'note' => null,
+        ];
+        register_shutdown_function(static function () use ($t0): void {
+            self::$access['ms'] = (int) round((microtime(true) - $t0) * 1000);
+            self::$access['status'] = http_response_code() ?: 200;
+            @file_put_contents(
+                dirname(__DIR__) . '/logs/access.log',
+                json_encode(self::$access, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n",
+                FILE_APPEND | LOCK_EX
+            );
+        });
+
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store');
         header('X-Api-Version: ' . self::VERSION);
@@ -1331,6 +1357,8 @@ class Api
                 $quota = (int) $app['quota_per_day'];
             }
 
+            self::$access['token'] = (int) $row['id'];
+            self::$access['uid'] = (int) $row['user_id'];
             Db::run('UPDATE platform_api_tokens SET last_used_at = NOW() WHERE id = ?', [(int) $row['id']]);
             self::$auth = [
                 'user' => [
@@ -1445,6 +1473,9 @@ class Api
 
     private static function fail(string $message, string $code = 'error', int $status = 400): void
     {
+        if (self::$access) {
+            self::$access['note'] = $code;
+        }
         http_response_code($status);
         echo json_encode(['ok' => false, 'error' => ['code' => $code, 'message' => $message]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         exit;
