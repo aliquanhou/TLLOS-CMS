@@ -20,7 +20,7 @@ class PatternPreviewController extends BaseController
 
     public function meta($id)
     {
-        $row = DB::table("pattern_files")->where("product_id", (int) $id)->first();
+        $row = $this->ensurePatternFile((int) $id);
         if (!$row) {
             return response()->json(["code" => 404, "message" => "该商品无花型源文件"], 404);
         }
@@ -158,7 +158,7 @@ class PatternPreviewController extends BaseController
 
     public function previewBmp(Request $request, $id)
     {
-        $row = DB::table("pattern_files")->where("product_id", (int) $id)->first();
+        $row = $this->ensurePatternFile((int) $id);
         if (!$row) {
             return response()->json(["code" => 404, "message" => "该商品无花型源文件"], 404);
         }
@@ -240,5 +240,104 @@ class PatternPreviewController extends BaseController
             "X-Pattern-Height"            => (string) $h,
             "X-Original-Width"            => (string) $w,
         ]);
+    }
+
+    /**
+     * 取花型源文件记录；缺记录时现场补建（自愈）。
+     *
+     * 为什么需要这一层：上架入口不止 PatternPublisher 一个（后台导入、外部脚本直写库、
+     * 历史批量导入），任何一条路漏写 pattern_files，买家点「导入 CAD」就永远 404。
+     * 这里兜底：只要 products.download_file 指向的原件还在，就现场扫描入库再返回。
+     */
+    private function ensurePatternFile(int $id)
+    {
+        $row = DB::table("pattern_files")->where("product_id", $id)->first();
+        if ($row) {
+            return $row;
+        }
+
+        $dl = DB::table("products")->where("id", $id)->value("download_file");
+        if (!$dl) {
+            return null;
+        }
+        $name = basename((string) $dl);
+        $path = storage_path("app/private/patterns/" . $name);
+        if (!is_file($path)) {
+            return null;
+        }
+
+        $meta = $this->scanBmp($path);
+        if ($meta === null) {
+            return null;
+        }
+        $meta["file_name"] = $name;
+        $meta["scanned_at"] = now();
+
+        try {
+            DB::table("pattern_files")->updateOrInsert(["product_id" => $id], $meta);
+        } catch (\Throwable $e) {
+            // 写失败也把本次结果返回，至少这一单能预览；下次访问会重试写入
+            return (object) array_merge(["product_id" => $id], $meta);
+        }
+
+        return DB::table("pattern_files")->where("product_id", $id)->first();
+    }
+
+    /** 现场解析 8 位索引 BMP 的物理事实（宽高/真实色数/调色板/sha256） */
+    private function scanBmp(string $path): ?array
+    {
+        $d = @file_get_contents($path);
+        if ($d === false || strlen($d) < 54 || substr($d, 0, 2) !== "BM") {
+            return null;
+        }
+        $dataOff = unpack("V", substr($d, 10, 4))[1];
+        $hs      = unpack("V", substr($d, 14, 4))[1];
+        $w       = unpack("l", substr($d, 18, 4))[1];
+        $hRaw    = unpack("l", substr($d, 22, 4))[1];
+        $bpp     = unpack("v", substr($d, 28, 2))[1];
+        $comp    = unpack("V", substr($d, 30, 4))[1];
+        $clrUsed = unpack("V", substr($d, 46, 4))[1];
+        if ($w <= 0 || $hRaw === 0 || $bpp !== 8 || $comp !== 0) {
+            return null;
+        }
+        $h = abs($hRaw);
+
+        $palStart = 14 + $hs;
+        $palN = $clrUsed ?: 256;
+        $pal = [];
+        for ($i = 0; $i < $palN; $i++) {
+            $o = $palStart + $i * 4;
+            if ($o + 3 >= strlen($d)) break;
+            $pal[$i] = sprintf("#%02X%02X%02X", ord($d[$o + 2]), ord($d[$o + 1]), ord($d[$o]));
+        }
+
+        $stride = (int) (((($w * 8 + 31) >> 5)) * 4);
+        $used = [];
+        for ($y = 0; $y < min($h, 2000); $y++) {
+            $off = $dataOff + $y * $stride;
+            if ($off + $w > strlen($d)) break;
+            for ($x = 0; $x < $w; $x++) {
+                $used[ord($d[$off + $x])] = true;
+            }
+        }
+        ksort($used);
+        $map = [];
+        foreach (array_keys($used) as $idx) {
+            if (isset($pal[$idx])) {
+                $map[(string) $idx] = $pal[$idx];
+            }
+        }
+
+        return [
+            "width"        => $w,
+            "height"       => $h,
+            "bpp"          => $bpp,
+            "compression"  => $comp,
+            "colors_used"  => count($used) ?: 1,
+            "palette_json" => json_encode($map, JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT),
+            "bytes"        => strlen($d),
+            "sha256"       => hash("sha256", $d),
+            "cad_ready"    => 1,
+        ];
     }
 }
