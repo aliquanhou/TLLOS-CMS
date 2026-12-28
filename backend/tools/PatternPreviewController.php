@@ -232,7 +232,7 @@ class PatternPreviewController extends BaseController
         return response($bmp, 200, [
             "Content-Type"                => "image/bmp",
             "Content-Length"              => (string) strlen($bmp),
-            "Content-Disposition"         => "inline; filename=\"preview_p" . (int) $id . ".bmp\"",
+            "Content-Disposition"         => "attachment; filename=\"TLLOS-pattern-" . (int) $id . "-" . $w . "x" . $h . ".bmp\"",
             "Cache-Control"               => "public, max-age=3600",
             "Access-Control-Allow-Origin" => "*",
             "X-Pattern-Width"             => (string) $newW,
