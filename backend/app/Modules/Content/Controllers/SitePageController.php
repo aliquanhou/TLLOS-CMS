@@ -4,6 +4,7 @@ namespace App\Modules\Content\Controllers;
 
 use App\Core\Content\FieldFilter;
 use App\Core\Theme\TemplateResolver;
+use App\Core\I18n\LocaleManager;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -11,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 /**
  * 站点通用列表页（2026-12-27）
  *
- * 收拢「同一套列表、换个筛选条件」的页面：
+ * 收拢 WordPress 那几类「同一套列表、换个筛选条件」的页面：
  *   /taxonomy/{taxonomy}/{term}   分类法归档（分类、标签、自定义 taxonomy）
  *   /author/{id}                  作者归档
  *   /date/{year}/{month?}         日期归档
@@ -27,6 +28,18 @@ class SitePageController extends Controller
     }
 
     /** GET /taxonomy/{taxonomy}/{term} */
+    /**
+     * 旧首页地址兜底：/home、/index、/index.html 还出现在外部链接、旧书签和手机上手动输入的地址里，
+     * 站点首页实际是 /，这里统一 301 过去，避免用户撞见 404。
+     */
+    public function homeAlias(Request $request)
+    {
+        $codes = array_values(array_filter(app(LocaleManager::class)->allCodes()));
+        $first = $request->segment(1);
+        $to = ($first !== null && in_array($first, $codes, true)) ? '/' . $first : '/';
+
+        return redirect($to, 301);
+    }
     public function taxonomy(Request $request, string $taxonomy, string $term)
     {
         $tax = preg_replace('/[^a-z0-9_\-]/i', '', $taxonomy) ?: '';
@@ -141,7 +154,7 @@ class SitePageController extends Controller
     /**
      * GET /archive —— 归档矩阵（S-04）
      *
-     * 分类、标签、作者、日期、类型分成五套互不相干的 URL，想「同时按
+     * WordPress 里分类、标签、作者、日期、类型是五套互不相干的 URL，想「同时按
      * 分类+作者+月份看」只能装插件或者手工拼查询串。这里把五维收进一个入口：
      *   /archive                          出矩阵导航（每类有多少条）
      *   /archive?type=product&year=2026    组合筛，任意维度可叠加，都能分页、都能分享
@@ -279,7 +292,7 @@ class SitePageController extends Controller
     /**
      * GET /search?q=
      *
-     * 搜索范围：除了标题、摘要、正文，还会命中自定义字段的值
+     * 与 WP 的区别：除了标题、摘要、正文，还会命中自定义字段的值
      * （花型的花宽、色数、机号这些都存在 post_meta 里，搜不到等于白存）。
      */
     public function search(Request $request)
@@ -366,7 +379,7 @@ class SitePageController extends Controller
     }
 
     /**
-     * GET /attachment/{id} —— 媒体附件页（attachment 模板）
+     * GET /attachment/{id} —— 媒体附件页（WP 的 attachment 模板）
      *
      * 媒体库里的每个文件都有一个可分享的落地页：图片直接看大图，
      * 文件给出下载入口和元信息。候选链 `attachment` → `content.attachment`。
@@ -390,7 +403,7 @@ class SitePageController extends Controller
     }
 
     /**
-     * GET /privacy —— 隐私政策页（privacy-policy 模板）
+     * GET /privacy —— 隐私政策页（WP 的 privacy-policy 模板）
      *
      * 内容不写死：设置 `privacy_page_id` 指向哪个页面就渲染哪个页面；
      * 没配就出一页说明，告诉你去哪儿配。候选链 `privacy` → `content.privacy`。
@@ -428,7 +441,7 @@ class SitePageController extends Controller
     }
 
     /**
-     * GET /embed/{id} —— 极简嵌入页（embed 模板）
+     * GET /embed/{id} —— 极简嵌入页（WP 的 embed 模板）
      *
      * 只有内容本身，没有页头页脚，供 iframe 引用：把一篇文章/一个花型说明
      * 嵌到别的站点或文档里。候选链 `embed` → `content.embed`。

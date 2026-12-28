@@ -19,6 +19,11 @@ return function (): void {
     // 首页
     Route::get('/', [\App\Modules\Content\Controllers\SiteHomeController::class, 'index']);
 
+    // 旧首页地址兜底（/home /index /index.html → 首页，301，保留语种前缀）
+    foreach (['/home', '/index', '/index.html'] as $legacyHome) {
+        Route::get($legacyHome, [\App\Modules\Content\Controllers\SitePageController::class, 'homeAlias']);
+    }
+
     // 服务端渲染的内容页：URL 规则与后台「访问地址」、sitemap 保持一致
     Route::get('/post/{slug}', [\App\Modules\Content\Controllers\ArticlePageController::class, 'single'])
         ->where('slug', '[^/]+');
