@@ -30,6 +30,20 @@
             'mainEntityOfPage' => $canonical ?? null,
         ]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
     </script>
+    <style>
+        .rel-patterns{margin-top:18px;padding:20px 28px 24px;background:#fff;border:1px solid #e5e8ec;border-radius:10px}
+        .rp-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+        .rp-head h3{margin:0;font-size:16px}
+        .rp-head a{font-size:13px;color:#0f3d5c;text-decoration:none}
+        .rp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+        .rp-card{display:block;text-decoration:none;color:inherit;border:1px solid #eceff3;border-radius:8px;overflow:hidden;transition:border-color .15s,transform .15s}
+        .rp-card:hover{border-color:#c9d3dd;transform:translateY(-1px)}
+        .rp-img{display:block;background:#f6f7f9;aspect-ratio:1/1;overflow:hidden}
+        .rp-img img{width:100%;height:100%;object-fit:cover;display:block}
+        .rp-name{display:block;padding:8px 10px 2px;font-size:13px;line-height:1.4;color:#16202b}
+        .rp-meta{display:block;padding:0 10px 10px;font-size:11px;color:#8a949e}
+        @media(max-width:720px){.rp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    </style>
 @endpush
 
 @section('title', $seoTitle)
@@ -119,6 +133,42 @@
         <div class="after-content" style="margin-top:18px">
             @include('content.widgets', ['area' => 'after_content'])
         </div>
+    @endif
+
+    {{-- 文章 → 花型：读完工艺说明的人，下一步就是挑图 --}}
+    <?php
+        $__patterns = collect();
+        if ((($post->post_type ?? 'post')) === 'post') {
+            $__patterns = \Illuminate\Support\Facades\DB::table('posts')
+                ->where('post_type', 'product')
+                ->where('status', 1)
+                ->whereNull('deleted_at')
+                ->orderByDesc('published_at')
+                ->limit(6)
+                ->get(['id', 'title', 'meta', 'summary']);
+        }
+    ?>
+    @if($__patterns->isNotEmpty())
+        <section class="rel-patterns">
+            <div class="rp-head">
+                <h3>挑一款花型上手</h3>
+                <a href="/shop/patterns">浏览全部花型 →</a>
+            </div>
+            <div class="rp-grid">
+                @foreach($__patterns as $rp)
+                    <?php $__m = json_decode((string) ($rp->meta ?? '{}'), true) ?: []; ?>
+                    <a class="rp-card" href="/shop/pattern/{{ $rp->id }}">
+                        @if(!empty($__m['main_image']))
+                            <span class="rp-img"><img src="{{ $__m['main_image'] }}" alt="{{ $rp->title }}" loading="lazy"></span>
+                        @endif
+                        <span class="rp-name">{{ $rp->title }}</span>
+                        @if(!empty($rp->summary))
+                            <span class="rp-meta">{{ \Illuminate\Support\Str::limit($rp->summary, 24) }}</span>
+                        @endif
+                    </a>
+                @endforeach
+            </div>
+        </section>
     @endif
 
     @include('content.comments')
