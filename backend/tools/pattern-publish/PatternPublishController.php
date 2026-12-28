@@ -55,7 +55,10 @@ class PatternPublishController extends BaseController
             return $this->error('上架失败：' . $e->getMessage(), 500);
         }
 
-        return $this->success($res, '上架成功');
+        // 两种投放语义共用这一个接口：status=0 存草稿（前台不可见），status=1 直接上架
+        $msg = ((int) ($res['status'] ?? 1) === 1) ? '已上架' : '已存为草稿';
+
+        return $this->success($res, $msg);
     }
 
     public function check(Request $request)
