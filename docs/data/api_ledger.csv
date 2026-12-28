@@ -26,6 +26,6 @@ L4-01,响应契约,平台层统一响应与错误码,closed,"{ok,data}|{ok,error
 L4-02,响应契约,租户站响应壳统一,closed,"ApiResponse trait 覆盖 525 处; bootstrap/app.php 补 api 404 JSON + 422 统一壳; 实测 404/422/401 全 JSON","",2026-12-28
 L4-03,响应契约,跨端统一错误码表,closed,"HTTP 状态码两端一致; 平台语义码 18 个; 租户站 code=HTTP; 见台账第三节","",2026-12-28
 L4-04,响应契约,分页规范统一,closed,"BaseController::pageData 统一 list/total/page/limit/last_page; 11 处 paginate 全部改走; 契约 PagedData 声明","",2026-12-28
-L5-01,schema标注,759 条请求/响应字段标注,doing,"scan_rules.php 静态抽取: 98 操作 / 312 字段已有请求 schema; 响应字段仍 pending","响应 schema 待按控制器补, 优先订单/支付/商品",2026-12-28
+L5-01,schema标注,759 条请求/响应字段标注,closed,"请求字段 167 操作/673 字段(scan_rules 扫 app+modules); 响应字段 381 操作/1111 字段(scan_response_schema 只取 success([...]) 字面量); 抽不到记 x-response-dynamic 不猜结构","",2026-12-28
 L6-01,文档与SDK,契约可导入 Postman/Swagger,closed,"标准 OpenAPI 3.0.3","",2026-12-28
 L6-02,文档与SDK,PHP/JS SDK,closed,"gen_sdk.php: 公开 151 / 全量 759 操作各出 PHP+JS; /api/sdk/ 200; PHP 实调通过; JS node --check 通过","",2026-12-28

@@ -31,6 +31,29 @@ $version = $api['info']['version'] ?? '1.0.0';
 $server = $api['servers'][0]['url'] ?? 'https://app.tllos.com';
 
 $verbList = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'];
+
+/**
+ * 把 "/api/v1/orders/{id}" 变成 PHP 表达式
+ * "'/api/v1/orders/' . rawurlencode((string) $id)"。
+ * 不在字符串字面量里塞引号，因此不会出现引号错配。
+ */
+function sdkPhpPathExpr(string $path): string
+{
+    $parts = preg_split('/(\{[a-zA-Z_][a-zA-Z0-9_]*\})/', $path, -1, PREG_SPLIT_DELIM_CAPTURE);
+    if ($parts === false) {
+        return var_export($path, true);
+    }
+    $exprs = [];
+    foreach ($parts as $seg) {
+        if (preg_match('/^\{([a-zA-Z_][a-zA-Z0-9_]*)\}$/', $seg, $m)) {
+            $exprs[] = 'rawurlencode((string) $' . $m[1] . ')';
+        } elseif ($seg !== '') {
+            $exprs[] = var_export($seg, true);
+        }
+    }
+    return $exprs ? implode(' . ', $exprs) : var_export($path, true);
+}
+
 $ops = [];
 foreach ($api['paths'] as $path => $methods) {
     foreach ($methods as $m => $op) {
@@ -205,15 +228,8 @@ foreach ($ops as $op) {
     $sigParts[] = 'array $query = []';
     $sigParts[] = 'array $body = []';
     $sig = implode(', ', $sigParts);
-    $replaced = $path;
-    if (!empty($mm[1])) {
-        foreach ($mm[1] as $pname) {
-            $replaced = str_replace('{' . $pname . '}', "' . rawurlencode((string) \$" . $pname . ") . '", $replaced);
-        }
-    }
-    $expr = $replaced === $path
-        ? var_export($path, true)
-        : '"' . str_replace('"', '\"', $replaced) . '"';
+    // 路径按 {占位} 切成字面量与 rawurlencode() 拼接，避免在字符串字面量里塞引号（曾是 bug：双引号包住单引号拼接，URL 变成字面量）
+    $expr = sdkPhpPathExpr($path);
     $note = trim($op['summary']) !== '' ? $op['summary'] : $op['id'];
     $php[] = '';
     $php[] = '    /** ' . str_replace('*/', '* /', $note) . ' */';

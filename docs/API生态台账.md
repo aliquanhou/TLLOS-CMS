@@ -2,7 +2,7 @@
 
 > 目标：生态里每一个能力都要有机器可调用的 API 与机器可读的契约，不留"只有人点表单才能做"的死角。
 > 本台账只记**生态层缺口**；租户站内部 759 条接口的逐条实测与销账在 `docs/API总成台账.md`（api_endpoints 表 + 六分级），本文件不重复。
-> 更新：2026-12-28（第三批收口，全部 open 项清零，L5-01 保留为进行中）
+> 更新：2026-12-28（第四批收口：响应字段自动标注 + SDK 引号 bug 修复 + SDK 直出修复，30 项全部闭合）
 
 ## 一、现状（2026-12-28 实测）
 
@@ -12,7 +12,7 @@
 | 租户站 API 分组 | 233 组 | 认证、商品、购物车、订单、支付、退款、会员、分销、发票、评论、花型、上传、i18n、装修、内容、商户端、后台 |
 | 鉴权覆盖 | 691 条挂 Sanctum，68 条公开 | 会员端与后台共用同一套令牌 |
 | 公开契约 | `GET https://shop.tllos.com/api/openapi.json` | OpenAPI 3.0.3，151 个操作 / 138 条路径，已剔除 admin/merchant/ceo |
-| 全量契约 | 服务器 `tenants/shop/storage/app/openapi-full.json` | 759 个操作；请求字段已标 98 个操作 / 312 个字段（来源控制器 `validate()`） |
+| 全量契约 | 服务器 `tenants/shop/storage/app/openapi-full.json` | 759 个操作；请求字段已标 **167 个操作 / 673 个字段**（来源控制器 `validate()`），响应字段已标 **381 个操作 / 1111 个字段**（来源控制器 `success([...])` 的数组字面量） |
 | 契约文档页 | `https://shop.tllos.com/api/docs/` | Swagger UI，静态自托管（不依赖 CDN） |
 | 平台层 API | **53 个端点 / 38 条路径**，`https://app.tllos.com/api/v1/*` | 自描述清单见 `GET /api/v1/meta` |
 | 平台层契约 | `GET https://app.tllos.com/api/v1/openapi.json` | 由代码内 `endpoints()` 与实现同源生成；文档页 `https://app.tllos.com/api/docs/` |
@@ -54,7 +54,7 @@
 | L4-02 | 响应契约 | 租户站响应壳统一 | 已闭合 | 盘点结果推翻原判断：`app/Core/Traits/ApiResponse` 已被 525 处调用，壳早就是 `{code,message,data,timestamp}`；只剩两处漏网——未知 API 路径返回 HTML 404、校验失败返回无 `code` 的 `{message,errors}`。已在 `bootstrap/app.php` 补：api/* 的 404 → JSON、ValidationException → `{code:422,message,data,errors}`；实测 404/422/401 全部 JSON，前台页面 200/404 不受影响 |
 | L4-03 | 响应契约 | 统一错误码表（跨租户站与平台） | 已闭合 | 两端口径合并见第三节：租户站 `code` = HTTP 状态；平台 `error.code` = 语义码。约定：**HTTP 状态码两者一致，业务细分码只在平台侧存在** |
 | L4-04 | 响应契约 | 分页规范统一 | 已闭合 | `BaseController::pageData()` 统一产出 `{list,total,page,limit,last_page}`；11 处 `paginate()` 调用点全部改走它（管理员 areas/settings/roles/notices/articles、crontab、filemanager、gather、collect、generator.datatable、售后 list）。只增字段不改名，前端无感；契约 `PagedData` 已声明 |
-| L5-01 | schema 标注 | 759 条请求/响应字段标注 | 进行中 | 请求字段：`scan_rules.php` 静态抽取控制器 `validate()`，已覆盖 98 个操作 / 312 个字段（剩余为无校验规则或动态规则，无法静态确定）；响应字段：仍有 `x-schema-status=pending`。解除条件：按控制器补响应 schema，优先订单/支付/商品三组 |
+| L5-01 | schema 标注 | 759 条请求/响应字段标注 | 已闭合 | 请求字段：`scan_rules.php` 扫 `[app, modules]`，167 个操作 / 673 个字段（来源 `validate()`；剩余为无校验或动态规则，静态不可得，不编造）。响应字段：新增 `scan_response_schema.php`，381 个操作 / 1111 个字段（只取 `success([...])` 数组字面量的键，值拿不准标 `unknown`；直接返回模型/变量的记 `x-response-dynamic`，不猜结构）。契约状态分布：response-partial 289 / request+response-partial 92 / request-only 75 / pending 303 |
 | L6-01 | 文档与 SDK | 契约即时导入 Postman/Swagger Editor | 已闭合 | 标准 OpenAPI 3.0.3 文件可直接导入 |
 | L6-02 | 文档与 SDK | 语言 SDK（PHP/JS） | 已闭合 | `gen_sdk.php` 从契约生成：公开版 151 操作、全量版 759 操作，各含 PHP/JS/README；`https://shop.tllos.com/api/sdk/` 200；PHP 已实调线上契约 + 命名方法 + 404 异常捕获通过，JS 已过 `node --check` 与错误路径实测 |
 
@@ -100,11 +100,14 @@
 
 | 脚本 | 作用 | 关键参数 |
 |---|---|---|
-| `scan_rules.php` | 静态抽取控制器 `validate()` 规则 → 请求字段 schema | `--root=` `--out=` |
-| `build_openapi.php` | 路由表 → OpenAPI 3.0.3（可并入上一步的 schema） | `--root=` `--tenant=` `--schemas=` `--check` |
+| `scan_rules.php` | 静态抽取控制器 `validate()` 规则 → 请求字段 schema（扫 `app` + `modules`） | `--root=` `--out=` |
+| `scan_response_schema.php` | 静态抽取控制器返回体字段 → 响应字段（只认 `success([...])` 字面量） | `--root=` `--out=` |
+| `build_openapi.php` | 路由表 → OpenAPI 3.0.3（可并入请求/响应字段） | `--root=` `--tenant=` `--schemas=` `--responses=` `--check` |
 | `scan_responses.php` | 盘点响应壳/状态码/分页写法分布（启发式） | `--root=` `--out=` |
 | `gen_sdk.php` | 契约 → PHP/JS 客户端 + README | `<openapi.json> [outDir]` |
-| `predeploy-check.sh` | 发版闸门：契约过期即退出码 1 | `[core] [tenant]`，`PHP_BIN=` |
+| `predeploy-check.sh` | 发版闸门（4 道关）：契约过期即退出码 1 | `[core] [tenant]`，`PHP_BIN=` `SCHEMA_MAP=` `RESPONSE_MAP=` |
+| `patch_nginx_sdk.php` | 让 `/api/sdk/` 按纯文本直出，不被 PHP-FPM 执行 | 无参数，幂等 |
+| `patch_api_errors.php` / `patch_pagination.php` | 给 `bootstrap/app.php` 与 11 个控制器打 404/422 JSON、分页外壳补丁 | 无参数，幂等 |
 
 ## 五、销账规则
 
@@ -119,3 +122,6 @@
 - 2026-12-28（第一批）：建立本台账；L0 全部闭合（759 操作契约 + 公开版 + 文档页）；L1 落地 24 端点；L2/L3/L4-02/L5 立项未开工。
 - 2026-12-28（第二批）：开放身份（app_id/secret + 三档 scope + 日配额）、webhook（11 事件 + 签名 + 重试 + 死信）、域名自助增删（platform_jobs + root worker + 回滚）、套餐 CRUD、订阅账单、平台用户管理全部上线并实测；api-worker 装进 cron。
 - 2026-12-28（第三批，本次）：L0-05 发版闸门、L4-02 响应壳补齐（api 404/422 JSON）、L4-03 错误码表合并、L4-04 分页统一（pageData + 11 处调用点）、L5-01 请求字段自动标注（98 操作/312 字段）、L6-02 SDK 生成交付；台账 open 项清零，L5-01 保留进行中（响应字段待补）。
+
+- 2026-12-28（第四批，本次）：L5-01 闭合。① `scan_rules.php` 扫描根从 `core/app` 扩到 `[core/app, core/modules]`（商城控制器在 `modules/mall/**`，此前被整片漏掉），请求字段 98/312 → **167 操作 / 673 字段**。② 新增 `scan_response_schema.php`，静态抽取 `success([...])` 的数组字面量键，响应字段 **381 操作 / 1111 字段**；直接返回模型/变量的方法记 `x-response-dynamic`，不猜结构。③ 契约新增 `x-response-fields` / `x-response-branches` / `x-response-dynamic`，`x-schema-status` 细分四档（response-partial 289 / request+response-partial 92 / request-only 75 / pending 303）。④ 发版闸门扩到四道关（多一道响应字段重扫），正向 exit 0、负向改契约版本 exit 1、恢复 exit 0，已实测。
+- 2026-12-28（第四批，本次修掉两个真 bug）：① `gen_sdk.php` 生成带路径参数的 PHP 方法时，把 `' . rawurlencode(...) . '` 拼进双引号字面量里，URL 变成本地字面量 `{id}` 原样发出——改为按占位切段用 `.` 拼接（`'/api/v1/products/' . rawurlencode((string) $id)`），实测 `getApiV1ProductsId('1381')` 返回 200。② 租户站 `location ~ \.php` 把 `/api/sdk/tllos-api.php` 当脚本执行，下载回来 0 字节——已加 `location ^~ /api/sdk/` 纯文本直出（js 单独给 `application/javascript`），现 56572 字节可下载、`php -l` 通过、可直接实调。

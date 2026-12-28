@@ -20,6 +20,7 @@
 $root = dirname(__DIR__);
 $tenant = getenv('TLLOS_TENANT') ?: '';
 $schemasFile = '';
+$responsesFile = '';
 $checkOnly = false;
 foreach ($argv as $a) {
     if (str_starts_with($a, '--root=')) {
@@ -28,6 +29,8 @@ foreach ($argv as $a) {
         $tenant = rtrim(substr($a, 9), '/');
     } elseif (str_starts_with($a, '--schemas=')) {
         $schemasFile = substr($a, 10);
+    } elseif (str_starts_with($a, '--responses=')) {
+        $responsesFile = substr($a, 12);
     } elseif ($a === '--check') {
         $checkOnly = true;
     }
@@ -39,6 +42,10 @@ if ($tenant === '' || !is_dir($tenant)) {
 $schemaMap = [];
 if ($schemasFile !== '' && is_file($schemasFile)) {
     $schemaMap = json_decode((string) file_get_contents($schemasFile), true) ?: [];
+}
+$responseMap = [];
+if ($responsesFile !== '' && is_file($responsesFile)) {
+    $responseMap = json_decode((string) file_get_contents($responsesFile), true) ?: [];
 }
 
 $raw = shell_exec('cd ' . escapeshellarg($tenant) . ' && php8.2 ' . escapeshellarg($root . '/artisan') . ' route:list --path=api --json 2>/dev/null');
@@ -67,7 +74,7 @@ $AREA_NAMES = [
 
 $paths = [];
 $tags = [];
-$stat = ['total' => 0, 'auth' => 0, 'anon' => 0, 'dup' => 0, 'schema_ops' => 0, 'schema_fields' => 0];
+$stat = ['total' => 0, 'auth' => 0, 'anon' => 0, 'dup' => 0, 'schema_ops' => 0, 'schema_fields' => 0, 'resp_ops' => 0, 'resp_fields' => 0];
 
 foreach ($routes as $r) {
     $uri = trim((string) $r['uri'], '/');
@@ -122,8 +129,9 @@ foreach ($routes as $r) {
     $stat['total']++;
     $stat[$store]++;
 
-    // 该控制器方法在代码里的校验规则（scan_rules.php 产物）
+    // 该控制器方法在代码里的校验规则（scan_rules.php 产物）与返回体字段（scan_response_schema.php 产物）
     $sa = $schemaMap[$action] ?? [];
+    $rs = $responseMap[$action] ?? [];
 
     foreach ($methods as $method) {
         $key = strtolower($method);
@@ -184,7 +192,6 @@ foreach ($routes as $r) {
                     'required' => (bool) $required,
                     'content' => ['application/json' => ['schema' => $obj]],
                 ];
-                $op['x-schema-status'] = 'request-only';
             } else {
                 $params = [];
                 foreach ($sa as $field => $def) {
@@ -197,7 +204,6 @@ foreach ($routes as $r) {
                     ];
                 }
                 $op['parameters'] = $params;
-                $op['x-schema-status'] = 'request-only';
             }
             $stat['schema_ops']++;
             $stat['schema_fields'] += count($sa);
@@ -208,6 +214,27 @@ foreach ($routes as $r) {
                     'application/json' => ['schema' => ['$ref' => '#/components/schemas/GenericPayload']],
                 ],
             ];
+        }
+
+        // 响应字段：只写代码里真实出现的数组字面量键，类型拿不准的记 unknown
+        $hasResp = false;
+        if (!empty($rs['literal'])) {
+            $hasResp = true;
+            $op['x-response-fields'] = $rs['literal'];
+            $op['x-response-branches'] = (int) ($rs['calls'] ?? 0);
+            if (!empty($rs['dynamic'])) {
+                $op['x-response-dynamic'] = true;
+            }
+            $stat['resp_ops']++;
+            $stat['resp_fields'] += count($rs['literal']);
+        }
+
+        if ($sa && $hasResp) {
+            $op['x-schema-status'] = 'request+response-partial';
+        } elseif ($sa) {
+            $op['x-schema-status'] = 'request-only';
+        } elseif ($hasResp) {
+            $op['x-schema-status'] = 'response-partial';
         }
 
         $paths[$path][$key] = $op;
@@ -257,8 +284,10 @@ $base = [
         'title' => 'TLLOS 租户站 API',
         'version' => '1.0.0',
         'description' => "本契约由路由表自动生成：path / method / 鉴权 / 分组 均为真实路由；"
-            . "带 x-schema-status=request-only 的接口，请求字段来自控制器 validate() 规则。\n"
-            . "响应统一为 {code,message,data,timestamp}，分页接口另带 pagination；错误码与 HTTP 状态一致（401/403/404/422/429）。\n"
+            . "x-schema-status 取值 request-only / response-partial / request+response-partial / pending："
+            . "请求字段来自控制器 validate() 规则，响应字段（x-response-fields）只写代码里真实出现的数组字面量键，"
+            . "直接返回模型/变量的接口记 x-response-dynamic，不猜结构。\n"
+            . "响应统一为 {code,message,data,timestamp}，分页数据在 data 内为 {list,total,page,limit,last_page}；错误码与 HTTP 状态一致（401/403/404/422/429）。\n"
             . "鉴权：Bearer Token（Laravel Sanctum），管理端与会员端共用同一套令牌。",
     ],
     'servers' => [
@@ -359,5 +388,7 @@ echo json_encode([
     'tag数' => count($tags),
     '请求字段已标操作数' => $stat['schema_ops'],
     '请求字段已标字段数' => $stat['schema_fields'],
+    '响应字段已标操作数' => $stat['resp_ops'],
+    '响应字段已标字段数' => $stat['resp_fields'],
     '产物' => [$fullFile, $pubFile],
 ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), "\n";

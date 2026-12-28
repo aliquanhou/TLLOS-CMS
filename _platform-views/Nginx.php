@@ -123,6 +123,23 @@ server {
         deny all;
     }
 
+    # API SDK 是给外部开发者下载的源码包：绝不能被 PHP-FPM 执行（否则 .php 被跑成空响应）。
+    # ^~ 优先于 \.php 正则；js 单独给正确 MIME，便于 <script src> 直接引用。
+    location = /api/sdk/tllos-api.js {
+        default_type application/javascript;
+        charset utf-8;
+        try_files \$uri =404;
+        add_header Cache-Control "public, max-age=300" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+    location ^~ /api/sdk/ {
+        default_type text/plain;
+        charset utf-8;
+        try_files \$uri =404;
+        add_header Cache-Control "public, max-age=300" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
     access_log /var/log/nginx/{$slug}.access.log;
     error_log  /var/log/nginx/{$slug}.error.log;
 }

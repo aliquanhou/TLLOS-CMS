@@ -305,10 +305,16 @@ function findMethodName(string $src, int $pos): ?string
 }
 
 $files = [];
-$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/app', FilesystemIterator::SKIP_DOTS));
-foreach ($it as $f) {
-    if ($f->getExtension() === 'php') {
-        $files[] = $f->getPathname();
+$dirs = [$root . '/app', $root . '/modules'];
+foreach ($dirs as $d) {
+    if (!is_dir($d)) {
+        continue;
+    }
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($d, FilesystemIterator::SKIP_DOTS));
+    foreach ($it as $f) {
+        if ($f->getExtension() === 'php') {
+            $files[] = $f->getPathname();
+        }
     }
 }
 sort($files);
