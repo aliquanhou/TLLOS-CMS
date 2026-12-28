@@ -24,11 +24,23 @@ class SeoShell
      * @param array{
      *   title:string, description:string, canonical:string, image:string,
      *   robots?:string, ogType?:string, locale?:string, siteName?:string,
-     *   bodyHtml?:string, jsonLd?:array
+     *   bodyHtml?:string, jsonLd?:array, lang?:string
      * } $seo
      */
     public static function render(string $html, array $seo): string
     {
+        // 文档语言：英文页要如实标 en，否则浏览器/朗读器/翻译插件都按中文处理
+        if (!empty($seo['lang'])) {
+            $lang = preg_replace('~[^A-Za-z\-]~', '', (string) $seo['lang']);
+            if ($lang !== '') {
+                if (preg_match('~<html[^>]*\blang="[^"]*"~i', $html)) {
+                    $html = preg_replace('~<html([^>]*?)\blang="[^"]*"~i', '<html$1lang="' . $lang . '"', $html, 1);
+                } else {
+                    $html = preg_replace('~<html\b~i', '<html lang="' . $lang . '"', $html, 1);
+                }
+            }
+        }
+
         $title = self::e($seo['title'] ?? '');
         $newTitle = '<title>' . $title . '</title>';
         if (preg_match('~<title>.*?</title>~is', $html)) {
@@ -62,6 +74,11 @@ class SeoShell
             foreach ($pairs as $key => $val) {
                 $html = self::setMeta($html, $attr, $key, $val);
             }
+        }
+
+        // keywords 只有在显式给了才改写：中文页保留站内原有中文关键词，英文页换成英文词
+        if (!empty($seo['keywords'])) {
+            $html = self::setMeta($html, 'name', 'keywords', (string) $seo['keywords']);
         }
 
         $html = self::setCanonical($html, (string) ($seo['canonical'] ?? ''));

@@ -57,11 +57,21 @@ class ShopEntryController extends Controller
 
         // 商品详情页：把壳填成一张能被读懂的页面
         if (preg_match('~^/shop/pattern/(\d+)/?$~', $request->getPathInfo(), $m)) {
-            $seo = $this->patternSeo((int) $m[1]);
+            $en = $this->wantEnglish($request);
+            $seo = $this->patternSeo((int) $m[1], $en);
 
             if ($seo === null) {
                 // 不存在或已下架：壳照常给前端（前端自己渲染 404 页），但状态码与索引策略如实
-                $html = SeoShell::render($html, [
+                $html = SeoShell::render($html, $en ? [
+                    'title' => 'Pattern not found · TLLOS Pattern Library',
+                    'description' => 'This pattern does not exist or has been delisted. Browse all jacquard BMP patterns at the TLLOS Pattern Library.',
+                    'canonical' => url('/shop'),
+                    'image' => url('/og-default.jpg'),
+                    'robots' => 'noindex, follow',
+                    'lang' => 'en',
+                    'siteName' => 'TLLOS Pattern Library',
+                    'locale' => 'en_US',
+                ] : [
                     'title' => '花型不存在 · TLLOS 花型库',
                     'description' => '该花型不存在或已下架，可在 TLLOS 花型库浏览全部在售提花 BMP。',
                     'canonical' => url('/shop'),
@@ -79,9 +89,32 @@ class ShopEntryController extends Controller
     }
 
     /**
-     * 一件商品的 SEO 上下文；查不到返回 null（由入口门转成 404 + noindex）。
+     * 请求方要不要英文页：?lang=en 优先，其次 Accept-Language 的首选语言是 en。
+     * 只认第一语言标签，避免 "en;q=0.1, zh-CN;q=0.9" 这种把中文用户判成英文。
      */
-    protected function patternSeo(int $id): ?array
+    protected function wantEnglish(Request $request): bool
+    {
+        $q = strtolower(trim((string) $request->query('lang', '')));
+        if ($q !== '') {
+            return str_starts_with($q, 'en');
+        }
+
+        $al = strtolower((string) $request->header('Accept-Language', ''));
+        if ($al === '') {
+            return false;
+        }
+
+        $first = trim(explode(',', $al)[0]);
+        $first = trim(explode(';', $first)[0]);
+
+        return str_starts_with($first, 'en');
+    }
+
+    /**
+     * 一件商品的 SEO 上下文；查不到返回 null（由入口门转成 404 + noindex）。
+     * $en=true 时输出英文版（台账 W-051 直译英文名 + W-052 英文页无中文残留）。
+     */
+    protected function patternSeo(int $id, bool $en = false): ?array
     {
         $p = Product::query()->where('id', $id)->where('status', 1)->first();
 
@@ -89,18 +122,82 @@ class ShopEntryController extends Controller
             return null;
         }
 
+        // 原始列：name 是中文真名，name_en 是直译英文名。不能用 getAttribute，
+        // 否则会受当前 locale 的译文回落影响，中英文两个版本会串。
+        $zhName = trim((string) $p->getRawOriginal('name'));
+        $enName = trim((string) $p->getRawOriginal('name_en'));
+        if ($zhName === '') {
+            $zhName = (string) $p->name;
+        }
+        if ($enName === '') {
+            $enName = $zhName;
+        }
+        $name = $en ? $enName : $zhName;
+
         $meta = DB::table('pattern_files')->where('product_id', $id)->first();
         $w = $meta->width ?? null;
         $h = $meta->height ?? null;
         $colors = $meta->colors_used ?? null;
 
-        $size = ($w && $h) ? ($w . '×' . $h . ' 像素') : '';
-        $colorTxt = $colors ? ('，' . $colors . ' 色') : '';
-
         $img = (string) ($p->main_image ?: $p->cover_image ?: '');
         $imgUrl = $img === ''
             ? url('/og-default.jpg')
             : (preg_match('~^https?://~i', $img) ? $img : url($img));
+
+        $price = number_format((float) $p->price, 2, '.', '');
+        $canonical = url('/shop/pattern/' . $id);
+
+        if ($en) {
+            $size = ($w && $h) ? ($w . '×' . $h . ' px') : '';
+            $colorTxt = $colors ? (', ' . $colors . ' colors') : '';
+
+            $title = $name . ($size !== '' ? ' · ' . $size : '') . ' Jacquard BMP Pattern | TLLOS Pattern Library';
+            $descFull = $name . ($size !== '' ? ', ' . $size : '') . $colorTxt
+                . '. 8-bit indexed BMP pattern, 1 px = 1 needle. Instant download after payment, ready to import into knit CAD.';
+
+            $specs = array_values(array_filter([$size, $colors ? ($colors . ' colors') : '', '8-bit BMP original', '1 px = 1 needle']));
+
+            $body = '<div style="font:15px/1.7 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1b1b1b">'
+                . '<h1 style="font-size:20px;margin:0 0 10px">' . e($name) . '</h1>'
+                . '<p style="margin:0 0 6px">' . e(implode(' · ', $specs)) . '</p>'
+                . '<p style="margin:0 0 6px">Price ¥' . $price . '. Download the original file right after payment — ready to import into knit CAD.</p>'
+                . '</div>';
+
+            return [
+                'title' => $title,
+                'description' => mb_substr($descFull, 0, 150),
+                'canonical' => $canonical,
+                'image' => $imgUrl,
+                'ogType' => 'product',
+                'robots' => 'index, follow',
+                'bodyHtml' => $body,
+                'lang' => 'en',
+                'siteName' => 'TLLOS Pattern Library',
+                'locale' => 'en_US',
+                'keywords' => 'TLLOS, pattern library, jacquard pattern, BMP pattern, circular knitting machine patterns, knitting design, knit CAD',
+                'jsonLd' => [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'Product',
+                    'name' => $name,
+                    'image' => [$imgUrl],
+                    'description' => mb_substr($descFull, 0, 300),
+                    'sku' => 'TLLOS-P' . str_pad((string) $id, 6, '0', STR_PAD_LEFT),
+                    'brand' => ['@type' => 'Brand', 'name' => 'TLLOS'],
+                    'inLanguage' => 'en',
+                    'offers' => [
+                        '@type' => 'Offer',
+                        'url' => $canonical,
+                        'priceCurrency' => 'CNY',
+                        'price' => $price,
+                        'availability' => 'https://schema.org/InStock',
+                        'itemCondition' => 'https://schema.org/NewCondition',
+                    ],
+                ],
+            ];
+        }
+
+        $size = ($w && $h) ? ($w . '×' . $h . ' 像素') : '';
+        $colorTxt = $colors ? ('，' . $colors . ' 色') : '';
 
         $desc = trim((string) ($p->subtitle ?: ''));
         if ($desc === '') {
@@ -108,13 +205,10 @@ class ShopEntryController extends Controller
             $desc = mb_substr($desc, 0, 110);
         }
 
-        $price = number_format((float) $p->price, 2, '.', '');
-        $canonical = url('/shop/pattern/' . $id);
-
-        $title = $p->name . ($size !== '' ? ' · ' . $size : '') . ' 针织提花 BMP 花型 | TLLOS 花型库';
+        $title = $name . ($size !== '' ? ' · ' . $size : '') . ' 针织提花 BMP 花型 | TLLOS 花型库';
 
         $bits = array_values(array_filter(
-            [$p->name, $size . $colorTxt],
+            [$name, $size . $colorTxt],
             fn ($v) => trim((string) $v) !== ''
         ));
 
@@ -123,7 +217,7 @@ class ShopEntryController extends Controller
             . '8bit BMP 原件，1 像素 = 1 针，付款即下载，可直接导入 CAD 分解。';
 
         $body = '<div style="font:15px/1.7 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1b1b1b">'
-            . '<h1 style="font-size:20px;margin:0 0 10px">' . e($p->name) . '</h1>'
+            . '<h1 style="font-size:20px;margin:0 0 10px">' . e($name) . '</h1>'
             . '<p style="margin:0 0 6px">' . e(ltrim($size . $colorTxt, '，')) . ' · 8bit BMP 原件 · 1 像素 = 1 针</p>'
             . '<p style="margin:0 0 6px">价格 ¥' . $price . '，付款即下载原文件，可直接导入 CAD 分解。</p>'
             . ($desc !== '' ? '<p style="margin:0">' . e($desc) . '</p>' : '')
@@ -140,7 +234,7 @@ class ShopEntryController extends Controller
             'jsonLd' => [
                 '@context' => 'https://schema.org',
                 '@type' => 'Product',
-                'name' => $p->name,
+                'name' => $name,
                 'image' => [$imgUrl],
                 'description' => mb_substr($descFull, 0, 300),
                 'sku' => 'TLLOS-P' . str_pad((string) $id, 6, '0', STR_PAD_LEFT),
