@@ -1,39 +1,50 @@
 <template>
   <Teleport to="body">
     <div v-if="modelValue" class="ss-wrap" @click.self="close">
-        <div class="ss-panel" role="dialog" aria-modal="true">
-          <div class="ss-head">
-            <span class="ss-title">{{ copied ? t('share.copied') : t('share.title') }}</span>
-            <button class="ss-x" type="button" :aria-label="t('share.close')" @click="close">
-              <svg viewBox="0 0 24 24" width="15" height="15"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-
-          <div class="ss-row">
-            <button
-              v-for="ch in channels"
-              :key="ch.key"
-              class="ss-ch"
-              type="button"
-              @click="pick(ch)"
-            >
-              <span class="ss-ico" :style="{ background: ch.bg }">
-                <span class="ss-svg" v-html="ch.svg"></span>
-              </span>
-              <span class="ss-name">{{ ch.name }}</span>
-            </button>
-          </div>
-
-          <div class="ss-link">
-            <span class="ss-url">{{ shareUrl }}</span>
-            <button class="ss-copy" type="button" @click="copyAgain">{{ t('share.copy') }}</button>
-          </div>
-
-          <div class="ss-foot">{{ t('share.hint') }}</div>
+      <div class="ss-panel" role="dialog" aria-modal="true">
+        <div class="ss-head">
+          <span class="ss-title">{{ copied ? t('share.copied') : t('share.title') }}</span>
+          <button class="ss-x" type="button" :aria-label="t('share.close')" @click="close">
+            <svg viewBox="0 0 24 24" width="15" height="15"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+          </button>
         </div>
-    </div>
 
-    <div v-if="toast" class="ss-toast">{{ toast }}</div>
+        <div class="ss-row">
+          <button
+            v-for="ch in channels"
+            :key="ch.key"
+            class="ss-ch"
+            type="button"
+            @click="pick(ch)"
+          >
+            <span class="ss-ico" :style="{ background: ch.bg }">
+              <span class="ss-svg" v-html="ch.svg"></span>
+            </span>
+            <span class="ss-name">{{ ch.name }}</span>
+          </button>
+        </div>
+
+        <div class="ss-box">
+          <div class="ss-line">
+            <div class="ss-line-body">
+              <i class="ss-tag">{{ t('share.tagLink') }}</i>
+              <span class="ss-url">{{ shareUrl }}</span>
+            </div>
+            <button class="ss-act ss-act--solid" type="button" @click="copyLink">{{ t('share.copyLink') }}</button>
+          </div>
+
+          <div class="ss-line">
+            <div class="ss-line-body">
+              <i class="ss-tag">{{ t('share.tagText') }}</i>
+              <span class="ss-preview">{{ textPreview }}</span>
+            </div>
+            <button class="ss-act" type="button" @click="copyRich">{{ t('share.copyText') }}</button>
+          </div>
+        </div>
+
+        <div class="ss-foot" :class="{ 'is-ok': !!toast }">{{ toast || t('share.hint') }}</div>
+      </div>
+    </div>
   </Teleport>
 </template>
 
@@ -60,16 +71,30 @@ const shareUrl = computed(() => {
   return shortHome()
 })
 
+/** 规格串：252×252 · 5色 · 8bit BMP */
+const specLine = computed(() => {
+  const s = props.product?.specs || {}
+  const parts = []
+  if (s.width && s.height) parts.push(`${s.width}×${s.height}`)
+  if (s.colors) parts.push(`${s.colors}${t('share.colorUnit')}`)
+  if (s.bits) parts.push(`${s.bits}bit BMP`)
+  return parts.join(' · ')
+})
+
+/** 灰行里预览的那一小段，让人知道「文案」里有什么 */
+const textPreview = computed(() => {
+  const p = props.product
+  if (!p) return t('share.brand')
+  return [p.name, specLine.value, `¥${priceText(p.price)}`].filter(Boolean).join(' · ')
+})
+
+/** 发给人的完整文案：名 + 规格 + 一句卖点 + 价格 + 单独一行链接 */
 const shareText = computed(() => {
   const p = props.product
   if (!p) return `${t('share.brand')} ${shareUrl.value}`
-  const s = p.specs || {}
-  const bits = []
-  if (s.width && s.height) bits.push(`${s.width}×${s.height}`)
-  if (s.colors) bits.push(`${s.colors}${t('share.colorUnit')}`)
-  if (s.bits) bits.push(`${s.bits}bit BMP`)
-  const line2 = bits.length ? `${bits.join(' · ')} · ¥${priceText(p.price)}` : `¥${priceText(p.price)}`
-  return `${p.name}\n${line2}\n${shareUrl.value}`
+  const l2 = [t('share.lineFile'), specLine.value].filter(Boolean).join(' · ')
+  const l3 = t('share.linePrice', { price: priceText(p.price) })
+  return [p.name, l2, l3, shareUrl.value].filter(Boolean).join('\n')
 })
 
 const channels = computed(() => [
@@ -136,25 +161,25 @@ let toastTimer = null
 function showToast(msg) {
   toast.value = msg
   clearTimeout(toastTimer)
-  toastTimer = setTimeout(() => { toast.value = '' }, 1800)
+  toastTimer = setTimeout(() => { toast.value = '' }, 2000)
 }
 
-async function doCopy() {
+/** 只复制地址：要粘到浏览器地址栏，纯链接才不用手挑 */
+async function copyLink() {
+  const ok = await copyText(shareUrl.value)
+  copied.value = ok
+  showToast(ok ? t('share.toastLink') : t('share.toastFail'))
+}
+
+/** 复制整段文案：要发微信 / QQ，带名字规格才有说服力 */
+async function copyRich() {
   const ok = await copyText(shareText.value)
   copied.value = ok
-  return ok
+  showToast(ok ? t('share.toastText') : t('share.toastFail'))
 }
 
 async function pick(ch) {
-  const ok = await doCopy()
-  const label = ch.key === 'wechat' || ch.key === 'moments' ? '微信'
-    : ch.key === 'qq' ? 'QQ' : 'QQ空间'
-  showToast(ok ? t('share.toastPaste', { app: label }) : t('share.toastFail'))
-}
-
-async function copyAgain() {
-  const ok = await doCopy()
-  showToast(ok ? t('share.toastCopied') : t('share.toastFail'))
+  await copyRich()
 }
 
 function close() {
@@ -164,18 +189,20 @@ function close() {
 watch(() => props.modelValue, (v) => {
   if (v) {
     copied.value = false
-    doCopy()
+    copyRich()
   }
 })
 </script>
 
 <style scoped>
-/* 遮罩与面板包在一层里：只跑一个过渡，关掉就一定从 DOM 移除，
-   不会像两层 v-if 那样留下 opacity:0 的全屏元素挡住整页点击。 */
+/* 只用进场动画，不做离场：动画跑在 wrapper 的基础样式上，
+   没有 <transition> 就不会因为后台标签动画暂停而卡住元素，
+   关闭时 DOM 立刻移除，绝不会留一层透明遮罩挡住整页。 */
 .ss-wrap {
   position: fixed; inset: 0; z-index: 3000;
   background: rgba(0, 0, 0, .42);
   display: flex; align-items: flex-end; justify-content: center;
+  animation: ssMaskIn .18s ease;
 }
 .ss-panel {
   width: 100%; max-width: 460px;
@@ -183,6 +210,7 @@ watch(() => props.modelValue, (v) => {
   border-radius: 18px 18px 0 0;
   padding: 16px 16px calc(14px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -8px 32px rgba(0, 0, 0, .14);
+  animation: ssPanelUp .26s cubic-bezier(.32, .72, 0, 1);
 }
 .ss-head {
   display: flex; align-items: center; justify-content: space-between;
@@ -218,49 +246,50 @@ watch(() => props.modelValue, (v) => {
 .ss-svg { display: block; line-height: 0; }
 .ss-name { font-size: 12px; color: #4a4a4a; }
 
-.ss-link {
-  margin-top: 16px;
-  display: flex; align-items: center; gap: 10px;
-  background: #f6f6f4; border-radius: 10px;
-  padding: 9px 10px 9px 12px;
+/* 两条可复制的：纯链接 / 整段文案，分开摆，用途一眼能看懂 */
+.ss-box {
+  margin-top: 14px;
+  background: #f6f6f4;
+  border-radius: 12px;
+  overflow: hidden;
 }
-.ss-url {
-  flex: 1; min-width: 0;
-  font-size: 12px; color: #6a6a66;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+.ss-line {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 10px 10px 12px;
+}
+.ss-line + .ss-line { border-top: 1px solid #ecece8; }
+.ss-line-body { flex: 1; min-width: 0; }
+.ss-tag {
+  display: block; font-size: 10.5px; font-style: normal;
+  color: #9a9a96; margin-bottom: 2px;
+}
+.ss-url, .ss-preview {
+  display: block;
+  font-size: 12.5px; color: #2b2b2b;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.ss-copy {
+.ss-url { font-family: ui-monospace, Menlo, Consolas, monospace; color: #1f7a5c; }
+.ss-preview { font-size: 12px; color: #6a6a66; }
+.ss-act {
   flex: 0 0 auto;
-  border: 0; border-radius: 7px;
-  background: #1f7a5c; color: #fff;
+  border: 1px solid #dcdcd6; border-radius: 8px;
+  background: #fff; color: #3a3a36;
   font-size: 12px; font-weight: 600;
-  padding: 6px 12px; cursor: pointer;
+  padding: 7px 11px; cursor: pointer;
+  transition: background .15s, border-color .15s;
 }
-.ss-copy:active { opacity: .82; }
+.ss-act:hover { background: #f2f2ee; }
+.ss-act--solid {
+  background: #1f7a5c; border-color: #1f7a5c; color: #fff;
+}
+.ss-act--solid:hover { background: #1a6b50; }
 
 .ss-foot {
-  margin-top: 12px;
-  font-size: 11.5px; line-height: 1.5; color: #9a9a96;
+  margin-top: 12px; min-height: 34px;
+  font-size: 11.5px; line-height: 1.55; color: #9a9a96;
+  transition: color .15s ease;
 }
-
-.ss-toast {
-  position: fixed; z-index: 3010;
-  left: 50%; bottom: 190px; transform: translateX(-50%);
-  background: rgba(24, 24, 24, .9); color: #fff;
-  font-size: 13px; padding: 9px 16px; border-radius: 8px;
-  white-space: nowrap;
-}
-
-/* 只用进场动画，不做离场：动画跑在 wrapper 的基础样式上，
-   没有 <transition> 就不会因为后台标签动画暂停而卡住元素，
-   关闭时 DOM 立刻移除，绝不会留一层透明遮罩挡住整页。 */
-.ss-wrap {
-  animation: ssMaskIn .18s ease;
-}
-.ss-panel {
-  animation: ssPanelUp .26s cubic-bezier(.32, .72, 0, 1);
-}
+.ss-foot.is-ok { color: #0a8f4d; font-weight: 600; }
 
 @keyframes ssMaskIn { from { opacity: 0 } to { opacity: 1 } }
 @keyframes ssPanelUp {
