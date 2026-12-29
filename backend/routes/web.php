@@ -40,6 +40,13 @@ Route::get('/robots.txt', [\App\Http\Controllers\SitemapController::class, 'robo
 Route::get('/s/{code}', [\App\Http\Controllers\ShortLinkController::class, 'go'])
     ->where('code', '[A-Za-z0-9]{1,12}');
 
+// ------------------------------------------------- A2. 模块自带前台页面（模块包 Routes/web.php）
+// 必须挂在 site.php 之前：下面内容页里的 /{type} 通配会把 /hmi 当成内容类型吃掉。
+// 模块停用后 routeFiles() 不再返回它，页面随之消失，不在主题里留残迹。
+foreach (app(\App\Core\Module\ModuleManager::class)->routeFiles('web') as $mf) {
+    Route::middleware('web')->group($mf['file']);
+}
+
 // ---------------------------------------------------------------- B. 内容页（多语言）
 
 $site = require __DIR__ . '/site.php';

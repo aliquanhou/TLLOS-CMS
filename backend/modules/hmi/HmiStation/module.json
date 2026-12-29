@@ -1,0 +1,25 @@
+{
+    "key": "hmi-station",
+    "title": "设备值守",
+    "version": "0.1.0",
+    "description": "机台总览、报警流、单机详情、设备与凭据管理",
+    "enabled": true,
+    "order": 60,
+    "type": "business",
+    "requires": [],
+    "menus": [
+        {
+            "group": "值守台",
+            "title": "机台总览",
+            "path": "/hmi",
+            "perm": "hmi.view"
+        },
+        {
+            "group": "值守台",
+            "title": "设备管理",
+            "path": "/hmi/devices",
+            "perm": "hmi.manage"
+        }
+    ],
+    "bundle": "hmi"
+}

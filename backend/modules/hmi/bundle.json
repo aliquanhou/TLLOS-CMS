@@ -1,0 +1,24 @@
+{
+  "key": "hmi",
+  "title": "HMI 值守台",
+  "version": "0.1.0",
+  "description": "针织机台远程值守模块包：接收 HMI 上报、看板与报警流、按需远程处置、设置快照与操作审计。设备侧是 HMI 固件，站点侧全部落在内容管理系统里，与 CMS 共用管理员、权限、备份与升级路径。",
+  "author": "TLLOS",
+  "license": "AGPL-3.0-only",
+  "bundle_type": "business",
+  "requires": {
+    "platform": ">=1.0.0"
+  },
+  "modules": [
+    "HmiStation"
+  ],
+  "database": {
+    "migrations": "migrations",
+    "schema": "schema",
+    "note": "安装时执行 schema/*.sql 建表基线（IF NOT EXISTS），再同步 migrations；卸载不回滚，数据表保留"
+  },
+  "admin": {
+    "title": "值守台",
+    "path": "hmi"
+  }
+}

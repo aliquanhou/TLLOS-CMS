@@ -21,6 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'capability' => \App\Http\Middleware\CheckCapability::class,
             'page.cache' => \App\Http\Middleware\PageCache::class,
             'site.locale' => \App\Http\Middleware\SetSiteLocale::class,
+            // 值守台（hmi 模块）的登录守卫：session 里存管理员，与 SPA 的 sanctum 两套并存
+            'hmi.auth'   => \App\Modules\HmiStation\Http\Middleware\HmiAuth::class,
         ]);
 
         // 多语言：先定语言（含 URL 前缀校验），再交给整页缓存。

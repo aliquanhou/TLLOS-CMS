@@ -27,6 +27,8 @@ class PageCache
         'api/', 'admin/', 'preview/', 'search', 'login', 'logout',
         'attachment/', 'storage/', 'sitemap', 'robots', 'healthz', 'embed/',
         'up', 'livewire/',
+        // 值守台：页面里全是登录后才该看的机台与报警，绝不能进共享整页缓存
+        'hmi',
     ];
 
     public function handle(Request $request, Closure $next)
