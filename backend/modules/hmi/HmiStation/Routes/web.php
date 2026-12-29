@@ -6,6 +6,7 @@ use App\Modules\HmiStation\Controllers\AuthController;
 use App\Modules\HmiStation\Controllers\DeviceController;
 use App\Modules\HmiStation\Controllers\PageController;
 use App\Modules\HmiStation\Controllers\SnapshotController;
+use App\Modules\HmiStation\Http\Middleware\HmiAuth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 
@@ -23,7 +24,8 @@ Route::prefix('hmi')->group(function () {
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:10,1');
     Route::post('logout', [AuthController::class, 'logout']);
 
-    Route::middleware('hmi.auth')->group(function () {
+    // 直接用类名，不依赖宿主注册 'hmi.auth' 别名：模块装到任何租户都不用改内核
+    Route::middleware(HmiAuth::class)->group(function () {
         // 看
         Route::get('/', [PageController::class, 'overview'])->name('hmi.overview');
         Route::get('alarms', [PageController::class, 'alarms']);
