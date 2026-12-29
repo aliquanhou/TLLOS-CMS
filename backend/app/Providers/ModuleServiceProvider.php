@@ -142,6 +142,17 @@ class ModuleServiceProvider extends ServiceProvider
         // 只在命令行上下文、且模块启用时注册——模块停用后 `artisan list` 里也不会出现它的命令。
         if ($this->app->runningInConsole()) {
             $this->registerModuleCommands($manager);
+
+            // ---- 模块自带定时任务 ----
+            // 模块可在 Routes/schedule.php 里用 Schedule::command() 注册自己的调度；
+            // 只在命令行上下文加载，HTTP 请求不会碰它。模块停用后调度随之消失。
+            foreach ($manager->enabled() as $meta) {
+                $base = rtrim((string) ($meta['path'] ?? ''), '/\\');
+                $file = $base . '/Routes/schedule.php';
+                if ($base !== '' && is_file($file)) {
+                    require $file;
+                }
+            }
         }
 
         // 全部模块装配完毕（路由 + 钩子都就位），给模块一个启动完成的通知点

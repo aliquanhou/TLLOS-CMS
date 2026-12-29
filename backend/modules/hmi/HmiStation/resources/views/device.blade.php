@@ -12,6 +12,49 @@
 </div>
 
 <div class="panel">
+  <h2>实时处置（连 HMI 的 8899，原文照回）</h2>
+  <div style="padding:14px">
+    @if(!$device->rc_host || !$device->rc_port)
+      <div class="notice">这台机器还没配远程地址。排查前先在下面「远程通道设置」填 HMI 的内网地址、端口和令牌。</div>
+    @elseif(!$hasToken)
+      <div class="notice">远程令牌还没填，8899 连不上。先填令牌再回来点按钮。</div>
+    @endif
+
+    <div style="margin-bottom:6px;color:var(--dim);font-size:12px">只读查询</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+      @foreach(\App\Modules\HmiStation\Support\RcCommands::readOnly() as $verb => $c)
+        <button type="button" class="rc" data-verb="{{ $verb }}" title="{{ $c['hint'] }}">{{ $c['label'] }}</button>
+      @endforeach
+    </div>
+
+    <div style="margin-bottom:6px;color:var(--dim);font-size:12px">会动机器的操作（点了要确认）</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      @foreach(\App\Modules\HmiStation\Support\RcCommands::writable() as $verb => $c)
+        <button type="button" class="rc danger" data-verb="{{ $verb }}"
+          data-confirm="{{ \App\Modules\HmiStation\Support\RcCommands::confirmText($verb, $device->machine, $device->rc_host) }}"
+          title="{{ $c['hint'] }}">{{ $c['label'] }}</button>
+      @endforeach
+    </div>
+
+    <div id="rc-out" style="margin-top:14px;display:none">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">
+        <strong id="rc-title" class="mono"></strong>
+        <span id="rc-meta" class="dim" style="font-size:12px"></span>
+      </div>
+      <pre id="rc-body" class="mono" style="margin:0;background:#0f1419;color:#e8ecf1;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;min-height:48px"></pre>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>设置快照（通道 C）</h2>
+  <div style="padding:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <a href="/hmi/device/{{ $device->id }}/snapshots?key=cd83" style="font-weight:600">打开快照与差异 →</a>
+    <span class="dim">怀疑参数被人动过时，在这里拉一次，和历史版本比差异。</span>
+  </div>
+</div>
+
+<div class="panel">
   <h2>上报凭据</h2>
   <table>
     <tr><th style="width:160px">上报 key</th><td class="mono">{{ $device->key_hint ?: '—' }} <span class="dim">（库里只有指纹，原文不可再取）</span></td></tr>
@@ -94,7 +137,7 @@
 </div>
 
 <div class="panel">
-  <h2>操作记录（最近 20 条）</h2>
+  <h2>操作记录（最近 20 条）<a href="/hmi/actions?machine={{ urlencode($device->machine) }}" style="float:right;font-size:12px;font-weight:400">全部 →</a></h2>
   @if($actions->isEmpty())<div class="empty">还没有远程操作</div>@else
   <table>
     <thead><tr><th>时间</th><th>操作人</th><th>命令</th><th>结果</th><th>耗时</th></tr></thead>
@@ -104,7 +147,7 @@
         <td class="mono dim">{{ \Illuminate\Support\Carbon::parse($a->started_at)->format('m-d H:i:s') }}</td>
         <td>{{ $a->actor }}</td>
         <td class="mono">{{ $a->cmd }}</td>
-        <td>{!! $a->ok ? '<span class="tag ok">成功</span>' : '<span class="tag bad">失败</span>' !!} <span class="dim">{{ \Illuminate\Support\Str::limit($a->result, 60) }}</span></td>
+        <td>{!! $a->ok ? '<span class="tag ok">成功</span>' : '<span class="tag bad">失败</span>' !!} <span class="dim mono">{{ \Illuminate\Support\Str::limit($a->result, 70) }}</span></td>
         <td class="dim">{{ $a->ms }} ms</td>
       </tr>
     @endforeach
@@ -112,4 +155,54 @@
   </table>
   @endif
 </div>
+
+<script>
+(function () {
+  var token = document.querySelector('meta[name="csrf-token"]').content;
+  var out = document.getElementById('rc-out');
+  var title = document.getElementById('rc-title');
+  var meta = document.getElementById('rc-meta');
+  var body = document.getElementById('rc-body');
+  var devicePath = location.pathname.replace(/\/$/, '');
+
+  function show(cmd, data) {
+    out.style.display = 'block';
+    title.textContent = cmd;
+    var bits = [];
+    if (data.ms !== undefined) bits.push(data.ms + ' ms');
+    if (data.stage) bits.push('stage=' + data.stage);
+    bits.push(data.ok ? 'OK' : '未成功');
+    if (data.note) bits.push(data.note);
+    meta.textContent = bits.join(' · ');
+    body.textContent = (data.reply && data.reply.length ? data.reply : '(无返回)') + (data.error ? '\n[' + data.error + ']' : '');
+    body.style.borderLeft = data.ok ? '3px solid #0a7d4f' : '3px solid #b42318';
+  }
+
+  document.querySelectorAll('button.rc').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      var verb = btn.dataset.verb;
+      if (btn.dataset.confirm && !confirm(btn.dataset.confirm)) return;
+      var label = btn.textContent.trim();
+      btn.disabled = true;
+      title.textContent = verb;
+      meta.textContent = '发送中…';
+      body.textContent = '';
+      out.style.display = 'block';
+      try {
+        var r = await fetch(devicePath + '/exec', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json', 'X-CSRF-TOKEN': token, 'Accept': 'application/json'},
+          body: JSON.stringify({verb: verb})
+        });
+        var d = await r.json();
+        show(label, d);
+      } catch (e) {
+        show(label, {ok: false, reply: '', error: String(e)});
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+})();
+</script>
 @endsection

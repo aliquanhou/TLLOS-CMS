@@ -1,49 +1,108 @@
 # HMI 值守台（CMS 模块包）
 
-针织机台的远程值守，做成内容管理系统里的一个模块包，不是一个独立应用。
+把大圆机 HMI 的售后值守做成 CMS 里的一个模块：机台出问题，后端能第一时间看到，并且能远程把状态读出来、把机器处置掉。
 
 ## 为什么是模块
 
-261《HMI 服务站点 · 后端总需求书》里没有一条真的需要常驻进程：
+HMI 值守台不是一个独立应用。它要挂在已经跑起来的 CMS 站点上（`hmi.tllos.com` 这类租户），复用站点自己的登录、权限、数据库、定时任务、整包安装器。装进去是一个模块，停用就整块消失，删掉不留痕。
 
-| 需求里的事 | 常驻进程的做法 | 这里的做法 |
-|---|---|---|
-| 设备上报 | FastAPI 收 | `POST /api/v1/hmi/push`，普通 PHP 请求 |
-| 心跳与离线判定 | 后台循环扫 | 读库时按 `last_seen_at` 算，150 秒 |
-| 8899 远程处置 | 长连接池 | 用户点按钮时 `fsockopen` 短连接，用完就断 |
-| 快照留存 | 定时任务 | `php artisan schedule` 里的一条命令 |
-| 登录/权限/备份/升级 | 自己再造一套 | 直接用 CMS 的 |
+所以这里没有任何额外技术栈：不引 Python/Node 服务，不建第二个库，不装第二个前端构建。
 
-所以它就是个模块：开租户即有，停用即消失，备份升级跟着 CMS 走。
+## 三条通道
+
+| 通道 | 方向 | 载体 | 鉴权 | 能干什么 |
+|---|---|---|---|---|
+| A 上报 | HMI → 站点 | `POST /api/v1/hmi/push`（JSON） | `X-HMI-Key`（每机一个） | 报警、心跳。只能写，控不了机器 |
+| B 处置 | 站点 → HMI | TCP `8899` 短连接，一行一问一答 | 远程令牌（`TOK` 登录） | 读状态、清故障、停机、推同步、重启 |
+| C 快照 | 站点 → HMI | 复用 B，只发 `GET` | 同上 | 定时把设置和参数留档、比差异 |
+
+A 的 key 拿到也动不了机器，B 的令牌才动得了 —— 故意分开。A 泄了最多被灌垃圾数据，B 泄了才是事故，所以 B 的令牌单独加密存、单独下发、单独审计。
 
 ## 目录
 
 ```
 modules/hmi/
 ├── bundle.json                     整包清单（key=hmi，含 HmiStation）
-├── schema/hmi.sql                  建表基线（IF NOT EXISTS，可重复执行）
+├── schema/hmi.sql                  建表基线（7 张表，IF NOT EXISTS，可重复执行）
 ├── migrations/                     等价迁移（Laravel 路径）
-├── tools/verify.php                自检：清单/路由/视图/表一致性，不需要 Laravel
+│   ├── ..._create_hmi_tables.php
+│   └── ..._create_hmi_beats_hourly.php
+├── tools/verify.php                自检：清单/路由/视图/表/白名单/命令/调度，不需要 Laravel
 └── HmiStation/
     ├── module.json                 模块清单（key=hmi-station，菜单）
-    ├── Routes/web.php              /hmi/*          页面（session 登录）
+    ├── Routes/web.php              /hmi/*          页面 + 处置 + 快照 + 报警标记
     ├── Routes/guest.php            /api/v1/hmi/*   设备上报（key 鉴权）
-    ├── Controllers/                Auth / Page / Device / Intake
+    ├── Routes/schedule.php         定时任务（聚合/快照/清理）
+    ├── Controllers/                Auth / Page / Device / Intake / Action / Snapshot / Alarm
+    ├── Commands/                   hmi:snapshots / hmi:aggregate / hmi:prune
     ├── Http/Middleware/HmiAuth.php session 守卫
-    ├── Support/HmiKey.php          key 的 HMAC、令牌加密
-    └── resources/views/            7 个 Blade 模板，样式内联，无前端构建
+    ├── Support/
+    │   ├── HmiKey.php              key 的 HMAC、令牌加密
+    │   ├── RcClient.php            8899 客户端（短连接、超时、原文返回）
+    │   ├── RcCommands.php          10 条命令白名单 + 确认文案
+    │   └── SnapshotService.php     拉取 / 解析 / 版本 / 差异
+    └── resources/views/            9 个 Blade 模板，样式内联，无前端构建
 ```
 
 ## 页面
 
 | 路径 | 内容 |
 |---|---|
-| `/hmi` | 机台总览：在册/在线/离线、今日报警、未处理、最近报警 |
-| `/hmi/alarms` | 报警流，可按机器号筛、只看未处理，每页 50 条 |
-| `/hmi/device/{id}` | 单机：状态、凭据、远程通道、报警/心跳/快照/操作记录 |
-| `/hmi/devices` | 设备管理：登记、生成 key（只显示一次）、重置 key |
+| `/hmi` | 机台总览：在册/在线/离线、今日报警、未处理、最近报警。手机可看 |
+| `/hmi/alarms` | 报警流，可按机器号筛、只看未处理，每条可标「已处理/撤销」 |
+| `/hmi/device/{id}` | 单机：状态、凭据、**实时处置面板**、远程通道、报警/心跳/快照/操作记录 |
+| `/hmi/device/{id}/snapshots` | 设置快照：4 类（cd83 / nd.cfg / nd.actpat / jcq），当前值 + 任选两版比差异 |
+| `/hmi/actions` | 操作审计：谁、什么时候、对哪台机、发了什么、HMI 回的原话、耗多久、成败 |
+| `/hmi/devices` | 设备管理：登记、生成 key（只显示一次）、重置 key、配远程地址与令牌 |
 | `/hmi/system` | 站点自检：各表行数、最近上报流水 |
 | `/hmi/login` | 登录，用 CMS 的 admins 账号密码 |
+
+## 通道 B：远程处置
+
+页面上的处置面板**只有按钮，没有输入框**。能发给 HMI 的字符串只可能是白名单里的那 10 个：
+
+只读 6 条：`GET safety`（刷新状态）、`GET prot`（看故障）、`GET prot.log 8`（看故障历史）、`GET jd.loop`（看执行链）、`GET rpm`（看转速）、`GET jcq.check`（看参数自检）
+
+写 4 条：`CMD prot.clr`（清故障）、`CMD motor stop`（停机）、`CMD safety.sync`（推入同步）、`CMD reboot`（重启 HMI）
+
+铁律（照 261 需求书 §6 实现）：
+
+1. 每台机站点只占 1 条连接；短连接，用完就断，不常驻
+2. 串行：同一台机并发点两次，第二次直接回 429（`Cache::lock('hmi:rc:{machine}')`）
+3. 超时 2 秒；**超时后先发一次 `GET safety` 复核，绝不重发原命令**
+4. 令牌错（`ERR deny`）立刻停，不自动重试，审计里留 HMI 原文
+5. 白名单双端：后端校验命令在表里，页面不许自己拼命令
+6. `OK/ERR` **原文照显**，不翻译、不包装、不截断
+
+写命令的二次确认文案由服务端生成，含机号、IP、含义、后果；只读命令不弹确认。
+
+## 通道 C：设置快照
+
+每小时/每十分钟按计划从各机拉四类内容存版本：
+
+| key | 内容 | 频率 |
+|---|---|---|
+| `cd83` | 落盘设置（含 `nouse.*`） | 每 10 分钟 |
+| `nd.cfg` | 选针器规模 | 每 10 分钟 |
+| `nd.actpat` | 花型表规模与 mig 痕迹 | 每 10 分钟 |
+| `jcq` | 参数全表 | 每小时 |
+
+内容 hash 没变就不写新版本 —— 一张表不会因为定时任务跑一年而爆掉。差异视图只显示变化行（`key / old / new / kind`），不显示未变的。
+
+## 定时任务
+
+装进站点后随模块启用自动挂上（模块停用则调度一起消失）：
+
+```
+*/10 * * * *   hmi:snapshots                 拉四类快照
+0    * * * *   hmi:snapshots --only=jcq      jcq 单独每小时
+*/10 * * * *   hmi:aggregate                 心跳明细聚合成小时统计
+20   3 * * *   hmi:prune                     清明细
+```
+
+保留策略：心跳明细 3 天（趋势靠 `hmi_beats_hourly` 撑，一台机一年 8760 行）、上报流水 30 天；报警、处置、快照**永久保留**——那是售后证据，不能按天删。
+
+三个命令都能手动跑：`hmi:snapshots --only=cd83 --limit=20`、`hmi:aggregate --hours=24`、`hmi:prune --dry`。
 
 ## 接口
 
@@ -77,10 +136,13 @@ php artisan migrate --force
 # 或 mysql <db> < backend/modules/hmi/schema/hmi.sql
 
 # 3. 确认模块被识别
-php artisan route:list | grep hmi
+php artisan route:list | grep hmi     # 应看到 19 条
+php artisan schedule:list | grep hmi  # 应看到 4 条
 ```
 
 模块目录自带 `module.json`（`enabled: true`），放进去即生效；后台模块开关里能看到并可停用。
+
+宿主要求：`backend/routes/web.php` 有模块路由挂载点（先于内容类型通配）、`ModuleServiceProvider` 的 console 块里会 require 各模块的 `Routes/schedule.php`。这两处是内核通用能力，任何模块都能用。
 
 ## 上线后验收（每条都能独立跑）
 
@@ -101,17 +163,39 @@ curl -sS -X POST https://<站点>/api/v1/hmi/push \
   -d '{"machine":"A01","key":"hk_xxx","kind":"alarm","code":"E21","text":"测试断纱"}'
 ```
 
+通道 B 的验收只能在装了假 HMI 的环境做（本地 `D:\tllos-hmi-test\` 有全套）：起一个 8899 假 HMI，配好远程地址与令牌，然后在单机页点「刷新状态」，应看到 `OK safety READY ...` 原文；把令牌改错再点，应看到 `ERR deny "bad token"` 且审计里记一条失败。
+
 ## 安全
 
 - 上报 key 库里只有 HMAC-SHA256，明文只在生成时出现一次；泄漏只能重置
-- 远程令牌用 `Crypt` 加密存，页面只显示「已设置/未设置」
-- 值守台页面 `Cache-Control: no-store`，并在整页缓存中间件里按前缀排除（`hmi`）
+- 远程令牌用 `Crypt` 加密存，页面只显示「已设置/未设置」，任何页面都不回显明文
+- 处置命令白名单在后端硬编码，页面无输入框，前端无法构造任意命令
+- 每次真连都写 `hmi_actions`（含失败），审计不依赖 HMI 侧日志
+- 值守台页面 `Cache-Control: no-store`，并在整页缓存中间件里按前缀排除（`hmi`），否则带登录态的页面会进共享缓存
 - 登录复用 `admins` 表，账号停用即进不来；session 键独立（`hmi_admin`），不碰前台会员登录态
 
 ## 状态
 
-已实现：上报接收（报警+心跳+去重+封禁+流水）、登录、机台总览、报警流、单机详情、设备与凭据管理、站点自检。
+已实现：
 
-未实现（下一批）：8899 远程处置按钮与动作审计落库（`hmi_actions`）、快照拉取与版本对比、报警标记已处理、报表导出、每小时心跳聚合与保留策略。
+- 通道 A：上报接收（报警 + 心跳 + 去重 + 封禁 + 流水）
+- 通道 B：10 条命令白名单、串行锁、超时复核、原文返回、全量审计
+- 通道 C：四类快照定时拉取、hash 去重、版本对比只看变化行
+- 页面：登录、总览、报警流（含人工标记已处理）、单机详情（含实时处置面板）、快照页、操作审计、设备与凭据、站点自检
+- 定时：快照 / 聚合 / 清理，附保留策略
 
-自检：`php backend/modules/hmi/tools/verify.php` —— 校验清单、路由目标、视图、代码用表与迁移是否对得上。
+未实现（不在本批）：
+
+- 报表导出、趋势图（聚合表已在，画图另做）
+- 设备归属、授权码、客户自助 —— 属销售侧，售后这条线先不掺
+- 告警推送到微信/短信
+
+## 自检
+
+```bash
+php backend/modules/hmi/tools/verify.php
+```
+
+校验 6 类事实：清单可解析、模块目录与声明一致、路由指向的控制器方法真实存在、视图文件在、代码用到的表迁移里建了、白名单恰好 10 条且写命令带确认文案、调度引用的命令都存在。退出码 0 = 全过。
+
+端到端（本地测试副本）：`php D:\tllos-hmi-test\test.php`（通道 A，38 项）与 `php D:\tllos-hmi-test\test2.php`（通道 B/C，31 项），需带 `-d extension=pdo_sqlite -d extension=sqlite3`。

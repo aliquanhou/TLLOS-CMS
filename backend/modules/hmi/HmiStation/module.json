@@ -1,8 +1,8 @@
 {
     "key": "hmi-station",
     "title": "设备值守",
-    "version": "0.1.0",
-    "description": "机台总览、报警流、单机详情、设备与凭据管理",
+    "version": "0.2.0",
+    "description": "机台总览、报警流、单机详情与远程处置、设置快照与操作审计",
     "enabled": true,
     "order": 60,
     "type": "business",
@@ -12,6 +12,12 @@
             "group": "值守台",
             "title": "机台总览",
             "path": "/hmi",
+            "perm": "hmi.view"
+        },
+        {
+            "group": "值守台",
+            "title": "操作审计",
+            "path": "/hmi/actions",
             "perm": "hmi.view"
         },
         {

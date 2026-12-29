@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title', '值守台')</title>
 <style>
 :root{--ink:#101418;--dim:#5b6673;--line:#e2e6eb;--bg:#f6f7f9;--ok:#0a7d4f;--warn:#b45309;--bad:#b42318;--brand:#0b5fff}
@@ -52,6 +53,7 @@ label{display:block;font-size:12px;color:var(--dim);margin-bottom:4px}
   <nav>
     <a href="/hmi" class="{{ request()->path() === 'hmi' ? 'on' : '' }}">机台总览</a>
     <a href="/hmi/alarms" class="{{ str_starts_with(request()->path(), 'hmi/alarms') ? 'on' : '' }}">报警流</a>
+    <a href="/hmi/actions" class="{{ str_starts_with(request()->path(), 'hmi/actions') ? 'on' : '' }}">操作审计</a>
     <a href="/hmi/devices" class="{{ str_starts_with(request()->path(), 'hmi/devices') ? 'on' : '' }}">设备管理</a>
     <a href="/hmi/system" class="{{ str_starts_with(request()->path(), 'hmi/system') ? 'on' : '' }}">站点自检</a>
   </nav>

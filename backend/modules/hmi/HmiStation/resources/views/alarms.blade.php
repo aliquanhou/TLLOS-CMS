@@ -31,7 +31,15 @@
         <td>{{ $a->text }}</td>
         <td class="dim">{{ $a->rev ?? '—' }}</td>
         <td class="dim">{{ $a->dup_count > 1 ? '×' . $a->dup_count : '' }}</td>
-        <td>@if($a->handled)<span class="tag ok">已处理</span>@else<span class="tag warn">待处理</span>@endif</td>
+        <td>
+          @if($a->handled)
+            <span class="tag ok">已处理</span>
+            <span class="dim" style="font-size:12px">{{ $a->handled_by }}</span>
+            <form class="inline" method="post" action="/hmi/alarms/{{ $a->id }}/handle">@csrf<input type="hidden" name="undo" value="1"><button style="font-size:12px;padding:2px 8px">撤销</button></form>
+          @else
+            <form class="inline" method="post" action="/hmi/alarms/{{ $a->id }}/handle">@csrf<button style="font-size:12px;padding:2px 8px">标记已处理</button></form>
+          @endif
+        </td>
       </tr>
     @endforeach
     </tbody>

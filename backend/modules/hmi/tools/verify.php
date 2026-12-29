@@ -218,6 +218,99 @@ foreach (array_keys($used) as $tbl) {
     }
 }
 
+// ---------------------------------------------------------------- 5. 处置白名单（不许有自由输入）
+$rcFile = $dirNs . 'Support/RcCommands.php';
+if (!is_file($rcFile)) {
+    $errors[] = '缺远程处置白名单：Support/RcCommands.php';
+} else {
+    $rsrc = (string) file_get_contents($rcFile);
+
+    // 白名单的 10 个 key 必须与 261 需求书一致，多一个少一个都要报
+    $want = [
+        'GET safety', 'GET prot', 'GET prot.log 8', 'GET jd.loop', 'GET rpm', 'GET jcq.check',
+        'CMD prot.clr', 'CMD motor stop', 'CMD safety.sync', 'CMD reboot',
+    ];
+    $have = [];
+    foreach ($want as $w) {
+        if (str_contains($rsrc, "'" . $w . "' =>")) {
+            $have[] = $w;
+        } else {
+            $errors[] = "白名单缺命令：$w";
+        }
+    }
+    if (count($have) === count($want)) {
+        $ok[] = '处置白名单 10 条齐全（6 只读 + 4 写）';
+    }
+
+    // 危险命令必须有带机号的确认文案，且以"确认？"收尾
+    $dangerCount = substr_count($rsrc, "'danger' => true");
+    $ok[] = "写命令 {$dangerCount} 条标记为危险（页面二次确认）";
+    if ($dangerCount < 4) {
+        $errors[] = "写命令少于 4 条，实际 {$dangerCount}";
+    }
+    foreach ([['CMD prot.clr', '清故障'], ['CMD motor stop', '停机'], ['CMD safety.sync', '推入同步'], ['CMD reboot', '重启 HMI']] as [$cmd, $label]) {
+        if (!preg_match("/'" . preg_quote($cmd, '/') . "' => \[(.*?)\n        \],/s", $rsrc, $m)) {
+            $errors[] = "白名单里找不到 $cmd 的定义";
+            continue;
+        }
+        $block = $m[1];
+        if (!str_contains($block, '{machine}')) {
+            $errors[] = "$cmd 的确认文案没带机号占位 {machine}";
+        }
+        if (!str_contains($block, '确认？')) {
+            $errors[] = "$cmd 的确认文案没有以“确认？”收尾";
+        }
+        if (str_contains($block, "'confirm' => null")) {
+            $errors[] = "$cmd 是写命令，但 confirm 为 null";
+        } else {
+            $ok[] = "写命令确认文案可用：$label";
+        }
+    }
+
+    // 页面必须只出按钮，不能有让用户自己敲命令的输入框
+    $devView = $viewDir . '/device.blade.php';
+    if (is_file($devView)) {
+        $vsrc = (string) file_get_contents($devView);
+        if (preg_match('/<input[^>]+name=["\']verb["\']/i', $vsrc)) {
+            $errors[] = 'device.blade.php 里出现了 name="verb" 的输入框——处置命令必须只能点按钮';
+        } else {
+            $ok[] = 'device.blade.php 无命令输入框（只能点固定按钮）';
+        }
+    }
+}
+
+// ---------------------------------------------------------------- 6. 后台命令与调度对得上
+$cmdDir = $dirNs . 'Commands';
+$sigs = [];
+foreach (glob($cmdDir . '/*.php') ?: [] as $cf) {
+    $src = (string) file_get_contents($cf);
+    if (preg_match('/\$signature\s*=\s*[\'"]([^\'"]+)[\'"]/', $src, $m)) {
+        $sigs[] = $m[1];
+    } else {
+        $errors[] = '命令类没有 $signature：' . rel($cf, $root);
+    }
+}
+if ($sigs) {
+    $ok[] = '模块命令：' . implode('、', $sigs);
+}
+
+$schedFile = $dirNs . 'Routes/schedule.php';
+if (!is_file($schedFile)) {
+    $errors[] = '缺 Routes/schedule.php（定时任务不会生效）';
+} else {
+    preg_match_all("/['\"]hmi:([a-z]+)/", (string) file_get_contents($schedFile), $m);
+    $names = array_unique($m[0] ?? []);
+    // $signature 形如 "hmi:prune {--dry}"，比较时只取命令名
+    $cmdNames = array_map(fn ($s) => explode(' ', trim($s))[0], $sigs);
+    foreach ($names as $n) {
+        $n = trim($n, "'\"");
+        if (!in_array($n, $cmdNames, true)) {
+            $errors[] = "schedule.php 引用了不存在的命令：$n";
+        }
+    }
+    $ok[] = '调度引用的命令都存在：' . implode('、', array_map(fn ($x) => trim($x, "'\""), $names));
+}
+
 // ---------------------------------------------------------------- 输出
 $green = "\033[32m";
 $red = "\033[31m";
