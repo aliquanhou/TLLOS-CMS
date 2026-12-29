@@ -49,7 +49,8 @@ return Application::configure(basePath: dirname(__DIR__))
          */
         $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e, Request $request) {
             if ($request->is('api/*') || $request->expectsJson()) {
-                return null; // API 保持 JSON 契约
+                // 未匹配的接口必须给 JSON：默认的 HTML 404 会让 SDK / 调用方解析失败
+                return response()->json(['code' => 404, 'message' => '接口不存在', 'data' => null], 404);
             }
 
             $resolver = app(\App\Core\Theme\TemplateResolver::class);
@@ -66,6 +67,18 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (AuthenticationException $e, Request $request) {
             if ($request->is('api/*') || $request->expectsJson()) {
                 return response()->json(['code' => 401, 'message' => '未登录或登录已过期'], 401);
+            }
+        });
+
+        // 校验失败统一成 {code,message,data,errors}：默认只有 {message,errors}，调用方拿不到 code
+        $exceptions->render(function (\Illuminate\Validation\ValidationException $e, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'code' => 422,
+                    'message' => $e->getMessage(),
+                    'data' => null,
+                    'errors' => $e->errors(),
+                ], 422);
             }
         });
 
