@@ -18,7 +18,10 @@ return [
 
     'paths' => [
         'builtin'  => app_path('Modules'),
-        'external' => base_path('modules'),
+        // 允许每个租户用 MODULES_PATH 指定自己的模块根：
+        // SaaS 下多个租户共享同一份 core，模块必须能只属于某一个租户，
+        // 否则装给 A 的模块 B 也能看见。不设就用 core/modules。
+        'external' => env('MODULES_PATH') ?: base_path('modules'),
     ],
 
     /*

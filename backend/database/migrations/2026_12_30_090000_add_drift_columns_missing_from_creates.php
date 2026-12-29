@@ -47,7 +47,9 @@ return new class extends Migration
             ],
             'merchant_categories' => [
                 'parent_id' => fn (Blueprint $t) => $t->bigInteger('parent_id')->default(0),
-                'path' => fn (Blueprint $t) => $t->string('path', 255)->default(''),
+                // 默认 '/' 而不是 '':与 tenant_demo 这个标准租户对齐,
+                // 空串会让"根分类"的 path 语义变成空路径,新租户一上来就是脏的
+                'path' => fn (Blueprint $t) => $t->string('path', 255)->default('/'),
                 'level' => fn (Blueprint $t) => $t->integer('level')->nullable(),
                 'deposit' => fn (Blueprint $t) => $t->decimal('deposit', 10, 2)->default(0),
                 'qualifications' => fn (Blueprint $t) => $t->text('qualifications')->nullable(),

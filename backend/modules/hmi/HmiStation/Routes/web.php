@@ -4,6 +4,7 @@ use App\Modules\HmiStation\Controllers\ActionController;
 use App\Modules\HmiStation\Controllers\AlarmController;
 use App\Modules\HmiStation\Controllers\AuthController;
 use App\Modules\HmiStation\Controllers\DeviceController;
+use App\Modules\HmiStation\Controllers\IntakeController;
 use App\Modules\HmiStation\Controllers\PageController;
 use App\Modules\HmiStation\Controllers\SnapshotController;
 use App\Modules\HmiStation\Http\Middleware\HmiAuth;
@@ -23,6 +24,21 @@ Route::prefix('hmi')->group(function () {
     Route::get('login', [AuthController::class, 'show'])->name('hmi.login');
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:10,1');
     Route::post('logout', [AuthController::class, 'logout']);
+
+    /**
+     * 现场固件的默认填法（2026-12-30 实测 405）。
+     *
+     * ui_push.c 在 push.url 只填 host:port 时会自动补 /hmi/alarm，现场按默认填
+     * 就一定打到这个路径；而这里原来只匹配到 CMS 的 GET 页面，POST 直接 405，
+     * 于是每台机器一条也发不进来。给一条与 /api/v1/hmi/alarm 同处理器的 POST 别名，
+     * 并摘掉 CSRF（设备不可能带 token）——现场少填一个路径就少一个坑。
+     */
+    Route::post('alarm', [IntakeController::class, 'push'])
+        ->withoutMiddleware([
+            \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+            \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
+        ])
+        ->middleware('throttle:120,1');
 
     // 直接用类名，不依赖宿主注册 'hmi.auth' 别名：模块装到任何租户都不用改内核
     Route::middleware(HmiAuth::class)->group(function () {
