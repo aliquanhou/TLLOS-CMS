@@ -161,6 +161,7 @@
 
         <div class="ftr__bottom">
           <span>{{ $t('layout.copyright') }}</span>
+          <span class="ftr__powered">Powered by <a href="https://tllos.com/" target="_blank" rel="noopener">TLL OS</a></span>
           <a class="ftr__beian" href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">鲁ICP备2025191415号-2</a>
           <span class="ftr__note">{{ $t('layout.noRefund') }}</span>
         </div>
@@ -620,6 +621,10 @@ onBeforeUnmount(() => {
 /* 备案号必须可点并指向工信部备案系统，颜色跟随页脚，不另起一色 */
 .ftr__beian { color: inherit; text-decoration: none; }
 .ftr__beian:hover { color: rgba(255, 255, 255, .62); text-decoration: underline; }
+/* 技术背书：本站由 TLL OS 构建，链回主域 */
+.ftr__powered { color: rgba(255, 255, 255, .34); }
+.ftr__powered a { color: rgba(255, 255, 255, .55); text-decoration: none; }
+.ftr__powered a:hover { color: #fff; text-decoration: underline; }
 
 /* ---------- 移动端底部导航 ---------- */
 .mbnav {

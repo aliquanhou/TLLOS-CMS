@@ -15,8 +15,10 @@
 
 <footer class="site-foot">
     <div>{{ $footText !== '' ? $footText : '© ' . date('Y') . ' ' . ($siteBrandName ?? 'TLLOS') }}@if($footNote !== '') · {{ $footNote }}@endif</div>
-    {{-- 备案号：工信部要求已备案站点在页面底部展示并链接到备案系统，四个子站统一这一份 --}}
+    {{-- 页脚声明：技术背书 + 备案号。备案号工信部要求已备案站点在页面底部展示并链接到备案系统，四个子站统一这一份 --}}
     <div style="margin-top:8px;font-size:12px;opacity:.72">
+        Powered by <a href="https://tllos.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">TLL OS</a>
+        <span style="margin:0 8px;opacity:.5">&middot;</span>
         <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener" style="color:inherit;text-decoration:none">鲁ICP备2025191415号-2</a>
     </div>
 </footer>

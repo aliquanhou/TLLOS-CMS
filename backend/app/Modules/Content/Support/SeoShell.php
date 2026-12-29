@@ -127,10 +127,13 @@ class SeoShell
         return $html;
     }
 
-    /** 备案号片段：可点击、指向工信部备案系统，颜色与正文一致不抢视觉 */
+    /** 页脚声明片段：技术背书（Powered by TLL OS）+ 备案号，均可点击、颜色与正文一致不抢视觉 */
     private static function beian(): string
     {
         return '<p style="margin:24px 0;text-align:center;font-size:12px;color:#8a8a8a">'
+            . 'Powered by <a href="https://tllos.com/" target="_blank" rel="noopener" '
+            . 'style="color:#8a8a8a;text-decoration:none">TLL OS</a>'
+            . '<span style="margin:0 8px;opacity:.5">&middot;</span>'
             . '<a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener" '
             . 'style="color:#8a8a8a;text-decoration:none">鲁ICP备2025191415号-2</a></p>';
     }
