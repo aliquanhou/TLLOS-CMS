@@ -63,7 +63,9 @@ class IntakeController
         }
 
         $machine = trim((string) ($body['machine'] ?? ''));
-        $key = (string) ($body['key'] ?? '');
+        // 真机固件（ui_push.c）把 key 放在请求头里，body 永远没有 key；
+        // 联调脚本则习惯塞 body —— 两种都认，头优先（头是固件唯一来源，不能被 body 覆盖）
+        $key = trim((string) ($request->header('X-HMI-Key') ?: ($body['key'] ?? '')));
         $kind = (string) ($body['kind'] ?? '');
 
         // 老固件打 /hmi/alarm 时不带 kind，按报警处理

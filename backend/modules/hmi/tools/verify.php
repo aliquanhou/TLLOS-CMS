@@ -333,6 +333,8 @@ $guest = (string) @file_get_contents($dirNs . 'Routes/guest.php');
 
 $guards = [
     ['W1-1 错 key 回 403（§10 第 2 条）', (bool) preg_match("/say\(403,\s*'bad key'\)/", $intake)],
+    // 真机固件只发 X-HMI-Key 头、body 无 key：只认 body 会让每一台真机都 422
+    ['W1-1 认 X-HMI-Key 请求头（固件形态）', str_contains($intake, "header('X-HMI-Key')")],
     ['W1-1 坏 JSON 回 400', (bool) preg_match("/say\(400,\s*'bad json'\)/", $intake)],
     ['W1-1 超 4KB 回 413', (bool) preg_match('/say\(413,/', $intake)],
     ['W1-6 单 IP 限流 20 req/s 回 429', str_contains($intake, 'RATE_PER_SEC') && str_contains($intake, 'overRate')],
