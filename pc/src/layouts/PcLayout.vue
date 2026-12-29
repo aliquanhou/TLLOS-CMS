@@ -161,7 +161,7 @@
 
         <div class="ftr__bottom">
           <span>{{ $t('layout.copyright') }}</span>
-          <span>鲁ICP备2025191415号-2</span>
+          <a class="ftr__beian" href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">鲁ICP备2025191415号-2</a>
           <span class="ftr__note">{{ $t('layout.noRefund') }}</span>
         </div>
       </div>
@@ -617,6 +617,9 @@ onBeforeUnmount(() => {
   font-size: 11.5px; color: rgba(255, 255, 255, .34);
 }
 .ftr__note { margin-left: auto; }
+/* 备案号必须可点并指向工信部备案系统，颜色跟随页脚，不另起一色 */
+.ftr__beian { color: inherit; text-decoration: none; }
+.ftr__beian:hover { color: rgba(255, 255, 255, .62); text-decoration: underline; }
 
 /* ---------- 移动端底部导航 ---------- */
 .mbnav {

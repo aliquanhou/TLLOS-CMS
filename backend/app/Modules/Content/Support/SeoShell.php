@@ -109,17 +109,30 @@ class SeoShell
             );
         }
 
-        if (!empty($seo['bodyHtml'])) {
-            $body = $seo['bodyHtml'];
-            if (preg_match('~<div id="app">\s*</div>~is', $html)) {
-                $html = preg_replace('~<div id="app">\s*</div>~is', '<div id="app">' . $body . '</div>', $html, 1);
-            } else {
-                // 兜底：把正文插在 #app 之外，仍然可读
-                $html = str_replace('<div id="app"></div>', '<div id="app">' . $body . '</div>', $html);
-            }
+        // 备案号：工信部要求已备案站点在页面上展示并链接到备案系统。
+        // 放在 #app 内部——Vue 挂载会清空容器，用户最终看到的是前端页脚那一份；
+        // 爬虫不跑 JS，读到的就是这一份。两边都不缺，也不会出现两个备案号。
+        $body = (string) ($seo['bodyHtml'] ?? '') . self::beian();
+
+        if (preg_match('~<div id="app">\s*</div>~is', $html)) {
+            $html = preg_replace('~<div id="app">\s*</div>~is', '<div id="app">' . $body . '</div>', $html, 1);
+        } elseif (str_contains($html, '<div id="app"></div>')) {
+            // 兜底：把正文插在 #app 之外，仍然可读
+            $html = str_replace('<div id="app"></div>', '<div id="app">' . $body . '</div>', $html);
+        } elseif (str_contains($html, '</body>')) {
+            // 再兜底：壳结构被改过时，至少保证备案块出现在文档里
+            $html = str_replace('</body>', $body . "\n</body>", $html);
         }
 
         return $html;
+    }
+
+    /** 备案号片段：可点击、指向工信部备案系统，颜色与正文一致不抢视觉 */
+    private static function beian(): string
+    {
+        return '<p style="margin:24px 0;text-align:center;font-size:12px;color:#8a8a8a">'
+            . '<a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener" '
+            . 'style="color:#8a8a8a;text-decoration:none">鲁ICP备2025191415号-2</a></p>';
     }
 
     /** 改写一条 <meta>，没有就补进 </head> */
