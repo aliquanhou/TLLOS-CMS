@@ -36,8 +36,16 @@ class RcClient
         }
 
         $fp = @fsockopen($host, $port, $errno, $errstr, 1.5);
+
+        // W3-1：连接失败重连一次。只在 connect 阶段重试 —— 此时命令一个字都没发出去，
+        // 重连是安全的；命令发出后的超时绝不能重试（那会让停机变两次）。
         if (!$fp) {
-            return self::result(false, 'connect', '', $started, $errstr ?: ('连接失败 errno=' . $errno));
+            usleep(200000);
+            $fp = @fsockopen($host, $port, $errno, $errstr, 1.5);
+        }
+
+        if (!$fp) {
+            return self::result(false, 'connect', '', $started, ($errstr ?: ('连接失败 errno=' . $errno)) . '（已重连 1 次）');
         }
 
         stream_set_timeout($fp, (int) max(1, floor($timeout)), (int) (($timeout - floor($timeout)) * 1e6));

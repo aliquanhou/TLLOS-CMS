@@ -211,10 +211,20 @@ foreach (glob($dirNs . 'Controllers/*.php') ?: [] as $cf) {
 }
 
 foreach (array_keys($used) as $tbl) {
+    // 非 hmi_ 前缀的是宿主表（admins / admin_roles 这类），模块不建也不该建，只确认它属于已知依赖
+    if (!str_starts_with($tbl, 'hmi_')) {
+        if (in_array($tbl, ['admins', 'admin_roles'], true)) {
+            $ok[] = '依赖宿主表：' . $tbl;
+        } else {
+            $warns[] = '引用了不在已知清单里的宿主表：' . $tbl;
+        }
+        continue;
+    }
+
     if (!in_array($tbl, $created, true)) {
-        $errors[] = "代码用到表 $tbl，但迁移里没建";
+        $errors[] = '代码用到表 ' . $tbl . '，但迁移里没建';
     } else {
-        $ok[] = "表已建：$tbl";
+        $ok[] = '表已建：' . $tbl;
     }
 }
 
@@ -225,10 +235,12 @@ if (!is_file($rcFile)) {
 } else {
     $rsrc = (string) file_get_contents($rcFile);
 
-    // 白名单的 10 个 key 必须与 261 需求书一致，多一个少一个都要报
+    // 白名单必须与 261 需求书一致，多一个少一个都要报。
+    // 前 10 条是 §6 的处置按钮，最后一条是 W3-7 两边对账用的只读查询。
     $want = [
         'GET safety', 'GET prot', 'GET prot.log 8', 'GET jd.loop', 'GET rpm', 'GET jcq.check',
         'CMD prot.clr', 'CMD motor stop', 'CMD safety.sync', 'CMD reboot',
+        'GET rc.log 10',
     ];
     $have = [];
     foreach ($want as $w) {
@@ -239,7 +251,7 @@ if (!is_file($rcFile)) {
         }
     }
     if (count($have) === count($want)) {
-        $ok[] = '处置白名单 10 条齐全（6 只读 + 4 写）';
+        $ok[] = '处置白名单 11 条齐全（10 处置按钮 + 1 对账查询）';
     }
 
     // 危险命令必须有带机号的确认文案，且以"确认？"收尾
@@ -309,6 +321,39 @@ if (!is_file($schedFile)) {
         }
     }
     $ok[] = '调度引用的命令都存在：' . implode('、', array_map(fn ($x) => trim($x, "'\""), $names));
+}
+
+// ---------------------------------------------------------------- 7. 契约条款守门
+// 这些点错了不会报错，只会让验收命令对不上号，所以单独拿正则盯住。
+$intake = (string) @file_get_contents($dirNs . 'Controllers/IntakeController.php');
+$act = (string) @file_get_contents($dirNs . 'Controllers/ActionController.php');
+$auth = (string) @file_get_contents($dirNs . 'Http/Middleware/HmiAuth.php');
+$prune = (string) @file_get_contents($dirNs . 'Commands/Prune.php');
+$guest = (string) @file_get_contents($dirNs . 'Routes/guest.php');
+
+$guards = [
+    ['W1-1 错 key 回 403（§10 第 2 条）', (bool) preg_match("/say\(403,\s*'bad key'\)/", $intake)],
+    ['W1-1 坏 JSON 回 400', (bool) preg_match("/say\(400,\s*'bad json'\)/", $intake)],
+    ['W1-1 超 4KB 回 413', (bool) preg_match('/say\(413,/', $intake)],
+    ['W1-6 单 IP 限流 20 req/s 回 429', str_contains($intake, 'RATE_PER_SEC') && str_contains($intake, 'overRate')],
+    ['W1-7 不支持的 v 只留证不回 5xx', str_contains($intake, 'unsupported-v')],
+    ['W1-2 报警 5 分钟去重窗口', str_contains($intake, 'DEDUP_MINUTES')],
+    ['W3-6 每机每分钟限 5 次处置', str_contains($act, 'PER_MINUTE')],
+    ['W4-6 同命令 5 秒内合并（防误触）', str_contains($act, 'MERGE_SECONDS')],
+    ['W4-3 两级权限 canOperate', str_contains($auth, 'function canOperate')],
+    ['W4-3 无权限也留审计', str_contains($act, '权限不足')],
+    ['W5-1 /metrics 端点存在', str_contains($guest, 'hmi/metrics') && str_contains($intake, 'function metrics')],
+    ['W5-5 报警保留期可配（默认 90 天）', str_contains($prune, '--alarm-days=90')],
+    ['W5-5 未处理报警不删', str_contains($prune, "'handled', true")],
+    ['W3-1 连接失败重连一次', str_contains((string) @file_get_contents($dirNs . 'Support/RcClient.php'), '已重连 1 次')],
+];
+
+foreach ($guards as [$label, $pass]) {
+    if ($pass) {
+        $ok[] = '契约守门：' . $label;
+    } else {
+        $errors[] = '契约守门未过：' . $label;
+    }
 }
 
 // ---------------------------------------------------------------- 输出

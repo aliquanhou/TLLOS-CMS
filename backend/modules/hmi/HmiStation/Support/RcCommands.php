@@ -57,6 +57,15 @@ class RcCommands
             'hint' => '读参数一致性自检结果',
             'confirm' => null,
         ],
+        // 第 11 条：不属于 261 §6 的 10 个处置按钮，专给 W3-7 两边对账用。
+        // HMI 侧 rc.log 只留 200 条滚动，站点侧 hmi_actions 永久留 —— 对不上就说明中间丢了。
+        'GET rc.log 10' => [
+            'label' => '对账：HMI 侧日志',
+            'verb' => 'GET',
+            'danger' => false,
+            'hint' => '读 HMI 本机 rc.log 最近 10 条，与站点审计逐条对照',
+            'confirm' => null,
+        ],
         'CMD prot.clr' => [
             'label' => '清故障',
             'verb' => 'CMD',

@@ -16,3 +16,5 @@ use Illuminate\Support\Facades\Route;
 Route::post('hmi/push', [IntakeController::class, 'push']);
 Route::post('hmi/alarm', [IntakeController::class, 'push']);
 Route::get('hmi/health', [IntakeController::class, 'health']);
+// W5-1：/metrics 的 JSON 版。P6 页面直接吃这个接口，不另算一遍，避免页面和接口对不上。
+Route::get('hmi/metrics', [IntakeController::class, 'metrics']);

@@ -51,6 +51,8 @@ class AuthController
             'id' => (int) $admin->id,
             'username' => (string) $admin->username,
             'nickname' => (string) ($admin->nickname ?? ''),
+            // 角色要带进来，否则处置权限判断（W4-3）拿不到人属于哪个角色
+            'role_id' => (int) $admin->role_id,
             'status' => 1,
             'at' => time(),
         ]);

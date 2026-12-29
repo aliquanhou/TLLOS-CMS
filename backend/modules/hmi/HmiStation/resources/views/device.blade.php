@@ -1,5 +1,6 @@
 @extends('hmi::layout')
 @section('title', $device->machine . ' · 值守台')
+@php($canOperate = \App\Modules\HmiStation\Http\Middleware\HmiAuth::canOperate(session('hmi_admin') ?? []))
 @section('body')
 
 <div class="cards">
@@ -20,7 +21,11 @@
       <div class="notice">远程令牌还没填，8899 连不上。先填令牌再回来点按钮。</div>
     @endif
 
-    <div style="margin-bottom:6px;color:var(--dim);font-size:12px">只读查询</div>
+    @if(!$canOperate)
+      <div class="notice">你的账号只有查看权限，处置按钮不可用（点了也只会留下一条"权限不足"审计）。需要处置请联系有 operate 权限的人。</div>
+    @endif
+
+    <div style="margin-bottom:6px;color:var(--dim);font-size:12px">只读查询（最后一条是对账用，不属于 10 个处置按钮）</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
       @foreach(\App\Modules\HmiStation\Support\RcCommands::readOnly() as $verb => $c)
         <button type="button" class="rc" data-verb="{{ $verb }}" title="{{ $c['hint'] }}">{{ $c['label'] }}</button>
@@ -32,7 +37,8 @@
       @foreach(\App\Modules\HmiStation\Support\RcCommands::writable() as $verb => $c)
         <button type="button" class="rc danger" data-verb="{{ $verb }}"
           data-confirm="{{ \App\Modules\HmiStation\Support\RcCommands::confirmText($verb, $device->machine, $device->rc_host) }}"
-          title="{{ $c['hint'] }}">{{ $c['label'] }}</button>
+          title="{{ $canOperate ? $c['hint'] : '无 operate 权限' }}"
+          @if(!$canOperate) disabled style="opacity:.45;cursor:not-allowed" @endif>{{ $c['label'] }}</button>
       @endforeach
     </div>
 

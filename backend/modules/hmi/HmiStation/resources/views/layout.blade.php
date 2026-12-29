@@ -44,7 +44,19 @@ label{display:block;font-size:12px;color:var(--dim);margin-bottom:4px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .err{color:var(--bad);font-size:13px;margin:0 0 10px}
 .notice{background:#fff8ef;border:1px solid #f3d7b0;border-radius:8px;padding:12px 14px;margin-bottom:16px}
-@media(max-width:760px){.grid2{grid-template-columns:1fr}table{font-size:12.5px}}
+@media(max-width:760px){
+  .wrap{padding:12px 12px 48px}
+  header.top{flex-wrap:wrap;padding:8px 12px;gap:10px}
+  header.top nav{gap:10px;flex-wrap:wrap;font-size:13px}
+  header.top .me{margin-left:0;width:100%;font-size:12px}
+  .grid2{grid-template-columns:1fr}
+  /* 表格在手机上横向滚动，整页不跟着横向跑（W2-7：手机打开无横向滚动） */
+  .panel{overflow-x:auto}
+  table{font-size:12.5px;min-width:520px}
+  th,td{padding:7px 9px}
+  .card .v{font-size:20px}
+  button{padding:7px 12px}
+}
 </style>
 </head>
 <body>

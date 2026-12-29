@@ -174,19 +174,64 @@ curl -sS -X POST https://<站点>/api/v1/hmi/push \
 - 值守台页面 `Cache-Control: no-store`，并在整页缓存中间件里按前缀排除（`hmi`），否则带登录态的页面会进共享缓存
 - 登录复用 `admins` 表，账号停用即进不来；session 键独立（`hmi_admin`），不碰前台会员登录态
 
+## 上线 checklist（W5-4）
+
+装之前对着勾，一条不落：
+
+```
+[ ] 宿主要有模块路由挂载点（routes/web.php 里先于内容类型通配）
+[ ] 宿主 console 块会 require 模块的 Routes/schedule.php
+[ ] PageCache 的 skipPrefixes 含 hmi（否则登录态页面会进共享缓存）
+[ ] php artisan migrate --force 跑过，7 张 hmi_ 表都在
+[ ] php artisan route:list | grep hmi 有 20 条
+[ ] php artisan schedule:list | grep hmi 有 4 条
+[ ] /api/v1/hmi/health 回 200 且 tables 全 true
+[ ] /api/v1/hmi/metrics 回 200，online/alarms_today 是数字
+[ ] 错 key POST 回 403（不是 401、不是 500）
+[ ] /hmi 未登录跳 /hmi/login，登录后能看总览
+[ ] 手机浏览器打开 /hmi 与 /hmi/alarms，无横向滚动
+[ ] /hmi/devices 建一台机，key 明文只出现一次
+[ ] 用 tools/sim_push.php 发 2 台心跳，总览出现 2 行
+[ ] 单机页配 8899 地址与令牌，"刷新状态"能拿到 OK safety 原文
+[ ] 把令牌改错再点，页面显示 ERR deny 原文，审计里多一条失败
+[ ] 只读账号（角色 permissions 里没有 hmi.operate）点处置被拒且留审计
+[ ] hmi:prune --dry 能跑，输出三个数字
+[ ] crontab 里有 * * * * * php artisan schedule:run
+```
+
+口径补充：
+
+- 上报限流默认 20 req/s/IP，可用环境变量 `HMI_RATE_PER_SEC` 覆盖（现场机台多、或压测时用）
+- 8899 只允许内网/VPN，不要把端口暴露到公网
+- 站点出口 IP 要固化，并在各机 `CMD rc.allow <站点出口IP>` 授权，否则 HMI 回 `ERR ip`
+
+## 部署
+
+1. 整包 `modules/hmi` 拷到站点 `backend/modules/hmi`
+2. `php artisan migrate --force`
+3. 确认模块在后台模块列表里是启用状态
+4. 跑上线 checklist
+
+卸载：后台停用模块 → 调度与路由立即消失；表不动（售后证据保留），要清由人手动清。
+
 ## 状态
 
 已实现：
 
-- 通道 A：上报接收（报警 + 心跳 + 去重 + 封禁 + 流水）
-- 通道 B：10 条命令白名单、串行锁、超时复核、原文返回、全量审计
+- 通道 A：上报接收（报警 + 心跳 + 5 分钟去重 + 错 key 封禁 + 单 IP 20/s 限流 + 流水留档 + 版本不识别只留证）
+- 通道 B：10 条处置命令 + 1 条对账查询的白名单、串行排队、连接重试一次、超时只复核、原文返回、全量审计
 - 通道 C：四类快照定时拉取、hash 去重、版本对比只看变化行
+- 权限：复用 CMS 角色，`hmi.operate` 才可下发，只读账号点了被拒且留审计
+- 防误触：同机同命令 5 秒内合并（换过令牌/地址不算重复）、每机每分钟最多 5 次
 - 页面：登录、总览、报警流（含人工标记已处理）、单机详情（含实时处置面板）、快照页、操作审计、设备与凭据、站点自检
-- 定时：快照 / 聚合 / 清理，附保留策略
+- 接口：`/health` 与 `/metrics`
+- 定时：快照 / 聚合 / 清理，附保留策略（心跳明细 3 天、流水 30 天、已处理报警 90 天、未处理报警不删）
+- 工具：`tools/sim_push.php` 模拟多机上报，用于装机后先看页面
 
 未实现（不在本批）：
 
 - 报表导出、趋势图（聚合表已在，画图另做）
+- 现场画面（`rc.snap` 只落 HMI 本机，站点取不到，等 HMI 侧开 HTTP 取图）
 - 设备归属、授权码、客户自助 —— 属销售侧，售后这条线先不掺
 - 告警推送到微信/短信
 
@@ -196,6 +241,14 @@ curl -sS -X POST https://<站点>/api/v1/hmi/push \
 php backend/modules/hmi/tools/verify.php
 ```
 
-校验 6 类事实：清单可解析、模块目录与声明一致、路由指向的控制器方法真实存在、视图文件在、代码用到的表迁移里建了、白名单恰好 10 条且写命令带确认文案、调度引用的命令都存在。退出码 0 = 全过。
+校验 7 类事实：清单可解析、模块目录与声明一致、路由指向的控制器方法真实存在、视图文件在、代码用到的表迁移里建了（宿主表只认 admins/admin_roles）、白名单 11 条且写命令带确认文案、调度引用的命令都存在，外加 14 条契约守门（状态码、去重窗口、版本兼容、限流、权限、保留策略等）。退出码 0 = 全过。
 
-端到端（本地测试副本）：`php D:\tllos-hmi-test\test.php`（通道 A，38 项）与 `php D:\tllos-hmi-test\test2.php`（通道 B/C，31 项），需带 `-d extension=pdo_sqlite -d extension=sqlite3`。
+端到端（本地测试副本，需带 `-d extension=pdo_sqlite -d extension=sqlite3`）：
+
+| 脚本 | 覆盖 | 项数 |
+|---|---|---|
+| `test.php` | 通道 A、鉴权、页面、凭据轮换 | 38 |
+| `test2.php` | 通道 B/C 真连假 HMI、审计、快照 diff、报警标记 | 31 |
+| `test3.php` | 261 状态码、去重窗口、版本兼容、限流、两级权限、防误触 | 21 |
+
+三套脚本共享一个 sqlite 库，各自开跑前会清掉自己依赖的表或缓存桶，可以任意顺序重复跑。
