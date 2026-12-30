@@ -143,13 +143,29 @@ class SitemapController extends Controller
     /**
      * 花型封面图的公开地址；文件不存在返回 null。
      * 命名规则与 PatternPreviewController::meta 的 web_preview 一致（p{id}.jpg）。
+     *
+     * 注意：SaaS 下图片落在**租户**站点根（nginx root），不在 core/public，
+     * 所以先按 DOCUMENT_ROOT 查（承接该请求的站点根），再退回 public_path()。
+     * 2026-12-31 实测：core/public/images 下 0 张，租户 public 下 3501 张。
      */
     private static function patternImage(string $base, int $id): ?string
     {
         $rel = '/images/patterns/gallery/p' . $id . '.jpg';
-        $abs = public_path('images/patterns/gallery/p' . $id . '.jpg');
 
-        return file_exists($abs) ? $base . $rel : null;
+        $roots = [];
+        $docRoot = isset($_SERVER['DOCUMENT_ROOT']) ? (string) $_SERVER['DOCUMENT_ROOT'] : '';
+        if ($docRoot !== '') {
+            $roots[] = rtrim($docRoot, '/');
+        }
+        $roots[] = rtrim(public_path(), '/');
+
+        foreach ($roots as $root) {
+            if ($root !== '' && file_exists($root . $rel)) {
+                return $base . $rel;
+            }
+        }
+
+        return null;
     }
 
     public function robots(): Response
