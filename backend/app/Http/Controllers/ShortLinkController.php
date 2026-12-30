@@ -70,7 +70,11 @@ class ShortLinkController extends Controller
         }
 
         // 抓取器：给一张带这件花型的卡片，而不是让它去读 SPA 的通用 og
-        if ($type === 'p' && self::isCrawler((string) $request->userAgent())) {
+        // ?preview=1 让真人也能看到卡片本身（用来核对"发出去到底什么样"）
+        $wantPreview = self::isCrawler((string) $request->userAgent())
+            || $request->query('preview') === '1';
+
+        if ($type === 'p' && $wantPreview) {
             $card = $this->preview($request, $code, $id);
             if ($card !== null) {
                 return $card;

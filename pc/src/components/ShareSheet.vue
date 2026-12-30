@@ -9,6 +9,15 @@
           </button>
         </div>
 
+        <!-- 对方看到的预览卡：链接一贴出去，聊天窗口里展开就是这张图 -->
+        <div v-if="cardImageUrl" class="ss-card" @click="openCard">
+          <img :src="cardImageUrl" alt="" loading="lazy" decoding="async" />
+          <div class="ss-card-meta">
+            <i class="ss-tag">{{ t('share.cardTag') }}</i>
+            <span class="ss-card-tip">{{ t('share.cardTip') }}</span>
+          </div>
+        </div>
+
         <div class="ss-row">
           <button
             v-for="ch in channels"
@@ -70,6 +79,16 @@ const shareUrl = computed(() => {
   if (props.categoryId) return shortCategory(props.categoryId)
   return shortHome()
 })
+
+/** 短链后面挂 /card 就是对方看到的 1200×630 预览图（只有花型详情有） */
+const cardImageUrl = computed(() => {
+  if (!props.product || !props.product.id) return ''
+  return shortPattern(props.product.id).replace(/\/$/, '') + '/card'
+})
+
+function openCard() {
+  if (cardImageUrl.value) window.open(cardImageUrl.value, '_blank', 'noopener,noreferrer')
+}
 
 /** 规格串：252×252 · 5色 · 8bit BMP */
 const specLine = computed(() => {
@@ -240,6 +259,29 @@ const canNativeShare = !inWeChat && isMobile && typeof navigator !== 'undefined'
 
 const shareTitle = computed(() => props.product?.name || t('share.brand'))
 
+/**
+ * 带图分享：能带文件的浏览器（Android Chrome / iOS Safari 15+）直接把 1200×630
+ * 预览图塞进系统面板，对方在 WhatsApp / Telegram 里收到的就是这张图；
+ * 不支持就返回 false，退回纯文字 + 链接。
+ */
+async function shareWithCardImage() {
+  if (!cardImageUrl.value || typeof navigator.canShare !== 'function') return false
+  try {
+    const res = await fetch(cardImageUrl.value)
+    if (!res.ok) return false
+    const blob = await res.blob()
+    const file = new File([blob], `tllos-pattern-${props.product?.id || 'share'}.jpg`, {
+      type: blob.type || 'image/jpeg',
+    })
+    if (!navigator.canShare({ files: [file] })) return false
+    await navigator.share({ files: [file], text: shareText.value, url: shareUrl.value })
+    return true
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw e
+    return false
+  }
+}
+
 /** 点渠道图标 = 真跳转：有官方网页分享地址的直接唤起对应 App，没有的走系统分享面板 */
 async function pick(ch) {
   // 1) WhatsApp / Telegram / X / Facebook / Pinterest：直达该平台
@@ -260,8 +302,16 @@ async function pick(ch) {
     return
   }
 
-  // 3) 微信 / 朋友圈 / QQ 在普通浏览器里：交给系统分享面板挑 App
+  // 3) 微信 / 朋友圈 / QQ 在普通浏览器里：交给系统分享面板挑 App（优先带图）
   if (canNativeShare) {
+    try {
+      if (await shareWithCardImage()) {
+        showToast(t('share.toastShared'))
+        return
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return
+    }
     try {
       await navigator.share({ title: shareTitle.value, text: shareText.value, url: shareUrl.value })
       showToast(t('share.toastShared'))
@@ -326,6 +376,22 @@ watch(() => props.modelValue, (v) => {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
   gap: 4px;
 }
+
+/* 预览卡缩略图：这一行就是「链接贴出去以后对方看到什么」 */
+.ss-card {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 14px; padding: 10px;
+  border-radius: 12px;
+  background: #f6f6f4;
+  cursor: zoom-in;
+}
+.ss-card img {
+  flex: 0 0 96px; width: 96px; height: 50px;
+  object-fit: cover; border-radius: 8px; background: #12141a;
+}
+.ss-card-meta { flex: 1; min-width: 0; }
+.ss-card-meta .ss-tag { margin-bottom: 3px; }
+.ss-card-tip { display: block; font-size: 12px; line-height: 1.5; color: #3a3a36; }
 .ss-ch {
   display: flex; flex-direction: column; align-items: center; gap: 9px;
   padding: 4px 0 2px; border: 0; background: transparent; cursor: pointer;

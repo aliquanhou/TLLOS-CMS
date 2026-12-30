@@ -695,6 +695,8 @@ export default {
     qzone: "QQ空间",
     tagLink: "链接 · 粘到浏览器直接打开",
     tagText: "文案 · 发微信 / QQ",
+    cardTag: "预览卡 · 对方看到的图",
+    cardTip: "把链接发出去，聊天窗口里展开就是这张图；点一下看大图。",
     hint: "点图标会直接跳到对应 App；微信内请点右上角 ··· 转发。带名称、规格和价格要「复制文案」，只发链接用「复制链接」。",
     brand: "TLLOS 花型库",
     colorUnit: "色",

@@ -79,7 +79,18 @@ const routes = [
 ]
 
 // 商城是站点里的一个频道，不是站点根：路由 base 跟着构建 base 走（生产 = /shop/）
-const router = createRouter({ history: createWebHistory(ROUTER_BASE), routes })
+// scrollBehavior：换页一律回到顶部，只有浏览器「后退/前进」才恢复原位置。
+// 不写它，Vue Router 会保留上一页的滚动偏移——从一屏很长的花型库点进详情，
+// 落地时直接停在详情页底部，看起来像"打开就滚到底"。
+const router = createRouter({
+  history: createWebHistory(ROUTER_BASE),
+  routes,
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash, behavior: 'smooth' }
+    return { top: 0, left: 0 }
+  },
+})
 
 // 公开浏览：只有"我的图案 / 我的订单 / 个人中心"等私有页才要求登录
 const PUBLIC_PREFIXES = [

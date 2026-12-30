@@ -695,6 +695,8 @@ export default {
     qzone: "Qzone",
     tagLink: "Link · paste in a browser",
     tagText: "Text · for WeChat / QQ",
+    cardTag: "Preview · what the link shows",
+    cardTip: "Paste the link in WhatsApp, Telegram or X — this is the card that expands. Tap to view full size.",
     hint: "Tap a platform to open it directly; use “Copy text” for a message with name, size and price.",
     brand: "TLLOS Pattern Library",
     colorUnit: " colors",

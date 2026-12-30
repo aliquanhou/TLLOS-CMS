@@ -34,6 +34,7 @@ WhatsApp 里展开是 `index.html` 那套全局中文 og 标签——不管分�
 
 ```
 GET /s/{code}        → 抓取器：200 卡片 HTML；普通浏览器：302 到 /shop/pattern/{id}
+?s?preview=1  → 真人也能看卡片本身（核对「发出去到底什么样」）
 GET /s/{code}/card   → image/jpeg，1200×630，Cache-Control 7 天
 ```
 
@@ -83,6 +84,7 @@ GET /s/{code}/card   → image/jpeg，1200×630，Cache-Control 7 天
 | 手机浏览器（非微信） | 有官方分享地址的渠道直达 App：WhatsApp `wa.me`、Telegram `t.me/share`、X `intent`、Facebook `sharer`、Pinterest `pin/create` |
 | 微信 / 朋友圈 / QQ / QQ空间（普通浏览器） | `navigator.share` 调系统面板挑 App |
 | 微信内置浏览器 | JS 调不起转发面板（需公众号 JS-SDK），文案复制 + 提示「点右上角 ··· 转发」 |
+| 面板顶部 | 显示对方看到的 1200×630 预览卡缩略图，点开看大图；支持带图分享的浏览器会把图一并塞进系统面板 |
 | 以上都不可用 | 复制文案兜底 |
 
 渠道按界面语言分组：中文界面是微信/朋友圈/QQ/QQ空间，其它语言是

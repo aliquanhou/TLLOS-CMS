@@ -13,6 +13,8 @@ export default {
     qzone: 'QQ空間',
     tagLink: '連結 · 貼到瀏覽器直接開啟',
     tagText: '文案 · 發微信 / QQ',
+    cardTag: '預覽卡 · 對方看到的圖',
+    cardTip: '把連結發出去，聊天視窗裡展開就是這張圖；點一下看大圖。',
     hint: '點圖示會直接跳到對應 App；微信內請點右上角 ··· 轉發。要帶名稱、規格和價格用「複製文案」，只發連結用「複製連結」。',
     brand: 'TLLOS 花型庫',
     colorUnit: '色',
