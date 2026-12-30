@@ -367,6 +367,60 @@ foreach ($guards as [$label, $pass]) {
     }
 }
 
+// ---------------------------------------------------------------- 8. 部署漂移检测
+// 单源原则：模块只有 E:\TLLOS-CMS 一份权威源，线上目录是部署产物。
+// 部署时随包生成 manifest.sha256（tools/make-manifest.php），线上任何文件被改动、
+// 缺失或多出来，这里立刻 FAIL —— 不用等下一次事故才发现"线上跟本地对不上"。
+$manifestFile = $root . '/manifest.sha256';
+if (!is_file($manifestFile)) {
+    $warns[] = '缺 manifest.sha256：本次跳过部署漂移检测（在源仓库跑 php tools/make-manifest.php 生成）';
+} else {
+    $want = [];
+    foreach (preg_split('/\R/', (string) file_get_contents($manifestFile)) as $line) {
+        if (trim($line) === '') {
+            continue;
+        }
+        $parts = preg_split('/\s{2,}/', trim($line), 2);
+        if (count($parts) === 2) {
+            $want[$parts[1]] = $parts[0];
+        }
+    }
+    $drift = [];
+    $seen = [];
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
+    foreach ($it as $f) {
+        if (!$f->isFile()) {
+            continue;
+        }
+        $rel = str_replace('\\', '/', substr($f->getPathname(), strlen($root) + 1));
+        if ($rel === 'manifest.sha256') {
+            continue;
+        }
+        $seen[$rel] = true;
+        if (!isset($want[$rel])) {
+            $drift[] = '多出来 ' . $rel;
+        } elseif ($want[$rel] !== hash_file('sha256', $f->getPathname())) {
+            $drift[] = '被改过 ' . $rel;
+        }
+    }
+    foreach ($want as $rel => $_) {
+        if (!isset($seen[$rel])) {
+            $drift[] = '缺失 ' . $rel;
+        }
+    }
+    if ($drift) {
+        foreach (array_slice($drift, 0, 8) as $d) {
+            $errors[] = '部署漂移：' . $d;
+        }
+        if (count($drift) > 8) {
+            $errors[] = '部署漂移：另有 ' . (count($drift) - 8) . ' 处（共 ' . count($drift) . ' 处）';
+        }
+        $errors[] = '代码不是从单源部署的，别再往下查功能——先让线上回到源仓库那一版';
+    } else {
+        $ok[] = '部署漂移检测：' . count($want) . ' 个文件与单源 manifest 一致';
+    }
+}
+
 // ---------------------------------------------------------------- 输出
 $green = "\033[32m";
 $red = "\033[31m";
