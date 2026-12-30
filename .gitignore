@@ -37,6 +37,8 @@ Thumbs.db
 *.sqlite
 # 安装用的结构基线必须进仓库，否则空库装不起来
 !backend/database/schema/base.sql
+# 结构收口基线（core/mall）同理：迁移会读这两份文件，缺了等于没补表
+!backend/database/schema/legacy/*.sql
 *.bak
 *.backup
 *.tmp
