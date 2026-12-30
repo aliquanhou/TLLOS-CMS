@@ -3,6 +3,7 @@
 namespace App\Modules\SystemConfig\Controllers;
 
 use App\Core\Controllers\BaseController;
+use App\Modules\SystemConfig\Services\MailDnsService;
 use App\Modules\SystemConfig\Services\MailSettingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -16,10 +17,12 @@ use Illuminate\Support\Facades\Mail;
 class MailConfigController extends BaseController
 {
     private MailSettingService $service;
+    private MailDnsService $dns;
 
-    public function __construct(MailSettingService $service)
+    public function __construct(MailSettingService $service, MailDnsService $dns)
     {
         $this->service = $service;
+        $this->dns = $dns;
     }
 
     /** 读取当前配置（授权码只回传"是否已填"，不泄露） */
@@ -34,12 +37,33 @@ class MailConfigController extends BaseController
             'password_set' => $passwordSet,
             'configured'   => $this->service->isConfigured(),
             'presets'      => [
-                ['key' => 'qq',      'name' => 'QQ 邮箱',      'host' => 'smtp.qq.com',           'port' => 465, 'encryption' => 'ssl'],
                 ['key' => 'exmail',  'name' => '腾讯企业邮',   'host' => 'smtp.exmail.qq.com',    'port' => 465, 'encryption' => 'ssl'],
-                ['key' => '163',     'name' => '163 邮箱',     'host' => 'smtp.163.com',          'port' => 465, 'encryption' => 'ssl'],
                 ['key' => 'aliyun',  'name' => '阿里企业邮',   'host' => 'smtp.qiye.aliyun.com',  'port' => 465, 'encryption' => 'ssl'],
+                ['key' => 'netease', 'name' => '网易企业邮',   'host' => 'smtp.qiye.163.com',     'port' => 465, 'encryption' => 'ssl'],
+                ['key' => 'qq',      'name' => 'QQ 邮箱',      'host' => 'smtp.qq.com',           'port' => 465, 'encryption' => 'ssl'],
+                ['key' => '163',     'name' => '163 邮箱',     'host' => 'smtp.163.com',          'port' => 465, 'encryption' => 'ssl'],
             ],
         ]);
+    }
+
+    /**
+     * 域名邮箱 DNS 体检
+     *
+     * 只看四条记录：MX / SPF / DKIM / DMARC。只读查询，不改任何东西。
+     */
+    public function dnsCheck(Request $request)
+    {
+        $domain = strtolower(trim((string) $request->input('domain', '')));
+
+        if ($domain === '' && $this->service->get()['from_address']) {
+            $domain = (string) substr(strrchr((string) $this->service->get()['from_address'], '@'), 1);
+        }
+
+        if (!preg_match('/^[a-z0-9]([a-z0-9\-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9\-]*[a-z0-9])?)+$/', $domain)) {
+            return $this->error('域名格式不对，例如 tllos.com');
+        }
+
+        return $this->success($this->dns->check($domain));
     }
 
     /** 保存配置 */

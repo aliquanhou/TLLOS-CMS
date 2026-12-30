@@ -2,6 +2,7 @@
 
 namespace App\Modules\SystemConfig\Services;
 
+use App\Modules\Payment\Support\SecretBox;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -53,6 +54,9 @@ class MailSettingService
             return array_merge(self::DEFAULTS, array_map('strval', $rows));
         });
 
+        // 授权码落库是封箱串，这里统一解箱（历史明文原样返回）
+        $data['password'] = (string) SecretBox::open($data['password'] ?? '');
+
         return $data;
     }
 
@@ -68,10 +72,13 @@ class MailSettingService
             && trim((string) ($cfg['from_address'] ?? '')) !== '';
     }
 
-    /** 写入一组配置（不存在则插入） */
+    /** 写入一组配置（不存在则插入）；授权码封箱后再落库 */
     public function putMany(array $values): void
     {
         foreach ($values as $key => $value) {
+            if ($key === 'password') {
+                $value = SecretBox::seal((string) $value);
+            }
             $exists = DB::table('settings')
                 ->where('group_name', self::GROUP)
                 ->where('name', $key)

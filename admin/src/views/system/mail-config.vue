@@ -87,6 +87,47 @@
       </el-form>
     </el-card>
 
+    <el-card shadow="never" class="mt">
+      <template #header>
+        <div class="hd">
+          <span>域名邮箱体检（MX / SPF / DKIM / DMARC）</span>
+          <el-tag v-if="dnsResult" :type="dnsOk ? 'success' : 'warning'" size="small">{{ dnsResult.verdict }}</el-tag>
+        </div>
+      </template>
+
+      <div class="dns-bar">
+        <el-input v-model="dnsDomain" placeholder="tllos.com" style="max-width: 260px" />
+        <el-button type="primary" plain :loading="dnsLoading" @click="runDns">检查这四条记录</el-button>
+        <span class="hint">只做只读查询，不改任何东西。填完 DNS 后点一次，看生效没有。</span>
+      </div>
+
+      <el-table v-if="dnsResult" :data="dnsResult.items" border size="small" class="mt8">
+        <el-table-column prop="name" label="记录" width="180" />
+        <el-table-column label="状态" width="90">
+          <template #default="{ row }">
+            <el-tag size="small" :type="statusType(row.status)">{{ statusText(row.status) }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column prop="found" label="当前值" min-width="220" show-overflow-tooltip />
+        <el-table-column prop="advice" label="说明" min-width="280" show-overflow-tooltip />
+      </el-table>
+
+      <el-collapse class="mt8">
+        <el-collapse-item title="腾讯企业邮：在域名服务商要加的记录（示例，最终以服务商后台为准）" name="tx">
+          <el-table :data="txRecords" border size="small">
+            <el-table-column prop="type" label="类型" width="80" />
+            <el-table-column prop="host" label="主机记录" width="160" />
+            <el-table-column prop="value" label="记录值" min-width="340" />
+            <el-table-column prop="note" label="说明" min-width="160" />
+          </el-table>
+          <div class="hint2">
+            DKIM 的选择器与公钥由腾讯企业邮后台「域名管理 → DKIM」生成，请以后台给出的字符串原样添加；
+            我不凭记忆替你编数值。MX 生效通常 10 分钟到 2 小时，最长 24 小时。
+          </div>
+        </el-collapse-item>
+      </el-collapse>
+    </el-card>
+
     <el-dialog v-model="testVisible" title="发送测试邮件" width="440px">
       <el-form label-width="90px">
         <el-form-item label="收件邮箱">
@@ -102,7 +143,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import request from '@/utils/request'
 
@@ -114,6 +155,32 @@ const passwordSet = ref(false)
 const presets = ref([])
 const testVisible = ref(false)
 const testTo = ref('')
+const dnsDomain = ref('tllos.com')
+const dnsLoading = ref(false)
+const dnsResult = ref(null)
+
+const dnsOk = computed(() => dnsResult.value && dnsResult.value.ok_count === dnsResult.value.total)
+
+const txRecords = [
+  { type: 'MX', host: '@', value: 'mxbiz1.qq.com（优先级 5）', note: '主收信' },
+  { type: 'MX', host: '@', value: 'mxbiz2.qq.com（优先级 10）', note: '备用收信' },
+  { type: 'TXT', host: '@', value: 'v=spf1 include:spf.mail.qq.com ~all', note: '发信授权，缺了易进垃圾箱' },
+  { type: 'TXT', host: '_dmarc', value: 'v=DMARC1; p=none; rua=mailto:dmarc@tllos.com', note: '先观察不拦截' },
+  { type: 'TXT', host: '后台生成的 selector', value: '后台生成的 DKIM 公钥', note: '腾讯后台 → 域名管理 → DKIM' }
+]
+
+const statusType = (s) => (s === 'ok' ? 'success' : s === 'warn' ? 'warning' : s === 'missing' ? 'danger' : 'info')
+const statusText = (s) => (s === 'ok' ? '正常' : s === 'warn' ? '待优化' : s === 'missing' ? '缺失' : '未知')
+
+const runDns = async () => {
+  dnsLoading.value = true
+  try {
+    const res = await request({ url: '/admin/mail-config/dns', params: { domain: dnsDomain.value } })
+    dnsResult.value = res.data
+  } finally {
+    dnsLoading.value = false
+  }
+}
 
 const form = reactive({
   enabled: '1',
@@ -137,6 +204,8 @@ const load = async () => {
     passwordSet.value = !!d.password_set
     configured.value = !!d.configured
     presets.value = d.presets || []
+    const m = /@([^@\s]+)$/.exec(form.from_address || '')
+    if (m) dnsDomain.value = m[1]
   } finally {
     loading.value = false
   }
@@ -192,4 +261,8 @@ onMounted(load)
 .form { max-width: 900px; }
 .hint { color: #909399; font-size: 12px; margin-left: 10px; }
 .same { margin-left: 10px; }
+.mt { margin-top: 14px; }
+.mt8 { margin-top: 10px; }
+.dns-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hint2 { color: #909399; font-size: 12px; line-height: 1.8; margin-top: 8px; }
 </style>

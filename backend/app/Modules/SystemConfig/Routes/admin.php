@@ -204,6 +204,8 @@ Route::middleware(['permission:auto'])->group(function () {
 
     Route::post('mail-config/test', [\App\Modules\SystemConfig\Controllers\MailConfigController::class,'test']);
 
+    Route::get('mail-config/dns', [\App\Modules\SystemConfig\Controllers\MailConfigController::class,'dnsCheck']);
+
     Route::get('storage-configs', [\App\Modules\SystemConfig\Controllers\StorageConfigController::class,'index']);
 
     Route::post('storage-configs', [\App\Modules\SystemConfig\Controllers\StorageConfigController::class,'store']);
