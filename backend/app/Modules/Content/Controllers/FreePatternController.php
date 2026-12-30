@@ -187,11 +187,34 @@ class FreePatternController extends Controller
             Log::warning('free pattern download log failed: ' . $e->getMessage());
         }
 
-        return response()->download($path, basename($path), [
+        // 下载下来的文件得让人一眼认得出是哪张花：品名 + 针数×行数，
+        // 不是 custom_P01630.bmp 这种车间编号。中文名走 RFC 5987 的 filename*，
+        // 老客户端回落到 ASCII 文件名。
+        $f = DB::table('pattern_files')->where('product_id', (int) $p->id)->first();
+        $w = $f && $f->width ? (int) $f->width : 0;
+        $h = $f && $f->height ? (int) $f->height : 0;
+        $size = ($w && $h) ? $w . 'x' . $h : '';
+
+        $label = preg_replace('/[\\\\\\/\\:*?"<>|\\x00-\\x1f]+/u', ' ', (string) $p->name);
+        $label = trim(preg_replace('/\\s+/u', ' ', (string) $label));
+        $label = mb_substr($label, 0, 60);
+
+        $utf8 = ($label !== '' ? $label : 'pattern-' . $p->id) . ($size ? '-' . $size : '') . '.bmp';
+        $ascii = 'pattern-' . $p->id . ($size ? '-' . $size : '') . '.bmp';
+
+        $resp = response()->download($path, $ascii, [
             'Content-Type'           => 'application/octet-stream',
             'Cache-Control'          => 'private, no-store, max-age=0',
             'X-Content-Type-Options' => 'nosniff',
         ]);
+
+        $resp->headers->set('Content-Disposition', sprintf(
+            'attachment; filename="%s"; filename*=UTF-8\'\'%s',
+            $ascii,
+            rawurlencode($utf8)
+        ));
+
+        return $resp;
     }
 
     private function enabled(): bool
