@@ -60,6 +60,13 @@ return function (): void {
         ->middleware('signed')
         ->name('content.preview');
 
+    // 免费花型库：同行免登录直接拿源文件（限流 + 下载记账）
+    // 必须排在 /shop/{any} 之前，否则会被商城 SPA 的壳吃掉
+    Route::get('/shop/free', [\App\Modules\Content\Controllers\FreePatternController::class, 'index']);
+    Route::get('/shop/free/{id}/download', [\App\Modules\Content\Controllers\FreePatternController::class, 'download'])
+        ->where('id', '[0-9]+')
+        ->middleware('throttle:30,1');
+
     // 商城入口门：/shop 下的页面请求由平台决定吐不吐 SPA（静态资源由 nginx 直接出）
     Route::get('/shop', [\App\Modules\Content\Controllers\ShopEntryController::class, 'entry']);
     Route::get('/shop/{any}', [\App\Modules\Content\Controllers\ShopEntryController::class, 'entry'])

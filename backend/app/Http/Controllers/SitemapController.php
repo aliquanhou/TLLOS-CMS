@@ -86,6 +86,17 @@ class SitemapController extends Controller
             'lastmod'  => date('c'),
             'freq'     => 'daily',
             'priority' => '0.9',
+        ], [
+            // 免费花型库：唯一一处能让人什么都不填就拿到源文件的页面，最值得被搜到
+            'loc'      => $base . '/shop/free',
+            'lastmod'  => date('c'),
+            'freq'     => 'daily',
+            'priority' => '0.8',
+        ], [
+            'loc'      => $base . '/en/shop/free',
+            'lastmod'  => date('c'),
+            'freq'     => 'daily',
+            'priority' => '0.8',
         ]]);
 
         // 公开内容页：这些页已有独立标题与自指 canonical（ShopEntryController::pageSeo），
