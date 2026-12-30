@@ -13,9 +13,14 @@ const DEV_API_TARGET = process.env.DEV_API_TARGET || 'https://shop.tllos.com'
 // 构建标记：写进入口与语言包请求，改一次发一次都能绕开浏览器旧缓存
 const BUILD_ID = new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14)
 
+// 人民币→美元换算，用于非中文界面的商品标价显示。
+// 与后端 app/Services/ShareCardService::USD_RATE 必须一致；改汇率两处一起改。
+const USD_RATE = process.env.VITE_USD_RATE || '7.2'
+
 export default defineConfig({
   define: {
     __BUILD_ID__: JSON.stringify(BUILD_ID),
+    __USD_RATE__: JSON.stringify(USD_RATE),
   },
   plugins: [
     vue(),

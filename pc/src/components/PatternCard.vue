@@ -12,7 +12,7 @@
       <div class="pt-card__name">{{ product.name }}</div>
       <div class="pt-card__meta">
         <span class="pt-card__spec pt-mono">{{ spec }}</span>
-        <span class="pt-price"><i>¥</i>{{ price }}</span>
+        <span class="pt-price"><i>{{ sym }}</i>{{ price }}</span>
       </div>
       <div class="pt-card__sold" v-if="sold > 0">{{ $t('product.downloadedTimes', { n: sold }) }}</div>
     </div>
@@ -21,7 +21,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { thumbUrl, imageUrl, patternNo, shortSpec, priceText } from '@/utils/pattern'
+import { thumbUrl, imageUrl, patternNo, shortSpec, priceText, currencySymbol } from '@/utils/pattern'
 
 const props = defineProps({
   product: { type: Object, required: true },
@@ -39,6 +39,7 @@ const onErr = () => { stage.value += 1 }
 const no = computed(() => patternNo(props.product.name))
 const spec = computed(() => shortSpec(props.product.specs))
 const price = computed(() => priceText(props.product.price))
+const sym = computed(() => currencySymbol())
 const sold = computed(() => Number(props.product?.sales) || 0)
 
 // 花型图是四方连续图案，裁掉哪一块都能接上，所以卡片不必为原图画幅让步：

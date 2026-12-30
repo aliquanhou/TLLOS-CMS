@@ -28,7 +28,7 @@
       <div v-else-if="!list.length" class="pt-empty mine-empty">
         <el-icon :size="40"><Picture /></el-icon>
         <h3>{{ locale === 'en' ? 'No patterns yet' : '还没有购买过图案' }}</h3>
-        <p>花型库共 {{ stats.total || (locale === 'en' ? 'hundreds of' : '数百') }}{{ locale === 'en' ? ' patterns' : ' 款' }}，统一 ¥{{ stats.min_price ?? '—' }}，付款即可下载 BMP 原文件</p>
+        <p>花型库共 {{ stats.total || (locale === 'en' ? 'hundreds of' : '数百') }}{{ locale === 'en' ? ' patterns' : ' 款' }}，统一 {{ stats.min_price ? money(stats.min_price) : '—' }}，付款即可下载 BMP 原文件</p>
         <button class="pt-btn pt-btn--primary pt-btn--sm" @click="$router.push('/patterns')">{{ locale === 'en' ? 'Browse patterns' : '去挑花型' }}</button>
       </div>
 
@@ -67,7 +67,7 @@ import { ElMessage } from 'element-plus'
 import { User, Picture, Download, InfoFilled } from '@element-plus/icons-vue'
 import { getMyPatterns, getPatternStats } from '@/api/pattern'
 import { downloadPattern } from '@/api/order'
-import { imageUrl, patternNo, specText, formatDate, onImgError } from '@/utils/pattern'
+import { imageUrl, patternNo, specText, formatDate, money, onImgError } from '@/utils/pattern'
 import { useI18n } from 'vue-i18n'
 const { t, locale } = useI18n()
 

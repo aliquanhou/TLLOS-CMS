@@ -88,10 +88,30 @@ export const formatBytes = (bytes) => {
   return (n / 1024 / 1024).toFixed(2) + ' MB'
 }
 
-/** 1 元这种整数价显示为 1，非整数保留两位 */export const priceText = (v) => {
+/**
+ * 币种：中文界面按人民币原价显示，其它语言界面按美元换算显示。
+ * 汇率与后端 ShareCardService::USD_RATE 必须一致，改一处要同步改另一处。
+ * 注意：只换「商品标价」的显示；订单/支付/优惠券那些是真实人民币结算金额，
+ * 一律保持 ¥，避免客户看到 $ 却按人民币扣款。
+ */
+export const USD_RATE = typeof __USD_RATE__ !== 'undefined' ? Number(__USD_RATE__) : 7.2
+
+const isCny = () => String(i18n.global.locale.value || 'zh').startsWith('zh')
+
+/** 当前界面语言的货币符号 */
+export const currencySymbol = () => (isCny() ? '¥' : '$')
+
+/** 1 元这种整数价显示为 1，非整数保留两位；外币一律两位 */
+export const priceText = (v) => {
   const n = Number(v || 0)
+  if (!isCny()) {
+    return (n / USD_RATE).toFixed(2)
+  }
   return Number.isInteger(n) ? String(n) : n.toFixed(2)
 }
+
+/** 带符号的价格：¥19 / $2.64 */
+export const money = (v) => currencySymbol() + priceText(v)
 
 export const formatDate = (v) => {
   if (!v) return '—'

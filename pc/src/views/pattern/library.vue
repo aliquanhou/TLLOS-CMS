@@ -7,7 +7,7 @@
           <h1>{{ $t('pd.breadcrumb') }}</h1>
           <p>
             <b class="pt-mono">{{ totalAll || '—' }}</b> {{ $t('lib.patternUnit') }}<template v-if="libPrice"> ·
-              {{ $t('lib.flatRate') }} <b class="pt-mono">¥{{ libPrice }}</b></template> ·
+              {{ $t('lib.flatRate') }} <b class="pt-mono">{{ money(libPrice) }}</b></template> ·
             {{ $t('lib.downloadAfterPay') }}
           </p>
         </div>
@@ -211,6 +211,7 @@ import { ElMessage } from 'element-plus'
 import PatternCard from '@/components/PatternCard.vue'
 import { getProductList, getProductFacets } from '@/api/product'
 import { getPatternCategories, getPatternStats } from '@/api/pattern'
+import { money } from '@/utils/pattern'
 
 const route = useRoute()
 const router = useRouter()

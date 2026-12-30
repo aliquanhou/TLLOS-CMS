@@ -46,7 +46,7 @@
           <p class="pd__sub">{{ $t('pd.subline') }}</p>
 
           <div class="pd__pricerow">
-            <span class="pt-price pd__price"><i>¥</i>{{ priceText(product.price) }}</span>
+            <span class="pt-price pd__price"><i>{{ sym }}</i>{{ priceText(product.price) }}</span>
             <span class="pd__pricenote">{{ $t('pd.licenseLine') }}</span>
             <span class="pd__sold" v-if="Number(product.sales) > 0">{{ $t('product.downloadedTimes', { n: product.sales }) }}</span>
           </div>
@@ -87,7 +87,7 @@
           <div class="pd__actions">
             <button class="pt-btn pt-btn--primary pd__buy" @click="buyNow">
               <el-icon :size="17"><Lightning /></el-icon>
-              {{ $t('common.buyNow') }} ¥{{ priceText(product.price) }}
+              {{ $t('common.buyNow') }} {{ sym }}{{ priceText(product.price) }}
             </button>
             <router-link to="/download" class="pt-btn pt-btn--ghost pd__relookup">
               {{ $t('pd.haveOrder') }}
@@ -199,7 +199,7 @@
     <!-- 移动端底部购买条 -->
     <div class="pd__mobilebar">
       <div class="pd__mobilebar-price">
-        <span class="pt-price"><i>¥</i>{{ priceText(product.price) }}</span>
+        <span class="pt-price"><i>{{ sym }}</i>{{ priceText(product.price) }}</span>
         <span class="pt-mono">{{ w && h ? w + '×' + h + ' ' + $t('pd.needleUnit') : $t('pd.bmpFile') }}</span>
       </div>
       <a v-if="cadUrl" class="pt-btn pt-btn--ghost pd__mobilecad" :href="cadUrl" @click="openCad">
@@ -241,7 +241,7 @@ import PatternCard from '@/components/PatternCard.vue'
 import ShareSheet from '@/components/ShareSheet.vue'
 import { getProductList } from '@/api/product'
 import { getProductComments } from '@/api/comment'
-import { imageUrl, tileUrl, patternNo, priceText, formatBytes, onImgError } from '@/utils/pattern'
+import { imageUrl, tileUrl, patternNo, priceText, currencySymbol, formatBytes, onImgError } from '@/utils/pattern'
 import { langForBmp } from '@/locales'
 
 const props = defineProps({
@@ -256,6 +256,8 @@ const related = ref([])
 const shareOpen = ref(false)
 
 const img = computed(() => imageUrl(props.product))
+/** 货币符号：中文界面 ¥，其它语言按美元显示 */
+const sym = computed(() => currencySymbol())
 const tileImg = computed(() => tileUrl(props.product))
 const specs = computed(() => props.product?.specs || null)
 const w = computed(() => Number(specs.value?.width) || 0)

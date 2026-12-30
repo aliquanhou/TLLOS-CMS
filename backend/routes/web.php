@@ -37,6 +37,10 @@ Route::get('/robots.txt', [\App\Http\Controllers\SitemapController::class, 'robo
 
 // 分享短链：/s/pnw → /shop/pattern/1484，发微信、QQ 时链接短、不被截断。
 // 必须放在 /{locale}/ 和站点通配之前，否则会被当成内容类型。
+// 抓取器（WhatsApp / Facebook / X…）访问时，ShortLinkController 直接返回 og 卡片。
+Route::get('/s/{code}/card', [\App\Http\Controllers\ShareCardController::class, 'image'])
+    ->where('code', '[A-Za-z0-9]{1,12}');
+
 Route::get('/s/{code}', [\App\Http\Controllers\ShortLinkController::class, 'go'])
     ->where('code', '[A-Za-z0-9]{1,12}');
 

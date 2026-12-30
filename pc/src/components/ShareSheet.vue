@@ -52,7 +52,7 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { shortPattern, shortCategory, shortHome } from '@/utils/shortlink'
-import { priceText } from '@/utils/pattern'
+import { money, imageUrl } from '@/utils/pattern'
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -61,7 +61,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['update:modelValue'])
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const copied = ref(false)
 const toast = ref('')
 
@@ -85,7 +85,7 @@ const specLine = computed(() => {
 const textPreview = computed(() => {
   const p = props.product
   if (!p) return t('share.brand')
-  return [p.name, specLine.value, `¥${priceText(p.price)}`].filter(Boolean).join(' · ')
+  return [p.name, specLine.value, money(p.price)].filter(Boolean).join(' · ')
 })
 
 /** 发给人的完整文案：名 + 规格 + 一句卖点 + 价格 + 单独一行链接 */
@@ -93,13 +93,14 @@ const shareText = computed(() => {
   const p = props.product
   if (!p) return `${t('share.brand')} ${shareUrl.value}`
   const l2 = [t('share.lineFile'), specLine.value].filter(Boolean).join(' · ')
-  const l3 = t('share.linePrice', { price: priceText(p.price) })
+  const l3 = t('share.linePrice', { price: money(p.price) })
   return [p.name, l2, l3, shareUrl.value].filter(Boolean).join('\n')
 })
 
-const channels = computed(() => [
+/** 中文界面：微信、朋友圈、QQ、QQ空间（都没有可用的网页分享链接，走系统分享或复制） */
+const zhChannels = computed(() => [
   {
-    key: 'wechat', name: t('share.wechat'), bg: '#07C160',
+    key: 'wechat', name: t('share.wechat'), bg: '#07C160', link: '',
     svg: `<svg viewBox="0 0 32 32" width="30" height="30" fill="#fff">
       <ellipse cx="12.4" cy="12.6" rx="8.6" ry="7.2"/>
       <ellipse cx="21.2" cy="19.4" rx="6.8" ry="5.6"/>
@@ -110,13 +111,13 @@ const channels = computed(() => [
     </svg>`,
   },
   {
-    key: 'moments', name: t('share.moments'), bg: '#2BA843',
+    key: 'moments', name: t('share.moments'), bg: '#2BA843', link: '',
     svg: `<svg viewBox="0 0 32 32" width="30" height="30" fill="none">
       <circle cx="16" cy="16" r="9.2" stroke="#fff" stroke-width="3.4" stroke-dasharray="5.6 4.2" stroke-linecap="round"/>
     </svg>`,
   },
   {
-    key: 'qq', name: 'QQ', bg: '#12B7F5',
+    key: 'qq', name: 'QQ', bg: '#12B7F5', link: '',
     svg: `<svg viewBox="0 0 32 32" width="30" height="30">
       <ellipse cx="16" cy="17.6" rx="7.6" ry="9.2" fill="#fff"/>
       <ellipse cx="12.9" cy="13.4" rx="1.5" ry="1.9" fill="#12B7F5"/>
@@ -127,12 +128,65 @@ const channels = computed(() => [
     </svg>`,
   },
   {
-    key: 'qzone', name: t('share.qzone'), bg: '#FFB400',
+    key: 'qzone', name: t('share.qzone'), bg: '#FFB400', link: '',
     svg: `<svg viewBox="0 0 32 32" width="30" height="30">
       <path d="M16 6.6l3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1z" fill="#fff"/>
     </svg>`,
   },
 ])
+
+/**
+ * 海外界面：WhatsApp / Telegram / X / Facebook / Pinterest。
+ * 每个都有官方网页分享地址，点一下直接唤起对应 App（桌面端开对应网站）。
+ * Pinterest 需要图，正好吃掉花型封面——图案类目在 Pinterest 是精准流量来源。
+ */
+const worldChannels = computed(() => {
+  const u = shareUrl.value
+  const txt = shareText.value
+  const img = props.product ? imageUrl(props.product) : ''
+
+  return [
+    {
+      key: 'whatsapp', name: 'WhatsApp', bg: '#25D366',
+      link: `https://wa.me/?text=${encodeURIComponent(txt)}`,
+      svg: `<svg viewBox="0 0 32 32" width="30" height="30" fill="#fff">
+        <path d="M16 6.2a9.6 9.6 0 0 0-8.2 14.5L6.4 26l5.5-1.3A9.6 9.6 0 1 0 4.1-18.5z"/>
+        <circle cx="12.6" cy="15.4" r="1.5" opacity=".55" fill="#25D366"/>
+        <circle cx="19.4" cy="15.4" r="1.5" opacity=".55" fill="#25D366"/>
+      </svg>`,
+    },
+    {
+      key: 'telegram', name: 'Telegram', bg: '#229ED9',
+      link: `https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(`${props.product?.name || t('share.brand')} · ${specLine.value}`)}`,
+      svg: `<svg viewBox="0 0 32 32" width="30" height="30" fill="#fff">
+        <path d="M7.6 15.6l15.2-6.1c.7-.25 1.35.2 1.1.95l-2.6 12.1c-.2.85-.95 1.1-1.7.6l-4.5-3.3-2.3 2.2c-.35.35-.9.2-.95-.3l-.4-3.8 9.6-4.2z"/>
+      </svg>`,
+    },
+    {
+      key: 'x', name: 'X', bg: '#111111',
+      link: `https://twitter.com/intent/tweet?url=${encodeURIComponent(u)}&text=${encodeURIComponent(`${props.product?.name || t('share.brand')} · ${specLine.value}`)}`,
+      svg: `<svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+        <path d="M8.5 9l15 14M23.5 9l-15 14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>`,
+    },
+    {
+      key: 'facebook', name: 'Facebook', bg: '#1877F2',
+      link: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}`,
+      svg: `<svg viewBox="0 0 32 32" width="30" height="30">
+        <path d="M18.6 27V17h3.2l.5-4h-3.7V10.6c0-1.1.3-1.9 2-1.9H23V5.3c-.4-.05-1.7-.2-3.2-.2-3.2 0-5.2 1.9-5.2 5.4V13H11v4h3.3v10z" fill="#fff" transform="translate(0 -1)"/>
+      </svg>`,
+    },
+    {
+      key: 'pinterest', name: 'Pinterest', bg: '#E60023',
+      link: `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(u)}&media=${encodeURIComponent(img)}&description=${encodeURIComponent(`${props.product?.name || t('share.brand')} · ${specLine.value}`)}`,
+      svg: `<svg viewBox="0 0 32 32" width="30" height="30">
+        <text x="16" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#fff" font-family="Georgia, 'Times New Roman', serif">P</text>
+      </svg>`,
+    },
+  ]
+})
+
+const channels = computed(() => (String(locale.value || 'zh').startsWith('zh') ? zhChannels.value : worldChannels.value))
 
 async function copyText(text) {
   try {
@@ -178,8 +232,48 @@ async function copyRich() {
   showToast(ok ? t('share.toastText') : t('share.toastFail'))
 }
 
+/** 微信内置浏览器：没有 navigator.share，JS 也调不起转发面板，只能引导右上角 */
+const inWeChat = /MicroMessenger/i.test(navigator.userAgent || '')
+/** 只有移动端浏览器才值得走系统分享面板；桌面端的 share 弹的是系统「共享」，用途不对 */
+const isMobile = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent || '')
+const canNativeShare = !inWeChat && isMobile && typeof navigator !== 'undefined' && typeof navigator.share === 'function'
+
+const shareTitle = computed(() => props.product?.name || t('share.brand'))
+
+/** 点渠道图标 = 真跳转：有官方网页分享地址的直接唤起对应 App，没有的走系统分享面板 */
 async function pick(ch) {
-  await copyRich()
+  // 1) WhatsApp / Telegram / X / Facebook / Pinterest：直达该平台
+  if (ch && ch.link) {
+    const win = window.open(ch.link, '_blank', 'noopener,noreferrer')
+    if (!win) {
+      // 被拦截（部分浏览器把非用户手势跳转挡掉）→ 退回复制
+      const ok = await copyRich()
+      showToast(ok ? t('share.toastText') : t('share.toastFail'))
+    }
+    return
+  }
+
+  // 2) 微信内：JS 调不起转发面板，只能引导右上角
+  if (inWeChat) {
+    const ok = await copyRich()
+    showToast(ok ? t('share.toastWechat') : t('share.toastFail'))
+    return
+  }
+
+  // 3) 微信 / 朋友圈 / QQ 在普通浏览器里：交给系统分享面板挑 App
+  if (canNativeShare) {
+    try {
+      await navigator.share({ title: shareTitle.value, text: shareText.value, url: shareUrl.value })
+      showToast(t('share.toastShared'))
+      return
+    } catch (e) {
+      if (e && e.name === 'AbortError') return
+    }
+  }
+
+  // 4) 兜底：复制
+  const ok = await copyRich()
+  showToast(ok ? t('share.toastText') : t('share.toastFail'))
 }
 
 function close() {
@@ -229,7 +323,7 @@ watch(() => props.modelValue, (v) => {
 .ss-x:hover { background: #e8e8e8; }
 
 .ss-row {
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
   gap: 4px;
 }
 .ss-ch {

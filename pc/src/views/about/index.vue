@@ -13,7 +13,7 @@
         </div>
         <div class="ab__stats">
           <div class="ab__stat"><b>{{ stats.total || '—' }}</b><span>patterns in stock</span></div>
-          <div class="ab__stat"><b>¥{{ stats.min_price ?? '—' }}</b><span>flat price</span></div>
+          <div class="ab__stat"><b>{{ stats.min_price ? money(stats.min_price) : '—' }}</b><span>flat price</span></div>
           <div class="ab__stat"><b>0</b><span>sign-up steps</span></div>
         </div>
       </section>
@@ -99,6 +99,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import request from '@/utils/request'
+import { money } from '@/utils/pattern'
 import { useI18n } from 'vue-i18n'
 const { t, locale } = useI18n()
 

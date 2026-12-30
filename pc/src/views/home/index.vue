@@ -19,7 +19,7 @@
         <div class="hero__eyebrow">{{ $t('home.eyebrow') }}</div>
         <h1>{{ $t('home.heroTitle1') }}<br />{{ $t('home.heroTitle2') }}</h1>
         <p class="hero__desc">
-          <template v-if="stats.min_price">{{ $t('home.heroDesc', { total: stats.total || '—', price: priceText(stats.min_price) }) }}</template>
+          <template v-if="stats.min_price">{{ $t('home.heroDesc', { total: stats.total || '—', price: money(stats.min_price) }) }}</template>
           <template v-else>{{ $t('home.heroDescNoPrice', { total: stats.total || '—' }) }}</template>
         </p>
 
@@ -164,7 +164,7 @@ import {
 import PatternCard from '@/components/PatternCard.vue'
 import { getProductList } from '@/api/product'
 import { getPatternCategories, getPatternStats } from '@/api/pattern'
-import { thumbUrl, priceText, onImgError } from '@/utils/pattern'
+import { thumbUrl, money, onImgError } from '@/utils/pattern'
 import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
