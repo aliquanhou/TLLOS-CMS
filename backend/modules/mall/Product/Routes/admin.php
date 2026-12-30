@@ -22,6 +22,13 @@ Route::prefix('download-logs')->middleware(['permission:auto'])->group(function 
     Route::get('/export', [App\Modules\Product\Controllers\DownloadLedgerController::class, 'export']);
 });
 
+// 定价与折扣：针数档 × 色数系数 × 折扣，试算后才落价
+Route::prefix('pricing')->middleware(['permission:auto'])->group(function () {
+    Route::get('/', [App\Modules\Product\Controllers\PricingController::class, 'show']);
+    Route::post('/preview', [App\Modules\Product\Controllers\PricingController::class, 'preview']);
+    Route::post('/apply', [App\Modules\Product\Controllers\PricingController::class, 'apply']);
+});
+
 Route::prefix('goods-sku')->middleware(['permission:auto'])->group(function () {
 
     Route::get('/', [App\Modules\Product\Controllers\GoodsSkuController::class, 'index']);
