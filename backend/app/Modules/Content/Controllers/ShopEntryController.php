@@ -8,6 +8,7 @@ use App\Modules\Content\Support\LandingPages;
 use App\Modules\Content\Support\ListBody;
 use App\Modules\Content\Support\PatternBody;
 use App\Modules\Content\Support\SeoShell;
+use App\Modules\Seo\Support\SeoPublic;
 use App\Modules\Product\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -99,7 +100,7 @@ class ShopEntryController extends Controller
                 return $this->htmlResponse($html, 404);
             }
 
-            $html = SeoShell::render($html, $seo);
+            $html = SeoShell::render($html, $this->seoSafe($seo, $path));
 
             return $this->htmlResponse($html);
         }
@@ -107,7 +108,7 @@ class ShopEntryController extends Controller
         // 商城首页与花型列表页：给一份真实标题与可读正文，
         // 否则爬虫进来只有空 #app（列表页是整站的入口，比详情页更该先修）
         if (preg_match('~^/shop(/patterns)?/?$~', $inner)) {
-            $html = SeoShell::render($html, $this->listSeo($en));
+            $html = SeoShell::render($html, $this->seoSafe($this->listSeo($en), $path));
 
             return $this->htmlResponse($html);
         }
@@ -210,14 +211,14 @@ class ShopEntryController extends Controller
                 ];
             }
 
-            $html = SeoShell::render($html, $seo);
+            $html = SeoShell::render($html, $this->seoSafe($seo, $path, $status));
 
             return $this->htmlResponse($html, $status);
         }
 
         $page = $this->pageSeo($inner, $en);
         if ($page !== null) {
-            $html = SeoShell::render($html, $page);
+            $html = SeoShell::render($html, $this->seoSafe($page, $path));
         }
 
         return $this->htmlResponse($html);
@@ -603,6 +604,26 @@ class ShopEntryController extends Controller
                 PatternBody::breadcrumb($bodyCtx, false),
             ],
         ];
+    }
+
+    /**
+     * 后台 SEO 配置（模块 seo）对前台 head 的覆盖。
+     *
+     * 两条保命规则：
+     *   1. 只在 200 的页面上生效。404 已明确 noindex，不能被一条配置洗回 index，
+     *      否则「不存在的花型」会变成可收录的空页。
+     *   2. 页面自己判了 noindex 的（如已下架），配置也不改它的索引策略。
+     */
+    private function seoSafe(array $seo, string $path, int $status = 200): array
+    {
+        if ($status !== 200) {
+            return $seo;
+        }
+        if (stripos((string) ($seo['robots'] ?? ''), 'noindex') !== false) {
+            return $seo;
+        }
+
+        return SeoPublic::apply($seo, $path);
     }
 
     private function htmlResponse(string $html, int $status = 200)

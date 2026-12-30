@@ -1,0 +1,15 @@
+{
+    "key": "seo",
+    "title": "SEO",
+    "version": "1.0.0",
+    "description": "SEO 配置：全局默认、按页面配置（title/description/canonical/robots/og/JSON-LD）、301 跳转、全站体检、台账批量导入",
+    "enabled": true,
+    "order": 78,
+    "type": "business",
+    "requires": [],
+    "menus": [
+        { "group": "SEO", "title": "SEO 配置", "path": "/seo/settings", "icon": "Odometer" },
+        { "group": "SEO", "title": "页面 SEO", "path": "/seo/pages", "icon": "Document" },
+        { "group": "SEO", "title": "301 跳转", "path": "/seo/redirects", "icon": "Switch" }
+    ]
+}

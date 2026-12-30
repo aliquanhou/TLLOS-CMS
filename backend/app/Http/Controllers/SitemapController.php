@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Response;
 use App\Modules\Content\Support\LandingPages;
+use App\Modules\Seo\Support\SeoPublic;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -147,6 +148,17 @@ class SitemapController extends Controller
             }
         }
         array_splice($urls, 3 + count($staticUrls), 0, $landingUrls);
+
+        // 后台 SEO 配置（模块 seo）生效：设了 noindex 的路径、被 301 掉的来源路径
+        // 一律从 sitemap 剔掉——把 noindex 页塞进 sitemap 是自相矛盾的信号
+        $excludes = SeoPublic::sitemapExcludes();
+        if ($excludes['noindex'] !== [] || $excludes['redirect'] !== []) {
+            $urls = array_values(array_filter($urls, static function (array $u) use ($excludes): bool {
+                $p = parse_url((string) $u['loc'], PHP_URL_PATH);
+
+                return ! SeoPublic::isExcluded(is_string($p) ? $p : '/', $excludes);
+            }));
+        }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'

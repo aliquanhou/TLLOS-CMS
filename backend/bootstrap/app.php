@@ -29,6 +29,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // 顺序不能反——缓存键按 URL 区分，但模板渲染依赖已设好的 locale。
         $middleware->appendToGroup('web', \App\Http\Middleware\SetSiteLocale::class);
 
+        // SEO 模块的 301/302 跳转表（模块停用后本行仍存在，但 SeoPublic 检测不到表就静默放行，
+        // 不会把站点打坏）
+        $middleware->appendToGroup('web', \App\Modules\Seo\Http\Middleware\SeoRedirect::class);
+
         // O-04：前台整页缓存。挂在 web 组末尾（前面各层都跑完再决定要不要吐缓存），
         // 只对 GET、无查询串、无登录态的请求生效，后台与接口不受影响。
         $middleware->appendToGroup('web', \App\Http\Middleware\PageCache::class);
