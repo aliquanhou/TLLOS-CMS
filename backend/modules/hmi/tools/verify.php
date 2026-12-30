@@ -330,6 +330,8 @@ $act = (string) @file_get_contents($dirNs . 'Controllers/ActionController.php');
 $auth = (string) @file_get_contents($dirNs . 'Http/Middleware/HmiAuth.php');
 $prune = (string) @file_get_contents($dirNs . 'Commands/Prune.php');
 $guest = (string) @file_get_contents($dirNs . 'Routes/guest.php');
+$webRoutes = (string) @file_get_contents($dirNs . 'Routes/web.php');
+$snap = (string) @file_get_contents($dirNs . 'Support/SnapshotService.php');
 
 $guards = [
     ['W1-1 错 key 回 403（§10 第 2 条）', (bool) preg_match("/say\(403,\s*'bad key'\)/", $intake)],
@@ -348,6 +350,13 @@ $guards = [
     ['W5-5 报警保留期可配（默认 90 天）', str_contains($prune, '--alarm-days=90')],
     ['W5-5 未处理报警不删', str_contains($prune, "'handled', true")],
     ['W3-1 连接失败重连一次', str_contains((string) @file_get_contents($dirNs . 'Support/RcClient.php'), '已重连 1 次')],
+    // 固件 push.url 只填 host:port 时会自动补 /hmi/alarm：站点必须有这条 POST 别名，
+    // 否则现场按默认填法一条也发不进来（实测 405）。
+    ['W1-1 /hmi/alarm 别名存在且摘 CSRF', str_contains($webRoutes, "Route::post('alarm'") && str_contains($webRoutes, 'withoutMiddleware')],
+    // 现场三种报文格式并存，统一按 = 切会把 nd.cfg/nd.actpat 全读成空
+    ['W1-3 快照解析按 obj 分流三格式', str_contains($snap, 'parseFull') && str_contains($snap, "'pair'") && str_contains($snap, "'kv'")],
+    ['W1-3 mig "无迁移" 去引号', str_contains($snap, 'function unquote')],
+    ['W1-3 规模以 nd.cfg 为准', str_contains($snap, 'function size') && str_contains($snap, "'nd.cfg'")],
 ];
 
 foreach ($guards as [$label, $pass]) {

@@ -112,7 +112,7 @@ class RcCommands
     }
 
     /** 生成给前端 confirm 用的一句话，必须带机号与 IP */
-    public static function confirmText(string $key, string $machine, string $ip): string
+    public static function confirmText(string $key, string $machine, ?string $ip = null): string
     {
         $tpl = self::MAP[$key]['confirm'] ?? null;
         if ($tpl === null) {
