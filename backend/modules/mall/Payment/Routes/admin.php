@@ -7,9 +7,23 @@
  */
 
 use App\Modules\Payment\Controllers\AdminCashierController;
+use App\Modules\Payment\Controllers\GatewayConfigController;
 use App\Modules\Payment\Controllers\PaymentController;
 use App\Modules\Payment\Controllers\SmokeController;
 use Illuminate\Support\Facades\Route;
+
+/**
+ * 金流通道配置
+ *
+ * 密钥只写不读：读口只回「是否已配置 + 尾 4 位」，写口留空即不修改。
+ * 挂载点：/api/v1/admin/payment-gateways
+ */
+Route::middleware(['permission:auto'])->prefix('payment-gateways')->group(function () {
+    Route::get('/', [GatewayConfigController::class, 'index']);
+    Route::put('{code}', [GatewayConfigController::class, 'save']);
+    Route::post('{code}/test', [GatewayConfigController::class, 'test']);
+    Route::post('{code}/toggle', [GatewayConfigController::class, 'toggle']);
+});
 
 Route::prefix('cashier')->group(function () {
     Route::get('overview', [AdminCashierController::class, 'overview']);

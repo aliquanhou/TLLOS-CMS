@@ -3,6 +3,8 @@
 namespace App\Modules\Payment\Controllers;
 
 use App\Core\Controllers\BaseController;
+use App\Modules\Payment\Services\GatewayRegistry;
+use App\Modules\Payment\Support\SecretBox;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -291,13 +293,21 @@ class AdminCashierController extends BaseController
             $patch['sort'] = $v['sort'];
         }
         if (isset($v['config'])) {
-            $old = json_decode((string) $row->config, true) ?: [];
+            $old = SecretBox::openConfig($row->config);
             // 空串表示「不修改」，避免前端回传空值把私钥清掉
+            $secretKeys = [];
+            foreach ((GatewayRegistry::get($code)['fields'] ?? []) as $f) {
+                if (!empty($f['secret'])) {
+                    $secretKeys[] = $f['key'];
+                }
+            }
             foreach ($v['config'] as $k => $val) {
                 if ($val === '' || $val === null) {
                     continue;
                 }
-                $old[$k] = $val;
+                $old[$k] = (in_array($k, $secretKeys, true) && is_string($val))
+                    ? SecretBox::seal($val)
+                    : $val;
             }
             $patch['config'] = json_encode($old, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         }
@@ -355,7 +365,7 @@ class AdminCashierController extends BaseController
 
         $out = [];
         foreach ($rows as $r) {
-            $cfg = json_decode((string) $r->config, true) ?: [];
+            $cfg = SecretBox::openConfig($r->config);
 
             $item = [
                 'code'    => $r->code,

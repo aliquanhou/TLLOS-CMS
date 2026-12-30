@@ -52,7 +52,8 @@ abstract class PaymentService
     {
         $record = DB::table('pay_configs')->where('code', $this->getPayCode())->first();
         if ($record && $record->config) {
-            return json_decode($record->config, true);
+            // 配置里可能有封箱密钥（enc:v1:），这里统一解箱，明文历史数据原样返回
+            return \App\Modules\Payment\Support\SecretBox::openConfig($record->config);
         }
         return [];
     }

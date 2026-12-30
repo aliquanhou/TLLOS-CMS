@@ -12,7 +12,10 @@ class AlipayAppService
     public function __construct()
     {
         $payConfig = \DB::table('pay_configs')->where('code', 'alipay')->first();
-        $this->config = $payConfig ? json_decode($payConfig->config, true) : [];
+        // 封箱密钥在此解箱；老库明文照旧可用
+        $this->config = $payConfig
+            ? \App\Modules\Payment\Support\SecretBox::openConfig($payConfig->config)
+            : [];
     }
 
     /**

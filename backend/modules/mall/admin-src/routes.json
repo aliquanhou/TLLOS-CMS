@@ -257,5 +257,12 @@
     "title": "结算记录",
     "file": "finance/settlement-record.vue",
     "bundle": "mall"
+  },
+  {
+    "path": "setting/payment-gateways",
+    "name": "PaymentGateways",
+    "title": "金流配置",
+    "file": "setting/payment-gateways.vue",
+    "bundle": "mall"
   }
 ]
