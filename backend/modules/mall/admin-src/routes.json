@@ -49,6 +49,13 @@
     "bundle": "mall"
   },
   {
+    "path": "product/pricing",
+    "name": "ProductPricing",
+    "title": "定价与折扣",
+    "file": "product/pricing.vue",
+    "bundle": "mall"
+  },
+  {
     "path": "order/list",
     "name": "OrderList",
     "title": "订单列表",
