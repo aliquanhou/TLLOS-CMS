@@ -5,7 +5,7 @@
 [![Vue](https://img.shields.io/badge/Vue-3-4FC08D.svg)](https://vuejs.org/)
 [![Modules](https://img.shields.io/badge/modules-29-informational.svg)](#模块体系)
 [![Core Audit](https://img.shields.io/badge/core%3Aaudit-0%20violations-success.svg)](#内核边界)
-[![Version](https://img.shields.io/badge/version-v1.2.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.2.1-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
 
 TLLOS 是一套以**内容**为主体的建站系统：文章、页面、分类、字段、主题、小工具、区块编辑器是内核，
@@ -264,24 +264,34 @@ location @laravel { fastcgi_pass 127.0.0.1:9000; include fastcgi_params;
 
 ## 九、开源状态
 
-**当前版本 v1.2.0（2026-12-30）**：[github.com/aliquanhou/TLLOS-CMS](https://github.com/aliquanhou/TLLOS-CMS) · 官网 [tllos.com/cms](https://tllos.com/cms/) · 变更记录见 [CHANGELOG.md](CHANGELOG.md)
+**当前版本 v1.2.1（2026-12-30）**：[github.com/aliquanhou/TLLOS-CMS](https://github.com/aliquanhou/TLLOS-CMS) · 官网 [tllos.com/cms](https://tllos.com/cms/) · 变更记录见 [CHANGELOG.md](CHANGELOG.md)
 
-首个开源发布是 2026-12-27 的 v1.1.0；v1.2.0 补了英文站与页面 SEO、开放接口契约与 SDK、
-分享短链与社媒预览卡、金流与邮件通道配置后台，并把 CI 与 Issue/PR 模板补上。
+v1.2.0 是本仓库的第一版公开发布（2026-12-30）：英文站与页面 SEO、开放接口契约与 SDK、
+分享短链与社媒预览卡、金流与邮件通道配置后台，以及 CI 与 Issue/PR 模板。
+v1.2.1 补了五步升级器（检查 / 下载 / 计划 / 应用 / 回滚，带快照与失败自动回退）。
 
 已经完成的部分：
 
 - ✅ 内核与商城已解耦，有机器可验的边界门禁
 - ✅ 商城可整包停用，停用后内容站完整可用
 - ✅ 有安装器：`php artisan tllos:install` 空库实测装出 170 张表 + 管理员 + 117 条菜单，可重复执行
+- ✅ 有升级器：`tllos:update` 五步走完（检查 → 下载 → 计划 → 应用 → 回滚），升级前自动快照，写坏或迁移失败自动回退代码
+
+升级到新版本（详见 [deploy/update.md](deploy/update.md)）：
+
+```bash
+php artisan tllos:update --check          # 有没有新版，能不能从我这版直接升
+php artisan tllos:update --plan           # 会改哪些文件，先看清楚
+php artisan tllos:update --apply --force  # 预检 → 快照 → 原子写 → 迁移
+php artisan tllos:update --rollback       # 后悔了就按快照退回去
+```
 
 仍未完成的部分（写在明处，欢迎补齐）：
 
-- ⚠️ **缺升级路径**：`tllos:update` 只下载与校验更新包，不负责改库；v1.x → 下一个大版本怎么升还没写死
 - ⚠️ 缺浏览器安装向导（命令行安装已经可用，Web 向导还没做）
 - ⚠️ 缺模块市场的在线安装（主题已支持在线装，模块还没）
 - ⚠️ 文档以中文为主，英文文档未整理
-- ⚠️ 迁移只覆盖 72 张表，其余靠 `base.sql` 结构基线兜底；补全迁移是升级器的前置条件
+- ⚠️ 迁移仍有个别表靠 `schema/legacy/*.sql` 结构基线兜底，未做到逐表迁移
 - ⚠️ 测试覆盖不均衡：内核边界、字段、筛选有校验命令，业务模块主要靠接口闭环自测
 - ⚠️ 本地开发脚本还没做成 `composer setup` 那种一条命令
 - ⚠️ 多站点（Multisite）、短代码（Shortcode）未做
