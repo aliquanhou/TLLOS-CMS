@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Response;
+use App\Modules\Content\Support\LandingPages;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -112,6 +113,40 @@ class SitemapController extends Controller
             ];
         }
         array_splice($urls, 3, 0, $staticUrls);
+
+        // 行业场景页与产区页（2026-12-31）：u 由服务端直出、有自指 canonical 与 hreflang，
+        // 不从 sitemap 递进去就只能等内链慢慢传权重。slug 直接从数据源取，不在这里手抄一份名单。
+        $landingUrls = [];
+        foreach ([['industries', array_keys(LandingPages::industries())],
+                  ['regions', array_keys(LandingPages::provinces())]] as [$kind, $slugs]) {
+            $landingUrls[] = [
+                'loc'      => $base . '/shop/' . $kind,
+                'lastmod'  => date('c'),
+                'freq'     => 'weekly',
+                'priority' => '0.6',
+            ];
+            $landingUrls[] = [
+                'loc'      => $base . '/en/shop/' . $kind,
+                'lastmod'  => date('c'),
+                'freq'     => 'weekly',
+                'priority' => '0.5',
+            ];
+            foreach ($slugs as $slug) {
+                $landingUrls[] = [
+                    'loc'      => $base . '/shop/' . $kind . '/' . $slug,
+                    'lastmod'  => date('c'),
+                    'freq'     => 'weekly',
+                    'priority' => '0.6',
+                ];
+                $landingUrls[] = [
+                    'loc'      => $base . '/en/shop/' . $kind . '/' . $slug,
+                    'lastmod'  => date('c'),
+                    'freq'     => 'weekly',
+                    'priority' => '0.5',
+                ];
+            }
+        }
+        array_splice($urls, 3 + count($staticUrls), 0, $landingUrls);
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'

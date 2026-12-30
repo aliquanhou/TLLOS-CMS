@@ -4,6 +4,8 @@ namespace App\Modules\Content\Controllers;
 
 use App\Core\Module\ModuleManager;
 use App\Core\Theme\TemplateResolver;
+use App\Modules\Content\Support\LandingPages;
+use App\Modules\Content\Support\ListBody;
 use App\Modules\Content\Support\PatternBody;
 use App\Modules\Content\Support\SeoShell;
 use App\Modules\Product\Models\Product;
@@ -113,6 +115,106 @@ class ShopEntryController extends Controller
         // 其余页面（首页/帮助/关于/联系/协议，以及需登录的功能页）：
         // 之前这些页的 canonical 一律指向 /shop/，等于自己声明「我是首页的副本」，
         // 搜索引擎会把它们合并掉——英文内页永远进不了索引。这里逐页给标题与自指 canonical。
+        // 行业场景页 / 产区页（含总览页）：/shop/industries[/{slug}]、/shop/regions[/{slug}]
+        // 这两个目录不进 SPA 路由，由服务端直出正文——它们要的正是「爬虫与买家都能直接读到」
+        if (preg_match('~^/shop/(industries|regions)(?:/([a-z0-9\-]+))?/?$~', $inner, $m)) {
+            $kind = $m[1];
+            $slug = isset($m[2]) ? (string) $m[2] : '';
+
+            $zhPath = '/shop/' . $kind . ($slug !== '' ? '/' . $slug : '');
+            $enPath = '/en' . $zhPath;
+            $alternates = [
+                'zh-CN' => url($zhPath),
+                'en'    => url($enPath),
+                'x-default' => url($zhPath),
+            ];
+
+            $status = 200;
+            $crumbs = [
+                ['name' => $en ? 'Home' : '首页', 'url' => url($en ? '/en' : '/')],
+                ['name' => LandingPages::kindLabel($kind, $en), 'url' => url(($en ? '/en' : '') . '/shop/' . $kind)],
+            ];
+
+            if ($slug === '') {
+                $label = LandingPages::kindLabel($kind, $en);
+                $seo = [
+                    'title' => $en
+                        ? $label . ' · process, file format and machine files | TLLOS'
+                        : $label . ' · 工艺、文件格式与上机文件 | TLLOS 花型库',
+                    'description' => $en
+                        ? 'Pick your industry or cluster: what the machines expect, how the artwork becomes a machine file.'
+                        : '按行业或产区索引：机器要什么格式、一张图怎么变成上机文件。',
+                    'canonical' => url(($en ? '/en' : '') . '/shop/' . $kind),
+                    'image' => url('/og-default.jpg'),
+                    'ogType' => 'website',
+                    'robots' => 'index, follow',
+                    'bodyHtml' => LandingPages::renderIndex($kind, $en),
+                    'lang' => $en ? 'en' : null,
+                    'siteName' => $en ? 'TLLOS Pattern Library' : null,
+                    'locale' => $en ? 'en_US' : null,
+                    'alternates' => $alternates,
+                ];
+            } else {
+                $page = LandingPages::find($kind, $slug);
+
+                if ($page === null) {
+                    $status = 404;
+                    $seo = [
+                        'title' => $en ? 'Page not found · TLLOS Pattern Library' : '页面不存在 · TLLOS 花型库',
+                        'description' => $en
+                            ? 'This page does not exist. Browse industries or clusters from the library.'
+                            : '该页面不存在，可从花型库进入行业或产区索引。',
+                        'canonical' => url(($en ? '/en' : '') . '/shop/' . $kind),
+                        'image' => url('/og-default.jpg'),
+                        'robots' => 'noindex, follow',
+                        'bodyHtml' => LandingPages::renderIndex($kind, $en),
+                        'alternates' => $alternates,
+                    ];
+                } else {
+                    $name = $en ? ($page['name_en'] ?? $page['name']) : $page['name'];
+                    $crumbs[] = ['name' => (string) $name, 'url' => url(($en ? '/en' : '') . $zhPath)];
+
+                    $seo = [
+                        'title' => (string) ($en ? ($page['title_en'] ?? $page['title']) : $page['title']),
+                        'description' => (string) ($en ? ($page['desc_en'] ?? $page['desc']) : $page['desc']),
+                        'canonical' => url(($en ? '/en' : '') . $zhPath),
+                        'image' => url('/og-default.jpg'),
+                        'ogType' => 'website',
+                        'robots' => 'index, follow',
+                        'bodyHtml' => LandingPages::render($page, $kind, $slug, $en),
+                        'lang' => $en ? 'en' : null,
+                        'siteName' => $en ? 'TLLOS Pattern Library' : null,
+                        'locale' => $en ? 'en_US' : null,
+                        'alternates' => $alternates,
+                    ];
+                }
+            }
+
+            // 面包屑结构化数据与可见面包屑逐条对应，不另编一层
+            if ($status === 200) {
+                $items = [];
+                foreach ($crumbs as $i => $c) {
+                    $items[] = [
+                        '@type' => 'ListItem',
+                        'position' => $i + 1,
+                        'name' => $c['name'],
+                        'item' => $c['url'],
+                    ];
+                }
+                $seo['jsonLd'] = [
+                    [
+                        '@context' => 'https://schema.org',
+                        '@type' => 'BreadcrumbList',
+                        'itemListElement' => $items,
+                    ],
+                ];
+            }
+
+            $html = SeoShell::render($html, $seo);
+
+            return $this->htmlResponse($html, $status);
+        }
+
         $page = $this->pageSeo($inner, $en);
         if ($page !== null) {
             $html = SeoShell::render($html, $page);
@@ -251,15 +353,32 @@ class ShopEntryController extends Controller
 
         $total = (clone $base)->count();
 
-        $items = (clone $base)->orderByDesc('id')->limit(24)->get(['id', 'name', 'name_en']);
+        $items = (clone $base)->orderByDesc('id')->limit(24)->get(['id', 'name', 'name_en', 'main_image', 'cover_image']);
 
-        $rows = '';
+        // 规格与封面：一次 whereIn 取完，不逐条查表
+        $metas = DB::table('pattern_files')
+            ->whereIn('product_id', $items->pluck('id')->all())
+            ->get(['product_id', 'width', 'height', 'colors_used'])
+            ->keyBy('product_id');
+
+        $cards = [];
         foreach ($items as $it) {
-            $name = $en && trim((string) $it->name_en) !== '' ? (string) $it->name_en : (string) $it->name;
-            $href = ($en ? '/en' : '') . '/shop/pattern/' . $it->id;
-            $rows .= '<li style="margin:0 0 5px"><a href="' . e($href) . '" style="color:#0b6b33;text-decoration:none">'
-                . e($name) . '</a></li>';
+            $img = (string) ($it->main_image ?: $it->cover_image ?: '');
+            if ($img !== '' && !preg_match('~^https?://~i', $img)) {
+                $img = url($img);
+            }
+            $meta = $metas->get($it->id);
+            $cards[] = [
+                'id'     => (int) $it->id,
+                'name'   => $en && trim((string) $it->name_en) !== '' ? (string) $it->name_en : (string) $it->name,
+                'img'    => $img,
+                'w'      => $meta->width ?? null,
+                'h'      => $meta->height ?? null,
+                'colors' => $meta->colors_used ?? null,
+            ];
         }
+
+        $body = ListBody::render($cards, $total, $en, 'https://bmp.tllos.com/h5.html');
 
         $alternates = [
             'zh-CN' => url('/shop'),
@@ -270,13 +389,6 @@ class ShopEntryController extends Controller
         if ($en) {
             $desc = $total . ' jacquard BMP patterns for circular knitting machines. 8-bit indexed BMP, '
                 . '1 px = 1 needle, instant download after payment, ready to import into knit CAD.';
-
-            $body = '<div style="font:15px/1.7 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1b1b1b">'
-                . '<h1 style="font-size:22px;margin:0 0 10px">Pattern Library</h1>'
-                . '<p style="margin:0 0 12px">' . $total . ' jacquard BMP patterns on sale. 8-bit indexed BMP, '
-                . '1 px = 1 needle. Instant download after payment, ready to import into knit CAD.</p>'
-                . '<ul style="margin:0;padding-left:18px;line-height:1.9">' . $rows . '</ul>'
-                . '</div>';
 
             return [
                 'title' => 'Pattern Library · ' . $total . ' Jacquard BMP Patterns | TLLOS Pattern Library',
@@ -295,13 +407,6 @@ class ShopEntryController extends Controller
         }
 
         $desc = $total . ' 款在售针织提花 BMP 花型，8bit 索引格式，1 像素 = 1 针，付款即下载，可直接导入 CAD 分解。';
-
-        $body = '<div style="font:15px/1.7 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1b1b1b">'
-            . '<h1 style="font-size:22px;margin:0 0 10px">花型库</h1>'
-            . '<p style="margin:0 0 12px">' . $total . ' 款在售针织提花 BMP 花型，8bit 索引格式，'
-            . '1 像素 = 1 针，付款即下载，可直接导入 CAD 分解。</p>'
-            . '<ul style="margin:0;padding-left:18px;line-height:1.9">' . $rows . '</ul>'
-            . '</div>';
 
         return [
             'title' => '花型库 · ' . $total . ' 款针织提花 BMP 花型 | TLLOS 花型库',
