@@ -34,18 +34,23 @@ class SitemapController extends Controller
             $lastmod = $row->updated_at ? date('c', strtotime($row->updated_at)) : null;
 
             if ($row->post_type === 'product') {
+                // 图片扩展：花型详情页的最大流量入口是图片搜索（W-025）。
+                // 文件真的在盘上才提交——把 404 的图塞进 sitemap 只会拉低整站信任。
+                $imgLoc = self::patternImage($base, (int) $row->id);
                 // 同一件花型有中英两个规范地址，两个都要能被单独抓取（W-014）
                 $urls[] = [
                     'loc'      => $base . '/shop/pattern/' . $row->id,
                     'lastmod'  => $lastmod,
                     'freq'     => 'daily',
                     'priority' => '0.7',
+                    'images'   => $imgLoc ? [$imgLoc] : [],
                 ];
                 $urls[] = [
                     'loc'      => $base . '/en/shop/pattern/' . $row->id,
                     'lastmod'  => $lastmod,
                     'freq'     => 'daily',
                     'priority' => '0.6',
+                    'images'   => $imgLoc ? [$imgLoc] : [],
                 ];
                 continue;
             }
@@ -109,7 +114,8 @@ class SitemapController extends Controller
         array_splice($urls, 3, 0, $staticUrls);
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+            . ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
         foreach ($urls as $u) {
             $xml .= "  <url>\n";
             $xml .= '    <loc>' . htmlspecialchars($u['loc'], ENT_XML1) . "</loc>\n";
@@ -118,11 +124,32 @@ class SitemapController extends Controller
             }
             $xml .= '    <changefreq>' . $u['freq'] . "</changefreq>\n";
             $xml .= '    <priority>' . $u['priority'] . "</priority>\n";
+            // image:loc 必填；没有图片的 URL 不输出 image 节点，保持 XML 合法
+            foreach (($u['images'] ?? []) as $imageLoc) {
+                if (!is_string($imageLoc) || $imageLoc === '') {
+                    continue;
+                }
+                $xml .= "    <image:image>\n";
+                $xml .= '      <image:loc>' . htmlspecialchars($imageLoc, ENT_XML1) . "</image:loc>\n";
+                $xml .= "    </image:image>\n";
+            }
             $xml .= "  </url>\n";
         }
         $xml .= '</urlset>';
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
+    /**
+     * 花型封面图的公开地址；文件不存在返回 null。
+     * 命名规则与 PatternPreviewController::meta 的 web_preview 一致（p{id}.jpg）。
+     */
+    private static function patternImage(string $base, int $id): ?string
+    {
+        $rel = '/images/patterns/gallery/p' . $id . '.jpg';
+        $abs = public_path('images/patterns/gallery/p' . $id . '.jpg');
+
+        return file_exists($abs) ? $base . $rel : null;
     }
 
     public function robots(): Response

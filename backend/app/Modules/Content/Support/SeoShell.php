@@ -100,13 +100,24 @@ class SeoShell
             }
         }
 
+        // 结构化数据允许多块：一页可能同时是 Product + BreadcrumbList（W-024）。
+        // 传单个关联数组按旧行为包一层；传列表就逐个输出，各自独立成 script。
         if (!empty($seo['jsonLd'])) {
-            $json = json_encode($seo['jsonLd'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-            $html = str_replace(
-                '</head>',
-                '  <script type="application/ld+json">' . $json . "</script>\n</head>",
-                $html
-            );
+            $blocks = array_is_list($seo['jsonLd']) ? $seo['jsonLd'] : [$seo['jsonLd']];
+            $tags = '';
+            foreach ($blocks as $block) {
+                if (!is_array($block) || $block === []) {
+                    continue;
+                }
+                $json = json_encode($block, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                if ($json === false) {
+                    continue;
+                }
+                $tags .= '  <script type="application/ld+json">' . $json . "</script>\n";
+            }
+            if ($tags !== '') {
+                $html = str_replace('</head>', $tags . '</head>', $html);
+            }
         }
 
         // 备案号：工信部要求已备案站点在页面上展示并链接到备案系统。

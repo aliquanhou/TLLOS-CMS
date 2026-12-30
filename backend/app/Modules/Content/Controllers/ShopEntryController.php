@@ -4,6 +4,7 @@ namespace App\Modules\Content\Controllers;
 
 use App\Core\Module\ModuleManager;
 use App\Core\Theme\TemplateResolver;
+use App\Modules\Content\Support\PatternBody;
 use App\Modules\Content\Support\SeoShell;
 use App\Modules\Product\Models\Product;
 use Illuminate\Http\Request;
@@ -355,6 +356,51 @@ class ShopEntryController extends Controller
         // 中英两版互指，搜索引擎才知道这是同一件花型的两副面孔（W-015）
         $alternates = ['zh-CN' => $zhUrl, 'en' => $enUrl, 'x-default' => $zhUrl];
 
+        // 分类名与同类花型：面包屑与正文内链要用。两条按主键的查询，不扫表。
+        // 查不到就给 null/空数组，正文会自己省掉这两块，不编造分类。
+        $catName = null;
+        $siblings = [];
+        $catId = (int) ($p->category_id ?? 0);
+        if ($catId > 0) {
+            $catRow = DB::table('product_categories')->where('id', $catId)->first(['name', 'name_en']);
+            if ($catRow) {
+                $catEn = trim((string) ($catRow->name_en ?? ''));
+                $catName = ($en && $catEn !== '') ? $catEn : (string) $catRow->name;
+            }
+            $sibRows = Product::query()
+                ->where('status', 1)
+                ->where('category_id', $catId)
+                ->where('id', '!=', $id)
+                ->orderByDesc('id')
+                ->limit(3)
+                ->get(['id', 'name', 'name_en']);
+            foreach ($sibRows as $s) {
+                $sibZh = trim((string) $s->getRawOriginal('name'));
+                $sibEn = trim((string) $s->getRawOriginal('name_en'));
+                $siblings[] = [
+                    'id'   => (int) $s->id,
+                    'name' => ($en && $sibEn !== '') ? $sibEn : $sibZh,
+                ];
+            }
+        }
+
+        // 正文与面包屑共用的一份上下文（W-024）
+        $bodyCtx = [
+            'id'         => $id,
+            'name'       => $name,
+            'width'      => $w,
+            'height'     => $h,
+            'colors'     => $colors,
+            'price'      => $price,
+            'image'      => $imgUrl,
+            'category'   => $catName,
+            'homeUrl'    => url($en ? '/en' : '/'),
+            'libraryUrl' => url($en ? '/en/shop' : '/shop'),
+            'siblings'   => $siblings,
+            'bmpUrl'     => 'https://bmp.tllos.com/h5.html',
+            'canonical'  => $canonical,
+        ];
+
         if ($en) {
             $size = ($w && $h) ? ($w . '×' . $h . ' px') : '';
             $colorTxt = $colors ? (', ' . $colors . ' colors') : '';
@@ -363,14 +409,6 @@ class ShopEntryController extends Controller
             $descFull = $name . ($size !== '' ? ', ' . $size : '') . $colorTxt
                 . '. 8-bit indexed BMP pattern, 1 px = 1 needle. Instant download after payment, ready to import into knit CAD.';
 
-            $specs = array_values(array_filter([$size, $colors ? ($colors . ' colors') : '', '8-bit BMP original', '1 px = 1 needle']));
-
-            $body = '<div style="font:15px/1.7 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1b1b1b">'
-                . '<h1 style="font-size:20px;margin:0 0 10px">' . e($name) . '</h1>'
-                . '<p style="margin:0 0 6px">' . e(implode(' · ', $specs)) . '</p>'
-                . '<p style="margin:0 0 6px">Price ¥' . $price . '. Download the original file right after payment — ready to import into knit CAD.</p>'
-                . '</div>';
-
             return [
                 'title' => $title,
                 'description' => mb_substr($descFull, 0, 150),
@@ -378,29 +416,32 @@ class ShopEntryController extends Controller
                 'image' => $imgUrl,
                 'ogType' => 'product',
                 'robots' => 'index, follow',
-                'bodyHtml' => $body,
+                'bodyHtml' => PatternBody::render($bodyCtx, true),
                 'lang' => 'en',
                 'siteName' => 'TLLOS Pattern Library',
                 'locale' => 'en_US',
                 'keywords' => 'TLLOS, pattern library, jacquard pattern, BMP pattern, circular knitting machine patterns, knitting design, knit CAD',
                 'alternates' => $alternates,
                 'jsonLd' => [
-                    '@context' => 'https://schema.org',
-                    '@type' => 'Product',
-                    'name' => $name,
-                    'image' => [$imgUrl],
-                    'description' => mb_substr($descFull, 0, 300),
-                    'sku' => 'TLLOS-P' . str_pad((string) $id, 6, '0', STR_PAD_LEFT),
-                    'brand' => ['@type' => 'Brand', 'name' => 'TLLOS'],
-                    'inLanguage' => 'en',
-                    'offers' => [
-                        '@type' => 'Offer',
-                        'url' => $canonical,
-                        'priceCurrency' => 'CNY',
-                        'price' => $price,
-                        'availability' => 'https://schema.org/InStock',
-                        'itemCondition' => 'https://schema.org/NewCondition',
+                    [
+                        '@context' => 'https://schema.org',
+                        '@type' => 'Product',
+                        'name' => $name,
+                        'image' => [$imgUrl],
+                        'description' => mb_substr($descFull, 0, 300),
+                        'sku' => 'TLLOS-P' . str_pad((string) $id, 6, '0', STR_PAD_LEFT),
+                        'brand' => ['@type' => 'Brand', 'name' => 'TLLOS'],
+                        'inLanguage' => 'en',
+                        'offers' => [
+                            '@type' => 'Offer',
+                            'url' => $canonical,
+                            'priceCurrency' => 'CNY',
+                            'price' => $price,
+                            'availability' => 'https://schema.org/InStock',
+                            'itemCondition' => 'https://schema.org/NewCondition',
+                        ],
                     ],
+                    PatternBody::breadcrumb($bodyCtx, true),
                 ],
             ];
         }
@@ -425,12 +466,7 @@ class ShopEntryController extends Controller
             . ($desc !== '' ? $desc . '。' : '')
             . '8bit BMP 原件，1 像素 = 1 针，付款即下载，可直接导入 CAD 分解。';
 
-        $body = '<div style="font:15px/1.7 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1b1b1b">'
-            . '<h1 style="font-size:20px;margin:0 0 10px">' . e($name) . '</h1>'
-            . '<p style="margin:0 0 6px">' . e(ltrim($size . $colorTxt, '，')) . ' · 8bit BMP 原件 · 1 像素 = 1 针</p>'
-            . '<p style="margin:0 0 6px">价格 ¥' . $price . '，付款即下载原文件，可直接导入 CAD 分解。</p>'
-            . ($desc !== '' ? '<p style="margin:0">' . e($desc) . '</p>' : '')
-            . '</div>';
+        $bodyCtx['desc'] = $desc;
 
         return [
             'title' => $title,
@@ -439,24 +475,27 @@ class ShopEntryController extends Controller
             'image' => $imgUrl,
             'ogType' => 'product',
             'robots' => 'index, follow',
-            'bodyHtml' => $body,
+            'bodyHtml' => PatternBody::render($bodyCtx, false),
             'alternates' => $alternates,
             'jsonLd' => [
-                '@context' => 'https://schema.org',
-                '@type' => 'Product',
-                'name' => $name,
-                'image' => [$imgUrl],
-                'description' => mb_substr($descFull, 0, 300),
-                'sku' => 'TLLOS-P' . str_pad((string) $id, 6, '0', STR_PAD_LEFT),
-                'brand' => ['@type' => 'Brand', 'name' => 'TLLOS'],
-                'offers' => [
-                    '@type' => 'Offer',
-                    'url' => $canonical,
-                    'priceCurrency' => 'CNY',
-                    'price' => $price,
-                    'availability' => 'https://schema.org/InStock',
-                    'itemCondition' => 'https://schema.org/NewCondition',
+                [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'Product',
+                    'name' => $name,
+                    'image' => [$imgUrl],
+                    'description' => mb_substr($descFull, 0, 300),
+                    'sku' => 'TLLOS-P' . str_pad((string) $id, 6, '0', STR_PAD_LEFT),
+                    'brand' => ['@type' => 'Brand', 'name' => 'TLLOS'],
+                    'offers' => [
+                        '@type' => 'Offer',
+                        'url' => $canonical,
+                        'priceCurrency' => 'CNY',
+                        'price' => $price,
+                        'availability' => 'https://schema.org/InStock',
+                        'itemCondition' => 'https://schema.org/NewCondition',
+                    ],
                 ],
+                PatternBody::breadcrumb($bodyCtx, false),
             ],
         ];
     }
