@@ -52,7 +52,7 @@ class DeviceController
 
         $raw = HmiKey::generate();
 
-        DB::table('hmi_devices')->insert([
+        $id = DB::table('hmi_devices')->insertGetId([
             'machine' => $data['machine'],
             'name' => $data['name'] ?? null,
             'key_hash' => HmiKey::hash($raw),
@@ -64,7 +64,8 @@ class DeviceController
             'updated_at' => now(),
         ]);
 
-        return redirect('/hmi/devices')
+        // 建完直接进通信配置：key 明文只出现一次，让人当场照着敲进 HMI，别在中途丢了
+        return redirect('/hmi/setup/' . (int) $id)
             ->with('hmi_new_key', $raw)
             ->with('hmi_new_machine', $data['machine']);
     }

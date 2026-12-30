@@ -1,8 +1,8 @@
 {
     "key": "hmi-station",
     "title": "设备值守",
-    "version": "0.2.0",
-    "description": "机台总览、报警流、单机详情与远程处置、设置快照与操作审计",
+    "version": "0.3.0",
+    "description": "机台总览、报警流、单机详情与远程处置、设置快照与操作审计、通信配置与双向自检",
     "enabled": true,
     "order": 60,
     "type": "business",

@@ -7,6 +7,7 @@ use App\Modules\HmiStation\Controllers\DeviceController;
 use App\Modules\HmiStation\Controllers\IntakeController;
 use App\Modules\HmiStation\Controllers\PageController;
 use App\Modules\HmiStation\Controllers\SnapshotController;
+use App\Modules\HmiStation\Controllers\SetupController;
 use App\Modules\HmiStation\Http\Middleware\HmiAuth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
@@ -64,5 +65,11 @@ Route::prefix('hmi')->group(function () {
         Route::post('devices', [DeviceController::class, 'store']);
         Route::post('devices/{id}/rotate', [DeviceController::class, 'rotate'])->whereNumber('id');
         Route::post('devices/{id}/remote', [DeviceController::class, 'remote'])->whereNumber('id');
+
+        // 通信配置（W6）：客户自己把一条机台配通 —— 三步填报 + 双向自检
+        Route::get('setup/{id}', [SetupController::class, 'show'])->whereNumber('id');
+        Route::post('setup/{id}', [SetupController::class, 'save'])->whereNumber('id');
+        Route::post('setup/{id}/key', [SetupController::class, 'rotateKey'])->whereNumber('id');
+        Route::post('setup/{id}/probe', [SetupController::class, 'probe'])->whereNumber('id')->middleware('throttle:30,1');
     });
 });

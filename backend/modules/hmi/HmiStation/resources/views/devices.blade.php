@@ -7,6 +7,8 @@
   <strong>上报 key 只显示这一次：</strong>
   <div class="mono" style="font-size:16px;margin:8px 0">{{ $newKey }}</div>
   机器号 <span class="mono">{{ $newMachine }}</span>。请立刻填进 HMI 的 push 配置（key 字段），关掉这页就再也取不回来 —— 只能重置。
+  @php($nk = $devices->firstWhere('machine', $newMachine))
+  @if($nk) <a href="/hmi/setup/{{ $nk->id }}">打开这台机的通信配置 →</a> @endif
 </div>
 @endif
 
@@ -42,6 +44,7 @@
         <td>{!! $d->has_token ? '<span class="tag ok">有</span>' : '<span class="tag bad">无</span>' !!}</td>
         <td class="dim">{{ $d->last_seen_at ? \Illuminate\Support\Carbon::parse($d->last_seen_at)->diffForHumans() : '从未' }}</td>
         <td>
+          <a href="/hmi/setup/{{ $d->id }}" style="margin-right:10px">通信配置</a>
           <form class="inline" method="post" action="/hmi/devices/{{ $d->id }}/rotate" onsubmit="return confirm('重置后旧 key 立即失效，设备要同步改配置。确认？')">
             @csrf<button class="danger">重置 key</button>
           </form>

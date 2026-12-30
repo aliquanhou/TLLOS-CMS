@@ -12,6 +12,8 @@
   <div class="card"><div class="k">最后心跳</div><div class="v" style="font-size:15px">{{ $age !== null ? $age . ' 秒前' : '从未' }}</div></div>
 </div>
 
+<p style="margin:-6px 0 16px"><a href="/hmi/setup/{{ $device->id }}">通信配置与双向自检 →</a> <span class="dim" style="font-size:12px">（换机台、换网络、客户自己装机时从这里走）</span></p>
+
 <div class="panel">
   <h2>实时处置（连 HMI 的 8899，原文照回）</h2>
   <div style="padding:14px">
