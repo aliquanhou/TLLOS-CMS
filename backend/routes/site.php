@@ -60,12 +60,9 @@ return function (): void {
         ->middleware('signed')
         ->name('content.preview');
 
-    // 免费花型库：同行免登录直接拿源文件（限流 + 下载记账）
-    // 必须排在 /shop/{any} 之前，否则会被商城 SPA 的壳吃掉
-    Route::get('/shop/free', [\App\Modules\Content\Controllers\FreePatternController::class, 'index']);
-    Route::get('/shop/free/{id}/download', [\App\Modules\Content\Controllers\FreePatternController::class, 'download'])
-        ->where('id', '[0-9]+')
-        ->middleware('throttle:30,1');
+    // 免费花型库已于 2026-12-30 下线：花型是卖钱的货，不是免费料。
+    // 控制器与视图保留（FreePatternController / content.free-patterns），
+    // 将来若要做"限量免费样张"，再把路由挂回来并加数量上限，别整库白给。
 
     // 商城入口门：/shop 下的页面请求由平台决定吐不吐 SPA（静态资源由 nginx 直接出）
     Route::get('/shop', [\App\Modules\Content\Controllers\ShopEntryController::class, 'entry']);
