@@ -1,0 +1,11 @@
+{
+  "key": "core",
+  "title": "内核",
+  "version": "1.0.0",
+  "description": "内核模块",
+  "enabled": true,
+  "order": 1,
+  "type": "core",
+  "requires": [],
+  "menus": []
+}

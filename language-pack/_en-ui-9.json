@@ -1,0 +1,11 @@
+{
+  "内容翻译": "Content Translation",
+  "这里是内容层的译文：商品名、副标题、描述、详情，分类名，文章标题正文，会员等级名。译文只存在译文表里，不动主表原文；某个字段没有译文时前台自动回落上一级语言。": "Content-layer translations: product name, subtitle, description and detail; category names; post titles and bodies; membership level names. Translations live only in the translation table — the main table keeps its original text. When a field has no translation, the front end falls back to the parent language.",
+  "原文（主表）": "Source (main table)",
+  "没有可翻译的条目。": "No items to translate.",
+  "这种语言下这一类的条目已全部翻译完成。": "All items of this type are fully translated for this language.",
+  "商品分类": "Product categories",
+  "分类法术语": "Taxonomy terms",
+  "会员等级": "Membership levels",
+  "原文": "Source"
+}

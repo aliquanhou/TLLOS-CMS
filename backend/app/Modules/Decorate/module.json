@@ -1,0 +1,11 @@
+{
+  "key": "decorate",
+  "title": "店铺装修",
+  "version": "1.0.0",
+  "description": "店铺装修模块",
+  "enabled": true,
+  "order": 80,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

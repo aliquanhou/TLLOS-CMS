@@ -1,0 +1,64 @@
+name: 缺陷报告
+description: 报告一个可复现的问题
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先确认三件事：
+
+        1. 已按 README 装好，`php artisan tllos:doctor` 没有报红；
+        2. 已搜索过现有 Issue；
+        3. **安全漏洞不要在这里公开**，请按 `SECURITY.md` 的私下渠道报告。
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 实际发生了什么，你期望它怎样
+      placeholder: 点「保存」后页面白屏，控制台报 500，期望是保存成功
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 后台 → 内容 → 新建文章
+        2. 填入标题，正文留空
+        3. 点保存
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 仓库 tag 或 `git describe --tags` 的输出
+      placeholder: v1.2.0
+
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境
+      value: |
+        PHP：
+        MySQL / MariaDB：
+        Web 服务器：
+        浏览器：
+      render: text
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: tllos:doctor 输出
+      render: shell
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志片段
+      description: "storage/logs/laravel.log 的相关片段（记得删掉密码、令牌、真实 IP）"
+      render: shell

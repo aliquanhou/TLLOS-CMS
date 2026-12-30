@@ -1,0 +1,11 @@
+{
+  "key": "usercenter",
+  "title": "会员中心",
+  "version": "1.0.0",
+  "description": "会员中心模块",
+  "enabled": true,
+  "order": 11,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

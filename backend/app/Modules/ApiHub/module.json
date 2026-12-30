@@ -1,0 +1,13 @@
+{
+    "key": "apihub",
+    "title": "API 总成",
+    "version": "1.0.0",
+    "description": "整站接口总台账：全量同步、逐条实测、覆盖率统计、逐一销账",
+    "enabled": true,
+    "order": 200,
+    "type": "tool",
+    "requires": [],
+    "menus": [
+        { "group": "开发工具", "title": "API 总成", "path": "/apihub/index", "icon": "Connection" }
+    ]
+}

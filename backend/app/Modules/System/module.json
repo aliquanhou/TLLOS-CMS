@@ -1,0 +1,11 @@
+{
+  "key": "system",
+  "title": "系统",
+  "version": "1.0.0",
+  "description": "系统模块",
+  "enabled": true,
+  "order": 93,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

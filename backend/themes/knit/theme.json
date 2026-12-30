@@ -1,0 +1,26 @@
+{
+  "key": "knit",
+  "title": "针织工业风",
+  "version": "1.0.0",
+  "author": "tllos",
+  "description": "深蓝工业配色，用于花型图库与内容站的品牌皮肤。",
+  "supports": [
+    "menus",
+    "widgets",
+    "sidebar",
+    "footer-widgets",
+    "template-parts",
+    "customizer",
+    "block-styles",
+    "featured-image",
+    "site-logo"
+  ],
+  "colors": {
+    "primary": "#0f3d5c",
+    "accent": "#e2b04a",
+    "background": "#f7f8fa",
+    "text": "#0b1f2a"
+  },
+  "logo": "/logo-knit.png",
+  "favicon": "/favicon.ico"
+}

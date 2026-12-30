@@ -1,0 +1,1891 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TLLOS language-pack\n"
+"Domain: site\n"
+"Language: ja"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: site
+
+msgid "nav.library"
+msgstr "パターンライブラリ"
+
+msgid "nav.content"
+msgstr "コンテンツ"
+
+msgid "nav.myPatterns"
+msgstr "マイパターン"
+
+msgid "nav.coupons"
+msgstr "クーポンセンター"
+
+msgid "nav.orderDownload"
+msgstr "注文ダウンロード"
+
+msgid "nav.allPatterns"
+msgstr "すべてのパターン"
+
+msgid "nav.help"
+msgstr "ヘルプ"
+
+msgid "layout.inStockSuffix"
+msgstr "点のパターン在庫"
+
+msgid "layout.uniformPrice"
+msgstr "〜より"
+
+msgid "layout.signupHint"
+msgstr "電話番号またはメール＋パスワードを入力するだけで、注文と同時にご利用開始"
+
+msgid "layout.orderByNo"
+msgstr "ご注文済みですか？注文番号でダウンロード"
+
+msgid "layout.brandSub"
+msgstr "パターンライブラリ"
+
+msgid "layout.searchPlaceholder"
+msgstr "パターン番号やキーワードで検索（例：J007 / 幾何）"
+
+msgid "layout.searchPlaceholderShort"
+msgstr "パターン番号 / キーワード"
+
+msgid "layout.searchShort"
+msgstr "検索"
+
+msgid "layout.footerSlogan"
+msgstr "ニットジャカード BMP パターン原本ライブラリ"
+
+msgid "layout.footerSlogan2"
+msgstr "選ぶ・支払う・すぐにダウンロード・そのまま稼働"
+
+msgid "layout.f1Title"
+msgstr "パターン仕様"
+
+msgid "layout.f1a"
+msgstr "BMP 原画像ピクセル"
+
+msgid "layout.f1b"
+msgstr "8 / 16 / 256 色"
+
+msgid "layout.f1c"
+msgstr "四方連続リピート対応"
+
+msgid "layout.f1d"
+msgstr "柄幅 × 柄高を表示"
+
+msgid "layout.f2Title"
+msgstr "購入とダウンロード"
+
+msgid "layout.f2a"
+msgstr "注文とダウンロードの流れ"
+
+msgid "layout.f2b"
+msgstr "お支払い方法について"
+
+msgid "layout.f2c"
+msgstr "注文番号でダウンロード"
+
+msgid "layout.f2d"
+msgstr "マイパターン"
+
+msgid "layout.f3Title"
+msgstr "ライセンス範囲"
+
+msgid "layout.f3a"
+msgstr "量産・試作に利用可能"
+
+msgid "layout.f3b"
+msgstr "自社製品に利用可能"
+
+msgid "layout.f3c"
+msgstr "原本ファイルの転売禁止"
+
+msgid "layout.f3d"
+msgstr "二次配布禁止"
+
+msgid "layout.f4Title"
+msgstr "サポート"
+
+msgid "layout.f4a"
+msgstr "CAD 読み込みガイド"
+
+msgid "layout.f4b"
+msgstr "よくある質問"
+
+msgid "layout.f4d"
+msgstr "利用規約"
+
+msgid "layout.copyright"
+msgstr "© 2026 TLLOS パターンライブラリ"
+
+msgid "layout.noRefund"
+msgstr "デジタルコンテンツのため、ファイル納品後の返品・交換はできません"
+
+msgid "layout.member"
+msgstr "会員"
+
+msgid "layout.memberCenter"
+msgstr "会員センター"
+
+msgid "layout.loginOrJoin"
+msgstr "ログイン / 会員登録"
+
+msgid "layout.drawerTip"
+msgstr "注文時に電話番号またはメール＋パスワードを入力すれば登録完了。既存アカウントはそのままログインできます"
+
+msgid "layout.logoutDone"
+msgstr "ログアウトしました"
+
+msgid "layout.switchLang"
+msgstr "言語を切り替え"
+
+msgid "layout.byStyle"
+msgstr "スタイル別"
+
+msgid "layout.commonLinks"
+msgstr "よく使う"
+
+msgid "common.home"
+msgstr "ホーム"
+
+msgid "common.category"
+msgstr "カテゴリー"
+
+msgid "common.cart"
+msgstr "カート"
+
+msgid "common.user"
+msgstr "マイページ"
+
+msgid "common.search"
+msgstr "検索"
+
+msgid "common.login"
+msgstr "ログイン"
+
+msgid "common.register"
+msgstr "新規登録"
+
+msgid "common.logout"
+msgstr "ログアウト"
+
+msgid "common.confirm"
+msgstr "確定"
+
+msgid "common.cancel"
+msgstr "キャンセル"
+
+msgid "common.save"
+msgstr "保存"
+
+msgid "common.delete"
+msgstr "削除"
+
+msgid "common.edit"
+msgstr "編集"
+
+msgid "common.add"
+msgstr "カートに入れる"
+
+msgid "common.buyNow"
+msgstr "今すぐ購入"
+
+msgid "common.all"
+msgstr "すべて"
+
+msgid "common.sales"
+msgstr "販売数"
+
+msgid "common.price"
+msgstr "価格"
+
+msgid "common.newArrivals"
+msgstr "新着"
+
+msgid "common.recommend"
+msgstr "おすすめ"
+
+msgid "common.hot"
+msgstr "人気"
+
+msgid "common.loading"
+msgstr "読み込み中..."
+
+msgid "common.noMore"
+msgstr "これ以上ありません"
+
+msgid "common.empty"
+msgstr "データがありません"
+
+msgid "common.total"
+msgstr "合計"
+
+msgid "common.checkout"
+msgstr "レジに進む"
+
+msgid "common.selectAll"
+msgstr "すべて選択"
+
+msgid "home.eyebrow"
+msgstr "TLLOS · ニットジャカードパターンライブラリ"
+
+msgid "home.heroTitle1"
+msgstr "パターンを選んで"
+
+msgid "home.heroTitle2"
+msgstr "今日から稼働"
+
+msgid "home.heroDesc"
+msgstr "ジャカード BMP 原本 {total} 点、1 点 ¥{price} より。お支払い後すぐにダウンロードでき、そのまま CAD に読み込んで分解・機器ファイル生成が可能です。"
+
+msgid "home.searchInputPlaceholder"
+msgstr "パターン番号やキーワードを入力（例：J007 / 幾何）"
+
+msgid "home.searchBtn"
+msgstr "パターンを検索"
+
+msgid "home.statInStock"
+msgstr "点在庫"
+
+msgid "home.statDownloads"
+msgstr "回ダウンロード"
+
+msgid "home.statReviews"
+msgstr "件のレビュー"
+
+msgid "home.openOnOrder"
+msgstr "注文と同時に利用開始"
+
+msgid "home.setOwnPassword"
+msgstr "パスワードはご自身で設定"
+
+msgid "home.byStyle"
+msgstr "スタイルから選ぶ"
+
+msgid "home.byStyleSub"
+msgstr "まずスタイルを選び、次にデザインを。番号での直接検索も可能です"
+
+msgid "home.allCount"
+msgstr "全 {n} 点"
+
+msgid "home.itemCount"
+msgstr "{n} 点"
+
+msgid "home.latestIn"
+msgstr "新着入荷"
+
+msgid "home.latestSub"
+msgstr "番号が大きいほど新しい · ダブルクリックでリピート表示"
+
+msgid "home.emptyTitle"
+msgstr "パターン入荷中"
+
+msgid "home.emptyDesc"
+msgstr "しばらくして再読み込みすると最新のパターンが表示されます"
+
+msgid "home.enterLibrary"
+msgstr "パターンライブラリで全 {n} 点を見る"
+
+msgid "home.flowTitle"
+msgstr "選んでから稼働まで3ステップ"
+
+msgid "home.flowSub"
+msgstr "すべてオンライン、発送も待ち時間もありません"
+
+msgid "home.flow1Title"
+msgstr "画像から選ぶ"
+
+msgid "home.flow1Desc"
+msgstr "プレビューは実寸の柄幅で表示され、リピート表示に切り替えて四方連続の効果を確認できます。各柄には柄幅 × 柄高（針/段）と色数を表示。"
+
+msgid "home.flow2Title"
+msgstr "アカウントを入力して注文"
+
+msgid "home.flow2Desc"
+msgstr "決済ページで電話番号またはメール＋任意のパスワードを入力。支払い完了と同時に会員登録され、いつでもログインしてファイルを取得できます。"
+
+msgid "home.flow3Title"
+msgstr "BMP をダウンロードして稼働"
+
+msgid "home.flow3Desc"
+msgstr "お支払い後すぐに BMP 原本をダウンロードできます。必ず保存してください。原本は無劣化で、CAD に読み込めば柄分解が可能です。"
+
+msgid "home.p1Title"
+msgstr "原本 BMP"
+
+msgid "home.p1Desc"
+msgstr "ピクセル等倍の原本、圧縮・縮小なし"
+
+msgid "home.p2Title"
+msgstr "オンライン納品"
+
+msgid "home.p2Desc"
+msgstr "お支払い後すぐに BMP 原本をダウンロード"
+
+msgid "home.p3Title"
+msgstr "購入履歴を保存"
+
+msgid "home.p3Desc"
+msgstr "購入履歴はアカウントに長期保存"
+
+msgid "home.p4Title"
+msgstr "稼働サポート"
+
+msgid "home.p4Desc"
+msgstr "読み込みや分解でお困りならお問い合わせください"
+
+msgid "home.title"
+msgstr "TLLOS Mall"
+
+msgid "home.mall"
+msgstr "ショップ"
+
+msgid "home.searchPlaceholder"
+msgstr "商品・ブランド・カテゴリーを検索"
+
+msgid "home.search"
+msgstr "検索"
+
+msgid "home.hotSearch"
+msgstr "人気の検索"
+
+msgid "home.account"
+msgstr "マイアカウント"
+
+msgid "home.cart"
+msgstr "カート"
+
+msgid "home.me"
+msgstr "マイページ"
+
+msgid "home.category"
+msgstr "カテゴリー"
+
+msgid "home.home"
+msgstr "ホーム"
+
+msgid "home.allCategories"
+msgstr "すべてのカテゴリー"
+
+msgid "home.newArrivals"
+msgstr "新着商品"
+
+msgid "home.bestSellers"
+msgstr "人気ランキング"
+
+msgid "home.flashSale"
+msgstr "タイムセール"
+
+msgid "home.freeShipping"
+msgstr "送料無料"
+
+msgid "home.freeShippingDesc"
+msgstr "99元以上で送料無料"
+
+msgid "home.freeReturn"
+msgstr "返品無料"
+
+msgid "home.freeReturnDesc"
+msgstr "7日間返品・交換可能"
+
+msgid "home.securePayment"
+msgstr "安全な決済"
+
+msgid "home.securePaymentDesc"
+msgstr "各種お支払い方法"
+
+msgid "home.support247"
+msgstr "24時間サポート"
+
+msgid "home.support247Desc"
+msgstr "年中無休のオンライン対応"
+
+msgid "home.shopByCategory"
+msgstr "カテゴリーから探す"
+
+msgid "home.endsIn"
+msgstr "終了まで"
+
+msgid "home.sold"
+msgstr "販売済み"
+
+msgid "home.freeShip"
+msgstr "送料無料"
+
+msgid "home.loadMore"
+msgstr "もっと見る"
+
+msgid "home.brandZone"
+msgstr "ブランド特集"
+
+msgid "home.downloadApp"
+msgstr "アプリをダウンロード"
+
+msgid "home.appExclusive"
+msgstr "アプリ限定特典"
+
+msgid "home.download"
+msgstr "ダウンロード"
+
+msgid "home.addedToCart"
+msgstr "カートに追加しました"
+
+msgid "home.favorited"
+msgstr "お気に入りに追加しました"
+
+msgid "home.unfavorited"
+msgstr "お気に入りから削除しました"
+
+msgid "home.loadingMore"
+msgstr "さらに読み込み中..."
+
+msgid "home.newUserCoupon"
+msgstr "新規登録で50元クーポン進呈"
+
+msgid "home.shopWithConfidence"
+msgstr "安心してお買い物"
+
+msgid "home.customerService"
+msgstr "カスタマーサービス"
+
+msgid "home.myAccount"
+msgstr "マイアカウント"
+
+msgid "home.myOrders"
+msgstr "注文履歴"
+
+msgid "home.aboutUs"
+msgstr "会社概要"
+
+msgid "home.aboutCompany"
+msgstr "会社案内"
+
+msgid "home.contactUs"
+msgstr "お問い合わせ"
+
+msgid "home.privacyPolicy"
+msgstr "プライバシーポリシー"
+
+msgid "home.followUs"
+msgstr "フォローする"
+
+msgid "home.allRightsReserved"
+msgstr "無断転載を禁じます"
+
+msgid "home.loginRegister"
+msgstr "ログイン"
+
+msgid "home.viewAll"
+msgstr "すべて見る"
+
+msgid "home.hotTag"
+msgstr "人気"
+
+msgid "home.freeShippingTag"
+msgstr "送料無料"
+
+msgid "home.hotProducts"
+msgstr "人気商品"
+
+msgid "home.appDesc"
+msgstr "アプリをダウンロードして、いつでもどこでもお買い物"
+
+msgid "product.viewPattern"
+msgstr "パターンを見る"
+
+msgid "product.downloadedTimes"
+msgstr "{n} 回ダウンロード済み"
+
+msgid "product.colorUnit"
+msgstr "{n} 色"
+
+msgid "product.colorUnitShort"
+msgstr "{n}色"
+
+msgid "product.detail"
+msgstr "商品詳細"
+
+msgid "product.specs"
+msgstr "仕様"
+
+msgid "product.images"
+msgstr "商品画像"
+
+msgid "product.description"
+msgstr "商品詳細"
+
+msgid "product.reviews"
+msgstr "レビュー"
+
+msgid "product.related"
+msgstr "おすすめ"
+
+msgid "product.stock"
+msgstr "在庫"
+
+msgid "product.sold"
+msgstr "販売数"
+
+msgid "product.shipping"
+msgstr "配送"
+
+msgid "product.home"
+msgstr "ホーム"
+
+msgid "product.allProducts"
+msgstr "すべての商品"
+
+msgid "product.search"
+msgstr "検索"
+
+msgid "product.category"
+msgstr "カテゴリー"
+
+msgid "product.all"
+msgstr "すべて"
+
+msgid "product.priceRange"
+msgstr "価格帯"
+
+msgid "product.resetFilter"
+msgstr "絞り込みを解除"
+
+msgid "product.comprehensive"
+msgstr "おすすめ順"
+
+msgid "product.sales"
+msgstr "販売数"
+
+msgid "product.price"
+msgstr "価格"
+
+msgid "product.new"
+msgstr "新着"
+
+msgid "product.total"
+msgstr "全"
+
+msgid "product.items"
+msgstr "件"
+
+msgid "product.filter"
+msgstr "絞り込み"
+
+msgid "product.hot"
+msgstr "人気"
+
+msgid "product.newArrival"
+msgstr "新着"
+
+msgid "product.noProducts"
+msgstr "商品がありません"
+
+msgid "product.browseAll"
+msgstr "すべて見る"
+
+msgid "product.reset"
+msgstr "リセット"
+
+msgid "product.confirm"
+msgstr "確定"
+
+msgid "product.quantity"
+msgstr "数量"
+
+msgid "product.addToCart"
+msgstr "カートに入れる"
+
+msgid "product.buyNow"
+msgstr "今すぐ購入"
+
+msgid "product.favorite"
+msgstr "お気に入り"
+
+msgid "product.favorited"
+msgstr "お気に入り済み"
+
+msgid "product.authentic"
+msgstr "正規品保証"
+
+msgid "product.fastShipping"
+msgstr "スピード配送"
+
+msgid "product.return7days"
+msgstr "7日間返品・交換可能"
+
+msgid "product.onlineService"
+msgstr "オンラインサポート"
+
+msgid "product.noDetail"
+msgstr "商品詳細はありません"
+
+msgid "product.paramName"
+msgstr "項目名"
+
+msgid "product.paramValue"
+msgstr "値"
+
+msgid "product.anonymous"
+msgstr "匿名ユーザー"
+
+msgid "product.noReviews"
+msgstr "まだレビューはありません。最初のレビューを書きませんか？"
+
+msgid "product.cart"
+msgstr "カート"
+
+msgid "product.loadFailed"
+msgstr "読み込みに失敗しました"
+
+msgid "product.addCartSuccess"
+msgstr "カートに追加しました"
+
+msgid "product.addCartFailed"
+msgstr "カートに追加できませんでした"
+
+msgid "product.favoriteSuccess"
+msgstr "お気に入りに追加しました"
+
+msgid "product.cancelFavorite"
+msgstr "お気に入りから削除しました"
+
+msgid "profile.user"
+msgstr "ユーザー"
+
+msgid "profile.myOrders"
+msgstr "注文履歴"
+
+msgid "profile.allOrders"
+msgstr "すべての注文"
+
+msgid "profile.afterSale"
+msgstr "アフターサービス"
+
+msgid "profile.myAssets"
+msgstr "マイ資産"
+
+msgid "profile.coupons"
+msgstr "クーポン"
+
+msgid "profile.points"
+msgstr "ポイント"
+
+msgid "profile.balance"
+msgstr "残高"
+
+msgid "profile.collects"
+msgstr "お気に入り"
+
+msgid "profile.promotion"
+msgstr "プロモーション"
+
+msgid "profile.applyDistribution"
+msgstr "アフィリエイト申請"
+
+msgid "profile.accountSettings"
+msgstr "アカウント設定"
+
+msgid "profile.personalInfo"
+msgstr "プロフィール"
+
+msgid "profile.address"
+msgstr "お届け先"
+
+msgid "profile.changePassword"
+msgstr "パスワード変更"
+
+msgid "profile.logout"
+msgstr "ログアウト"
+
+msgid "profile.pendingPayment"
+msgstr "支払い待ち"
+
+msgid "profile.pendingShipment"
+msgstr "発送待ち"
+
+msgid "profile.pendingReceipt"
+msgstr "配送待ち"
+
+msgid "profile.completed"
+msgstr "完了"
+
+msgid "profile.cancelled"
+msgstr "キャンセル済み"
+
+msgid "profile.nickname"
+msgstr "ニックネーム"
+
+msgid "profile.inputNickname"
+msgstr "ニックネームを入力してください"
+
+msgid "profile.phone"
+msgstr "電話番号"
+
+msgid "profile.email"
+msgstr "メールアドレス"
+
+msgid "profile.inputEmail"
+msgstr "メールアドレスを入力してください"
+
+msgid "profile.gender"
+msgstr "性別"
+
+msgid "profile.male"
+msgstr "男性"
+
+msgid "profile.female"
+msgstr "女性"
+
+msgid "profile.secret"
+msgstr "回答しない"
+
+msgid "profile.birthday"
+msgstr "生年月日"
+
+msgid "profile.selectBirthday"
+msgstr "生年月日を選択"
+
+msgid "profile.save"
+msgstr "保存"
+
+msgid "profile.saveSuccess"
+msgstr "保存しました"
+
+msgid "profile.confirmLogout"
+msgstr "ログアウトしますか？"
+
+msgid "profile.logoutSuccess"
+msgstr "ログアウトしました"
+
+msgid "profile.orderNo"
+msgstr "注文番号"
+
+msgid "profile.total"
+msgstr "合計"
+
+msgid "profile.payNow"
+msgstr "今すぐ支払う"
+
+msgid "profile.confirmReceipt"
+msgstr "受け取り確認"
+
+msgid "profile.confirmSuccess"
+msgstr "確認しました"
+
+msgid "profile.review"
+msgstr "レビュー"
+
+msgid "profile.viewDetail"
+msgstr "詳細を見る"
+
+msgid "profile.noOrders"
+msgstr "注文はありません"
+
+msgid "profile.goShopping"
+msgstr "買い物に行く"
+
+msgid "profile.underConstruction"
+msgstr "この機能は準備中です"
+
+msgid "profile.payFeature"
+msgstr "決済機能は準備中です"
+
+msgid "profile.reviewFeature"
+msgstr "レビュー機能は準備中です"
+
+msgid "cart.title"
+msgstr "マイカート"
+
+msgid "cart.empty"
+msgstr "カートは空です"
+
+msgid "cart.goShopping"
+msgstr "買い物に行く"
+
+msgid "cart.selectAll"
+msgstr "すべて選択"
+
+msgid "cart.selected"
+msgstr "選択済み"
+
+msgid "cart.items"
+msgstr "点"
+
+msgid "cart.delete"
+msgstr "削除"
+
+msgid "cart.confirmDelete"
+msgstr "この商品を削除しますか？"
+
+msgid "cart.deleteSuccess"
+msgstr "削除しました"
+
+msgid "cart.deleteFailed"
+msgstr "削除に失敗しました"
+
+msgid "cart.clearInvalid"
+msgstr "無効な商品を削除"
+
+msgid "cart.offShelf"
+msgstr "販売終了"
+
+msgid "cart.outOfStock"
+msgstr "売り切れ"
+
+msgid "cart.unitPrice"
+msgstr "単価"
+
+msgid "cart.subtotal"
+msgstr "小計"
+
+msgid "cart.orderSummary"
+msgstr "注文内容"
+
+msgid "cart.itemCount"
+msgstr "商品点数"
+
+msgid "cart.shipping"
+msgstr "送料"
+
+msgid "cart.freeShipping"
+msgstr "送料無料"
+
+msgid "cart.total"
+msgstr "合計"
+
+msgid "cart.checkout"
+msgstr "レジに進む"
+
+msgid "cart.continueShopping"
+msgstr "買い物を続ける"
+
+msgid "cart.selectItemsFirst"
+msgstr "商品を選択してください"
+
+msgid "order.title"
+msgstr "注文履歴"
+
+msgid "order.all"
+msgstr "すべて"
+
+msgid "order.pending"
+msgstr "支払い待ち"
+
+msgid "order.paid"
+msgstr "発送待ち"
+
+msgid "order.shipped"
+msgstr "配送待ち"
+
+msgid "order.completed"
+msgstr "完了"
+
+msgid "order.refund"
+msgstr "返金・アフターサービス"
+
+msgid "order.orderNo"
+msgstr "注文番号"
+
+msgid "order.createTime"
+msgstr "注文日時"
+
+msgid "order.amount"
+msgstr "注文金額"
+
+msgid "order.status"
+msgstr "注文状況"
+
+msgid "user.title"
+msgstr "マイページ"
+
+msgid "user.orders"
+msgstr "注文履歴"
+
+msgid "user.distribution"
+msgstr "アフィリエイト申請"
+
+msgid "user.settings"
+msgstr "設定"
+
+msgid "user.address"
+msgstr "お届け先"
+
+msgid "user.coupons"
+msgstr "クーポン"
+
+msgid "user.favorites"
+msgstr "お気に入り"
+
+msgid "user.history"
+msgstr "閲覧履歴"
+
+msgid "user.customerService"
+msgstr "サポート"
+
+msgid "user.about"
+msgstr "会社概要"
+
+msgid "user.loginFirst"
+msgstr "先にログインしてください"
+
+msgid "user.nickname"
+msgstr "ニックネーム"
+
+msgid "user.mobile"
+msgstr "電話番号"
+
+msgid "login.title"
+msgstr "ログイン"
+
+msgid "login.mobile"
+msgstr "電話番号"
+
+msgid "login.password"
+msgstr "パスワード"
+
+msgid "login.smsCode"
+msgstr "認証コード"
+
+msgid "login.getCode"
+msgstr "認証コードを取得"
+
+msgid "login.loginBtn"
+msgstr "ログイン"
+
+msgid "login.registerBtn"
+msgstr "新規登録"
+
+msgid "login.noAccount"
+msgstr "アカウントをお持ちでない方"
+
+msgid "login.haveAccount"
+msgstr "すでにアカウントをお持ちの方"
+
+msgid "login.remember"
+msgstr "ログイン状態を保持"
+
+msgid "login.forgotPassword"
+msgstr "パスワードをお忘れですか？"
+
+msgid "lib.patternUnit"
+msgstr "点のジャカードパターン"
+
+msgid "lib.flatRate"
+msgstr "〜より"
+
+msgid "lib.downloadAfterPay"
+msgstr "お支払い後に BMP 原本をダウンロード"
+
+msgid "lib.searchPlaceholder"
+msgstr "番号またはキーワード（例：J007 / 幾何）"
+
+msgid "lib.filterStyle"
+msgstr "スタイル"
+
+msgid "lib.filterWidth"
+msgstr "柄幅"
+
+msgid "lib.filterColors"
+msgstr "色数"
+
+msgid "lib.filterBits"
+msgstr "ビット深度"
+
+msgid "lib.resetAll"
+msgstr "すべての絞り込みを解除"
+
+msgid "lib.clearAll"
+msgstr "すべて解除"
+
+msgid "lib.itemUnit"
+msgstr "点"
+
+msgid "lib.keywordTag"
+msgstr "キーワード「{kw}」"
+
+msgid "lib.emptyTitle"
+msgstr "条件に合うパターンがありません"
+
+msgid "lib.emptyDesc"
+msgstr "条件を変えるか、すべてのパターンをご覧ください"
+
+msgid "lib.loadMore"
+msgstr "もっと見る（残り {n} 点）"
+
+msgid "lib.loading"
+msgstr "読み込み中…"
+
+msgid "lib.viewCount"
+msgstr "{n} 点を表示"
+
+msgid "lib.sortNew"
+msgstr "新着順"
+
+msgid "lib.sortCode"
+msgstr "番号順"
+
+msgid "lib.sortSales"
+msgstr "人気順"
+
+msgid "lib.sizeS"
+msgstr "100 針以内"
+
+msgid "lib.sizeM"
+msgstr "101 – 200 針"
+
+msgid "lib.sizeL"
+msgstr "201 – 300 針"
+
+msgid "lib.sizeXl"
+msgstr "300 針以上"
+
+msgid "lib.color256"
+msgstr "256 色"
+
+msgid "lib.colorMid"
+msgstr "17 – 255 色"
+
+msgid "lib.colorLow"
+msgstr "16 色以下"
+
+msgid "lib.colorNone"
+msgstr "未設定"
+
+msgid "lib.bitLow"
+msgstr "4 bit 以下"
+
+msgid "lib.chipKeyword"
+msgstr "キーワード：{kw}"
+
+msgid "pd.viewsCount"
+msgstr "{n} 人が閲覧"
+
+msgid "pd.favCount"
+msgstr "{n} 人がお気に入り"
+
+msgid "pd.reviewCount"
+msgstr "{n} 件のレビュー"
+
+msgid "pd.scoreUnit"
+msgstr "{n} 点"
+
+msgid "pd.tileHint2"
+msgstr "四方連続に並べた状態が、稼働後の見え方です"
+
+msgid "pd.singleHint"
+msgstr "1 柄の全体像を表示"
+
+msgid "pd.tileHint"
+msgstr "リピート表示。継ぎ目が稼働時のリピート位置です"
+
+msgid "pd.rawHint"
+msgstr "プレビューは縮小表示、ダウンロードは原本 BMP"
+
+msgid "pd.breadcrumb"
+msgstr "パターンライブラリ"
+
+msgid "pd.tile"
+msgstr "リピート表示"
+
+msgid "pd.single"
+msgstr "単柄表示"
+
+msgid "pd.zoom"
+msgstr "拡大して詳細を見る"
+
+msgid "pd.previewNote"
+msgstr "プレビューは縮小イメージです。原本はピクセル等倍の BMP で、劣化も縮小もありません"
+
+msgid "pd.inStock"
+msgstr "在庫あり・ダウンロード可"
+
+msgid "pd.subline"
+msgstr "ニットジャカード BMP 原本 · お支払い後すぐにダウンロード · そのまま CAD で分解可能"
+
+msgid "pd.licenseLine"
+msgstr "1 柄ライセンス · オンラインダウンロード"
+
+msgid "pd.whLabel"
+msgstr "柄幅 × 柄高"
+
+msgid "pd.whNote"
+msgstr "1 ピクセル = 1 針 · 1 行 = 1 段"
+
+msgid "pd.colors"
+msgstr "色数"
+
+msgid "pd.bits"
+msgstr "ビット深度"
+
+msgid "pd.format"
+msgstr "形式"
+
+msgid "pd.fileSize"
+msgstr "ファイルサイズ"
+
+msgid "pd.repeat"
+msgstr "リピート方法"
+
+msgid "pd.seamless"
+msgstr "四方連続"
+
+msgid "pd.haveOrder"
+msgstr "ご注文済みですか？注文番号でダウンロード"
+
+msgid "pd.youGet"
+msgstr "お支払い後に受け取れるもの"
+
+msgid "pd.rawPixels"
+msgstr "原本ピクセル"
+
+msgid "pd.orderKept"
+msgstr "決済完了ページで注文を確認できます。履歴は長期保存されます"
+
+msgid "pd.saveYourself"
+msgstr "お支払い後すぐに BMP 原本をダウンロードできます。ご自身で保存してください"
+
+msgid "pd.accountFlow"
+msgstr "電話番号またはメール＋パスワードを入力すれば会員登録され、お支払い後すぐにダウンロードできます"
+
+msgid "pd.licenseText"
+msgstr "ライセンス範囲：自社の量産・試作および自社製品に利用可能。原本の転売、二次配布、素材集としての公開配布は禁止します。"
+
+msgid "pd.reviews"
+msgstr "購入者レビュー"
+
+msgid "pd.reply"
+msgstr "ショップからの返信"
+
+msgid "pd.moreReviews"
+msgstr "レビューをもっと見る"
+
+msgid "pd.noReviews"
+msgstr "まだレビューはありません。ご購入いただければ最初のレビューになります。"
+
+msgid "pd.sameStyle"
+msgstr "同じスタイルのパターン"
+
+msgid "pd.viewAllCat"
+msgstr "このカテゴリーをすべて見る"
+
+msgid "od.payToDownload"
+msgstr "お支払い完了後、すべてのパターンファイルをダウンロードできます。"
+
+msgid "od.title"
+msgstr "注文詳細"
+
+msgid "od.goPay"
+msgstr "支払いに進む"
+
+msgid "od.pickPattern"
+msgstr "パターンを選ぶ"
+
+msgid "od.files"
+msgstr "パターンファイル"
+
+msgid "od.fileNote"
+msgstr "BMP 原本ピクセル · CAD で分解可能"
+
+msgid "od.subtotal"
+msgstr "パターン小計"
+
+msgid "od.delivery"
+msgstr "納品方法"
+
+msgid "od.downloadLink"
+msgstr "ダウンロードリンク（配送なし）"
+
+msgid "od.onlineDownload"
+msgstr "オンラインダウンロード"
+
+msgid "od.paid"
+msgstr "お支払い額"
+
+msgid "od.orderInfo"
+msgstr "注文情報"
+
+msgid "od.paidAt"
+msgstr "支払い日時"
+
+msgid "od.payMethod"
+msgstr "支払い方法"
+
+msgid "od.receiver"
+msgstr "通知先電話番号"
+
+msgid "od.note"
+msgstr "備考"
+
+msgid "od.licenseText"
+msgstr "ライセンス範囲：本パターンを自社の生産・試作・自社製品に利用可能。原本の転売、二次配布、素材集としての再ライセンスは禁止します。"
+
+msgid "od.notFound"
+msgstr "このパターンは見つかりません"
+
+msgid "od.notFoundDesc"
+msgstr "販売終了か、リンクが不完全な可能性があります。"
+
+msgid "od.backLib"
+msgstr "パターンライブラリに戻る"
+
+msgid "od.backHome"
+msgstr "ホームに戻る"
+
+msgid "lg.brand"
+msgstr "TLLOS パターンライブラリ"
+
+msgid "lg.backLib"
+msgstr "パターンライブラリへ →"
+
+msgid "lg.resetTitle"
+msgstr "パスワード再設定・セルフサービス"
+
+msgid "lg.tabOrder"
+msgstr "注文番号で再設定"
+
+msgid "lg.resetIntro"
+msgstr "注文時のアカウント＋いずれかの注文番号があれば、ご自身でパスワードを再設定できます。サポートの返信を待つ必要はありません。注文番号は決済完了ページや Alipay の明細で確認できます。"
+
+msgid "lg.account"
+msgstr "アカウント（電話番号またはメール）"
+
+msgid "lg.accountPh"
+msgstr "注文時に入力した電話番号またはメール"
+
+msgid "lg.orderNo"
+msgstr "いずれかの注文番号"
+
+msgid "lg.orderNoPh"
+msgstr "例：TLL2026122115301234"
+
+msgid "lg.newPwd"
+msgstr "新しいパスワード"
+
+msgid "lg.pwdLen"
+msgstr "6〜64 文字"
+
+msgid "lg.tabEmail"
+msgstr "メール認証コード"
+
+msgid "lg.emailIntro"
+msgstr "アカウントに登録したメールアドレスへ6桁の認証コードをお送りします。コードを入力すればパスワードを変更できます。メール未登録の場合は、ログイン後に「会員センター → プロフィール」で登録すると、今後スムーズに再設定できます。"
+
+msgid "lg.boundEmail"
+msgstr "登録メールアドレス"
+
+msgid "lg.codePh"
+msgstr "6桁の数字"
+
+msgid "lg.resendIn"
+msgstr "{n} 秒後に再送"
+
+msgid "lg.sending"
+msgstr "送信中…"
+
+msgid "lg.getCode"
+msgstr "認証コードを取得"
+
+msgid "lg.tabSms"
+msgstr "SMS 認証コード"
+
+msgid "lg.smsIntro"
+msgstr "会員の電話番号へ6桁の認証コードをお送りします。コードを入力すればパスワードを変更できます。サポートの返信を待つ必要はありません。"
+
+msgid "lg.mobilePh"
+msgstr "ログイン用の11桁電話番号"
+
+msgid "lg.smsOff"
+msgstr "SMS 送信は現在ご利用いただけません。「注文番号で再設定」または「メール認証コード」をご利用ください。"
+
+msgid "lg.stuckLink"
+msgstr "どれもうまくいかない場合は、サポート 0532-85501573 までご連絡ください"
+
+msgid "lg.submitting"
+msgstr "送信中…"
+
+msgid "lg.resetSubmit"
+msgstr "パスワードを再設定"
+
+msgid "lg.heroTitle1"
+msgstr "ログインするだけで会員に、"
+
+msgid "lg.heroTitle2"
+msgstr "購入したパターンはすべてここに"
+
+msgid "lg.heroDesc"
+msgstr "電話番号またはメールアドレスとパスワードを設定するだけ。初回ログインで自動的に会員登録され、別途の新規登録は不要です。会員センターで購入済みのパターンと注文履歴をすべて確認できます。"
+
+msgid "lg.f1t"
+msgstr "BMP 原本ピクセル"
+
+msgid "lg.f1d"
+msgstr "1 ピクセル = 1 針。CAD に読み込めばそのまま分解できます"
+
+msgid "lg.f2t"
+msgstr "購入済みパターンを一元管理"
+
+msgid "lg.f2d"
+msgstr "PC を替えてもスマホを替えても再購入は不要"
+
+msgid "lg.f3t"
+msgstr "確認してから購入"
+
+msgid "lg.f3d"
+msgstr "すべての柄に鮮明なプレビュー。納得してから注文できます"
+
+msgid "lg.tabPwd"
+msgstr "電話番号 / メールでログイン"
+
+msgid "lg.tabOrderLogin"
+msgstr "注文番号でログイン"
+
+msgid "lg.orderIntro"
+msgstr "パスワード未設定でも入れます。注文時の電話番号＋いずれかの注文番号を両方入力すれば、購入済みパターンと注文履歴をすべて確認できます。"
+
+msgid "lg.orderMobile"
+msgstr "注文時の電話番号"
+
+msgid "lg.mobilePh2"
+msgstr "11桁の電話番号"
+
+msgid "lg.checking"
+msgstr "確認中…"
+
+msgid "lg.signInSee"
+msgstr "ログインしてマイパターンを見る"
+
+msgid "lg.unsure"
+msgstr "どれを買うか決めかねていますか？"
+
+msgid "lg.browseFirst"
+msgstr "まずライブラリを見る（ログイン不要） →"
+
+msgid "lg.forgotOrder1"
+msgstr "注文番号をお忘れの場合：注文時の電話番号でサポートにお問い合わせいただければ確認できます。お支払い済みの注文は、こちらから直接"
+
+msgid "lg.forgotOrder2"
+msgstr "注文番号でファイルを取得できます。"
+
+msgid "lg.noAccount"
+msgstr "アカウントをお持ちでない方も、別途登録は不要です。電話番号またはメール＋パスワードを入力し初回送信すれば、自動的に会員登録されます。"
+
+msgid "lg.accountLabel"
+msgstr "電話番号 / メール"
+
+msgid "lg.accountPh2"
+msgstr "電話番号またはメール"
+
+msgid "lg.pwdPh"
+msgstr "パスワードを入力"
+
+msgid "lg.working"
+msgstr "処理中…"
+
+msgid "lg.signInOpen"
+msgstr "ログイン / 会員自動登録"
+
+msgid "lg.noPurchase"
+msgstr "まだ購入していませんか？"
+
+msgid "lg.browseLib"
+msgstr "まずライブラリを見る →"
+
+msgid "lg.tip"
+msgstr "メールアドレスでの登録がおすすめです。パスワードをお忘れの際も再設定が早くなります。ログイン後「プロフィール」で電話番号を登録しておくと、本人確認がスムーズです。"
+
+msgid "lg.vAccount"
+msgstr "注文時の電話番号またはメールを入力してください"
+
+msgid "lg.vOrderNo"
+msgstr "いずれかの注文番号を入力してください"
+
+msgid "lg.vNewPwd"
+msgstr "新しいパスワードを設定してください"
+
+msgid "lg.vPwdLen"
+msgstr "パスワードは 6〜64 文字"
+
+msgid "lg.vEmail"
+msgstr "アカウントに登録したメールアドレスを入力してください"
+
+msgid "lg.vEmailFmt"
+msgstr "メールアドレスの形式が正しくありません"
+
+msgid "lg.vCode"
+msgstr "認証コードを入力してください"
+
+msgid "lg.vCodeLen"
+msgstr "認証コードは6桁の数字です"
+
+msgid "lg.vMobile"
+msgstr "会員の電話番号を入力してください"
+
+msgid "lg.vMobileFmt"
+msgstr "電話番号は11桁の数字で入力してください"
+
+msgid "lg.wMobFirst"
+msgstr "正しい電話番号を入力してから認証コードを取得してください"
+
+msgid "lg.sCodeSentSms"
+msgstr "認証コードを送信しました。SMS をご確認ください"
+
+msgid "lg.eSend"
+msgstr "送信に失敗しました"
+
+msgid "lg.sPwdReset"
+msgstr "パスワードを再設定しました。新しいパスワードでログインしてください"
+
+msgid "lg.eResetSms"
+msgstr "再設定に失敗しました。電話番号と認証コードをご確認ください"
+
+msgid "lg.wEmailFirst"
+msgstr "正しいメールアドレスを入力してから認証コードを取得してください"
+
+msgid "lg.sCodeSent"
+msgstr "認証コードを送信しました。ご確認ください"
+
+msgid "lg.eResetEmail"
+msgstr "再設定に失敗しました。メールアドレスと認証コードをご確認ください"
+
+msgid "lg.vOrderMobile"
+msgstr "注文時に入力した電話番号を入力してください"
+
+msgid "lg.sOrderOk"
+msgstr "ログインしました。過去のご注文をまとめて表示しています"
+
+msgid "lg.eOrderMismatch"
+msgstr "注文番号と電話番号が一致しません"
+
+msgid "lg.vAccount2"
+msgstr "電話番号またはメールを入力してください"
+
+msgid "lg.vAccountFmt"
+msgstr "正しい電話番号またはメールアドレスを入力してください"
+
+msgid "lg.vPwd"
+msgstr "パスワードを設定または入力してください"
+
+msgid "lg.supportTitle"
+msgstr "① 注文時のアカウント（電話番号またはメール）＋いずれかの注文番号をお伝えください。確認のうえ即時に再設定いたします。"
+
+msgid "lg.supportHours"
+msgstr "サポート電話 0532-85501573（受付時間 9:00〜18:00）。"
+
+msgid "lg.supportTip"
+msgstr "今後はメールアドレスでのご注文をおすすめします。パスワードをお忘れの際に再設定しやすくなります。ログイン後「会員センター」でメール／電話番号をご登録ください。"
+
+msgid "lg.supportBtn"
+msgstr "サポートにパスワード再設定を依頼"
+
+msgid "lg.gotIt"
+msgstr "了解しました"
+
+msgid "lg.sWelcome"
+msgstr "ようこそ。会員登録が完了しました"
+
+msgid "lg.sSignIn"
+msgstr "ログインしました"
+
+msgid "lg.eSignIn"
+msgstr "ログインに失敗しました"
+
+msgid "uc.memberPrefix"
+msgstr "会員{n}"
+
+msgid "uc.memberNo"
+msgstr "会員"
+
+msgid "uc.noMobile"
+msgstr "電話番号未登録"
+
+msgid "uc.memberId"
+msgstr "会員番号"
+
+msgid "uc.profile"
+msgstr "プロフィール"
+
+msgid "uc.notSigned"
+msgstr "未ログイン"
+
+msgid "uc.notSignedDesc"
+msgstr "ログインなしでも購入できます。パターンを選び電話番号を入力するだけ"
+
+msgid "uc.patterns"
+msgstr "購入済みパターン"
+
+msgid "uc.orders"
+msgstr "注文"
+
+msgid "uc.balance"
+msgstr "残高"
+
+msgid "uc.spent"
+msgstr "累計購入額"
+
+msgid "uc.toNext"
+msgstr "{name} まであと {n} ポイント"
+
+msgid "uc.topLevel"
+msgstr "最高ランクです"
+
+msgid "uc.points"
+msgstr "現在のポイント {n}"
+
+msgid "uc.notices"
+msgstr "お知らせ"
+
+msgid "uc.noticesNote"
+msgstr "ランク・ポイント・注文の最新情報"
+
+msgid "uc.myPatterns"
+msgstr "マイパターン"
+
+msgid "uc.myPatternsNote"
+msgstr "購入済み BMP 原本 · 納品記録"
+
+msgid "uc.ordersNote"
+msgstr "注文履歴と支払い状況"
+
+msgid "uc.orderDownload"
+msgstr "注文ダウンロード"
+
+msgid "uc.orderDownloadNote"
+msgstr "電話番号＋注文番号でファイル取得"
+
+msgid "uc.support"
+msgstr "サポート"
+
+msgid "uc.help"
+msgstr "ご利用ガイド"
+
+msgid "uc.helpNote"
+msgstr "ダウンロード・CAD 読み込み・ライセンス範囲"
+
+msgid "uc.about"
+msgstr "TLLOS について"
+
+msgid "uc.aboutNote"
+msgstr "パターンライブラリと製版ソフト"
+
+msgid "uc.terms"
+msgstr "利用規約"
+
+msgid "uc.foot"
+msgstr "TLLOS パターンライブラリ · デジタルコンテンツのため、ファイル納品後の返品・交換はできません"
+
+msgid "uc.emptyNotices"
+msgstr "お知らせはありません"
+
+msgid "uc.markAll"
+msgstr "すべて既読にする"
+
+msgid "uc.wallet"
+msgstr "マイウォレット"
+
+msgid "uc.available"
+msgstr "利用可能残高"
+
+msgid "uc.walletStat"
+msgstr "累計チャージ ¥{a} · 累計利用 ¥{b}"
+
+msgid "uc.customAmount"
+msgstr "金額を指定"
+
+msgid "uc.rechargeNow"
+msgstr "今すぐチャージ"
+
+msgid "uc.walletTip"
+msgstr "現在はテスト用チャネルです。チャージは即時反映、1 回あたり上限 1000 元。"
+
+msgid "uc.balanceLog"
+msgstr "残高明細"
+
+msgid "uc.emptyLog"
+msgstr "残高の変動はありません"
+
+msgid "uc.signedOut"
+msgstr "ログアウトしました"
+
+msgid "uc.eNotices"
+msgstr "お知らせの読み込みに失敗しました"
+
+msgid "uc.sMarked"
+msgstr "すべて既読にしました"
+
+msgid "uc.eOp"
+msgstr "操作に失敗しました"
+
+msgid "uc.tRecharge"
+msgstr "チャージ"
+
+msgid "uc.tSpend"
+msgstr "利用"
+
+msgid "uc.tRefund"
+msgstr "返金"
+
+msgid "uc.tAdjust"
+msgstr "調整"
+
+msgid "uc.tChange"
+msgstr "変動"
+
+msgid "uc.wMin"
+msgstr "チャージ金額は最低 1 元です"
+
+msgid "uc.wMax"
+msgstr "1 回あたり上限 1000 元"
+
+msgid "uc.eCreate"
+msgstr "チャージ注文の作成に失敗しました"
+
+msgid "uc.sRecharged"
+msgstr "チャージが完了しました"
+
+msgid "uc.eRecharge"
+msgstr "チャージに失敗しました"
+
+msgid "pf.crumb"
+msgstr "プロフィール"
+
+msgid "pf.title"
+msgstr "アカウント情報"
+
+msgid "pf.desc"
+msgstr "メールアドレスはパスワードの再設定に、電話番号は本人確認に使用します。両方ご登録いただくと、万一の際にスムーズに復旧できます。"
+
+msgid "pf.bound"
+msgstr "登録済み"
+
+msgid "pf.mobileHint"
+msgstr "電話番号の変更は、サポート 0532-85501573 までご連絡ください。本人確認のうえ対応いたします。"
+
+msgid "pf.bindMobile"
+msgstr "電話番号を登録"
+
+msgid "pf.mobilePh"
+msgstr "よく使う電話番号"
+
+msgid "pf.orderNoPh"
+msgstr "この電話番号でのいずれかの注文番号"
+
+msgid "pf.mobileIntro"
+msgstr "SMS 認証の代わりに注文番号で本人確認します。この電話番号で注文した番号を 1 件入力すれば登録できます。登録後は、その番号の過去の注文もまとめてアカウントに紐づきます。"
+
+msgid "pf.binding"
+msgstr "登録中…"
+
+msgid "pf.nicknamePh"
+msgstr "表示名を入力（任意）"
+
+msgid "pf.emailPh"
+msgstr "よく使うメールアドレス（例：name@example.com）"
+
+msgid "pf.pwdConfirmPh"
+msgstr "現在のログインパスワード（本人確認）"
+
+msgid "pf.emailIntro"
+msgstr "登録するとメールアドレスでログインでき、パスワードをお忘れの際も再設定しやすくなります。電話番号で登録したアカウントには特におすすめです。"
+
+msgid "pf.bindingEmail"
+msgstr "登録中…"
+
+msgid "pf.bindEmail"
+msgstr "メールアドレスを登録"
+
+msgid "pf.saving"
+msgstr "保存中…"
+
+msgid "pf.save"
+msgstr "プロフィールを保存"
+
+msgid "pf.oldPwd"
+msgstr "現在のパスワード"
+
+msgid "pf.oldPwdPh"
+msgstr "現在のパスワードを入力"
+
+msgid "pf.newPwd"
+msgstr "新しいパスワード"
+
+msgid "pf.newPwdPh"
+msgstr "6 文字以上"
+
+msgid "pf.confirmPwd"
+msgstr "新しいパスワード（確認）"
+
+msgid "pf.confirmPh"
+msgstr "もう一度入力"
+
+msgid "pf.submitting"
+msgstr "送信中…"
+
+msgid "pf.updatePwd"
+msgstr "パスワードを更新"
+
+msgid "pf.dataTitle"
+msgstr "お客様のデータについて"
+
+msgid "pf.dataDesc"
+msgstr "当サイトでは、注文時の電話番号、注文・納品記録のみを保存し、購入済みパターンの紐づけに利用します。お届け先住所の収集（発送なし）、ユーザープロファイリング、マーケティング SMS の送信は行いません。"
+
+msgid "pf.privacy"
+msgstr "プライバシーポリシーを見る →"
+
+msgid "pf.genderNone"
+msgstr "未回答"
+
+msgid "pf.genderM"
+msgstr "男性"
+
+msgid "pf.genderF"
+msgstr "女性"
+
+msgid "pf.notBound"
+msgstr "未登録"
+
+msgid "pf.saved"
+msgstr "保存しました"
+
+msgid "pf.eSave"
+msgstr "保存に失敗しました"
+
+msgid "pf.wEmail"
+msgstr "正しいメールアドレスを入力してください"
+
+msgid "pf.wPwdConfirm"
+msgstr "本人確認のため現在のログインパスワードを入力してください"
+
+msgid "pf.sEmailBound"
+msgstr "メールアドレスを登録しました。今後はメールでログインできます"
+
+msgid "pf.eBind"
+msgstr "登録に失敗しました"
+
+msgid "pf.wMobile"
+msgstr "正しい電話番号を入力してください"
+
+msgid "pf.wOrderNeeded"
+msgstr "この電話番号での注文番号を 1 件入力してください"
+
+msgid "pf.sMobileBound"
+msgstr "電話番号を登録しました"
+
+msgid "pf.wOldPwd"
+msgstr "現在のパスワードを入力してください"
+
+msgid "pf.wNewLen"
+msgstr "新しいパスワードは 6 文字以上にしてください"
+
+msgid "pf.wMismatch"
+msgstr "新しいパスワードが一致しません"
+
+msgid "pf.sPwdUpdated"
+msgstr "パスワードを更新しました。再度ログインしてください"
+
+msgid "pf.eChange"
+msgstr "変更に失敗しました"
+
+msgid "ol.sub"
+msgstr "パターンのご注文は発送・受け取りがなく、お支払い完了後すぐにファイルを取得できます。"
+
+msgid "ol.emptyTitle"
+msgstr "まだ注文はありません"
+
+msgid "ol.emptyDesc"
+msgstr "ライブラリには数百点の BMP パターンがあり、1 柄単位の価格で、お支払い後すぐに原本をダウンロードできます。"
+
+msgid "ol.pickPattern"
+msgstr "パターンを選ぶ"
+
+msgid "ol.spec"
+msgstr "BMP 原本 · {s}"
+
+msgid "ol.count"
+msgstr "全 {n} 点 お支払い額"
+
+msgid "ol.cancel"
+msgstr "注文をキャンセル"
+
+msgid "ol.pay"
+msgstr "支払いに進む"
+
+msgid "ol.packing"
+msgstr "準備中…"
+
+msgid "ol.downloadAll"
+msgstr "すべてダウンロード"
+
+msgid "ol.viewPattern"
+msgstr "パターンを見る"
+
+msgid "ol.refundedNote"
+msgstr "元の支払い方法へ返金済みです。着金時期は Alipay の表示に準じます"
+
+msgid "ol.closedNote"
+msgstr "注文はクローズされました。引き落とし済みの場合はサポートまでご連絡ください"
+
+msgid "ol.prev"
+msgstr "前へ"
+
+msgid "ol.next"
+msgstr "次へ"
+
+msgid "ol.notice"
+msgstr "デジタルコンテンツのため、ファイル納品後の返品・交換はできません。ファイル破損で読み込めない場合は、サポートまでご連絡いただければ無償で再送いたします。"
+
+msgid "ol.stAll"
+msgstr "すべて"
+
+msgid "ol.stWait"
+msgstr "支払い待ち"
+
+msgid "ol.stPaid"
+msgstr "支払い済み"
+
+msgid "ol.stRefunded"
+msgstr "返金済み"
+
+msgid "ol.stRefunding"
+msgstr "返金処理中"
+
+msgid "ol.stDone"
+msgstr "完了"
+
+msgid "ol.stClosed"
+msgstr "クローズ"
+
+msgid "ol.okDownload"
+msgstr "支払い済み · ダウンロード可"
+
+msgid "ol.patternFallback"
+msgstr "パターン"
+
+msgid "ol.cancelTitle"
+msgstr "注文のキャンセル"
+
+msgid "ol.cancelMsg"
+msgstr "この注文をキャンセルしますか？"
+
+msgid "ol.cancelYes"
+msgstr "キャンセルする"
+
+msgid "ol.cancelNo"
+msgstr "やめる"
+
+msgid "ol.sCancelled"
+msgstr "注文をキャンセルしました"
+
+msgid "ol.eCancel"
+msgstr "キャンセルに失敗しました"
+
+msgid "ol.sDownloaded"
+msgstr "{n} 個のファイルをダウンロードしました"
+
+msgid "ol.wPartial"
+msgstr "{n} 件成功、残りは失敗しました。しばらくして再試行してください"
+
+msgid "ol.eDownload"
+msgstr "ダウンロードに失敗しました。ご注文が支払い済みかご確認ください"

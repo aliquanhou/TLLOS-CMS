@@ -1,0 +1,86 @@
+# 空库安装冒烟测试：从零装一套站点，再验内核边界与真源一致性
+#
+# 说明：这个 job 目前标记为「观察期」，失败不会让 PR 变红（continue-on-error）。
+# 观察两三个版本稳定后，把 continue-on-error 去掉，它就是发布门禁的一部分。
+
+name: Smoke Install
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  install-from-empty:
+    name: 空库安装 + 边界门禁
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: tllos_ci
+          MYSQL_USER: tllos
+          MYSQL_PASSWORD: tllos
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_mysql, mbstring, gd, zip, bcmath, fileinfo
+          coverage: none
+
+      - name: composer install
+        run: |
+          cd backend
+          composer install --no-interaction --prefer-dist --no-progress
+
+      - name: 准备 .env
+        run: |
+          cd backend
+          cp .env.example .env
+          sed -i 's/^APP_ENV=.*/APP_ENV=testing/' .env
+          sed -i 's/^DB_CONNECTION=.*/DB_CONNECTION=mysql/' .env
+          sed -i 's/^DB_HOST=.*/DB_HOST=127.0.0.1/' .env
+          sed -i 's/^DB_PORT=.*/DB_PORT=3306/' .env
+          sed -i 's/^DB_DATABASE=.*/DB_DATABASE=tllos_ci/' .env
+          sed -i 's/^DB_USERNAME=.*/DB_USERNAME=tllos/' .env
+          sed -i 's/^DB_PASSWORD=.*/DB_PASSWORD=tllos/' .env
+          php artisan key:generate
+          mkdir -p storage/framework/{cache,sessions,views} storage/logs bootstrap/cache
+          php artisan storage:link || true
+
+      - name: 一条命令装站
+        run: |
+          cd backend
+          php artisan tllos:install --site-name="CI Site" --admin=admin --password="Ci-${{ github.run_number }}-Pass"
+
+      - name: 内核边界门禁
+        run: |
+          cd backend
+          php artisan core:audit --strict
+
+      - name: 单一真源一致性
+        run: |
+          cd backend
+          php artisan patterns:sync --check
+
+      - name: 后台首页可访问性（服务端渲染）
+        run: |
+          cd backend
+          php artisan serve --port=8080 > /dev/null 2>&1 &
+          sleep 5
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/admin/ || true)
+          echo "GET /admin/ => $code"
+          test "$code" != "000"

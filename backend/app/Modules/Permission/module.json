@@ -1,0 +1,11 @@
+{
+  "key": "permission",
+  "title": "权限",
+  "version": "1.0.0",
+  "description": "权限模块",
+  "enabled": true,
+  "order": 92,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

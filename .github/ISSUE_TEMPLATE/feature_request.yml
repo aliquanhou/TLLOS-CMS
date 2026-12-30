@@ -1,0 +1,50 @@
+name: 功能建议
+description: 提一个能力缺口或改进想法
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先说清「你要解决什么」，再说「你想加什么」。
+        如果只是想确认某个能力有没有，看 README 的「能力现状」和「开源状态」两节，没做的都写在明处。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你要解决的场景
+      description: 真实的使用场景，不是功能名
+      placeholder: 我在给客户做多语言站，中文站和英文站要用不同主题，现在只能共用一个
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望怎么做
+      description: 有想法就写，没有也没关系
+    validations:
+      required: false
+
+  - type: dropdown
+    id: layer
+    attributes:
+      label: 涉及哪一层
+      description: 判断不清就选「不确定」，维护者会归类
+      options:
+        - 内核（内容 / 主题 / 模块 / 权限）
+        - 后台管理端
+        - 前台或主题模板
+        - 接口与 SDK
+        - 安装与升级
+        - 不确定
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: 是否愿意自己提 PR
+      options:
+        - label: 愿意，我按 CONTRIBUTING 提
+        - label: 愿意，但需要指引改哪里

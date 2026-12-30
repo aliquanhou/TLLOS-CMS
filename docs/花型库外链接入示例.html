@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第三方站点接入 TLLOS 花型库 · 示例</title>
+<style>
+  body{margin:0;font:15px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#1a222c;background:#f5f7fa}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:22px;margin:0 0 6px}
+  .sub{color:#6b7787;font-size:13.5px;margin-bottom:26px}
+  section{background:#fff;border:1px solid #e3e8ee;border-radius:14px;padding:20px 22px;margin-bottom:20px}
+  h2{font-size:16px;margin:0 0 4px}
+  .hint{color:#6b7787;font-size:13px;margin:0 0 14px}
+  pre{background:#0f1720;color:#d6e2ef;border-radius:10px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.6}
+  code{font-family:ui-monospace,Consolas,monospace}
+  .btn{display:inline-block;padding:11px 22px;border-radius:9px;background:#1f7a6b;color:#fff;text-decoration:none;font-weight:600;font-size:14.5px}
+  .btn:hover{background:#17604f}
+  iframe{width:100%;height:640px;border:1px solid #e3e8ee;border-radius:12px;background:#fff}
+  .ok{display:inline-block;font-size:12px;color:#1f7a6b;background:#e8f5f1;border-radius:999px;padding:2px 10px;margin-left:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>第三方站点接入 TLLOS 花型库</h1>
+  <p class="sub">两种方式，任选其一。接入方无需 key，无需后端，页面与下载全部在 TLLOS 域名下完成。</p>
+
+  <section>
+    <h2>方式 A · 新窗口打开（推荐）<span class="ok">已实测可用</span></h2>
+    <p class="hint">用户点按钮 → 新标签进入完整图库，浏览筛选后点任意花型看详情 → 点「导入 CAD」直接下载 BMP。</p>
+    <p><a class="btn" href="https://shop.tllos.com/library/" target="_blank" rel="noopener">浏览 TLLOS 花型库 →</a></p>
+    <pre><code>&lt;a href="https://shop.tllos.com/library/" target="_blank" rel="noopener"&gt;浏览 TLLOS 花型库&lt;/a&gt;</code></pre>
+  </section>
+
+  <section>
+    <h2>方式 B · iframe 内嵌（不跳走）</h2>
+    <p class="hint">下方就是真实内嵌效果。已在该路径放开 X-Frame-Options 与 frame-ancestors，任意站点可嵌。</p>
+    <pre><code>&lt;iframe src="https://shop.tllos.com/library/"
+        width="100%" height="720" style="border:0"
+        loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+    <iframe src="https://shop.tllos.com/library/" loading="eager" title="TLLOS 花型库"></iframe>
+  </section>
+
+  <section>
+    <h2>深链：直接打开某一张</h2>
+    <p class="hint">把 id 换成任意商品 id，打开即弹出该花型详情，省掉用户翻找。</p>
+    <pre><code>https://shop.tllos.com/library/?id=1412</code></pre>
+    <p><a class="btn" href="https://shop.tllos.com/library/?id=1412" target="_blank" rel="noopener">试打开 1412 晶澜星图 →</a></p>
+  </section>
+
+  <section>
+    <h2>拿到的是什么文件</h2>
+    <p class="hint">
+      下载件为 <b>8bit 索引 BMP</b>，1 像素 = 1 针，调色板色号即针法色号，可直接导入针织 CAD 作二次开发。<br>
+      文件命名带尺寸，如 <code>TLLOS-pattern-1412-300x300.bmp</code>。<br>
+      注意：预览件宽度 = 原件宽度 + 14（右侧品牌条），像素与调色板零改动；需上机的纯净原件请在 TLLOS 商城购买后于订单页下载。
+    </p>
+  </section>
+</div>
+</body>
+</html>

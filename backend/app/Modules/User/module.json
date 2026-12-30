@@ -1,0 +1,11 @@
+{
+  "key": "user",
+  "title": "会员",
+  "version": "1.0.0",
+  "description": "会员模块",
+  "enabled": true,
+  "order": 10,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

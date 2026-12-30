@@ -1,0 +1,20 @@
+{
+  "站点名称": "Site name",
+  "站点副标题": "Tagline",
+  "Logo 图片地址": "Logo image URL",
+  "Favicon 地址": "Favicon URL",
+  "主色": "Primary color",
+  "强调色": "Accent color",
+  "页面底色": "Page background",
+  "正文颜色": "Body text color",
+  "首页大标题": "Home hero title",
+  "首页按钮文字": "Home hero button label",
+  "显示首页头图区": "Show home hero banner",
+  "显示最新内容": "Show latest content",
+  "显示花型推荐": "Show pattern picks",
+  "显示归档入口": "Show archive links",
+  "页脚版权文字": "Footer copyright",
+  "页脚补充说明": "Footer note",
+  "列表每行列数": "Columns per row",
+  "内容最大宽度（px）": "Max content width (px)"
+}

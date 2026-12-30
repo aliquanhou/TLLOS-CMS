@@ -1,0 +1,20 @@
+{
+  "key": "announcement",
+  "title": "公告",
+  "version": "1.0.0",
+  "description": "公告模块",
+  "enabled": true,
+  "order": 71,
+  "type": "business",
+  "requires": [],
+  "menus": [],
+  "hooks": {
+    "actions": [
+      {
+        "name": "order.paid",
+        "handler": "App\\Modules\\Announcement\\Listeners\\OrderPaidAudit@handle",
+        "priority": 20
+      }
+    ]
+  }
+}

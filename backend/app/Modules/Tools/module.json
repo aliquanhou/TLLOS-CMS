@@ -1,0 +1,11 @@
+{
+  "key": "tools",
+  "title": "开发工具",
+  "version": "1.0.0",
+  "description": "开发工具模块",
+  "enabled": true,
+  "order": 95,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

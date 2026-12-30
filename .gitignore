@@ -1,0 +1,103 @@
+node_modules/
+vendor/
+.env
+.env.*
+!.env.example
+**/dist/
+**/build/
+backend/public/pc/
+backend/public/admin/
+backend/public/merchant/
+backend/public/assets/
+# modules：商城模块包后端代码必须进仓库留痕（曾整目录忽略，导致生产改动无历史）
+backend/modules/**/node_modules/
+backend/modules/**/dist/
+backend/modules/**/public/
+backend/public/index.html
+*.log
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+!backend/storage/framework/cache/.gitkeep
+!backend/storage/framework/sessions/.gitkeep
+!backend/storage/framework/views/.gitkeep
+backend/storage/app/public/*
+!backend/storage/app/public/.gitkeep
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.sql
+*.sqlite
+# 安装用的结构基线必须进仓库，否则空库装不起来
+!backend/database/schema/base.sql
+*.bak
+*.backup
+*.tmp
+*.orig
+*.rej
+*.tar.gz
+*.zip
+/tmp/
+coverage/
+.phpunit.cache/
+
+banner-tmp/
+.git-msg.txt
+admin/module-src/
+
+# 前台 pc / 商户端 merchant 的源码就是开发真源，必须进仓库留痕；
+# backend/modules/mall/frontend 下那两份是历史快照，不再作为真源
+/pc/node_modules/
+/pc/dist/
+/pc/src.bak-*/
+/pc/i18n-skipped.txt
+/merchant/node_modules/
+/merchant/dist/
+/merchant/src.bak-*/
+
+# 构建产物压缩包
+*.tgz
+
+# 内部安全与过程台账，不进公开仓库
+docs/服务器安全台账.md
+docs/API总成台账.md
+docs/API闭环测试报告.md
+docs/API验收交底.md
+docs/UI重构台账.md
+
+# 开发过程比对图
+docs/_*.jpg
+
+# 官网落地页本地暂存
+.tmp-tllos-site/
+
+# 发布自检的本地敏感清单（只在本机存在）
+.preflight-sensitive.txt
+
+# 安装包不进仓库（发布时上传到 Release 附件）
+*.apk
+
+# 本机开发辅助脚本（路径与私钥按本机配置，对他人无意义）
+/start-dev.ps1
+/deploy-to-prod.ps1
+
+# 语言包扫描临时快照（extract-copy / scan-missing-admin 的输出，可随时重跑）
+language-pack/_dist-*.json
+language-pack/_copy*.json
+language-pack/_missing.json
+language-pack/_vue-list.txt
+
+# 历史打包产物归档（不参与版本控制）
+/_archive/
+
+# 数据库备份与对账清单（体积大、含全站数据，只在本机留档）
+/backups/
+_tmp/
+new-i18n-*.tsv

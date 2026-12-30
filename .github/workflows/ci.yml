@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  php-lint:
+    name: PHP 语法检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - name: php -l 全量扫描
+        run: |
+          set -e
+          cd backend
+          fail=0
+          for f in $(find app config routes database -name '*.php' -type f); do
+            if ! php -l "$f" > /dev/null 2>&1; then
+              echo "::error file=backend/$f::语法错误"
+              php -l "$f" || true
+              fail=1
+            fi
+          done
+          exit $fail
+
+  frontend-build:
+    name: 前端构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 后台管理端
+        run: |
+          cd admin
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: 商城前台
+        run: |
+          cd pc
+          npm ci --no-audit --no-fund
+          npm run build

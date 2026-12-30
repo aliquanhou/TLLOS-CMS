@@ -1,0 +1,11 @@
+{
+  "key": "application",
+  "title": "应用市场",
+  "version": "1.0.0",
+  "description": "应用市场模块",
+  "enabled": true,
+  "order": 96,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

@@ -1,0 +1,11 @@
+{
+  "key": "home",
+  "title": "首页入口",
+  "version": "1.0.0",
+  "description": "首页入口模块",
+  "enabled": true,
+  "order": 5,
+  "type": "business",
+  "requires": [],
+  "menus": []
+}

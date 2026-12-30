@@ -1,0 +1,16 @@
+{
+  "{arg0}单": "{arg0} orders",
+  "{arg0}个": "{arg0}",
+  "{arg0}项": "{arg0}",
+  "{arg0}条": "{arg0}",
+  "{arg0}次": "{arg0}",
+  "{arg0}天": "{arg0} days",
+  "{arg0}人": "{arg0}",
+  "{arg0}件": "{arg0}",
+  "{arg0}篇": "{arg0}",
+  "{arg0}张": "{arg0}",
+  "{arg0}号": "No. {arg0}",
+  "{arg0}分钟前": "{arg0} min ago",
+  "{arg0}小时前": "{arg0} h ago",
+  "{arg0}天前": "{arg0} d ago"
+}

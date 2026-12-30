@@ -1,0 +1,2516 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TLLOS language-pack\n"
+"Domain: site\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: site
+msgid "nav.library"
+msgstr "Patterns"
+
+#: site
+msgid "nav.content"
+msgstr "Articles"
+
+#: site
+msgid "nav.myPatterns"
+msgstr "My patterns"
+
+#: site
+msgid "nav.coupons"
+msgstr "Coupons"
+
+#: site
+msgid "nav.orderDownload"
+msgstr "Order download"
+
+#: site
+msgid "nav.allPatterns"
+msgstr "All patterns"
+
+#: site
+msgid "nav.help"
+msgstr "Help"
+
+#: site
+msgid "layout.inStockSuffix"
+msgstr "patterns in stock"
+
+#: site
+msgid "layout.uniformPrice"
+msgstr "from"
+
+#: site
+msgid "layout.signupHint"
+msgstr "Order with your phone or email + password — account opens instantly"
+
+#: site
+msgid "layout.orderByNo"
+msgstr "Already ordered? Download by order number"
+
+#: site
+msgid "layout.brandSub"
+msgstr "Pattern Library"
+
+#: site
+msgid "layout.searchPlaceholder"
+msgstr "Search pattern code or keyword, e.g. J007 / geometric"
+
+#: site
+msgid "layout.searchPlaceholderShort"
+msgstr "Pattern code / keyword"
+
+#: site
+msgid "layout.searchShort"
+msgstr "Go"
+
+#: site
+msgid "layout.footerSlogan"
+msgstr "Original knit jacquard BMP pattern files"
+
+#: site
+msgid "layout.footerSlogan2"
+msgstr "Pick · Pay · Download instantly · Run on the machine"
+
+#: site
+msgid "layout.f1Title"
+msgstr "Pattern specs"
+
+#: site
+msgid "layout.f1a"
+msgstr "Raw BMP pixels"
+
+#: site
+msgid "layout.f1b"
+msgstr "8 / 16 / 256 colors"
+
+#: site
+msgid "layout.f1c"
+msgstr "Seamless four-side repeat"
+
+#: site
+msgid "layout.f1d"
+msgstr "Width × height labelled"
+
+#: site
+msgid "layout.f2Title"
+msgstr "Purchase & download"
+
+#: site
+msgid "layout.f2a"
+msgstr "Order and download steps"
+
+#: site
+msgid "layout.f2b"
+msgstr "Payment methods"
+
+#: site
+msgid "layout.f2c"
+msgstr "Download by order number"
+
+#: site
+msgid "layout.f2d"
+msgstr "My patterns"
+
+#: site
+msgid "layout.f3Title"
+msgstr "License"
+
+#: site
+msgid "layout.f3a"
+msgstr "Sampling and production"
+
+#: site
+msgid "layout.f3b"
+msgstr "Your own products"
+
+#: site
+msgid "layout.f3c"
+msgstr "No resale of the files"
+
+#: site
+msgid "layout.f3d"
+msgstr "No redistribution"
+
+#: site
+msgid "layout.f4Title"
+msgstr "Support"
+
+#: site
+msgid "layout.f4a"
+msgstr "Import into CAD guide"
+
+#: site
+msgid "layout.f4b"
+msgstr "FAQ"
+
+#: site
+msgid "layout.f4d"
+msgstr "Terms of service"
+
+#: site
+msgid "layout.copyright"
+msgstr "© 2026 TLLOS Pattern Library"
+
+#: site
+msgid "layout.noRefund"
+msgstr "Digital goods — not refundable after delivery"
+
+#: site
+msgid "layout.member"
+msgstr "Member"
+
+#: site
+msgid "layout.memberCenter"
+msgstr "Member center"
+
+#: site
+msgid "layout.loginOrJoin"
+msgstr "Sign in / Join"
+
+#: site
+msgid "layout.drawerTip"
+msgstr "Enter phone or email + password when ordering — the account opens at once. Existing accounts can sign in directly"
+
+#: site
+msgid "layout.logoutDone"
+msgstr "Signed out"
+
+#: site
+msgid "layout.switchLang"
+msgstr "Switch language"
+
+#: site
+msgid "layout.byStyle"
+msgstr "By style"
+
+#: site
+msgid "layout.commonLinks"
+msgstr "Popular"
+
+#: site
+msgid "common.home"
+msgstr "Home"
+
+#: site
+msgid "common.category"
+msgstr "Category"
+
+#: site
+msgid "common.cart"
+msgstr "Cart"
+
+#: site
+msgid "common.user"
+msgstr "Me"
+
+#: site
+msgid "common.search"
+msgstr "Search"
+
+#: site
+msgid "common.login"
+msgstr "Login"
+
+#: site
+msgid "common.register"
+msgstr "Register"
+
+#: site
+msgid "common.logout"
+msgstr "Logout"
+
+#: site
+msgid "common.confirm"
+msgstr "Confirm"
+
+#: site
+msgid "common.cancel"
+msgstr "Cancel"
+
+#: site
+msgid "common.save"
+msgstr "Save"
+
+#: site
+msgid "common.delete"
+msgstr "Delete"
+
+#: site
+msgid "common.edit"
+msgstr "Edit"
+
+#: site
+msgid "common.add"
+msgstr "Add to Cart"
+
+#: site
+msgid "common.buyNow"
+msgstr "Buy Now"
+
+#: site
+msgid "common.all"
+msgstr "All"
+
+#: site
+msgid "common.sales"
+msgstr "Sales"
+
+#: site
+msgid "common.price"
+msgstr "Price"
+
+#: site
+msgid "common.newArrivals"
+msgstr "New"
+
+#: site
+msgid "common.recommend"
+msgstr "Recommend"
+
+#: site
+msgid "common.hot"
+msgstr "Hot"
+
+#: site
+msgid "common.loading"
+msgstr "Loading..."
+
+#: site
+msgid "common.noMore"
+msgstr "No More"
+
+#: site
+msgid "common.empty"
+msgstr "No Data"
+
+#: site
+msgid "common.total"
+msgstr "Total"
+
+#: site
+msgid "common.checkout"
+msgstr "Checkout"
+
+#: site
+msgid "common.selectAll"
+msgstr "Select All"
+
+#: site
+msgid "home.eyebrow"
+msgstr "TLLOS · Knit Jacquard Pattern Library"
+
+#: site
+msgid "home.heroTitle1"
+msgstr "Pick a pattern"
+
+#: site
+msgid "home.heroTitle2"
+msgstr "Run it on the machine today"
+
+#: site
+msgid "home.heroDesc"
+msgstr "{total} jacquard BMP master files, from ¥{price} each. Pay and download instantly — ready to import into CAD for layer breakdown or machine files."
+
+#: site
+msgid "home.searchInputPlaceholder"
+msgstr "Pattern code or keyword, e.g. J007 / geometric"
+
+#: site
+msgid "home.searchBtn"
+msgstr "Find patterns"
+
+#: site
+msgid "home.statInStock"
+msgstr "patterns in stock"
+
+#: site
+msgid "home.statDownloads"
+msgstr "downloads"
+
+#: site
+msgid "home.statReviews"
+msgstr "reviews"
+
+#: site
+msgid "home.openOnOrder"
+msgstr "Account opens on order"
+
+#: site
+msgid "home.setOwnPassword"
+msgstr "You set the password"
+
+#: site
+msgid "home.byStyle"
+msgstr "Browse by style"
+
+#: site
+msgid "home.byStyleSub"
+msgstr "Pick a style first, or search by code directly"
+
+#: site
+msgid "home.allCount"
+msgstr "All {n}"
+
+#: site
+msgid "home.itemCount"
+msgstr "{n}"
+
+#: site
+msgid "home.latestIn"
+msgstr "Latest additions"
+
+#: site
+msgid "home.latestSub"
+msgstr "Higher numbers are newer · double-click for the repeat preview"
+
+#: site
+msgid "home.emptyTitle"
+msgstr "Patterns are being added"
+
+#: site
+msgid "home.emptyDesc"
+msgstr "Refresh in a moment to see the latest designs"
+
+#: site
+msgid "home.enterLibrary"
+msgstr "Open the library — all {n}"
+
+#: site
+msgid "home.flowTitle"
+msgstr "From picking to machine, three steps"
+
+#: site
+msgid "home.flowSub"
+msgstr "Fully online — nothing ships, nothing waits"
+
+#: site
+msgid "home.flow1Title"
+msgstr "Pick by the picture"
+
+#: site
+msgid "home.flow1Desc"
+msgstr "Previews show the true pattern size; switch to repeat mode to check the seamless four-side continuation. Each pattern lists width × height (needles/courses) and colour count."
+
+#: site
+msgid "home.flow2Title"
+msgstr "Set account and password, then order"
+
+#: site
+msgid "home.flow2Desc"
+msgstr "Enter phone or email plus your own password at checkout. The account opens as soon as payment completes, and your files stay available."
+
+#: site
+msgid "home.flow3Title"
+msgstr "Download the BMP and run it"
+
+#: site
+msgid "home.flow3Desc"
+msgstr "Download the original BMP right after paying and keep it safe. It is lossless — import into CAD to break out the needle selection."
+
+#: site
+msgid "home.p1Title"
+msgstr "Original BMP"
+
+#: site
+msgid "home.p1Desc"
+msgstr "Pixel-exact source file, no compression or scaling"
+
+#: site
+msgid "home.p2Title"
+msgstr "Instant delivery"
+
+#: site
+msgid "home.p2Desc"
+msgstr "Download the BMP immediately after payment"
+
+#: site
+msgid "home.p3Title"
+msgstr "Records kept"
+
+#: site
+msgid "home.p3Desc"
+msgstr "Your purchases stay in the account"
+
+#: site
+msgid "home.p4Title"
+msgstr "Machine support"
+
+#: site
+msgid "home.p4Desc"
+msgstr "Stuck on import or breakdown? Ask us"
+
+#: site
+msgid "home.title"
+msgstr "TLLOS Mall"
+
+#: site
+msgid "home.mall"
+msgstr "Mall"
+
+#: site
+msgid "home.searchPlaceholder"
+msgstr "Search products, brands, categories"
+
+#: site
+msgid "home.search"
+msgstr "Search"
+
+#: site
+msgid "home.hotSearch"
+msgstr "Hot Search"
+
+#: site
+msgid "home.account"
+msgstr "Account"
+
+#: site
+msgid "home.cart"
+msgstr "Cart"
+
+#: site
+msgid "home.me"
+msgstr "Me"
+
+#: site
+msgid "home.category"
+msgstr "Category"
+
+#: site
+msgid "home.home"
+msgstr "Home"
+
+#: site
+msgid "home.allCategories"
+msgstr "All Categories"
+
+#: site
+msgid "home.newArrivals"
+msgstr "New Arrivals"
+
+#: site
+msgid "home.bestSellers"
+msgstr "Best Sellers"
+
+#: site
+msgid "home.flashSale"
+msgstr "Flash Sale"
+
+#: site
+msgid "home.freeShipping"
+msgstr "Free Shipping"
+
+#: site
+msgid "home.freeShippingDesc"
+msgstr "On orders over $99"
+
+#: site
+msgid "home.freeReturn"
+msgstr "Free Returns"
+
+#: site
+msgid "home.freeReturnDesc"
+msgstr "7-day easy returns"
+
+#: site
+msgid "home.securePayment"
+msgstr "Secure Payment"
+
+#: site
+msgid "home.securePaymentDesc"
+msgstr "Multiple payment methods"
+
+#: site
+msgid "home.support247"
+msgstr "24/7 Support"
+
+#: site
+msgid "home.support247Desc"
+msgstr "Always here to help"
+
+#: site
+msgid "home.shopByCategory"
+msgstr "Shop by Category"
+
+#: site
+msgid "home.endsIn"
+msgstr "Ends in"
+
+#: site
+msgid "home.sold"
+msgstr "Sold"
+
+#: site
+msgid "home.freeShip"
+msgstr "Free Ship"
+
+#: site
+msgid "home.loadMore"
+msgstr "Load More"
+
+#: site
+msgid "home.brandZone"
+msgstr "Brand Zone"
+
+#: site
+msgid "home.downloadApp"
+msgstr "Download App"
+
+#: site
+msgid "home.appExclusive"
+msgstr "App Exclusive Deals"
+
+#: site
+msgid "home.download"
+msgstr "Download"
+
+#: site
+msgid "home.addedToCart"
+msgstr "Added to cart"
+
+#: site
+msgid "home.favorited"
+msgstr "Favorited"
+
+#: site
+msgid "home.unfavorited"
+msgstr "Unfavorited"
+
+#: site
+msgid "home.loadingMore"
+msgstr "Loading more..."
+
+#: site
+msgid "home.newUserCoupon"
+msgstr "New users get $50 coupon pack"
+
+#: site
+msgid "home.shopWithConfidence"
+msgstr "Shop with Confidence"
+
+#: site
+msgid "home.customerService"
+msgstr "Customer Service"
+
+#: site
+msgid "home.myAccount"
+msgstr "My Account"
+
+#: site
+msgid "home.myOrders"
+msgstr "My Orders"
+
+#: site
+msgid "home.aboutUs"
+msgstr "About Us"
+
+#: site
+msgid "home.aboutCompany"
+msgstr "About Company"
+
+#: site
+msgid "home.contactUs"
+msgstr "Contact Us"
+
+#: site
+msgid "home.privacyPolicy"
+msgstr "Privacy Policy"
+
+#: site
+msgid "home.followUs"
+msgstr "Follow Us"
+
+#: site
+msgid "home.allRightsReserved"
+msgstr "All Rights Reserved"
+
+#: site
+msgid "home.loginRegister"
+msgstr "Login"
+
+#: site
+msgid "home.viewAll"
+msgstr "View All"
+
+#: site
+msgid "home.hotTag"
+msgstr "Hot"
+
+#: site
+msgid "home.freeShippingTag"
+msgstr "Free Shipping"
+
+#: site
+msgid "home.hotProducts"
+msgstr "Hot Products"
+
+#: site
+msgid "home.appDesc"
+msgstr "Download APP, shop anytime anywhere"
+
+#: site
+msgid "product.viewPattern"
+msgstr "View pattern"
+
+#: site
+msgid "product.downloadedTimes"
+msgstr "{n} downloads"
+
+#: site
+msgid "product.colorUnit"
+msgstr "{n} colors"
+
+#: site
+msgid "product.colorUnitShort"
+msgstr "{n} colors"
+
+#: site
+msgid "product.detail"
+msgstr "Product Detail"
+
+#: site
+msgid "product.specs"
+msgstr "Specs"
+
+#: site
+msgid "product.images"
+msgstr "Images"
+
+#: site
+msgid "product.description"
+msgstr "Description"
+
+#: site
+msgid "product.reviews"
+msgstr "Reviews"
+
+#: site
+msgid "product.related"
+msgstr "You May Also Like"
+
+#: site
+msgid "product.stock"
+msgstr "Stock"
+
+#: site
+msgid "product.sold"
+msgstr "Sold"
+
+#: site
+msgid "product.shipping"
+msgstr "Shipping"
+
+#: site
+msgid "product.home"
+msgstr "Home"
+
+#: site
+msgid "product.allProducts"
+msgstr "All Products"
+
+#: site
+msgid "product.search"
+msgstr "Search"
+
+#: site
+msgid "product.category"
+msgstr "Category"
+
+#: site
+msgid "product.all"
+msgstr "All"
+
+#: site
+msgid "product.priceRange"
+msgstr "Price Range"
+
+#: site
+msgid "product.resetFilter"
+msgstr "Reset"
+
+#: site
+msgid "product.comprehensive"
+msgstr "Comprehensive"
+
+#: site
+msgid "product.sales"
+msgstr "Sales"
+
+#: site
+msgid "product.price"
+msgstr "Price"
+
+#: site
+msgid "product.new"
+msgstr "New"
+
+#: site
+msgid "product.total"
+msgstr "Total"
+
+#: site
+msgid "product.items"
+msgstr "items"
+
+#: site
+msgid "product.filter"
+msgstr "Filter"
+
+#: site
+msgid "product.hot"
+msgstr "Hot"
+
+#: site
+msgid "product.newArrival"
+msgstr "New"
+
+#: site
+msgid "product.noProducts"
+msgstr "No Products"
+
+#: site
+msgid "product.browseAll"
+msgstr "Browse All"
+
+#: site
+msgid "product.reset"
+msgstr "Reset"
+
+#: site
+msgid "product.confirm"
+msgstr "Confirm"
+
+#: site
+msgid "product.quantity"
+msgstr "Quantity"
+
+#: site
+msgid "product.addToCart"
+msgstr "Add to Cart"
+
+#: site
+msgid "product.buyNow"
+msgstr "Buy Now"
+
+#: site
+msgid "product.favorite"
+msgstr "Favorite"
+
+#: site
+msgid "product.favorited"
+msgstr "Favorited"
+
+#: site
+msgid "product.authentic"
+msgstr "Authentic"
+
+#: site
+msgid "product.fastShipping"
+msgstr "Fast Shipping"
+
+#: site
+msgid "product.return7days"
+msgstr "7-Day Return"
+
+#: site
+msgid "product.onlineService"
+msgstr "Online Service"
+
+#: site
+msgid "product.noDetail"
+msgstr "No detail available"
+
+#: site
+msgid "product.paramName"
+msgstr "Parameter"
+
+#: site
+msgid "product.paramValue"
+msgstr "Value"
+
+#: site
+msgid "product.anonymous"
+msgstr "Anonymous"
+
+#: site
+msgid "product.noReviews"
+msgstr "No reviews yet"
+
+#: site
+msgid "product.cart"
+msgstr "Cart"
+
+#: site
+msgid "product.loadFailed"
+msgstr "Load failed"
+
+#: site
+msgid "product.addCartSuccess"
+msgstr "Added to cart"
+
+#: site
+msgid "product.addCartFailed"
+msgstr "Failed to add to cart"
+
+#: site
+msgid "product.favoriteSuccess"
+msgstr "Favorited"
+
+#: site
+msgid "product.cancelFavorite"
+msgstr "Removed from favorites"
+
+#: site
+msgid "profile.user"
+msgstr "User"
+
+#: site
+msgid "profile.myOrders"
+msgstr "My Orders"
+
+#: site
+msgid "profile.allOrders"
+msgstr "All Orders"
+
+#: site
+msgid "profile.afterSale"
+msgstr "After Sale"
+
+#: site
+msgid "profile.myAssets"
+msgstr "My Assets"
+
+#: site
+msgid "profile.coupons"
+msgstr "Coupons"
+
+#: site
+msgid "profile.points"
+msgstr "Points"
+
+#: site
+msgid "profile.balance"
+msgstr "Balance"
+
+#: site
+msgid "profile.collects"
+msgstr "Favorites"
+
+#: site
+msgid "profile.promotion"
+msgstr "Promotion"
+
+#: site
+msgid "profile.applyDistribution"
+msgstr "Apply Distribution"
+
+#: site
+msgid "profile.accountSettings"
+msgstr "Account Settings"
+
+#: site
+msgid "profile.personalInfo"
+msgstr "Personal Info"
+
+#: site
+msgid "profile.address"
+msgstr "Address"
+
+#: site
+msgid "profile.changePassword"
+msgstr "Change Password"
+
+#: site
+msgid "profile.logout"
+msgstr "Logout"
+
+#: site
+msgid "profile.pendingPayment"
+msgstr "Pending Payment"
+
+#: site
+msgid "profile.pendingShipment"
+msgstr "Pending Shipment"
+
+#: site
+msgid "profile.pendingReceipt"
+msgstr "Pending Receipt"
+
+#: site
+msgid "profile.completed"
+msgstr "Completed"
+
+#: site
+msgid "profile.cancelled"
+msgstr "Cancelled"
+
+#: site
+msgid "profile.nickname"
+msgstr "Nickname"
+
+#: site
+msgid "profile.inputNickname"
+msgstr "Enter nickname"
+
+#: site
+msgid "profile.phone"
+msgstr "Phone"
+
+#: site
+msgid "profile.email"
+msgstr "Email"
+
+#: site
+msgid "profile.inputEmail"
+msgstr "Enter email"
+
+#: site
+msgid "profile.gender"
+msgstr "Gender"
+
+#: site
+msgid "profile.male"
+msgstr "Male"
+
+#: site
+msgid "profile.female"
+msgstr "Female"
+
+#: site
+msgid "profile.secret"
+msgstr "Secret"
+
+#: site
+msgid "profile.birthday"
+msgstr "Birthday"
+
+#: site
+msgid "profile.selectBirthday"
+msgstr "Select birthday"
+
+#: site
+msgid "profile.save"
+msgstr "Save"
+
+#: site
+msgid "profile.saveSuccess"
+msgstr "Saved successfully"
+
+#: site
+msgid "profile.confirmLogout"
+msgstr "Are you sure to logout?"
+
+#: site
+msgid "profile.logoutSuccess"
+msgstr "Logged out"
+
+#: site
+msgid "profile.orderNo"
+msgstr "Order No"
+
+#: site
+msgid "profile.total"
+msgstr "Total"
+
+#: site
+msgid "profile.payNow"
+msgstr "Pay Now"
+
+#: site
+msgid "profile.confirmReceipt"
+msgstr "Confirm Receipt"
+
+#: site
+msgid "profile.confirmSuccess"
+msgstr "Confirmed"
+
+#: site
+msgid "profile.review"
+msgstr "Review"
+
+#: site
+msgid "profile.viewDetail"
+msgstr "View Detail"
+
+#: site
+msgid "profile.noOrders"
+msgstr "No orders"
+
+#: site
+msgid "profile.goShopping"
+msgstr "Go Shopping"
+
+#: site
+msgid "profile.underConstruction"
+msgstr "Under construction"
+
+#: site
+msgid "profile.payFeature"
+msgstr "Payment feature coming soon"
+
+#: site
+msgid "profile.reviewFeature"
+msgstr "Review feature coming soon"
+
+#: site
+msgid "cart.title"
+msgstr "My Cart"
+
+#: site
+msgid "cart.empty"
+msgstr "Your cart is empty"
+
+#: site
+msgid "cart.goShopping"
+msgstr "Go Shopping"
+
+#: site
+msgid "cart.selectAll"
+msgstr "Select All"
+
+#: site
+msgid "cart.selected"
+msgstr "Selected"
+
+#: site
+msgid "cart.items"
+msgstr "items"
+
+#: site
+msgid "cart.delete"
+msgstr "Delete"
+
+#: site
+msgid "cart.confirmDelete"
+msgstr "Are you sure to delete this item?"
+
+#: site
+msgid "cart.deleteSuccess"
+msgstr "Deleted successfully"
+
+#: site
+msgid "cart.deleteFailed"
+msgstr "Delete failed"
+
+#: site
+msgid "cart.clearInvalid"
+msgstr "Clear Invalid"
+
+#: site
+msgid "cart.offShelf"
+msgstr "Off Shelf"
+
+#: site
+msgid "cart.outOfStock"
+msgstr "Out of Stock"
+
+#: site
+msgid "cart.unitPrice"
+msgstr "Unit Price"
+
+#: site
+msgid "cart.subtotal"
+msgstr "Subtotal"
+
+#: site
+msgid "cart.orderSummary"
+msgstr "Order Summary"
+
+#: site
+msgid "cart.itemCount"
+msgstr "Item Count"
+
+#: site
+msgid "cart.shipping"
+msgstr "Shipping"
+
+#: site
+msgid "cart.freeShipping"
+msgstr "Free"
+
+#: site
+msgid "cart.total"
+msgstr "Total"
+
+#: site
+msgid "cart.checkout"
+msgstr "Checkout"
+
+#: site
+msgid "cart.continueShopping"
+msgstr "Continue Shopping"
+
+#: site
+msgid "cart.selectItemsFirst"
+msgstr "Please select items first"
+
+#: site
+msgid "order.title"
+msgstr "My Orders"
+
+#: site
+msgid "order.all"
+msgstr "All"
+
+#: site
+msgid "order.pending"
+msgstr "Pending Payment"
+
+#: site
+msgid "order.paid"
+msgstr "To Ship"
+
+#: site
+msgid "order.shipped"
+msgstr "To Receive"
+
+#: site
+msgid "order.completed"
+msgstr "Completed"
+
+#: site
+msgid "order.refund"
+msgstr "Refund/After-sale"
+
+#: site
+msgid "order.orderNo"
+msgstr "Order No."
+
+#: site
+msgid "order.createTime"
+msgstr "Order Time"
+
+#: site
+msgid "order.amount"
+msgstr "Amount"
+
+#: site
+msgid "order.status"
+msgstr "Status"
+
+#: site
+msgid "user.title"
+msgstr "My Account"
+
+#: site
+msgid "user.orders"
+msgstr "My Orders"
+
+#: site
+msgid "user.distribution"
+msgstr "Distribution"
+
+#: site
+msgid "user.settings"
+msgstr "Settings"
+
+#: site
+msgid "user.address"
+msgstr "Address"
+
+#: site
+msgid "user.coupons"
+msgstr "Coupons"
+
+#: site
+msgid "user.favorites"
+msgstr "Favorites"
+
+#: site
+msgid "user.history"
+msgstr "History"
+
+#: site
+msgid "user.customerService"
+msgstr "Customer Service"
+
+#: site
+msgid "user.about"
+msgstr "About Us"
+
+#: site
+msgid "user.loginFirst"
+msgstr "Please login first"
+
+#: site
+msgid "user.nickname"
+msgstr "Nickname"
+
+#: site
+msgid "user.mobile"
+msgstr "Mobile"
+
+#: site
+msgid "login.title"
+msgstr "Login"
+
+#: site
+msgid "login.mobile"
+msgstr "Mobile"
+
+#: site
+msgid "login.password"
+msgstr "Password"
+
+#: site
+msgid "login.smsCode"
+msgstr "SMS Code"
+
+#: site
+msgid "login.getCode"
+msgstr "Get Code"
+
+#: site
+msgid "login.loginBtn"
+msgstr "Login"
+
+#: site
+msgid "login.registerBtn"
+msgstr "Register"
+
+#: site
+msgid "login.noAccount"
+msgstr "Don't have an account?"
+
+#: site
+msgid "login.haveAccount"
+msgstr "Already have an account?"
+
+#: site
+msgid "login.remember"
+msgstr "Remember me"
+
+#: site
+msgid "login.forgotPassword"
+msgstr "Forgot password?"
+
+#: site
+msgid "lib.patternUnit"
+msgstr "jacquard patterns"
+
+#: site
+msgid "lib.flatRate"
+msgstr "from"
+
+#: site
+msgid "lib.downloadAfterPay"
+msgstr "Download the BMP original after payment"
+
+#: site
+msgid "lib.searchPlaceholder"
+msgstr "Code or keyword, e.g. J007 / geometric"
+
+#: site
+msgid "lib.filterStyle"
+msgstr "Style"
+
+#: site
+msgid "lib.filterWidth"
+msgstr "Pattern width"
+
+#: site
+msgid "lib.filterColors"
+msgstr "Colours"
+
+#: site
+msgid "lib.filterBits"
+msgstr "Bit depth"
+
+#: site
+msgid "lib.resetAll"
+msgstr "Clear all filters"
+
+#: site
+msgid "lib.clearAll"
+msgstr "Clear all"
+
+#: site
+msgid "lib.itemUnit"
+msgstr "items"
+
+#: site
+msgid "lib.keywordTag"
+msgstr "keyword “{kw}”"
+
+#: site
+msgid "lib.emptyTitle"
+msgstr "No matching patterns"
+
+#: site
+msgid "lib.emptyDesc"
+msgstr "Try another filter, or browse all patterns"
+
+#: site
+msgid "lib.loadMore"
+msgstr "Load more ({n} left)"
+
+#: site
+msgid "lib.loading"
+msgstr "Loading…"
+
+#: site
+msgid "lib.viewCount"
+msgstr "View {n}"
+
+#: site
+msgid "lib.sortNew"
+msgstr "Newest"
+
+#: site
+msgid "lib.sortCode"
+msgstr "Code desc"
+
+#: site
+msgid "lib.sortSales"
+msgstr "Best selling"
+
+#: site
+msgid "lib.sizeS"
+msgstr "Up to 100 needles"
+
+#: site
+msgid "lib.sizeM"
+msgstr "101 – 200 needles"
+
+#: site
+msgid "lib.sizeL"
+msgstr "201 – 300 needles"
+
+#: site
+msgid "lib.sizeXl"
+msgstr "Over 300 needles"
+
+#: site
+msgid "lib.color256"
+msgstr "256 colours"
+
+#: site
+msgid "lib.colorMid"
+msgstr "17 – 255 colours"
+
+#: site
+msgid "lib.colorLow"
+msgstr "16 colours or fewer"
+
+#: site
+msgid "lib.colorNone"
+msgstr "Not specified"
+
+#: site
+msgid "lib.bitLow"
+msgstr "4 bit or lower"
+
+#: site
+msgid "lib.chipKeyword"
+msgstr "Keyword: {kw}"
+
+#: site
+msgid "pd.viewsCount"
+msgstr "{n} views"
+
+#: site
+msgid "pd.favCount"
+msgstr "{n} saves"
+
+#: site
+msgid "pd.reviewCount"
+msgstr "{n} reviews"
+
+#: site
+msgid "pd.scoreUnit"
+msgstr "{n} stars"
+
+#: site
+msgid "pd.tileHint2"
+msgstr "Repeated four ways — exactly how it knits"
+
+#: site
+msgid "pd.singleHint"
+msgstr "The single pattern on its own"
+
+#: site
+msgid "pd.tileHint"
+msgstr "Tiling preview — the seam is the machine repeat point"
+
+#: site
+msgid "pd.rawHint"
+msgstr "Compressed preview — the download is the raw BMP"
+
+#: site
+msgid "pd.breadcrumb"
+msgstr "Patterns"
+
+#: site
+msgid "pd.tile"
+msgstr "Repeat tile"
+
+#: site
+msgid "pd.single"
+msgstr "Single repeat"
+
+#: site
+msgid "pd.zoom"
+msgstr "Zoom in for detail"
+
+#: site
+msgid "pd.previewNote"
+msgstr "Previews are compressed; the original is a pixel-exact BMP, lossless and unscaled"
+
+#: site
+msgid "pd.inStock"
+msgstr "In stock — instant download"
+
+#: site
+msgid "pd.subline"
+msgstr "Knit jacquard BMP master file · instant download after payment · ready for CAD breakdown"
+
+#: site
+msgid "pd.licenseLine"
+msgstr "Single-pattern licence · online download"
+
+#: site
+msgid "pd.whLabel"
+msgstr "Width × height"
+
+#: site
+msgid "pd.whNote"
+msgstr "1 pixel = 1 needle · 1 row = 1 course"
+
+#: site
+msgid "pd.colors"
+msgstr "Colours"
+
+#: site
+msgid "pd.bits"
+msgstr "Bit depth"
+
+#: site
+msgid "pd.format"
+msgstr "Format"
+
+#: site
+msgid "pd.fileSize"
+msgstr "File size"
+
+#: site
+msgid "pd.repeat"
+msgstr "Repeat"
+
+#: site
+msgid "pd.seamless"
+msgstr "Seamless four-side repeat"
+
+#: site
+msgid "pd.haveOrder"
+msgstr "Already ordered? Download by order number"
+
+#: site
+msgid "pd.youGet"
+msgstr "What you get after payment"
+
+#: site
+msgid "pd.rawPixels"
+msgstr "Raw pixels"
+
+#: site
+msgid "pd.orderKept"
+msgstr "The order appears right after payment and stays in your account"
+
+#: site
+msgid "pd.saveYourself"
+msgstr "Download the BMP right after payment — keep your own copy"
+
+#: site
+msgid "pd.accountFlow"
+msgstr "Enter phone or email plus a password to open an account, then download right after payment"
+
+#: site
+msgid "pd.licenseText"
+msgstr "Licence: use for your own sampling and products. No resale, redistribution or publishing as an asset pack."
+
+#: site
+msgid "pd.reviews"
+msgstr "Reviews"
+
+#: site
+msgid "pd.reply"
+msgstr "Seller reply"
+
+#: site
+msgid "pd.moreReviews"
+msgstr "More reviews"
+
+#: site
+msgid "pd.noReviews"
+msgstr "No reviews yet. Buy it and yours can be the first."
+
+#: site
+msgid "pd.sameStyle"
+msgstr "More in this style"
+
+#: site
+msgid "pd.viewAllCat"
+msgstr "View all in this style"
+
+#: site
+msgid "od.payToDownload"
+msgstr "Payment unlocks all pattern files."
+
+#: site
+msgid "od.title"
+msgstr "Order detail"
+
+#: site
+msgid "od.goPay"
+msgstr "Pay now"
+
+#: site
+msgid "od.pickPattern"
+msgstr "Browse patterns"
+
+#: site
+msgid "od.files"
+msgstr "Pattern files"
+
+#: site
+msgid "od.fileNote"
+msgstr "Raw BMP pixels · import into CAD for breakdown"
+
+#: site
+msgid "od.subtotal"
+msgstr "Subtotal"
+
+#: site
+msgid "od.delivery"
+msgstr "Delivery"
+
+#: site
+msgid "od.downloadLink"
+msgstr "Download link (no shipping)"
+
+#: site
+msgid "od.onlineDownload"
+msgstr "Online download"
+
+#: site
+msgid "od.paid"
+msgstr "Paid"
+
+#: site
+msgid "od.orderInfo"
+msgstr "Order info"
+
+#: site
+msgid "od.paidAt"
+msgstr "Paid at"
+
+#: site
+msgid "od.payMethod"
+msgstr "Payment method"
+
+#: site
+msgid "od.receiver"
+msgstr "Phone"
+
+#: site
+msgid "od.note"
+msgstr "Note"
+
+#: site
+msgid "od.licenseText"
+msgstr "Licence: use this pattern for your own production, sampling and products. No resale, redistribution of the source file or re-licensing as an asset library."
+
+#: site
+msgid "od.notFound"
+msgstr "Pattern not found"
+
+#: site
+msgid "od.notFoundDesc"
+msgstr "It may have been removed, or the link is incomplete."
+
+#: site
+msgid "od.backLib"
+msgstr "Back to patterns"
+
+#: site
+msgid "od.backHome"
+msgstr "Back home"
+
+#: site
+msgid "lg.brand"
+msgstr "TLLOS Pattern Library"
+
+#: site
+msgid "lg.backLib"
+msgstr "Browse patterns →"
+
+#: site
+msgid "lg.resetTitle"
+msgstr "Forgot password · self-service reset"
+
+#: site
+msgid "lg.tabOrder"
+msgstr "Reset by order number"
+
+#: site
+msgid "lg.resetIntro"
+msgstr "Use the account you ordered with plus any order number to reset the password yourself — no waiting for support. The order number is on the payment success page or in your Alipay bill."
+
+#: site
+msgid "lg.account"
+msgstr "Account (phone or email)"
+
+#: site
+msgid "lg.accountPh"
+msgstr "Phone or email used at checkout"
+
+#: site
+msgid "lg.orderNo"
+msgstr "Any order number"
+
+#: site
+msgid "lg.orderNoPh"
+msgstr "e.g. TLL2026122115301234"
+
+#: site
+msgid "lg.newPwd"
+msgstr "Set a new password"
+
+#: site
+msgid "lg.pwdLen"
+msgstr "6–64 characters"
+
+#: site
+msgid "lg.tabEmail"
+msgstr "Email code"
+
+#: site
+msgid "lg.emailIntro"
+msgstr "We send a 6-digit code to the email bound to your account. Not bound yet? After signing in go to Member centre → Profile and bind one — recovery gets easier."
+
+#: site
+msgid "lg.boundEmail"
+msgstr "Bound email"
+
+#: site
+msgid "lg.codePh"
+msgstr "6-digit code"
+
+#: site
+msgid "lg.resendIn"
+msgstr "Resend in {n}s"
+
+#: site
+msgid "lg.sending"
+msgstr "Sending…"
+
+#: site
+msgid "lg.getCode"
+msgstr "Get code"
+
+#: site
+msgid "lg.tabSms"
+msgstr "SMS code"
+
+#: site
+msgid "lg.smsIntro"
+msgstr "We send a 6-digit code to your member phone — then you can reset the password without waiting for support."
+
+#: site
+msgid "lg.mobilePh"
+msgstr "11-digit phone used to sign in"
+
+#: site
+msgid "lg.smsOff"
+msgstr "SMS is not enabled yet — use reset by order number or email code."
+
+#: site
+msgid "lg.stuckLink"
+msgstr "Still stuck? Contact support 0532-85501573"
+
+#: site
+msgid "lg.submitting"
+msgstr "Submitting…"
+
+#: site
+msgid "lg.resetSubmit"
+msgstr "Reset password"
+
+#: site
+msgid "lg.heroTitle1"
+msgstr "Sign in and you are a member —"
+
+#: site
+msgid "lg.heroTitle2"
+msgstr "every pattern you bought lives here"
+
+#: site
+msgid "lg.heroDesc"
+msgstr "Enter a phone or email and pick a password — the first sign-in opens your account automatically, no separate registration. Member centre lists every pattern and order you own."
+
+#: site
+msgid "lg.f1t"
+msgstr "Raw BMP pixels"
+
+#: site
+msgid "lg.f1d"
+msgstr "1 pixel = 1 needle — import into CAD to break it down"
+
+#: site
+msgid "lg.f2t"
+msgstr "All purchases in one place"
+
+#: site
+msgid "lg.f2d"
+msgstr "New device, no need to buy again"
+
+#: site
+msgid "lg.f3t"
+msgstr "See it before you buy"
+
+#: site
+msgid "lg.f3d"
+msgstr "Every pattern has a clear preview — order only what fits"
+
+#: site
+msgid "lg.tabPwd"
+msgstr "Phone / email sign-in"
+
+#: site
+msgid "lg.tabOrderLogin"
+msgstr "Sign in by order number"
+
+#: site
+msgid "lg.orderIntro"
+msgstr "No password needed: enter the phone you ordered with plus any order number, and you are in — every pattern and order you bought shows up."
+
+#: site
+msgid "lg.orderMobile"
+msgstr "Order phone"
+
+#: site
+msgid "lg.mobilePh2"
+msgstr "11-digit phone"
+
+#: site
+msgid "lg.checking"
+msgstr "Checking…"
+
+#: site
+msgid "lg.signInSee"
+msgstr "Sign in to see my patterns"
+
+#: site
+msgid "lg.unsure"
+msgstr "Not sure which to buy?"
+
+#: site
+msgid "lg.browseFirst"
+msgstr "Browse patterns first — no sign-in needed →"
+
+#: site
+msgid "lg.forgotOrder1"
+msgstr "Lost the order number? Support can find it from your order phone. Paid orders can also download by number at the"
+
+#: site
+msgid "lg.forgotOrder2"
+msgstr "page."
+
+#: site
+msgid "lg.noAccount"
+msgstr "No account? No separate registration — enter a phone or email and a password, and the first submit opens your membership."
+
+#: site
+msgid "lg.accountLabel"
+msgstr "Phone / email"
+
+#: site
+msgid "lg.accountPh2"
+msgstr "Phone or email"
+
+#: site
+msgid "lg.pwdPh"
+msgstr "Enter your password"
+
+#: site
+msgid "lg.working"
+msgstr "Working…"
+
+#: site
+msgid "lg.signInOpen"
+msgstr "Sign in / open account"
+
+#: site
+msgid "lg.noPurchase"
+msgstr "No purchase yet?"
+
+#: site
+msgid "lg.browseLib"
+msgstr "Browse patterns →"
+
+#: site
+msgid "lg.tip"
+msgstr "Use an email — password recovery is faster. After signing in, bind a phone in Profile so identity checks go quicker."
+
+#: site
+msgid "lg.vAccount"
+msgstr "Enter the phone or email you ordered with"
+
+#: site
+msgid "lg.vOrderNo"
+msgstr "Enter any order number"
+
+#: site
+msgid "lg.vNewPwd"
+msgstr "Set a new password"
+
+#: site
+msgid "lg.vPwdLen"
+msgstr "Password must be 6–64 characters"
+
+#: site
+msgid "lg.vEmail"
+msgstr "Enter the email bound to the account"
+
+#: site
+msgid "lg.vEmailFmt"
+msgstr "Invalid email format"
+
+#: site
+msgid "lg.vCode"
+msgstr "Enter the code"
+
+#: site
+msgid "lg.vCodeLen"
+msgstr "The code is 6 digits"
+
+#: site
+msgid "lg.vMobile"
+msgstr "Enter your member phone"
+
+#: site
+msgid "lg.vMobileFmt"
+msgstr "Phone must be 11 digits"
+
+#: site
+msgid "lg.wMobFirst"
+msgstr "Enter a valid phone before requesting a code"
+
+#: site
+msgid "lg.sCodeSentSms"
+msgstr "Code sent — check your SMS"
+
+#: site
+msgid "lg.eSend"
+msgstr "Failed to send"
+
+#: site
+msgid "lg.sPwdReset"
+msgstr "Password reset — sign in with the new one"
+
+#: site
+msgid "lg.eResetSms"
+msgstr "Reset failed — check the phone and code"
+
+#: site
+msgid "lg.wEmailFirst"
+msgstr "Enter a valid email before requesting a code"
+
+#: site
+msgid "lg.sCodeSent"
+msgstr "Code sent — check your inbox"
+
+#: site
+msgid "lg.eResetEmail"
+msgstr "Reset failed — check the email and code"
+
+#: site
+msgid "lg.vOrderMobile"
+msgstr "Enter the phone used at checkout"
+
+#: site
+msgid "lg.sOrderOk"
+msgstr "Signed in — your past orders are linked"
+
+#: site
+msgid "lg.eOrderMismatch"
+msgstr "Order number does not match the phone"
+
+#: site
+msgid "lg.vAccount2"
+msgstr "Enter your phone or email"
+
+#: site
+msgid "lg.vAccountFmt"
+msgstr "Enter a valid phone or email"
+
+#: site
+msgid "lg.vPwd"
+msgstr "Set or enter a password"
+
+#: site
+msgid "lg.supportTitle"
+msgstr "Give support your ordering account (phone or email) plus any order number, and they reset it on the spot."
+
+#: site
+msgid "lg.supportHours"
+msgstr "Support line 0532-85501573, 9:00–18:00."
+
+#: site
+msgid "lg.supportTip"
+msgstr "Use an email for future orders for easier recovery; bind email and phone in Member centre after signing in."
+
+#: site
+msgid "lg.supportBtn"
+msgstr "Ask support to reset"
+
+#: site
+msgid "lg.gotIt"
+msgstr "Got it"
+
+#: site
+msgid "lg.sWelcome"
+msgstr "Welcome — your membership is open"
+
+#: site
+msgid "lg.sSignIn"
+msgstr "Signed in"
+
+#: site
+msgid "lg.eSignIn"
+msgstr "Sign-in failed"
+
+#: site
+msgid "uc.memberPrefix"
+msgstr "Member {n}"
+
+#: site
+msgid "uc.memberNo"
+msgstr "Member"
+
+#: site
+msgid "uc.noMobile"
+msgstr "No phone bound"
+
+#: site
+msgid "uc.memberId"
+msgstr "Member ID"
+
+#: site
+msgid "uc.profile"
+msgstr "Profile"
+
+#: site
+msgid "uc.notSigned"
+msgstr "Not signed in"
+
+#: site
+msgid "uc.notSignedDesc"
+msgstr "You can buy without signing in — pick a pattern and enter your phone at checkout"
+
+#: site
+msgid "uc.patterns"
+msgstr "Patterns owned"
+
+#: site
+msgid "uc.orders"
+msgstr "Orders"
+
+#: site
+msgid "uc.balance"
+msgstr "Balance"
+
+#: site
+msgid "uc.spent"
+msgstr "Total spent"
+
+#: site
+msgid "uc.toNext"
+msgstr "{n} points to {name}"
+
+#: site
+msgid "uc.topLevel"
+msgstr "Top tier reached"
+
+#: site
+msgid "uc.points"
+msgstr "{n} points"
+
+#: site
+msgid "uc.notices"
+msgstr "Notifications"
+
+#: site
+msgid "uc.noticesNote"
+msgstr "Tier, points and order updates"
+
+#: site
+msgid "uc.myPatterns"
+msgstr "My patterns"
+
+#: site
+msgid "uc.myPatternsNote"
+msgstr "Bought BMP originals · delivery records"
+
+#: site
+msgid "uc.ordersNote"
+msgstr "Orders and payment status"
+
+#: site
+msgid "uc.orderDownload"
+msgstr "Order download"
+
+#: site
+msgid "uc.orderDownloadNote"
+msgstr "Fetch files with phone + order number"
+
+#: site
+msgid "uc.support"
+msgstr "Support"
+
+#: site
+msgid "uc.help"
+msgstr "Help"
+
+#: site
+msgid "uc.helpNote"
+msgstr "Download, CAD import, licensing"
+
+#: site
+msgid "uc.about"
+msgstr "About TLLOS"
+
+#: site
+msgid "uc.aboutNote"
+msgstr "Pattern library and patterning software"
+
+#: site
+msgid "uc.terms"
+msgstr "Terms of service"
+
+#: site
+msgid "uc.foot"
+msgstr "TLLOS Pattern Library · digital goods — no returns after delivery"
+
+#: site
+msgid "uc.emptyNotices"
+msgstr "No messages"
+
+#: site
+msgid "uc.markAll"
+msgstr "Mark all read"
+
+#: site
+msgid "uc.wallet"
+msgstr "My wallet"
+
+#: site
+msgid "uc.available"
+msgstr "Available balance"
+
+#: site
+msgid "uc.walletStat"
+msgstr "Recharged ¥{a} · spent ¥{b}"
+
+#: site
+msgid "uc.customAmount"
+msgstr "Custom amount"
+
+#: site
+msgid "uc.rechargeNow"
+msgstr "Recharge now"
+
+#: site
+msgid "uc.walletTip"
+msgstr "Test channel — funds arrive instantly; ¥1000 per transaction."
+
+#: site
+msgid "uc.balanceLog"
+msgstr "Balance history"
+
+#: site
+msgid "uc.emptyLog"
+msgstr "No balance changes yet"
+
+#: site
+msgid "uc.signedOut"
+msgstr "Signed out"
+
+#: site
+msgid "uc.eNotices"
+msgstr "Failed to load messages"
+
+#: site
+msgid "uc.sMarked"
+msgstr "All marked as read"
+
+#: site
+msgid "uc.eOp"
+msgstr "Action failed"
+
+#: site
+msgid "uc.tRecharge"
+msgstr "Recharge"
+
+#: site
+msgid "uc.tSpend"
+msgstr "Spend"
+
+#: site
+msgid "uc.tRefund"
+msgstr "Refund"
+
+#: site
+msgid "uc.tAdjust"
+msgstr "Adjust"
+
+#: site
+msgid "uc.tChange"
+msgstr "Change"
+
+#: site
+msgid "uc.wMin"
+msgstr "Minimum recharge is ¥1"
+
+#: site
+msgid "uc.wMax"
+msgstr "Maximum ¥1000 per transaction"
+
+#: site
+msgid "uc.eCreate"
+msgstr "Could not create the recharge order"
+
+#: site
+msgid "uc.sRecharged"
+msgstr "Recharge complete"
+
+#: site
+msgid "uc.eRecharge"
+msgstr "Recharge failed"
+
+#: site
+msgid "pf.crumb"
+msgstr "Profile"
+
+#: site
+msgid "pf.title"
+msgstr "Account profile"
+
+#: site
+msgid "pf.desc"
+msgstr "The email is for self-service password recovery, the phone for identity checks. Fill in both for the fastest recovery."
+
+#: site
+msgid "pf.bound"
+msgstr "Bound"
+
+#: site
+msgid "pf.mobileHint"
+msgstr "To change your phone, contact support at 0532-85501573 for manual verification."
+
+#: site
+msgid "pf.bindMobile"
+msgstr "Bind phone"
+
+#: site
+msgid "pf.mobilePh"
+msgstr "Regular phone"
+
+#: site
+msgid "pf.orderNoPh"
+msgstr "Any order number under this phone"
+
+#: site
+msgid "pf.mobileIntro"
+msgstr "No SMS verification — prove it with an order: enter any order placed with this phone. Past orders under that number merge into your account."
+
+#: site
+msgid "pf.binding"
+msgstr "Binding…"
+
+#: site
+msgid "pf.nicknamePh"
+msgstr "Pick a display name (optional)"
+
+#: site
+msgid "pf.emailPh"
+msgstr "Regular email, e.g. name@example.com"
+
+#: site
+msgid "pf.pwdConfirmPh"
+msgstr "Current password (identity check)"
+
+#: site
+msgid "pf.emailIntro"
+msgstr "Once bound you can sign in by email and recover passwords more easily. Accounts created with a phone especially should bind one."
+
+#: site
+msgid "pf.bindingEmail"
+msgstr "Binding…"
+
+#: site
+msgid "pf.bindEmail"
+msgstr "Bind email"
+
+#: site
+msgid "pf.saving"
+msgstr "Saving…"
+
+#: site
+msgid "pf.save"
+msgstr "Save profile"
+
+#: site
+msgid "pf.oldPwd"
+msgstr "Current password"
+
+#: site
+msgid "pf.oldPwdPh"
+msgstr "Enter your current password"
+
+#: site
+msgid "pf.newPwd"
+msgstr "New password"
+
+#: site
+msgid "pf.newPwdPh"
+msgstr "At least 6 characters"
+
+#: site
+msgid "pf.confirmPwd"
+msgstr "Confirm new password"
+
+#: site
+msgid "pf.confirmPh"
+msgstr "Enter it again"
+
+#: site
+msgid "pf.submitting"
+msgstr "Submitting…"
+
+#: site
+msgid "pf.updatePwd"
+msgstr "Update password"
+
+#: site
+msgid "pf.dataTitle"
+msgstr "About your data"
+
+#: site
+msgid "pf.dataDesc"
+msgstr "We store only your ordering phone, orders and delivery records, to link the patterns you bought. No shipping addresses (nothing ships), no profiling, no marketing texts."
+
+#: site
+msgid "pf.privacy"
+msgstr "Privacy policy →"
+
+#: site
+msgid "pf.genderNone"
+msgstr "Not set"
+
+#: site
+msgid "pf.genderM"
+msgstr "Male"
+
+#: site
+msgid "pf.genderF"
+msgstr "Female"
+
+#: site
+msgid "pf.notBound"
+msgstr "Not bound"
+
+#: site
+msgid "pf.saved"
+msgstr "Saved"
+
+#: site
+msgid "pf.eSave"
+msgstr "Save failed"
+
+#: site
+msgid "pf.wEmail"
+msgstr "Enter a valid email"
+
+#: site
+msgid "pf.wPwdConfirm"
+msgstr "Enter your current password to confirm"
+
+#: site
+msgid "pf.sEmailBound"
+msgstr "Email bound — you can sign in with it now"
+
+#: site
+msgid "pf.eBind"
+msgstr "Binding failed"
+
+#: site
+msgid "pf.wMobile"
+msgstr "Enter a valid phone"
+
+#: site
+msgid "pf.wOrderNeeded"
+msgstr "Enter an order number placed with this phone"
+
+#: site
+msgid "pf.sMobileBound"
+msgstr "Phone bound"
+
+#: site
+msgid "pf.wOldPwd"
+msgstr "Enter your current password"
+
+#: site
+msgid "pf.wNewLen"
+msgstr "New password must be at least 6 characters"
+
+#: site
+msgid "pf.wMismatch"
+msgstr "The two new passwords do not match"
+
+#: site
+msgid "pf.sPwdUpdated"
+msgstr "Password updated — please sign in again"
+
+#: site
+msgid "pf.eChange"
+msgstr "Update failed"
+
+#: site
+msgid "ol.sub"
+msgstr "Pattern orders involve no shipping — files unlock right after payment."
+
+#: site
+msgid "ol.emptyTitle"
+msgstr "No orders yet"
+
+#: site
+msgid "ol.emptyDesc"
+msgstr "The library holds hundreds of BMP patterns, priced per pattern, downloadable right after payment."
+
+#: site
+msgid "ol.pickPattern"
+msgstr "Browse patterns"
+
+#: site
+msgid "ol.spec"
+msgstr "BMP original · {s}"
+
+#: site
+msgid "ol.count"
+msgstr "{n} patterns · due"
+
+#: site
+msgid "ol.cancel"
+msgstr "Cancel order"
+
+#: site
+msgid "ol.pay"
+msgstr "Pay now"
+
+#: site
+msgid "ol.packing"
+msgstr "Packing…"
+
+#: site
+msgid "ol.downloadAll"
+msgstr "Download all"
+
+#: site
+msgid "ol.viewPattern"
+msgstr "View patterns"
+
+#: site
+msgid "ol.refundedNote"
+msgstr "Refunded to the original method — timing depends on Alipay"
+
+#: site
+msgid "ol.closedNote"
+msgstr "Order closed — if you were charged, contact support"
+
+#: site
+msgid "ol.prev"
+msgstr "Previous"
+
+#: site
+msgid "ol.next"
+msgstr "Next"
+
+#: site
+msgid "ol.notice"
+msgstr "Digital goods — no returns after delivery. If a file is corrupted, contact support for a free resend."
+
+#: site
+msgid "ol.stAll"
+msgstr "All"
+
+#: site
+msgid "ol.stWait"
+msgstr "Unpaid"
+
+#: site
+msgid "ol.stPaid"
+msgstr "Paid"
+
+#: site
+msgid "ol.stRefunded"
+msgstr "Refunded"
+
+#: site
+msgid "ol.stRefunding"
+msgstr "Refunding"
+
+#: site
+msgid "ol.stDone"
+msgstr "Completed"
+
+#: site
+msgid "ol.stClosed"
+msgstr "Closed"
+
+#: site
+msgid "ol.okDownload"
+msgstr "Paid · downloadable"
+
+#: site
+msgid "ol.patternFallback"
+msgstr "Pattern"
+
+#: site
+msgid "ol.cancelTitle"
+msgstr "Cancel order"
+
+#: site
+msgid "ol.cancelMsg"
+msgstr "Cancel this order?"
+
+#: site
+msgid "ol.cancelYes"
+msgstr "Yes, cancel"
+
+#: site
+msgid "ol.cancelNo"
+msgstr "Keep it"
+
+#: site
+msgid "ol.sCancelled"
+msgstr "Order cancelled"
+
+#: site
+msgid "ol.eCancel"
+msgstr "Cancel failed"
+
+#: site
+msgid "ol.sDownloaded"
+msgstr "Downloaded {n} files"
+
+#: site
+msgid "ol.wPartial"
+msgstr "{n} succeeded, the rest failed — try again later"
+
+#: site
+msgid "ol.eDownload"
+msgstr "Download failed — check the order is paid"

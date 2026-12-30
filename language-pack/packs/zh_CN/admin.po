@@ -1,0 +1,7864 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TLLOS language-pack\n"
+"Domain: admin\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin
+msgid "会员"
+msgstr "会员"
+
+#: admin
+msgid "文章"
+msgstr "文章"
+
+#: admin
+msgid "页面"
+msgstr "页面"
+
+#: admin
+msgid "轮播图"
+msgstr "轮播图"
+
+#: admin
+msgid "链接类型"
+msgstr "链接类型"
+
+#: admin
+msgid "模板名称"
+msgstr "模板名称"
+
+#: admin
+msgid "显示"
+msgstr "显示"
+
+#: admin
+msgid "平板"
+msgstr "平板"
+
+#: admin
+msgid "消息管理"
+msgstr "消息管理"
+
+#: admin
+msgid "底部导航"
+msgstr "底部导航"
+
+#: admin
+msgid "最近订单"
+msgstr "最近订单"
+
+#: admin
+msgid "文章标题"
+msgstr "文章标题"
+
+#: admin
+msgid "消息标题"
+msgstr "消息标题"
+
+#: admin
+msgid "PC列数"
+msgstr "PC列数"
+
+#: admin
+msgid "手机列数"
+msgstr "手机列数"
+
+#: admin
+msgid "页面名称"
+msgstr "页面名称"
+
+#: admin
+msgid "申请地址："
+msgstr "申请地址："
+
+#: admin
+msgid "元"
+msgstr "元"
+
+#: admin
+msgid "鉴权"
+msgstr "鉴权"
+
+#: admin
+msgid "内置"
+msgstr "内置"
+
+#: admin
+msgid "别名"
+msgstr "别名"
+
+#: admin
+msgid "隐藏"
+msgstr "隐藏"
+
+#: admin
+msgid "指向"
+msgstr "指向"
+
+#: admin
+msgid "菜单"
+msgstr "菜单"
+
+#: admin
+msgid "创建"
+msgstr "创建"
+
+#: admin
+msgid "发送"
+msgstr "发送"
+
+#: admin
+msgid "角色"
+msgstr "角色"
+
+#: admin
+msgid "键值"
+msgstr "键值"
+
+#: admin
+msgid "包邮"
+msgstr "包邮"
+
+#: admin
+msgid "动作"
+msgstr "动作"
+
+#: admin
+msgid "预检"
+msgstr "预检"
+
+#: admin
+msgid "平台"
+msgstr "平台"
+
+#: admin
+msgid "区域"
+msgstr "区域"
+
+#: admin
+msgid "域名"
+msgstr "域名"
+
+#: admin
+msgid "默认"
+msgstr "默认"
+
+#: admin
+msgid "通过"
+msgstr "通过"
+
+#: admin
+msgid "拒绝"
+msgstr "拒绝"
+
+#: admin
+msgid "未命名"
+msgstr "未命名"
+
+#: admin
+msgid "按件数"
+msgstr "按件数"
+
+#: admin
+msgid "按重量"
+msgstr "按重量"
+
+#: admin
+msgid "文件名"
+msgstr "文件名"
+
+#: admin
+msgid "授权码"
+msgstr "授权码"
+
+#: admin
+msgid "会员折扣"
+msgstr "会员折扣"
+
+#: admin
+msgid "导航图标"
+msgstr "导航图标"
+
+#: admin
+msgid "用户总数"
+msgstr "用户总数"
+
+#: admin
+msgid "订单总数"
+msgstr "订单总数"
+
+#: admin
+msgid "商品总数"
+msgstr "商品总数"
+
+#: admin
+msgid "分类管理"
+msgstr "分类管理"
+
+#: admin
+msgid "商城公告"
+msgstr "商城公告"
+
+#: admin
+msgid "商品采集"
+msgstr "商品采集"
+
+#: admin
+msgid "支付场景"
+msgstr "支付场景"
+
+#: admin
+msgid "公告标题"
+msgstr "公告标题"
+
+#: admin
+msgid "系统公告"
+msgstr "系统公告"
+
+#: admin
+msgid "活动公告"
+msgstr "活动公告"
+
+#: admin
+msgid "公告内容"
+msgstr "公告内容"
+
+#: admin
+msgid "素材名称"
+msgstr "素材名称"
+
+#: admin
+msgid "系统通知"
+msgstr "系统通知"
+
+#: admin
+msgid "活动消息"
+msgstr "活动消息"
+
+#: admin
+msgid "消息内容"
+msgstr "消息内容"
+
+#: admin
+msgid "菜单名称"
+msgstr "菜单名称"
+
+#: admin
+msgid "跳转链接"
+msgstr "跳转链接"
+
+#: admin
+msgid "回复内容"
+msgstr "回复内容"
+
+#: admin
+msgid "系统版本"
+msgstr "系统版本"
+
+#: admin
+msgid "新建菜单"
+msgstr "新建菜单"
+
+#: admin
+msgid "商品详情"
+msgstr "商品详情"
+
+#: admin
+msgid "链接ID"
+msgstr "链接ID"
+
+#: admin
+msgid "新增导航"
+msgstr "新增导航"
+
+#: admin
+msgid "适用页面"
+msgstr "适用页面"
+
+#: admin
+msgid "普通会员"
+msgstr "普通会员"
+
+#: admin
+msgid "角色名称"
+msgstr "角色名称"
+
+#: admin
+msgid "角色描述"
+msgstr "角色描述"
+
+#: admin
+msgid "动作能力"
+msgstr "动作能力"
+
+#: admin
+msgid "分配菜单"
+msgstr "分配菜单"
+
+#: admin
+msgid "用户协议"
+msgstr "用户协议"
+
+#: admin
+msgid "隐私政策"
+msgstr "隐私政策"
+
+#: admin
+msgid "任务名称"
+msgstr "任务名称"
+
+#: admin
+msgid "计费方式"
+msgstr "计费方式"
+
+#: admin
+msgid "物流编码"
+msgstr "物流编码"
+
+#: admin
+msgid "场景名称"
+msgstr "场景名称"
+
+#: admin
+msgid "场景编码"
+msgstr "场景编码"
+
+#: admin
+msgid "导出成功"
+msgstr "导出成功"
+
+#: admin
+msgid "等级名称"
+msgstr "等级名称"
+
+#: admin
+msgid "调整积分"
+msgstr "调整积分"
+
+#: admin
+msgid "轮播图管理"
+msgstr "轮播图管理"
+
+#: admin
+msgid "公众号菜单"
+msgstr "公众号菜单"
+
+#: admin
+msgid "公众号回复"
+msgstr "公众号回复"
+
+#: admin
+msgid "（无标题）"
+msgstr "（无标题）"
+
+#: admin
+msgid "图片URL"
+msgstr "图片URL"
+
+#: admin
+msgid "链接URL"
+msgstr "链接URL"
+
+#: admin
+msgid "首件/首重"
+msgstr "首件/首重"
+
+#: admin
+msgid "续件/续重"
+msgstr "续件/续重"
+
+#: admin
+msgid "发测试邮件"
+msgstr "发测试邮件"
+
+#: admin
+msgid "安装并启用"
+msgstr "安装并启用"
+
+#: admin
+msgid "API 总成"
+msgstr "API 总成"
+
+#: admin
+msgid "留空自动生成"
+msgstr "留空自动生成"
+
+#: admin
+msgid "自定义URL"
+msgstr "自定义URL"
+
+#: admin
+msgid "选择默认模板"
+msgstr "选择默认模板"
+
+#: admin
+msgid "预检请求失败"
+msgstr "预检请求失败"
+
+#: admin
+msgid "支付回调地址"
+msgstr "支付回调地址"
+
+#: admin
+msgid "升级所需积分"
+msgstr "升级所需积分"
+
+#: admin
+msgid "Cron表达式"
+msgstr "Cron表达式"
+
+#: admin
+msgid "首页设备跳转配置"
+msgstr "首页设备跳转配置"
+
+#: admin
+msgid "键"
+msgstr "键"
+
+#: admin
+msgid "折"
+msgstr "折"
+
+#: admin
+msgid "方法"
+msgstr "方法"
+
+#: admin
+msgid "主图"
+msgstr "主图"
+
+#: admin
+msgid "重量"
+msgstr "重量"
+
+#: admin
+msgid "列表"
+msgstr "列表"
+
+#: admin
+msgid "评价"
+msgstr "评价"
+
+#: admin
+msgid "品牌"
+msgstr "品牌"
+
+#: admin
+msgid "订单"
+msgstr "订单"
+
+#: admin
+msgid "欢迎"
+msgstr "欢迎"
+
+#: admin
+msgid "字段"
+msgstr "字段"
+
+#: admin
+msgid "主题"
+msgstr "主题"
+
+#: admin
+msgid "商户"
+msgstr "商户"
+
+#: admin
+msgid "公开"
+msgstr "公开"
+
+#: admin
+msgid "风险"
+msgstr "风险"
+
+#: admin
+msgid "接口"
+msgstr "接口"
+
+#: admin
+msgid "未测"
+msgstr "未测"
+
+#: admin
+msgid "实测"
+msgstr "实测"
+
+#: admin
+msgid "淘宝"
+msgstr "淘宝"
+
+#: admin
+msgid "京东"
+msgstr "京东"
+
+#: admin
+msgid "采集"
+msgstr "采集"
+
+#: admin
+msgid "段落"
+msgstr "段落"
+
+#: admin
+msgid "移除"
+msgstr "移除"
+
+#: admin
+msgid "不填"
+msgstr "不填"
+
+#: admin
+msgid "对比"
+msgstr "对比"
+
+#: admin
+msgid "可空"
+msgstr "可空"
+
+#: admin
+msgid "必填"
+msgstr "必填"
+
+#: admin
+msgid "前台"
+msgstr "前台"
+
+#: admin
+msgid "浏览"
+msgstr "浏览"
+
+#: admin
+msgid "私有"
+msgstr "私有"
+
+#: admin
+msgid "置顶"
+msgstr "置顶"
+
+#: admin
+msgid "只读"
+msgstr "只读"
+
+#: admin
+msgid "顶级"
+msgstr "顶级"
+
+#: admin
+msgid "新建"
+msgstr "新建"
+
+#: admin
+msgid "客户"
+msgstr "客户"
+
+#: admin
+msgid "评论"
+msgstr "评论"
+
+#: admin
+msgid "上级"
+msgstr "上级"
+
+#: admin
+msgid "按钮"
+msgstr "按钮"
+
+#: admin
+msgid "圆角"
+msgstr "圆角"
+
+#: admin
+msgid "新品"
+msgstr "新品"
+
+#: admin
+msgid "列数"
+msgstr "列数"
+
+#: admin
+msgid "滚动"
+msgstr "滚动"
+
+#: admin
+msgid "领取"
+msgstr "领取"
+
+#: admin
+msgid "应用"
+msgstr "应用"
+
+#: admin
+msgid "次数"
+msgstr "次数"
+
+#: admin
+msgid "限频"
+msgstr "限频"
+
+#: admin
+msgid "已读"
+msgstr "已读"
+
+#: admin
+msgid "未读"
+msgstr "未读"
+
+#: admin
+msgid "档案"
+msgstr "档案"
+
+#: admin
+msgid "处置"
+msgstr "处置"
+
+#: admin
+msgid "目录"
+msgstr "目录"
+
+#: admin
+msgid "命令"
+msgstr "命令"
+
+#: admin
+msgid "执行"
+msgstr "执行"
+
+#: admin
+msgid "快递"
+msgstr "快递"
+
+#: admin
+msgid "自提"
+msgstr "自提"
+
+#: admin
+msgid "同城"
+msgstr "同城"
+
+#: admin
+msgid "运费"
+msgstr "运费"
+
+#: admin
+msgid "首费"
+msgstr "首费"
+
+#: admin
+msgid "续费"
+msgstr "续费"
+
+#: admin
+msgid "排名"
+msgstr "排名"
+
+#: admin
+msgid "开始"
+msgstr "开始"
+
+#: admin
+msgid "结束"
+msgstr "结束"
+
+#: admin
+msgid "精度"
+msgstr "精度"
+
+#: admin
+msgid "未知"
+msgstr "未知"
+
+#: admin
+msgid "就位"
+msgstr "就位"
+
+#: admin
+msgid "缺失"
+msgstr "缺失"
+
+#: admin
+msgid "迁移"
+msgstr "迁移"
+
+#: admin
+msgid "场景"
+msgstr "场景"
+
+#: admin
+msgid "通道"
+msgstr "通道"
+
+#: admin
+msgid "变动"
+msgstr "变动"
+
+#: admin
+msgid "审核"
+msgstr "审核"
+
+#: admin
+msgid "打款"
+msgstr "打款"
+
+#: admin
+msgid "商品"
+msgstr "商品"
+
+#: admin
+msgid "最小化"
+msgstr "最小化"
+
+#: admin
+msgid "开发中"
+msgstr "开发中"
+
+#: admin
+msgid "依赖:"
+msgstr "依赖:"
+
+#: admin
+msgid "登 录"
+msgstr "登 录"
+
+#: admin
+msgid "会员态"
+msgstr "会员态"
+
+#: admin
+msgid "商户态"
+msgstr "商户态"
+
+#: admin
+msgid "并发数"
+msgstr "并发数"
+
+#: admin
+msgid "需人工"
+msgstr "需人工"
+
+#: admin
+msgid "已执行"
+msgstr "已执行"
+
+#: admin
+msgid "覆盖率"
+msgstr "覆盖率"
+
+#: admin
+msgid "浏览量"
+msgstr "浏览量"
+
+#: admin
+msgid "拼多多"
+msgstr "拼多多"
+
+#: admin
+msgid "已上架"
+msgstr "已上架"
+
+#: admin
+msgid "已下架"
+msgstr "已下架"
+
+#: admin
+msgid "小程序"
+msgstr "小程序"
+
+#: admin
+msgid "菜单1"
+msgstr "菜单1"
+
+#: admin
+msgid "（空）"
+msgstr "（空）"
+
+#: admin
+msgid "已回滚"
+msgstr "已回滚"
+
+#: admin
+msgid "内容块"
+msgstr "内容块"
+
+#: admin
+msgid "自定义"
+msgstr "自定义"
+
+#: admin
+msgid "最小值"
+msgstr "最小值"
+
+#: admin
+msgid "最大值"
+msgstr "最大值"
+
+#: admin
+msgid "可排序"
+msgstr "可排序"
+
+#: admin
+msgid "可搜索"
+msgstr "可搜索"
+
+#: admin
+msgid "内容数"
+msgstr "内容数"
+
+#: admin
+msgid "数据库"
+msgstr "数据库"
+
+#: admin
+msgid "选内容"
+msgstr "选内容"
+
+#: admin
+msgid "选词条"
+msgstr "选词条"
+
+#: admin
+msgid "新窗口"
+msgstr "新窗口"
+
+#: admin
+msgid "次按钮"
+msgstr "次按钮"
+
+#: admin
+msgid "无链接"
+msgstr "无链接"
+
+#: admin
+msgid "外边距"
+msgstr "外边距"
+
+#: admin
+msgid "内边距"
+msgstr "内边距"
+
+#: admin
+msgid "背景色"
+msgstr "背景色"
+
+#: admin
+msgid "副标题"
+msgstr "副标题"
+
+#: admin
+msgid "字体族"
+msgstr "字体族"
+
+#: admin
+msgid "未保存"
+msgstr "未保存"
+
+#: admin
+msgid "组件库"
+msgstr "组件库"
+
+#: admin
+msgid "PC端"
+msgstr "PC端"
+
+#: admin
+msgid "平板端"
+msgstr "平板端"
+
+#: admin
+msgid "手机端"
+msgstr "手机端"
+
+#: admin
+msgid "未使用"
+msgstr "未使用"
+
+#: admin
+msgid "分类页"
+msgstr "分类页"
+
+#: admin
+msgid "账号数"
+msgstr "账号数"
+
+#: admin
+msgid "新注册"
+msgstr "新注册"
+
+#: admin
+msgid "密码错"
+msgstr "密码错"
+
+#: admin
+msgid "已拦截"
+msgstr "已拦截"
+
+#: admin
+msgid "客户端"
+msgstr "客户端"
+
+#: admin
+msgid "发消息"
+msgstr "发消息"
+
+#: admin
+msgid "订单数"
+msgstr "订单数"
+
+#: admin
+msgid "负责人"
+msgstr "负责人"
+
+#: admin
+msgid "已禁用"
+msgstr "已禁用"
+
+#: admin
+msgid "未配置"
+msgstr "未配置"
+
+#: admin
+msgid "→ 点"
+msgstr "→ 点"
+
+#: admin
+msgid "经纬度"
+msgstr "经纬度"
+
+#: admin
+msgid "未引用"
+msgstr "未引用"
+
+#: admin
+msgid "模块数"
+msgstr "模块数"
+
+#: admin
+msgid "已最新"
+msgstr "已最新"
+
+#: admin
+msgid "选择表"
+msgstr "选择表"
+
+#: admin
+msgid "字段名"
+msgstr "字段名"
+
+#: admin
+msgid "允许空"
+msgstr "允许空"
+
+#: admin
+msgid "变动前"
+msgstr "变动前"
+
+#: admin
+msgid "变动后"
+msgstr "变动后"
+
+#: admin
+msgid "无折扣"
+msgstr "无折扣"
+
+#: admin
+msgid "可登录"
+msgstr "可登录"
+
+#: admin
+msgid "无密码"
+msgstr "无密码"
+
+#: admin
+msgid "新密码"
+msgstr "新密码"
+
+#: admin
+msgid "设密码"
+msgstr "设密码"
+
+#: admin
+msgid "手续费"
+msgstr "手续费"
+
+#: admin
+msgid "复制失败"
+msgstr "复制失败"
+
+#: admin
+msgid "显示字段"
+msgstr "显示字段"
+
+#: admin
+msgid "数据来源"
+msgstr "数据来源"
+
+#: admin
+msgid "计算方式"
+msgstr "计算方式"
+
+#: admin
+msgid "页面说明"
+msgstr "页面说明"
+
+#: admin
+msgid "字段说明"
+msgstr "字段说明"
+
+#: admin
+msgid "关联模块"
+msgstr "关联模块"
+
+#: admin
+msgid "被依赖:"
+msgstr "被依赖:"
+
+#: admin
+msgid "当前状态"
+msgstr "当前状态"
+
+#: admin
+msgid "快速操作"
+msgstr "快速操作"
+
+#: admin
+msgid "上传失败"
+msgstr "上传失败"
+
+#: admin
+msgid "上传图片"
+msgstr "上传图片"
+
+#: admin
+msgid "规格组合"
+msgstr "规格组合"
+
+#: admin
+msgid "规格名称"
+msgstr "规格名称"
+
+#: admin
+msgid "删除视频"
+msgstr "删除视频"
+
+#: admin
+msgid "上传视频"
+msgstr "上传视频"
+
+#: admin
+msgid "模块总览"
+msgstr "模块总览"
+
+#: admin
+msgid "订单收款"
+msgstr "订单收款"
+
+#: admin
+msgid "商家结算"
+msgstr "商家结算"
+
+#: admin
+msgid "自动回复"
+msgstr "自动回复"
+
+#: admin
+msgid "菜单叠字"
+msgstr "菜单叠字"
+
+#: admin
+msgid "入驻申请"
+msgstr "入驻申请"
+
+#: admin
+msgid "系统管理"
+msgstr "系统管理"
+
+#: admin
+msgid "销售总额"
+msgstr "销售总额"
+
+#: admin
+msgid "今日新增"
+msgstr "今日新增"
+
+#: admin
+msgid "编辑内容"
+msgstr "编辑内容"
+
+#: admin
+msgid "收货地址"
+msgstr "收货地址"
+
+#: admin
+msgid "渠道列表"
+msgstr "渠道列表"
+
+#: admin
+msgid "管理员态"
+msgstr "管理员态"
+
+#: admin
+msgid "CEO态"
+msgstr "CEO态"
+
+#: admin
+msgid "最近结果"
+msgstr "最近结果"
+
+#: admin
+msgid "最近实测"
+msgstr "最近实测"
+
+#: admin
+msgid "测试参数"
+msgstr "测试参数"
+
+#: admin
+msgid "实测失败"
+msgstr "实测失败"
+
+#: admin
+msgid "接口总数"
+msgstr "接口总数"
+
+#: admin
+msgid "报错待修"
+msgstr "报错待修"
+
+#: admin
+msgid "已知缺口"
+msgstr "已知缺口"
+
+#: admin
+msgid "新增公告"
+msgstr "新增公告"
+
+#: admin
+msgid "文章内容"
+msgstr "文章内容"
+
+#: admin
+msgid "新增文章"
+msgstr "新增文章"
+
+#: admin
+msgid "采集来源"
+msgstr "采集来源"
+
+#: admin
+msgid "选择平台"
+msgstr "选择平台"
+
+#: admin
+msgid "商品链接"
+msgstr "商品链接"
+
+#: admin
+msgid "商品名称"
+msgstr "商品名称"
+
+#: admin
+msgid "开始采集"
+msgstr "开始采集"
+
+#: admin
+msgid "导入商城"
+msgstr "导入商城"
+
+#: admin
+msgid "用户昵称"
+msgstr "用户昵称"
+
+#: admin
+msgid "账户余额"
+msgstr "账户余额"
+
+#: admin
+msgid "累计充值"
+msgstr "累计充值"
+
+#: admin
+msgid "上传素材"
+msgstr "上传素材"
+
+#: admin
+msgid "新增消息"
+msgstr "新增消息"
+
+#: admin
+msgid "下载链接"
+msgstr "下载链接"
+
+#: admin
+msgid "H5渠道"
+msgstr "H5渠道"
+
+#: admin
+msgid "H5域名"
+msgstr "H5域名"
+
+#: admin
+msgid "分享标题"
+msgstr "分享标题"
+
+#: admin
+msgid "分享描述"
+msgstr "分享描述"
+
+#: admin
+msgid "点击事件"
+msgstr "点击事件"
+
+#: admin
+msgid "新增菜单"
+msgstr "新增菜单"
+
+#: admin
+msgid "新增回复"
+msgstr "新增回复"
+
+#: admin
+msgid "下载地址"
+msgstr "下载地址"
+
+#: admin
+msgid "开放平台"
+msgstr "开放平台"
+
+#: admin
+msgid "网页设置"
+msgstr "网页设置"
+
+#: admin
+msgid "标题必填"
+msgstr "标题必填"
+
+#: admin
+msgid "回滚版本"
+msgstr "回滚版本"
+
+#: admin
+msgid "自动计算"
+msgstr "自动计算"
+
+#: admin
+msgid "编辑字段"
+msgstr "编辑字段"
+
+#: admin
+msgid "添加字段"
+msgstr "添加字段"
+
+#: admin
+msgid "例：花宽"
+msgstr "例：花宽"
+
+#: admin
+msgid "保存中…"
+msgstr "保存中…"
+
+#: admin
+msgid "例：案例"
+msgstr "例：案例"
+
+#: admin
+msgid "删除字段"
+msgstr "删除字段"
+
+#: admin
+msgid "删除类型"
+msgstr "删除类型"
+
+#: admin
+msgid "内容字段"
+msgstr "内容字段"
+
+#: admin
+msgid "计算字段"
+msgstr "计算字段"
+
+#: admin
+msgid "编辑类型"
+msgstr "编辑类型"
+
+#: admin
+msgid "有归档页"
+msgstr "有归档页"
+
+#: admin
+msgid "定时发布"
+msgstr "定时发布"
+
+#: admin
+msgid "彻底删除"
+msgstr "彻底删除"
+
+#: admin
+msgid "添加到「"
+msgstr "添加到「"
+
+#: admin
+msgid "取消编辑"
+msgstr "取消编辑"
+
+#: admin
+msgid "暂无订单"
+msgstr "暂无订单"
+
+#: admin
+msgid "后端框架"
+msgstr "后端框架"
+
+#: admin
+msgid "前端框架"
+msgstr "前端框架"
+
+#: admin
+msgid "多端支持"
+msgstr "多端支持"
+
+#: admin
+msgid "媒体文件"
+msgstr "媒体文件"
+
+#: admin
+msgid "库存预警"
+msgstr "库存预警"
+
+#: admin
+msgid "本月订单"
+msgstr "本月订单"
+
+#: admin
+msgid "商城模块"
+msgstr "商城模块"
+
+#: admin
+msgid "（顶级）"
+msgstr "（顶级）"
+
+#: admin
+msgid "打开方式"
+msgstr "打开方式"
+
+#: admin
+msgid "当前窗口"
+msgstr "当前窗口"
+
+#: admin
+msgid "保存定制"
+msgstr "保存定制"
+
+#: admin
+msgid "重新读取"
+msgstr "重新读取"
+
+#: admin
+msgid "安装主题"
+msgstr "安装主题"
+
+#: admin
+msgid "标题文字"
+msgstr "标题文字"
+
+#: admin
+msgid "覆盖版式"
+msgstr "覆盖版式"
+
+#: admin
+msgid "当前生效"
+msgstr "当前生效"
+
+#: admin
+msgid "在服务器"
+msgstr "在服务器"
+
+#: admin
+msgid "组件类型"
+msgstr "组件类型"
+
+#: admin
+msgid "自动播放"
+msgstr "自动播放"
+
+#: admin
+msgid "PC高度"
+msgstr "PC高度"
+
+#: admin
+msgid "手机高度"
+msgstr "手机高度"
+
+#: admin
+msgid "占位文字"
+msgstr "占位文字"
+
+#: admin
+msgid "显示热词"
+msgstr "显示热词"
+
+#: admin
+msgid "分类ID"
+msgstr "分类ID"
+
+#: admin
+msgid "显示价格"
+msgstr "显示价格"
+
+#: admin
+msgid "显示销量"
+msgstr "显示销量"
+
+#: admin
+msgid "排序方式"
+msgstr "排序方式"
+
+#: admin
+msgid "显示领取"
+msgstr "显示领取"
+
+#: admin
+msgid "发布确认"
+msgstr "发布确认"
+
+#: admin
+msgid "发布成功"
+msgstr "发布成功"
+
+#: admin
+msgid "发布失败"
+msgstr "发布失败"
+
+#: admin
+msgid "导出失败"
+msgstr "导出失败"
+
+#: admin
+msgid "回滚失败"
+msgstr "回滚失败"
+
+#: admin
+msgid "全局设置"
+msgstr "全局设置"
+
+#: admin
+msgid "属性设置"
+msgstr "属性设置"
+
+#: admin
+msgid "基础信息"
+msgstr "基础信息"
+
+#: admin
+msgid "可见设备"
+msgstr "可见设备"
+
+#: admin
+msgid "样式设置"
+msgstr "样式设置"
+
+#: admin
+msgid "组件属性"
+msgstr "组件属性"
+
+#: admin
+msgid "添加图片"
+msgstr "添加图片"
+
+#: admin
+msgid "发布状态"
+msgstr "发布状态"
+
+#: admin
+msgid "页面标识"
+msgstr "页面标识"
+
+#: admin
+msgid "初始内容"
+msgstr "初始内容"
+
+#: admin
+msgid "选择模板"
+msgstr "选择模板"
+
+#: admin
+msgid "默认首页"
+msgstr "默认首页"
+
+#: admin
+msgid "发布页面"
+msgstr "发布页面"
+
+#: admin
+msgid "复制页面"
+msgstr "复制页面"
+
+#: admin
+msgid "导入配置"
+msgstr "导入配置"
+
+#: admin
+msgid "删除页面"
+msgstr "删除页面"
+
+#: admin
+msgid "空白页面"
+msgstr "空白页面"
+
+#: admin
+msgid "点击上传"
+msgstr "点击上传"
+
+#: admin
+msgid "页面类型"
+msgstr "页面类型"
+
+#: admin
+msgid "编辑页面"
+msgstr "编辑页面"
+
+#: admin
+msgid "页面内容"
+msgstr "页面内容"
+
+#: admin
+msgid "选中图标"
+msgstr "选中图标"
+
+#: admin
+msgid "页面模板"
+msgstr "页面模板"
+
+#: admin
+msgid "新建模板"
+msgstr "新建模板"
+
+#: admin
+msgid "已绑手机"
+msgstr "已绑手机"
+
+#: admin
+msgid "未绑手机"
+msgstr "未绑手机"
+
+#: admin
+msgid "停用账号"
+msgstr "停用账号"
+
+#: admin
+msgid "恢复账号"
+msgstr "恢复账号"
+
+#: admin
+msgid "最近一次"
+msgstr "最近一次"
+
+#: admin
+msgid "登录次数"
+msgstr "登录次数"
+
+#: admin
+msgid "会员档案"
+msgstr "会员档案"
+
+#: admin
+msgid "网站登录"
+msgstr "网站登录"
+
+#: admin
+msgid "下发时间"
+msgstr "下发时间"
+
+#: admin
+msgid "接收对象"
+msgstr "接收对象"
+
+#: admin
+msgid "会员结构"
+msgstr "会员结构"
+
+#: admin
+msgid "等级分布"
+msgstr "等级分布"
+
+#: admin
+msgid "重置密码"
+msgstr "重置密码"
+
+#: admin
+msgid "已付订单"
+msgstr "已付订单"
+
+#: admin
+msgid "实付金额"
+msgstr "实付金额"
+
+#: admin
+msgid "购得图案"
+msgstr "购得图案"
+
+#: admin
+msgid "运营记录"
+msgstr "运营记录"
+
+#: admin
+msgid "保存记录"
+msgstr "保存记录"
+
+#: admin
+msgid "全部会员"
+msgstr "全部会员"
+
+#: admin
+msgid "预览人数"
+msgstr "预览人数"
+
+#: admin
+msgid "组织管理"
+msgstr "组织管理"
+
+#: admin
+msgid "部门名称"
+msgstr "部门名称"
+
+#: admin
+msgid "联系电话"
+msgstr "联系电话"
+
+#: admin
+msgid "岗位名称"
+msgstr "岗位名称"
+
+#: admin
+msgid "新增岗位"
+msgstr "新增岗位"
+
+#: admin
+msgid "路由路径"
+msgstr "路由路径"
+
+#: admin
+msgid "菜单权限"
+msgstr "菜单权限"
+
+#: admin
+msgid "新增角色"
+msgstr "新增角色"
+
+#: admin
+msgid "清除搜索"
+msgstr "清除搜索"
+
+#: admin
+msgid "上次执行"
+msgstr "上次执行"
+
+#: admin
+msgid "执行命令"
+msgstr "执行命令"
+
+#: admin
+msgid "新增任务"
+msgstr "新增任务"
+
+#: admin
+msgid "满额包邮"
+msgstr "满额包邮"
+
+#: admin
+msgid "快递配送"
+msgstr "快递配送"
+
+#: admin
+msgid "到店自提"
+msgstr "到店自提"
+
+#: admin
+msgid "同城配送"
+msgstr "同城配送"
+
+#: admin
+msgid "将跳转到"
+msgstr "将跳转到"
+
+#: admin
+msgid "字典名称"
+msgstr "字典名称"
+
+#: admin
+msgid "字典编码"
+msgstr "字典编码"
+
+#: admin
+msgid "字典类型"
+msgstr "字典类型"
+
+#: admin
+msgid "字典数据"
+msgstr "字典数据"
+
+#: admin
+msgid "新增数据"
+msgstr "新增数据"
+
+#: admin
+msgid "新增模板"
+msgstr "新增模板"
+
+#: admin
+msgid "物流公司"
+msgstr "物流公司"
+
+#: admin
+msgid "文件预览"
+msgstr "文件预览"
+
+#: admin
+msgid "上传文件"
+msgstr "上传文件"
+
+#: admin
+msgid "操作系统"
+msgstr "操作系统"
+
+#: admin
+msgid "数据统计"
+msgstr "数据统计"
+
+#: admin
+msgid "商家总数"
+msgstr "商家总数"
+
+#: admin
+msgid "今日订单"
+msgstr "今日订单"
+
+#: admin
+msgid "操作内容"
+msgstr "操作内容"
+
+#: admin
+msgid "启用邮件"
+msgstr "启用邮件"
+
+#: admin
+msgid "快速填充"
+msgstr "快速填充"
+
+#: admin
+msgid "IP定位"
+msgstr "IP定位"
+
+#: admin
+msgid "地图定位"
+msgstr "地图定位"
+
+#: admin
+msgid "定位方式"
+msgstr "定位方式"
+
+#: admin
+msgid "测试定位"
+msgstr "测试定位"
+
+#: admin
+msgid "全部类型"
+msgstr "全部类型"
+
+#: admin
+msgid "删除媒体"
+msgstr "删除媒体"
+
+#: admin
+msgid "媒体总数"
+msgstr "媒体总数"
+
+#: admin
+msgid "占用空间"
+msgstr "占用空间"
+
+#: admin
+msgid "无法预览"
+msgstr "无法预览"
+
+#: admin
+msgid "收起上传"
+msgstr "收起上传"
+
+#: admin
+msgid "上传整包"
+msgstr "上传整包"
+
+#: admin
+msgid "静态产物"
+msgstr "静态产物"
+
+#: admin
+msgid "装入时间"
+msgstr "装入时间"
+
+#: admin
+msgid "确认启用"
+msgstr "确认启用"
+
+#: admin
+msgid "确认停用"
+msgstr "确认停用"
+
+#: admin
+msgid "检查更新"
+msgstr "检查更新"
+
+#: admin
+msgid "整包卸载"
+msgstr "整包卸载"
+
+#: admin
+msgid "安装模块"
+msgstr "安装模块"
+
+#: admin
+msgid "通知场景"
+msgstr "通知场景"
+
+#: admin
+msgid "短信通知"
+msgstr "短信通知"
+
+#: admin
+msgid "通知模板"
+msgstr "通知模板"
+
+#: admin
+msgid "新增场景"
+msgstr "新增场景"
+
+#: admin
+msgid "积分汇率"
+msgstr "积分汇率"
+
+#: admin
+msgid "短信签名"
+msgstr "短信签名"
+
+#: admin
+msgid "全部状态"
+msgstr "全部状态"
+
+#: admin
+msgid "通道配置"
+msgstr "通道配置"
+
+#: admin
+msgid "刷新状态"
+msgstr "刷新状态"
+
+#: admin
+msgid "发送测试"
+msgstr "发送测试"
+
+#: admin
+msgid "发送记录"
+msgstr "发送记录"
+
+#: admin
+msgid "新增配置"
+msgstr "新增配置"
+
+#: admin
+msgid "存储方式"
+msgstr "存储方式"
+
+#: admin
+msgid "发布日期"
+msgstr "发布日期"
+
+#: admin
+msgid "更新说明"
+msgstr "更新说明"
+
+#: admin
+msgid "当前版本"
+msgstr "当前版本"
+
+#: admin
+msgid "立即升级"
+msgstr "立即升级"
+
+#: admin
+msgid "基本信息"
+msgstr "基本信息"
+
+#: admin
+msgid "协议政策"
+msgstr "协议政策"
+
+#: admin
+msgid "导出类型"
+msgstr "导出类型"
+
+#: admin
+msgid "订单数据"
+msgstr "订单数据"
+
+#: admin
+msgid "用户数据"
+msgstr "用户数据"
+
+#: admin
+msgid "商品数据"
+msgstr "商品数据"
+
+#: admin
+msgid "开始导出"
+msgstr "开始导出"
+
+#: admin
+msgid "下载文件"
+msgstr "下载文件"
+
+#: admin
+msgid "生成代码"
+msgstr "生成代码"
+
+#: admin
+msgid "关联订单"
+msgstr "关联订单"
+
+#: admin
+msgid "真实姓名"
+msgstr "真实姓名"
+
+#: admin
+msgid "身份证号"
+msgstr "身份证号"
+
+#: admin
+msgid "审核时间"
+msgstr "审核时间"
+
+#: admin
+msgid "审核通过"
+msgstr "审核通过"
+
+#: admin
+msgid "审核拒绝"
+msgstr "审核拒绝"
+
+#: admin
+msgid "当前人数"
+msgstr "当前人数"
+
+#: admin
+msgid "层级序号"
+msgstr "层级序号"
+
+#: admin
+msgid "新增等级"
+msgstr "新增等级"
+
+#: admin
+msgid "升级规则"
+msgstr "升级规则"
+
+#: admin
+msgid "只升不降"
+msgstr "只升不降"
+
+#: admin
+msgid "最后登录"
+msgstr "最后登录"
+
+#: admin
+msgid "从未登录"
+msgstr "从未登录"
+
+#: admin
+msgid "编辑会员"
+msgstr "编辑会员"
+
+#: admin
+msgid "充值金额"
+msgstr "充值金额"
+
+#: admin
+msgid "用户充值"
+msgstr "用户充值"
+
+#: admin
+msgid "提现金额"
+msgstr "提现金额"
+
+#: admin
+msgid "实际到账"
+msgstr "实际到账"
+
+#: admin
+msgid "提现方式"
+msgstr "提现方式"
+
+#: admin
+msgid "收款账号"
+msgstr "收款账号"
+
+#: admin
+msgid "用户提现"
+msgstr "用户提现"
+
+#: admin
+msgid "收藏时间"
+msgstr "收藏时间"
+
+#: admin
+msgid "启用多规格"
+msgstr "启用多规格"
+
+#: admin
+msgid "SKU编码"
+msgstr "SKU编码"
+
+#: admin
+msgid "可视化装修"
+msgstr "可视化装修"
+
+#: admin
+msgid "读 / 写"
+msgstr "读 / 写"
+
+#: admin
+msgid "按模块覆盖"
+msgstr "按模块覆盖"
+
+#: admin
+msgid "已采集商品"
+msgstr "已采集商品"
+
+#: admin
+msgid "小程序渠道"
+msgstr "小程序渠道"
+
+#: admin
+msgid "APP渠道"
+msgstr "APP渠道"
+
+#: admin
+msgid "事件KEY"
+msgstr "事件KEY"
+
+#: admin
+msgid "跳转URL"
+msgstr "跳转URL"
+
+#: admin
+msgid "APP设置"
+msgstr "APP设置"
+
+#: admin
+msgid "APP名称"
+msgstr "APP名称"
+
+#: admin
+msgid "APP图标"
+msgstr "APP图标"
+
+#: admin
+msgid "APP版本"
+msgstr "APP版本"
+
+#: admin
+msgid "小程序设置"
+msgstr "小程序设置"
+
+#: admin
+msgid "小程序名称"
+msgstr "小程序名称"
+
+#: admin
+msgid "公众号设置"
+msgstr "公众号设置"
+
+#: admin
+msgid "公众号名称"
+msgstr "公众号名称"
+
+#: admin
+msgid "自定义字段"
+msgstr "自定义字段"
+
+#: admin
+msgid "编辑小工具"
+msgstr "编辑小工具"
+
+#: admin
+msgid "添加小工具"
+msgstr "添加小工具"
+
+#: admin
+msgid "分类/标签"
+msgstr "分类/标签"
+
+#: admin
+msgid "待发货订单"
+msgstr "待发货订单"
+
+#: admin
+msgid "快捷入口："
+msgstr "快捷入口："
+
+#: admin
+msgid "待处理事项"
+msgstr "待处理事项"
+
+#: admin
+msgid "新增菜单项"
+msgstr "新增菜单项"
+
+#: admin
+msgid "未填写描述"
+msgstr "未填写描述"
+
+#: admin
+msgid "选择主题包"
+msgstr "选择主题包"
+
+#: admin
+msgid "未声明兼容"
+msgstr "未声明兼容"
+
+#: admin
+msgid "启用此主题"
+msgstr "启用此主题"
+
+#: admin
+msgid "新增轮播图"
+msgstr "新增轮播图"
+
+#: admin
+msgid "已发布 v"
+msgstr "已发布 v"
+
+#: admin
+msgid "显示倒计时"
+msgstr "显示倒计时"
+
+#: admin
+msgid "页面背景色"
+msgstr "页面背景色"
+
+#: admin
+msgid "自定义内容"
+msgstr "自定义内容"
+
+#: admin
+msgid "从模板创建"
+msgstr "从模板创建"
+
+#: admin
+msgid "图标URL"
+msgstr "图标URL"
+
+#: admin
+msgid "解除黑名单"
+msgstr "解除黑名单"
+
+#: admin
+msgid "拉入黑名单"
+msgstr "拉入黑名单"
+
+#: admin
+msgid "新增管理员"
+msgstr "新增管理员"
+
+#: admin
+msgid "管理员部门"
+msgstr "管理员部门"
+
+#: admin
+msgid "热门搜索："
+msgstr "热门搜索："
+
+#: admin
+msgid "运费(元)"
+msgstr "运费(元)"
+
+#: admin
+msgid "老板控制台"
+msgstr "老板控制台"
+
+#: admin
+msgid "首费(元)"
+msgstr "首费(元)"
+
+#: admin
+msgid "续费(元)"
+msgstr "续费(元)"
+
+#: admin
+msgid "搜索关键词"
+msgstr "搜索关键词"
+
+#: admin
+msgid "新增关键词"
+msgstr "新增关键词"
+
+#: admin
+msgid "PHP版本"
+msgstr "PHP版本"
+
+#: admin
+msgid "数据库版本"
+msgstr "数据库版本"
+
+#: admin
+msgid "服务器软件"
+msgstr "服务器软件"
+
+#: admin
+msgid "今日销售额"
+msgstr "今日销售额"
+
+#: admin
+msgid "发件人名称"
+msgstr "发件人名称"
+
+#: admin
+msgid "QQ 邮箱"
+msgstr "QQ 邮箱"
+
+#: admin
+msgid "账号与授权"
+msgstr "账号与授权"
+
+#: admin
+msgid "被业务引用"
+msgstr "被业务引用"
+
+#: admin
+msgid "未选择文件"
+msgstr "未选择文件"
+
+#: admin
+msgid "未配置清单"
+msgstr "未配置清单"
+
+#: admin
+msgid "业务包整包"
+msgstr "业务包整包"
+
+#: admin
+msgid "小程序通知"
+msgstr "小程序通知"
+
+#: admin
+msgid "APP通知"
+msgstr "APP通知"
+
+#: admin
+msgid "保存失败:"
+msgstr "保存失败:"
+
+#: admin
+msgid "测试失败:"
+msgstr "测试失败:"
+
+#: admin
+msgid "短信服务商"
+msgstr "短信服务商"
+
+#: admin
+msgid "模板 ID"
+msgstr "模板 ID"
+
+#: admin
+msgid "模板变量名"
+msgstr "模板变量名"
+
+#: admin
+msgid "保存并生效"
+msgstr "保存并生效"
+
+#: admin
+msgid "折扣(%)"
+msgstr "折扣(%)"
+
+#: admin
+msgid "登录名之一"
+msgstr "登录名之一"
+
+#: admin
+msgid "充值订单号"
+msgstr "充值订单号"
+
+#: admin
+msgid "用户/账号"
+msgstr "用户/账号"
+
+#: admin
+msgid "暂无技术文档"
+msgstr "暂无技术文档"
+
+#: admin
+msgid "暂无帮助文档"
+msgstr "暂无帮助文档"
+
+#: admin
+msgid "❓ 帮助文档"
+msgstr "❓ 帮助文档"
+
+#: admin
+msgid "API 接口"
+msgstr "API 接口"
+
+#: admin
+msgid "需人工/跳过"
+msgstr "需人工/跳过"
+
+#: admin
+msgid "缺参数/身份"
+msgstr "缺参数/身份"
+
+#: admin
+msgid "按此参数实测"
+msgstr "按此参数实测"
+
+#: admin
+msgid "输入商品链接"
+msgstr "输入商品链接"
+
+#: admin
+msgid "昵称/手机号"
+msgstr "昵称/手机号"
+
+#: admin
+msgid "是否启用客服"
+msgstr "是否启用客服"
+
+#: admin
+msgid "还没有内容块"
+msgstr "还没有内容块"
+
+#: admin
+msgid "+ 添加一项"
+msgstr "+ 添加一项"
+
+#: admin
+msgid "+ 添加一行"
+msgstr "+ 添加一行"
+
+#: admin
+msgid "尚无历史版本"
+msgstr "尚无历史版本"
+
+#: admin
+msgid "还没有写说明"
+msgstr "还没有写说明"
+
+#: admin
+msgid "新建内容类型"
+msgstr "新建内容类型"
+
+#: admin
+msgid "编辑内容类型"
+msgstr "编辑内容类型"
+
+#: admin
+msgid "例：case"
+msgstr "例：case"
+
+#: admin
+msgid "+ 添加字段"
+msgstr "+ 添加字段"
+
+#: admin
+msgid "标题（可空）"
+msgstr "标题（可空）"
+
+#: admin
+msgid "Web服务器"
+msgstr "Web服务器"
+
+#: admin
+msgid "例如：主导航"
+msgstr "例如：主导航"
+
+#: admin
+msgid "还没有菜单。"
+msgstr "还没有菜单。"
+
+#: admin
+msgid "怎么加主题："
+msgstr "怎么加主题："
+
+#: admin
+msgid "简约电商首页"
+msgstr "简约电商首页"
+
+#: admin
+msgid "如: 8px"
+msgstr "如: 8px"
+
+#: admin
+msgid "间隔(ms)"
+msgstr "间隔(ms)"
+
+#: admin
+msgid "HTML内容"
+msgstr "HTML内容"
+
+#: admin
+msgid "全局样式设置"
+msgstr "全局样式设置"
+
+#: admin
+msgid "自定义CSS"
+msgstr "自定义CSS"
+
+#: admin
+msgid "草稿保存成功"
+msgstr "草稿保存成功"
+
+#: admin
+msgid "加载版本失败"
+msgstr "加载版本失败"
+
+#: admin
+msgid "新建装修页面"
+msgstr "新建装修页面"
+
+#: admin
+msgid "如：关于我们"
+msgstr "如：关于我们"
+
+#: admin
+msgid "导入装修配置"
+msgstr "导入装修配置"
+
+#: admin
+msgid "导航图标管理"
+msgstr "导航图标管理"
+
+#: admin
+msgid "暂无下发记录"
+msgstr "暂无下发记录"
+
+#: admin
+msgid "给会员发消息"
+msgstr "给会员发消息"
+
+#: admin
+msgid "导出当前筛选"
+msgstr "导出当前筛选"
+
+#: admin
+msgid "暂无异常登录"
+msgstr "暂无异常登录"
+
+#: admin
+msgid "查看全部日志"
+msgstr "查看全部日志"
+
+#: admin
+msgid "当前筛选结果"
+msgstr "当前筛选结果"
+
+#: admin
+msgid "缓存清理成功"
+msgstr "缓存清理成功"
+
+#: admin
+msgid "清理系统缓存"
+msgstr "清理系统缓存"
+
+#: admin
+msgid "系统配置中心"
+msgstr "系统配置中心"
+
+#: admin
+msgid "新增配送方式"
+msgstr "新增配送方式"
+
+#: admin
+msgid "启用自动跳转"
+msgstr "启用自动跳转"
+
+#: admin
+msgid "默认跳转地址"
+msgstr "默认跳转地址"
+
+#: admin
+msgid "当前设备类型"
+msgstr "当前设备类型"
+
+#: admin
+msgid "自动跳转状态"
+msgstr "自动跳转状态"
+
+#: admin
+msgid "加载配置失败"
+msgstr "加载配置失败"
+
+#: admin
+msgid "配置保存成功"
+msgstr "配置保存成功"
+
+#: admin
+msgid "新增字典类型"
+msgstr "新增字典类型"
+
+#: admin
+msgid "物流公司名称"
+msgstr "物流公司名称"
+
+#: admin
+msgid "新增物流公司"
+msgstr "新增物流公司"
+
+#: admin
+msgid "发送测试邮件"
+msgstr "发送测试邮件"
+
+#: admin
+msgid "定位测试结果"
+msgstr "定位测试结果"
+
+#: admin
+msgid "同步跳转地址"
+msgstr "同步跳转地址"
+
+#: admin
+msgid "单笔最低积分"
+msgstr "单笔最低积分"
+
+#: admin
+msgid "单笔最高积分"
+msgstr "单笔最高积分"
+
+#: admin
+msgid "保存微信配置"
+msgstr "保存微信配置"
+
+#: admin
+msgid "测试支付连接"
+msgstr "测试支付连接"
+
+#: admin
+msgid "保存余额配置"
+msgstr "保存余额配置"
+
+#: admin
+msgid "保存积分配置"
+msgstr "保存积分配置"
+
+#: admin
+msgid "邀请奖励积分"
+msgstr "邀请奖励积分"
+
+#: admin
+msgid "请选择数据表"
+msgstr "请选择数据表"
+
+#: admin
+msgid "如 银卡会员"
+msgstr "如 银卡会员"
+
+#: admin
+msgid "订单号/用户"
+msgstr "订单号/用户"
+
+#: admin
+msgid "📋 复制文档"
+msgstr "📋 复制文档"
+
+#: admin
+msgid "🐛 报告问题"
+msgstr "🐛 报告问题"
+
+#: admin
+msgid "如：颜色、尺寸"
+msgstr "如：颜色、尺寸"
+
+#: admin
+msgid "SKU规格管理"
+msgstr "SKU规格管理"
+
+#: admin
+msgid "从路由同步台账"
+msgstr "从路由同步台账"
+
+#: admin
+msgid "实测未验证接口"
+msgstr "实测未验证接口"
+
+#: admin
+msgid "经典 HTML"
+msgstr "经典 HTML"
+
+#: admin
+msgid "取值 / 公式"
+msgstr "取值 / 公式"
+
+#: admin
+msgid "搜索标题或别名"
+msgstr "搜索标题或别名"
+
+#: admin
+msgid "最近更新的内容"
+msgstr "最近更新的内容"
+
+#: admin
+msgid "近7天销售趋势"
+msgstr "近7天销售趋势"
+
+#: admin
+msgid "数字小的排前面"
+msgstr "数字小的排前面"
+
+#: admin
+msgid "如: 16px"
+msgstr "如: 16px"
+
+#: admin
+msgid "确定回滚到 v"
+msgstr "确定回滚到 v"
+
+#: admin
+msgid "中文 / EN"
+msgstr "中文 / EN"
+
+#: admin
+msgid "EN / 中文"
+msgstr "EN / 中文"
+
+#: admin
+msgid "PC端跳转地址"
+msgstr "PC端跳转地址"
+
+#: admin
+msgid "手机端跳转地址"
+msgstr "手机端跳转地址"
+
+#: admin
+msgid "平板端跳转地址"
+msgstr "平板端跳转地址"
+
+#: admin
+msgid "请选择字典类型"
+msgstr "请选择字典类型"
+
+#: admin
+msgid "已配置，可发信"
+msgstr "已配置，可发信"
+
+#: admin
+msgid "不加密（25）"
+msgstr "不加密（25）"
+
+#: admin
+msgid "高德地图Key"
+msgstr "高德地图Key"
+
+#: admin
+msgid "腾讯地图Key"
+msgstr "腾讯地图Key"
+
+#: admin
+msgid "百度地图Key"
+msgstr "百度地图Key"
+
+#: admin
+msgid "没有匹配的媒体"
+msgstr "没有匹配的媒体"
+
+#: admin
+msgid "标识 / 版本"
+msgstr "标识 / 版本"
+
+#: admin
+msgid "文件 / 体积"
+msgstr "文件 / 体积"
+
+#: admin
+msgid "微信支付商户号"
+msgstr "微信支付商户号"
+
+#: admin
+msgid "API证书路径"
+msgstr "API证书路径"
+
+#: admin
+msgid "保存支付宝配置"
+msgstr "保存支付宝配置"
+
+#: admin
+msgid "短信通道已开通"
+msgstr "短信通道已开通"
+
+#: admin
+msgid "短信通道未开通"
+msgstr "短信通道未开通"
+
+#: admin
+msgid "发一条测试短信"
+msgstr "发一条测试短信"
+
+#: admin
+msgid "允许使用优惠券"
+msgstr "允许使用优惠券"
+
+#: admin
+msgid "注册需短信验证"
+msgstr "注册需短信验证"
+
+#: admin
+msgid "登录需短信验证"
+msgstr "登录需短信验证"
+
+#: admin
+msgid "请输入审核备注"
+msgstr "请输入审核备注"
+
+#: admin
+msgid "请输入等级名称"
+msgstr "请输入等级名称"
+
+#: admin
+msgid "余额 / 积分"
+msgstr "余额 / 积分"
+
+#: admin
+msgid "📝 编辑此文档"
+msgstr "📝 编辑此文档"
+
+#: admin
+msgid "点模块名可筛台账"
+msgstr "点模块名可筛台账"
+
+#: admin
+msgid "+ 新建内容类型"
+msgstr "+ 新建内容类型"
+
+#: admin
+msgid "选项（一行一个，"
+msgstr "选项（一行一个，"
+
+#: admin
+msgid "这个站点上有什么"
+msgstr "这个站点上有什么"
+
+#: admin
+msgid "进入配置中心 →"
+msgstr "进入配置中心 →"
+
+#: admin
+msgid "图标类名或URL"
+msgstr "图标类名或URL"
+
+#: admin
+msgid "加载登录日志失败"
+msgstr "加载登录日志失败"
+
+#: admin
+msgid "近 30 天新增"
+msgstr "近 30 天新增"
+
+#: admin
+msgid "被反复尝试的账号"
+msgstr "被反复尝试的账号"
+
+#: admin
+msgid "当前访问设备测试"
+msgstr "当前访问设备测试"
+
+#: admin
+msgid "付款后发图到邮箱"
+msgstr "付款后发图到邮箱"
+
+#: admin
+msgid "不是邮箱登录密码"
+msgstr "不是邮箱登录密码"
+
+#: admin
+msgid "三步弄好发件邮箱"
+msgstr "三步弄好发件邮箱"
+
+#: admin
+msgid "搜索文件名或路径"
+msgstr "搜索文件名或路径"
+
+#: admin
+msgid "选择整包 zip"
+msgstr "选择整包 zip"
+
+#: admin
+msgid "选择 zip 包"
+msgstr "选择 zip 包"
+
+#: admin
+msgid "是否启用余额支付"
+msgstr "是否启用余额支付"
+
+#: admin
+msgid "是否启用积分支付"
+msgstr "是否启用积分支付"
+
+#: admin
+msgid "获取支付配置失败"
+msgstr "获取支付配置失败"
+
+#: admin
+msgid "下载功能(模拟)"
+msgstr "下载功能(模拟)"
+
+#: admin
+msgid "数字越大级别越高"
+msgstr "数字越大级别越高"
+
+#: admin
+msgid "预检未通过，见下方原因"
+msgstr "预检未通过，见下方原因"
+
+#: admin
+msgid "加载技术文档..."
+msgstr "加载技术文档..."
+
+#: admin
+msgid "加载帮助文档..."
+msgstr "加载帮助文档..."
+
+#: admin
+msgid "📚 查看完整文档"
+msgstr "📚 查看完整文档"
+
+#: admin
+msgid "📖 完整技术文档"
+msgstr "📖 完整技术文档"
+
+#: admin
+msgid "只有一个子项的分组"
+msgstr "只有一个子项的分组"
+
+#: admin
+msgid "批量实测用谁的身份"
+msgstr "批量实测用谁的身份"
+
+#: admin
+msgid "已通过（人工确认）"
+msgstr "已通过（人工确认）"
+
+#: admin
+msgid "Android包名"
+msgstr "Android包名"
+
+#: admin
+msgid "针 / 色 / 克"
+msgstr "针 / 色 / 克"
+
+#: admin
+msgid "关于/帮助等独立页"
+msgstr "关于/帮助等独立页"
+
+#: admin
+msgid "显示在导航上的文字"
+msgstr "显示在导航上的文字"
+
+#: admin
+msgid "下新建目录，放一份"
+msgstr "下新建目录，放一份"
+
+#: admin
+msgid "目录覆盖同名视图。"
+msgstr "目录覆盖同名视图。"
+
+#: admin
+msgid "搜索页面名称/标识"
+msgstr "搜索页面名称/标识"
+
+#: admin
+msgid "LOGO图片URL"
+msgstr "LOGO图片URL"
+
+#: admin
+msgid "未找到匹配的配置项"
+msgstr "未找到匹配的配置项"
+
+#: admin
+msgid "（自动跳转已禁用）"
+msgstr "（自动跳转已禁用）"
+
+#: admin
+msgid "管理员/模块/内容"
+msgstr "管理员/模块/内容"
+
+#: admin
+msgid "TLLOS 花型库"
+msgstr "TLLOS 花型库"
+
+#: admin
+msgid "同 SMTP 账号"
+msgstr "同 SMTP 账号"
+
+#: admin
+msgid "收件人看到的发件人"
+msgstr "收件人看到的发件人"
+
+#: admin
+msgid "请输入百度地图AK"
+msgstr "请输入百度地图AK"
+
+#: admin
+msgid "预检通过，可以安装"
+msgstr "预检通过，可以安装"
+
+#: admin
+msgid "区域 Region"
+msgstr "区域 Region"
+
+#: admin
+msgid "给会员设置登录密码"
+msgstr "给会员设置登录密码"
+
+#: admin
+msgid "TLLOS 站点平台"
+msgstr "TLLOS 站点平台"
+
+#: admin
+msgid "TLLOS 管理后台"
+msgstr "TLLOS 管理后台"
+
+#: admin
+msgid "（仅已发布对外可见）"
+msgstr "（仅已发布对外可见）"
+
+#: admin
+msgid "清除密码（改为公开）"
+msgstr "清除密码（改为公开）"
+
+#: admin
+msgid "显示在块顶部的小标题"
+msgstr "显示在块顶部的小标题"
+
+#: admin
+msgid "先在左边选一个菜单。"
+msgstr "先在左边选一个菜单。"
+
+#: admin
+msgid "输入自定义CSS样式"
+msgstr "输入自定义CSS样式"
+
+#: admin
+msgid "该组件暂无可编辑属性"
+msgstr "该组件暂无可编辑属性"
+
+#: admin
+msgid "例：会员等级权益说明"
+msgstr "例：会员等级权益说明"
+
+#: admin
+msgid "：在腾讯企业邮后台给"
+msgstr "：在腾讯企业邮后台给"
+
+#: admin
+msgid "邮件配置（SMTP）"
+msgstr "邮件配置（SMTP）"
+
+#: admin
+msgid "请输入腾讯地图Key"
+msgstr "请输入腾讯地图Key"
+
+#: admin
+msgid "还没配置模块市场地址"
+msgstr "还没配置模块市场地址"
+
+#: admin
+msgid "受保护，不可整体停用"
+msgstr "受保护，不可整体停用"
+
+#: admin
+msgid "如：充值/消费/活动"
+msgstr "如：充值/消费/活动"
+
+#: admin
+msgid "文档内容已复制到剪贴板"
+msgstr "文档内容已复制到剪贴板"
+
+#: admin
+msgid "接口配置 · 人工销账"
+msgstr "接口配置 · 人工销账"
+
+#: admin
+msgid "已设密码，留空则不修改"
+msgstr "已设密码，留空则不修改"
+
+#: admin
+msgid "保存后该内容变回公开。"
+msgstr "保存后该内容变回公开。"
+
+#: admin
+msgid "前台显示（生成参数表）"
+msgstr "前台显示（生成参数表）"
+
+#: admin
+msgid "可筛选（前台出筛选项）"
+msgstr "可筛选（前台出筛选项）"
+
+#: admin
+msgid "未找到匹配的功能或配置"
+msgstr "未找到匹配的功能或配置"
+
+#: admin
+msgid "刷新本页即可看到新主题"
+msgstr "刷新本页即可看到新主题"
+
+#: admin
+msgid "JSON格式的页面配置"
+msgstr "JSON格式的页面配置"
+
+#: admin
+msgid "手机/邮箱/IP/昵称"
+msgstr "手机/邮箱/IP/昵称"
+
+#: admin
+msgid "同一 IP 下多个账号"
+msgstr "同一 IP 下多个账号"
+
+#: admin
+msgid "确定要清理系统缓存吗？"
+msgstr "确定要清理系统缓存吗？"
+
+#: admin
+msgid "SSL（常用 465）"
+msgstr "SSL（常用 465）"
+
+#: admin
+msgid "TLS（常用 587）"
+msgstr "TLS（常用 587）"
+
+#: admin
+msgid "（不是 QQ 密码）。"
+msgstr "（不是 QQ 密码）。"
+
+#: admin
+msgid "应用ID(APPID)"
+msgstr "应用ID(APPID)"
+
+#: admin
+msgid "自定义 HTTP 网关"
+msgstr "自定义 HTTP 网关"
+
+#: admin
+msgid "消费 1 元得 1 分"
+msgstr "消费 1 元得 1 分"
+
+#: admin
+msgid "请先添加规格名称和规格值"
+msgstr "请先添加规格名称和规格值"
+
+#: admin
+msgid "别名（URL 访问路径）"
+msgstr "别名（URL 访问路径）"
+
+#: admin
+msgid "定时发布需要填写发布时间"
+msgstr "定时发布需要填写发布时间"
+
+#: admin
+msgid "把现有 HTML 转成块"
+msgstr "把现有 HTML 转成块"
+
+#: admin
+msgid "已放置（按顺序从上到下）"
+msgstr "已放置（按顺序从上到下）"
+
+#: admin
+msgid "手机 / 邮箱 / 昵称"
+msgstr "手机 / 邮箱 / 昵称"
+
+#: admin
+msgid "填你自己的邮箱，收到即通"
+msgstr "填你自己的邮箱，收到即通"
+
+#: admin
+msgid "全新架构 · 独立知识产权"
+msgstr "全新架构 · 独立知识产权"
+
+#: admin
+msgid "这一版与当前内容完全一致。"
+msgstr "这一版与当前内容完全一致。"
+
+#: admin
+msgid "如: 0 0 20px 0"
+msgstr "如: 0 0 20px 0"
+
+#: admin
+msgid "有未保存的修改，确定离开？"
+msgstr "有未保存的修改，确定离开？"
+
+#: admin
+msgid "将JSON文件拖到此处，或"
+msgstr "将JSON文件拖到此处，或"
+
+#: admin
+msgid "17大模块 · 多商户商城"
+msgstr "17大模块 · 多商户商城"
+
+#: admin
+msgid "逗号分隔，如：老客户,批发"
+msgstr "逗号分隔，如：老客户,批发"
+
+#: admin
+msgid "发布/编辑他人/删除/上传"
+msgstr "发布/编辑他人/删除/上传"
+
+#: admin
+msgid "如：*/5 * * * *"
+msgstr "如：*/5 * * * *"
+
+#: admin
+msgid "接收测试的 11 位手机号"
+msgstr "接收测试的 11 位手机号"
+
+#: admin
+msgid "手机号 / 场景 / 原因"
+msgstr "手机号 / 场景 / 原因"
+
+#: admin
+msgid "同一时间只生效一条启用配置"
+msgstr "同一时间只生效一条启用配置"
+
+#: admin
+msgid "手机号 / 邮箱 / 昵称"
+msgstr "手机号 / 邮箱 / 昵称"
+
+#: admin
+msgid "路径 / 控制器 / 方法名"
+msgstr "路径 / 控制器 / 方法名"
+
+#: admin
+msgid "定制已保存，前台刷新即可看到"
+msgstr "定制已保存，前台刷新即可看到"
+
+#: admin
+msgid "点击中间预览区的组件进行编辑"
+msgstr "点击中间预览区的组件进行编辑"
+
+#: admin
+msgid "暂无装修页面，点击右上角创建"
+msgstr "暂无装修页面，点击右上角创建"
+
+#: admin
+msgid "tllos.com 企业邮箱"
+msgstr "tllos.com 企业邮箱"
+
+#: admin
+msgid "留空表示不修改已保存的密钥。"
+msgstr "留空表示不修改已保存的密钥。"
+
+#: admin
+msgid "登录名之一，也是找回密码通道"
+msgstr "登录名之一，也是找回密码通道"
+
+#: admin
+msgid "文档加载失败，请检查网络连接。"
+msgstr "文档加载失败，请检查网络连接。"
+
+#: admin
+msgid "[tllos] 模块页面缺失："
+msgstr "[tllos] 模块页面缺失："
+
+#: admin
+msgid "HTML 仍被旧前台/检索读取"
+msgstr "HTML 仍被旧前台/检索读取"
+
+#: admin
+msgid "例：pattern_width"
+msgstr "例：pattern_width"
+
+#: admin
+msgid "暂无组件，从左侧组件库点击添加"
+msgstr "暂无组件，从左侧组件库点击添加"
+
+#: admin
+msgid "如：about，用于URL访问"
+msgstr "如：about，用于URL访问"
+
+#: admin
+msgid "等级分布 · 近 30 天新增"
+msgstr "等级分布 · 近 30 天新增"
+
+#: admin
+msgid "登录与风控 · 近 24 小时"
+msgstr "登录与风控 · 近 24 小时"
+
+#: admin
+msgid "出于安全不回显，要改就重填一次"
+msgstr "出于安全不回显，要改就重填一次"
+
+#: admin
+msgid "请输入高德地图Web服务Key"
+msgstr "请输入高德地图Web服务Key"
+
+#: admin
+msgid "内容过长，只显示前 400 行。"
+msgstr "内容过长，只显示前 400 行。"
+
+#: admin
+msgid "已回滚到草稿，正在重新加载..."
+msgstr "已回滚到草稿，正在重新加载..."
+
+#: admin
+msgid "谁介绍来的、投诉记录、特殊约定…"
+msgstr "谁介绍来的、投诉记录、特殊约定…"
+
+#: admin
+msgid "无法识别设备类型时的默认跳转地址"
+msgstr "无法识别设备类型时的默认跳转地址"
+
+#: admin
+msgid "配置地图Key后使用地图精确定位"
+msgstr "配置地图Key后使用地图精确定位"
+
+#: admin
+msgid "欢迎使用 TLLOS 商城管理系统"
+msgstr "欢迎使用 TLLOS 商城管理系统"
+
+#: admin
+msgid "欢迎使用 TLLOS 站点管理后台"
+msgstr "欢迎使用 TLLOS 站点管理后台"
+
+#: admin
+msgid "。装好不会自动启用，先看配色再切。"
+msgstr "。装好不会自动启用，先看配色再切。"
+
+#: admin
+msgid "只能上传JSON格式的装修配置文件"
+msgstr "只能上传JSON格式的装修配置文件"
+
+#: admin
+msgid "配置后用户可精准定位并自动保存地址"
+msgstr "配置后用户可精准定位并自动保存地址"
+
+#: admin
+msgid "配置格式验证通过，可以进行支付测试"
+msgstr "配置格式验证通过，可以进行支付测试"
+
+#: admin
+msgid "6-64 位，告诉会员后让他自己改"
+msgstr "6-64 位，告诉会员后让他自己改"
+
+#: admin
+msgid "为什么跳过、失败原因、依赖什么数据…"
+msgstr "为什么跳过、失败原因、依赖什么数据…"
+
+#: admin
+msgid "已设密码，不回显。填写新密码可替换。"
+msgstr "已设密码，不回显。填写新密码可替换。"
+
+#: admin
+msgid "这个区域还空着，右边挑一个组件加进来"
+msgstr "这个区域还空着，右边挑一个组件加进来"
+
+#: admin
+msgid "整站内容与资源口径，不含商城交易数据"
+msgstr "整站内容与资源口径，不含商城交易数据"
+
+#: admin
+msgid "例如 primary（留空自动生成）"
+msgstr "例如 primary（留空自动生成）"
+
+#: admin
+msgid "上传主题包（.zip），包内顶层要有"
+msgstr "上传主题包（.zip），包内顶层要有"
+
+#: admin
+msgid "开启后，访问根目录自动识别设备并跳转"
+msgstr "开启后，访问根目录自动识别设备并跳转"
+
+#: admin
+msgid "PC浏览器用户访问根目录时跳转的地址"
+msgstr "PC浏览器用户访问根目录时跳转的地址"
+
+#: admin
+msgid "平板浏览器用户访问根目录时跳转的地址"
+msgstr "平板浏览器用户访问根目录时跳转的地址"
+
+#: admin
+msgid "开「客户端专用密码」，用它当授权码。"
+msgstr "开「客户端专用密码」，用它当授权码。"
+
+#: admin
+msgid "模板里验证码变量叫什么就填什么，默认"
+msgstr "模板里验证码变量叫什么就填什么，默认"
+
+#: admin
+msgid "未启用多规格，商品将使用统一价格和库存"
+msgstr "未启用多规格，商品将使用统一价格和库存"
+
+#: admin
+msgid "如: 周一至周日 9:00-21:00"
+msgstr "如: 周一至周日 9:00-21:00"
+
+#: admin
+msgid "到点后由后台调度器每分钟自动转为已发布"
+msgstr "到点后由后台调度器每分钟自动转为已发布"
+
+#: admin
+msgid "标识与类型不可改（改了就换了一个字段）"
+msgstr "标识与类型不可改（改了就换了一个字段）"
+
+#: admin
+msgid "例：pattern_width * 4"
+msgstr "例：pattern_width * 4"
+
+#: admin
+msgid "简洁大气的电商首页风格，适合综合类商城"
+msgstr "简洁大气的电商首页风格，适合综合类商城"
+
+#: admin
+msgid "短信后台审核通过的签名，如：福多多针织"
+msgstr "短信后台审核通过的签名，如：福多多针织"
+
+#: admin
+msgid "当前类型还没有数字字段，先加一个数字字段"
+msgstr "当前类型还没有数字字段，先加一个数字字段"
+
+#: admin
+msgid "请先填写AppID、应用私钥和支付宝公钥"
+msgstr "请先填写AppID、应用私钥和支付宝公钥"
+
+#: admin
+msgid "整站接口总台账 · 逐条实测 · 逐一销账"
+msgstr "整站接口总台账 · 逐条实测 · 逐一销账"
+
+#: admin
+msgid "标识用小写字母开头，只能小写字母数字下划线"
+msgstr "标识用小写字母开头，只能小写字母数字下划线"
+
+#: admin
+msgid "确定发布当前草稿？发布后前台将显示最新配置"
+msgstr "确定发布当前草稿？发布后前台将显示最新配置"
+
+#: admin
+msgid "关掉后系统不发任何邮件，忘记密码只能找客服"
+msgstr "关掉后系统不发任何邮件，忘记密码只能找客服"
+
+#: admin
+msgid "未配置地图Key时使用IP定位（精度较低）"
+msgstr "未配置地图Key时使用IP定位（精度较低）"
+
+#: admin
+msgid "上传 zip → 先预检 → 通过后才落地"
+msgstr "上传 zip → 先预检 → 通过后才落地"
+
+#: admin
+msgid "支持 HTML；切到「内容块」可用结构化编辑"
+msgstr "支持 HTML；切到「内容块」可用结构化编辑"
+
+#: admin
+msgid "尚无历史版本，保存一次后即可看到变化前的快照"
+msgstr "尚无历史版本，保存一次后即可看到变化前的快照"
+
+#: admin
+msgid "Laravel 11 + Vue3 全新架构"
+msgstr "Laravel 11 + Vue3 全新架构"
+
+#: admin
+msgid "H5 + 小程序 + Flutter APK"
+msgstr "H5 + 小程序 + Flutter APK"
+
+#: admin
+msgid "只帮你填服务器和端口，账号和授权码仍要自己填"
+msgstr "只帮你填服务器和端口，账号和授权码仍要自己填"
+
+#: admin
+msgid "发出的是真实短信，按你的短信服务商资费计费。"
+msgstr "发出的是真实短信，按你的短信服务商资费计费。"
+
+#: admin
+msgid "/page/about 或 https://…"
+msgstr "/page/about 或 https://…"
+
+#: admin
+msgid "前台刷新即可看到；整页缓存会在保存时自动失效。"
+msgstr "前台刷新即可看到；整页缓存会在保存时自动失效。"
+
+#: admin
+msgid "手机浏览器用户访问根目录时跳转的地址（H5端）"
+msgstr "手机浏览器用户访问根目录时跳转的地址（H5端）"
+
+#: admin
+msgid "选择数据表，自动生成控制器、模型、迁移文件代码"
+msgstr "选择数据表，自动生成控制器、模型、迁移文件代码"
+
+#: admin
+msgid "设置后这个账号立刻能登录，旧登录状态全部失效。"
+msgstr "设置后这个账号立刻能登录，旧登录状态全部失效。"
+
+#: admin
+msgid "私有内容不出现在前台列表、sitemap 与搜索"
+msgstr "私有内容不出现在前台列表、sitemap 与搜索"
+
+#: admin
+msgid "验证码模板 ID，如 SMS_123456789"
+msgstr "验证码模板 ID，如 SMS_123456789"
+
+#: admin
+msgid "筛选"
+msgstr "筛选"
+
+#: admin
+msgid "分销"
+msgstr "分销"
+
+#: admin
+msgid "分销商品"
+msgstr "分销商品"
+
+#: admin
+msgid "分销概览"
+msgstr "分销概览"
+
+#: admin
+msgid "分销申请"
+msgstr "分销申请"
+
+#: admin
+msgid "分销等级"
+msgstr "分销等级"
+
+#: admin
+msgid "分销订单"
+msgstr "分销订单"
+
+#: admin
+msgid "分销设置"
+msgstr "分销设置"
+
+#: admin
+msgid "分销商"
+msgstr "分销商"
+
+#: admin
+msgid "商家"
+msgstr "商家"
+
+#: admin
+msgid "商家分类"
+msgstr "商家分类"
+
+#: admin
+msgid "商家列表"
+msgstr "商家列表"
+
+#: admin
+msgid "商家权限"
+msgstr "商家权限"
+
+#: admin
+msgid "商家等级"
+msgstr "商家等级"
+
+#: admin
+msgid "商家菜单"
+msgstr "商家菜单"
+
+#: admin
+msgid "拼团开团"
+msgstr "拼团开团"
+
+#: admin
+msgid "收款总览"
+msgstr "收款总览"
+
+#: admin
+msgid "旧版文章"
+msgstr "旧版文章"
+
+#: admin
+msgid "结算记录"
+msgstr "结算记录"
+
+#: admin
+msgid "营销"
+msgstr "营销"
+
+#: admin
+msgid "订单售后"
+msgstr "订单售后"
+
+#: admin
+msgid "订单日志"
+msgstr "订单日志"
+
+#: admin
+msgid "财务"
+msgstr "财务"
+
+#: admin
+msgid "退款记录"
+msgstr "退款记录"
+
+#: admin
+msgid "下载凭证"
+msgstr "下载凭证"
+
+#: admin
+msgid "商品SKU"
+msgstr "商品SKU"
+
+#: admin
+msgid "商品类型"
+msgstr "商品类型"
+
+#: admin
+msgid "商品评价"
+msgstr "商品评价"
+
+#: admin
+msgid "待付款"
+msgstr "待付款"
+
+#: admin
+msgid "待发货"
+msgstr "待发货"
+
+#: admin
+msgid "待收货"
+msgstr "待收货"
+
+#: admin
+msgid "待评价"
+msgstr "待评价"
+
+#: admin
+msgid "已完成"
+msgstr "已完成"
+
+#: admin
+msgid "已发货"
+msgstr "已发货"
+
+#: admin
+msgid "已签收"
+msgstr "已签收"
+
+#: admin
+msgid "已关闭"
+msgstr "已关闭"
+
+#: admin
+msgid "已取消"
+msgstr "已取消"
+
+#: admin
+msgid "退款中"
+msgstr "退款中"
+
+#: admin
+msgid "已退款"
+msgstr "已退款"
+
+#: admin
+msgid "退款申请"
+msgstr "退款申请"
+
+#: admin
+msgid "部分退款"
+msgstr "部分退款"
+
+#: admin
+msgid "已支付"
+msgstr "已支付"
+
+#: admin
+msgid "未支付"
+msgstr "未支付"
+
+#: admin
+msgid "已收货"
+msgstr "已收货"
+
+#: admin
+msgid "待审核"
+msgstr "待审核"
+
+#: admin
+msgid "待审批"
+msgstr "待审批"
+
+#: admin
+msgid "已通过"
+msgstr "已通过"
+
+#: admin
+msgid "已拒绝"
+msgstr "已拒绝"
+
+#: admin
+msgid "已驳回"
+msgstr "已驳回"
+
+#: admin
+msgid "已删除"
+msgstr "已删除"
+
+#: admin
+msgid "已隐藏"
+msgstr "已隐藏"
+
+#: admin
+msgid "已停用"
+msgstr "已停用"
+
+#: admin
+msgid "已启用"
+msgstr "已启用"
+
+#: admin
+msgid "已发布"
+msgstr "已发布"
+
+#: admin
+msgid "未发布"
+msgstr "未发布"
+
+#: admin
+msgid "待发布"
+msgstr "待发布"
+
+#: admin
+msgid "审核中"
+msgstr "审核中"
+
+#: admin
+msgid "未通过"
+msgstr "未通过"
+
+#: admin
+msgid "正常"
+msgstr "正常"
+
+#: admin
+msgid "异常"
+msgstr "异常"
+
+#: admin
+msgid "冻结"
+msgstr "冻结"
+
+#: admin
+msgid "已冻结"
+msgstr "已冻结"
+
+#: admin
+msgid "已解冻"
+msgstr "已解冻"
+
+#: admin
+msgid "待打款"
+msgstr "待打款"
+
+#: admin
+msgid "已打款"
+msgstr "已打款"
+
+#: admin
+msgid "打款中"
+msgstr "打款中"
+
+#: admin
+msgid "待结算"
+msgstr "待结算"
+
+#: admin
+msgid "已结算"
+msgstr "已结算"
+
+#: admin
+msgid "待提现"
+msgstr "待提现"
+
+#: admin
+msgid "已提现"
+msgstr "已提现"
+
+#: admin
+msgid "待入账"
+msgstr "待入账"
+
+#: admin
+msgid "已入账"
+msgstr "已入账"
+
+#: admin
+msgid "充值成功"
+msgstr "充值成功"
+
+#: admin
+msgid "充值失败"
+msgstr "充值失败"
+
+#: admin
+msgid "全部"
+msgstr "全部"
+
+#: admin
+msgid "全部订单"
+msgstr "全部订单"
+
+#: admin
+msgid "全部商品"
+msgstr "全部商品"
+
+#: admin
+msgid "批量删除"
+msgstr "批量删除"
+
+#: admin
+msgid "批量操作"
+msgstr "批量操作"
+
+#: admin
+msgid "确认删除"
+msgstr "确认删除"
+
+#: admin
+msgid "删除成功"
+msgstr "删除成功"
+
+#: admin
+msgid "保存成功"
+msgstr "保存成功"
+
+#: admin
+msgid "操作成功"
+msgstr "操作成功"
+
+#: admin
+msgid "提交成功"
+msgstr "提交成功"
+
+#: admin
+msgid "提交失败"
+msgstr "提交失败"
+
+#: admin
+msgid "更新成功"
+msgstr "更新成功"
+
+#: admin
+msgid "登录成功"
+msgstr "登录成功"
+
+#: admin
+msgid "登录失败"
+msgstr "登录失败"
+
+#: admin
+msgid "网络错误"
+msgstr "网络错误"
+
+#: admin
+msgid "请求失败"
+msgstr "请求失败"
+
+#: admin
+msgid "未知错误"
+msgstr "未知错误"
+
+#: admin
+msgid "无权限"
+msgstr "无权限"
+
+#: admin
+msgid "暂无数据"
+msgstr "暂无数据"
+
+#: admin
+msgid "加载中..."
+msgstr "加载中..."
+
+#: admin
+msgid "加载中"
+msgstr "加载中"
+
+#: admin
+msgid "引用"
+msgstr "引用"
+
+#: admin
+msgid "商品信息"
+msgstr "商品信息"
+
+#: admin
+msgid "改价"
+msgstr "改价"
+
+#: admin
+msgid "推荐"
+msgstr "推荐"
+
+#: admin
+msgid "发货"
+msgstr "发货"
+
+#: admin
+msgid "会员列表"
+msgstr "会员列表"
+
+#: admin
+msgid "会员总数"
+msgstr "会员总数"
+
+#: admin
+msgid "近7日新增"
+msgstr "近7日新增"
+
+#: admin
+msgid "7日登录活跃"
+msgstr "7日登录活跃"
+
+#: admin
+msgid "已绑邮箱"
+msgstr "已绑邮箱"
+
+#: admin
+msgid "付费会员"
+msgstr "付费会员"
+
+#: admin
+msgid "累计消费额"
+msgstr "累计消费额"
+
+#: admin
+msgid "银卡会员"
+msgstr "银卡会员"
+
+#: admin
+msgid "金卡会员"
+msgstr "金卡会员"
+
+#: admin
+msgid "合计"
+msgstr "合计"
+
+#: admin
+msgid "优惠券管理"
+msgstr "优惠券管理"
+
+#: admin
+msgid "优惠券总数"
+msgstr "优惠券总数"
+
+#: admin
+msgid "开启中"
+msgstr "开启中"
+
+#: admin
+msgid "总领取数"
+msgstr "总领取数"
+
+#: admin
+msgid "总使用数"
+msgstr "总使用数"
+
+#: admin
+msgid "发放/领取"
+msgstr "发放/领取"
+
+#: admin
+msgid "每人限领"
+msgstr "每人限领"
+
+#: admin
+msgid "有效期"
+msgstr "有效期"
+
+#: admin
+msgid "新客立减"
+msgstr "新客立减"
+
+#: admin
+msgid "已使用"
+msgstr "已使用"
+
+#: admin
+msgid "领取记录"
+msgstr "领取记录"
+
+#: admin
+msgid "开启"
+msgstr "开启"
+
+#: admin
+msgid "待退货"
+msgstr "待退货"
+
+#: admin
+msgid "售后原因"
+msgstr "售后原因"
+
+#: admin
+msgid "退款金额"
+msgstr "退款金额"
+
+#: admin
+msgid "退货物流"
+msgstr "退货物流"
+
+#: admin
+msgid "申请时间"
+msgstr "申请时间"
+
+#: admin
+msgid "退货退款"
+msgstr "退货退款"
+
+#: admin
+msgid "强制完成"
+msgstr "强制完成"
+
+#: admin
+msgid "地图配置"
+msgstr "地图配置"
+
+#: admin
+msgid "会员中心"
+msgstr "会员中心"
+
+#: admin
+msgid "用户列表"
+msgstr "用户列表"
+
+#: admin
+msgid "商品分类"
+msgstr "商品分类"
+
+#: admin
+msgid "品牌管理"
+msgstr "品牌管理"
+
+#: admin
+msgid "优惠券"
+msgstr "优惠券"
+
+#: admin
+msgid "限时秒杀"
+msgstr "限时秒杀"
+
+#: admin
+msgid "拼团活动"
+msgstr "拼团活动"
+
+#: admin
+msgid "入驻审核"
+msgstr "入驻审核"
+
+#: admin
+msgid "提现管理"
+msgstr "提现管理"
+
+#: admin
+msgid "充值记录"
+msgstr "充值记录"
+
+#: admin
+msgid "账户日志"
+msgstr "账户日志"
+
+#: admin
+msgid "实名认证"
+msgstr "实名认证"
+
+#: admin
+msgid "用户积分"
+msgstr "用户积分"
+
+#: admin
+msgid "用户收藏"
+msgstr "用户收藏"
+
+#: admin
+msgid "媒体库"
+msgstr "媒体库"
+
+#: admin
+msgid "页面装修"
+msgstr "页面装修"
+
+#: admin
+msgid "装修页面"
+msgstr "装修页面"
+
+#: admin
+msgid "模板管理"
+msgstr "模板管理"
+
+#: admin
+msgid "用户等级"
+msgstr "用户等级"
+
+#: admin
+msgid "用户设置"
+msgstr "用户设置"
+
+#: admin
+msgid "交易设置"
+msgstr "交易设置"
+
+#: admin
+msgid "订单设置"
+msgstr "订单设置"
+
+#: admin
+msgid "通知设置"
+msgstr "通知设置"
+
+#: admin
+msgid "基础配置"
+msgstr "基础配置"
+
+#: admin
+msgid "网站设置"
+msgstr "网站设置"
+
+#: admin
+msgid "支付配置"
+msgstr "支付配置"
+
+#: admin
+msgid "物流配置"
+msgstr "物流配置"
+
+#: admin
+msgid "配送方式"
+msgstr "配送方式"
+
+#: admin
+msgid "快递模板"
+msgstr "快递模板"
+
+#: admin
+msgid "短信配置"
+msgstr "短信配置"
+
+#: admin
+msgid "邮件配置"
+msgstr "邮件配置"
+
+#: admin
+msgid "存储设置"
+msgstr "存储设置"
+
+#: admin
+msgid "数据字典"
+msgstr "数据字典"
+
+#: admin
+msgid "热门搜索"
+msgstr "热门搜索"
+
+#: admin
+msgid "地区管理"
+msgstr "地区管理"
+
+#: admin
+msgid "定时任务"
+msgstr "定时任务"
+
+#: admin
+msgid "渠道配置"
+msgstr "渠道配置"
+
+#: admin
+msgid "系统缓存"
+msgstr "系统缓存"
+
+#: admin
+msgid "系统信息"
+msgstr "系统信息"
+
+#: admin
+msgid "系统升级"
+msgstr "系统升级"
+
+#: admin
+msgid "操作日志"
+msgstr "操作日志"
+
+#: admin
+msgid "角色管理"
+msgstr "角色管理"
+
+#: admin
+msgid "菜单管理"
+msgstr "菜单管理"
+
+#: admin
+msgid "管理员"
+msgstr "管理员"
+
+#: admin
+msgid "岗位管理"
+msgstr "岗位管理"
+
+#: admin
+msgid "部门管理"
+msgstr "部门管理"
+
+#: admin
+msgid "组织架构"
+msgstr "组织架构"
+
+#: admin
+msgid "代码生成器"
+msgstr "代码生成器"
+
+#: admin
+msgid "数据导出"
+msgstr "数据导出"
+
+#: admin
+msgid "文件管理"
+msgstr "文件管理"
+
+#: admin
+msgid "图文管理"
+msgstr "图文管理"
+
+#: admin
+msgid "归属"
+msgstr "归属"
+
+#: admin
+msgid "依赖"
+msgstr "依赖"
+
+#: admin
+msgid "单个开关"
+msgstr "单个开关"
+
+#: admin
+msgid "平台功能"
+msgstr "平台功能"
+
+#: admin
+msgid "商城"
+msgstr "商城"
+
+#: admin
+msgid "模块市场"
+msgstr "模块市场"
+
+#: admin
+msgid "版本与更新"
+msgstr "版本与更新"
+
+#: admin
+msgid "业务包"
+msgstr "业务包"
+
+#: admin
+msgid "模块明细"
+msgstr "模块明细"
+
+#: admin
+msgid "运行中"
+msgstr "运行中"
+
+#: admin
+msgid "受保护"
+msgstr "受保护"
+
+#: admin
+msgid "来源"
+msgstr "来源"
+
+#: admin
+msgid "标识"
+msgstr "标识"
+
+#: admin
+msgid "启用中"
+msgstr "启用中"
+
+#: admin
+msgid "版权信息"
+msgstr "版权信息"
+
+#: admin
+msgid "模块与业务包"
+msgstr "模块与业务包"
+
+#: admin
+msgid "模块开发中"
+msgstr "模块开发中"
+
+#: admin
+msgid "待安装"
+msgstr "待安装"
+
+#: admin
+msgid "可卸载"
+msgstr "可卸载"
+
+#: admin
+msgid "不兼容"
+msgstr "不兼容"
+
+#: admin
+msgid "当前生效主题"
+msgstr "当前生效主题"
+
+#: admin
+msgid "预览站点"
+msgstr "预览站点"
+
+#: admin
+msgid "设备预览"
+msgstr "设备预览"
+
+#: admin
+msgid "保存并发布"
+msgstr "保存并发布"
+
+#: admin
+msgid "保存草稿"
+msgstr "保存草稿"
+
+#: admin
+msgid "组件"
+msgstr "组件"
+
+#: admin
+msgid "布局"
+msgstr "布局"
+
+#: admin
+msgid "区块"
+msgstr "区块"
+
+#: admin
+msgid "上移一层"
+msgstr "上移一层"
+
+#: admin
+msgid "下移一层"
+msgstr "下移一层"
+
+#: admin
+msgid "复制组件"
+msgstr "复制组件"
+
+#: admin
+msgid "删除组件"
+msgstr "删除组件"
+
+#: admin
+msgid "编辑组件"
+msgstr "编辑组件"
+
+#: admin
+msgid "添加组件"
+msgstr "添加组件"
+
+#: admin
+msgid "页面设置"
+msgstr "页面设置"
+
+#: admin
+msgid "站点设置"
+msgstr "站点设置"
+
+#: admin
+msgid "主题设置"
+msgstr "主题设置"
+
+#: admin
+msgid "语言"
+msgstr "语言"
+
+#: admin
+msgid "语言切换"
+msgstr "语言切换"
+
+#: admin
+msgid "中文"
+msgstr "中文"
+
+#: admin
+msgid "英文"
+msgstr "英文"
+
+#: admin
+msgid "已翻译"
+msgstr "已翻译"
+
+#: admin
+msgid "未翻译"
+msgstr "未翻译"
+
+#: admin
+msgid "内容语言"
+msgstr "内容语言"
+
+#: admin
+msgid "默认语言"
+msgstr "默认语言"
+
+#: admin
+msgid "必填项"
+msgstr "必填项"
+
+#: admin
+msgid "选填项"
+msgstr "选填项"
+
+#: admin
+msgid "字段值"
+msgstr "字段值"
+
+#: admin
+msgid "排序值"
+msgstr "排序值"
+
+#: admin
+msgid "权重"
+msgstr "权重"
+
+#: admin
+msgid "备注说明"
+msgstr "备注说明"
+
+#: admin
+msgid "保存全部"
+msgstr "保存全部"
+
+#: admin
+msgid "全部保存"
+msgstr "全部保存"
+
+#: admin
+msgid "装修"
+msgstr "装修"
+
+#: admin
+msgid "业务包是可整体摘除的功能集合。停用后相关模块的接口全部卸载，平台的内容、页面、导航、会员不受影响。"
+msgstr "业务包是可整体摘除的功能集合。停用后相关模块的接口全部卸载，平台的内容、页面、导航、会员不受影响。"
+
+#: admin
+msgid "市场清单是空的，或还没配置清单地址。"
+msgstr "市场清单是空的，或还没配置清单地址。"
+
+#: admin
+msgid "这里只做比对，不会自动覆盖核心代码。真升级走服务器上的 php artisan tllos:update， 升级前先 tllos:backup。"
+msgstr "这里只做比对，不会自动覆盖核心代码。真升级走服务器上的 php artisan tllos:update， 升级前先 tllos:backup。"
+
+#: admin
+msgid "一个 zip = 若干模块 + 迁移 + 静态产物"
+msgstr "一个 zip = 若干模块 + 迁移 + 静态产物"
+
+#: admin
+msgid "还没有装业务包。上传一个 zip，站点就多一套功能；卸掉回到纯内容站。"
+msgstr "还没有装业务包。上传一个 zip，站点就多一套功能；卸掉回到纯内容站。"
+
+#: admin
+msgid "预检会读出 module.json、检查依赖、扫描危险函数（exec/eval/system/反引号等直接拒装）、逐文件做 PHP 语法自检。 任何一项不过，服务器上的代码一行都不会变。"
+msgstr "预检会读出 module.json、检查依赖、扫描危险函数（exec/eval/system/反引号等直接拒装）、逐文件做 PHP 语法自检。 任何一项不过，服务器上的代码一行都不会变。"
+
+#: admin
+msgid "管理商城所有页面的装修配置，支持草稿/发布/版本管理"
+msgstr "管理商城所有页面的装修配置，支持草稿/发布/版本管理"
+
+#: admin
+msgid "这里是整站后台：内容、媒体、外观、用户、权限，以及作为模块挂载的商城。下方「站点概览」是整站口径，商城经营数据单独分区展示。"
+msgstr "这里是整站后台：内容、媒体、外观、用户、权限，以及作为模块挂载的商城。下方「站点概览」是整站口径，商城经营数据单独分区展示。"
+
+#: admin
+msgid "PC响应式 / 小程序 / Flutter APK"
+msgstr "PC响应式 / 小程序 / Flutter APK"
+
+#: admin
+msgid "商品 · 订单 · 购物车 · 支付 · 退款 · 售后 · 库存 · 营销 · 分销 · 商户 · 店铺 · 财务"
+msgstr "商品 · 订单 · 购物车 · 支付 · 退款 · 售后 · 库存 · 营销 · 分销 · 商户 · 店铺 · 财务"
+
+#: admin
+msgid "内容 · 首页 · 会员 · 权限 · 系统 · 装修 · 渠道 · 工具（基础功能，不可整体停用）"
+msgstr "内容 · 首页 · 会员 · 权限 · 系统 · 装修 · 渠道 · 工具（基础功能，不可整体停用）"
+
+#: admin
+msgid "内核"
+msgstr "内核"
+
+#: admin
+msgid "后台入口"
+msgstr "后台入口"
+
+#: admin
+msgid "应用市场"
+msgstr "应用市场"
+
+#: admin
+msgid "店铺中心"
+msgstr "店铺中心"
+
+#: admin
+msgid "店铺装修"
+msgstr "店铺装修"
+
+#: admin
+msgid "开发工具"
+msgstr "开发工具"
+
+#: admin
+msgid "支付方式"
+msgstr "支付方式"
+
+#: admin
+msgid "收银台"
+msgstr "收银台"
+
+#: admin
+msgid "公告"
+msgstr "公告"
+
+#: admin
+msgid "内容"
+msgstr "内容"
+
+#: admin
+msgid "首页入口"
+msgstr "首页入口"
+
+#: admin
+msgid "退款"
+msgstr "退款"
+
+#: admin
+msgid "购物车"
+msgstr "购物车"
+
+#: admin
+msgid "生效"
+msgstr "生效"
+
+#: admin
+msgid "未生效"
+msgstr "未生效"
+
+#: admin
+msgid "生效中"
+msgstr "生效中"
+
+#: admin
+msgid "搜索功能或配置（如：商品、订单、支付、地图、短信、物流...）"
+msgstr "搜索功能或配置（如：商品、订单、支付、地图、短信、物流...）"
+
+#: admin
+msgid "这里只做比对，不会自动覆盖核心代码"
+msgstr "这里只做比对，不会自动覆盖核心代码"
+
+#: admin
+msgid "真升级走服务器上的 php artisan tllos:update， 升级前先 tllos:backup"
+msgstr "真升级走服务器上的 php artisan tllos:update， 升级前先 tllos:backup"
+
+#: admin
+msgid "业务包是可整体摘除的功能集合"
+msgstr "业务包是可整体摘除的功能集合"
+
+#: admin
+msgid "停用后相关模块的接口全部卸载，平台的内容、页面、导航、会员不受影响"
+msgstr "停用后相关模块的接口全部卸载，平台的内容、页面、导航、会员不受影响"
+
+#: admin
+msgid "市场清单是空的，或还没配置清单地址"
+msgstr "市场清单是空的，或还没配置清单地址"
+
+#: admin
+msgid "还没有配置更新清单地址（设置项 update_manifest_url）"
+msgstr "还没有配置更新清单地址（设置项 update_manifest_url）"
+
+#: admin
+msgid "还没有装业务包"
+msgstr "还没有装业务包"
+
+#: admin
+msgid "上传一个 zip，站点就多一套功能；卸掉回到纯内容站"
+msgstr "上传一个 zip，站点就多一套功能；卸掉回到纯内容站"
+
+#: admin
+msgid "这里是整站后台：内容、媒体、外观、用户、权限，以及作为模块挂载的商城"
+msgstr "这里是整站后台：内容、媒体、外观、用户、权限，以及作为模块挂载的商城"
+
+#: admin
+msgid "下方「站点概览」是整站口径，商城经营数据单独分区展示"
+msgstr "下方「站点概览」是整站口径，商城经营数据单独分区展示"
+
+#: admin
+msgid "站点默认语言"
+msgstr "站点默认语言"
+
+#: admin
+msgid "启用语言"
+msgstr "启用语言"
+
+#: admin
+msgid "访客直接打开域名时看到的语言；其它语言带前缀访问，如 /en/"
+msgstr "访客直接打开域名时看到的语言；其它语言带前缀访问，如 /en/"
+
+#: admin
+msgid "简体中文为兜底语言，始终启用；未启用的语言访问会直接 404，不会被搜索引擎收录"
+msgstr "简体中文为兜底语言，始终启用；未启用的语言访问会直接 404，不会被搜索引擎收录"
+
+#: admin
+msgid "至少要启用一种语言"
+msgstr "至少要启用一种语言"
+
+#: admin
+msgid "仪表盘"
+msgstr "仪表盘"
+
+#: admin
+msgid "工作台"
+msgstr "工作台"
+
+#: admin
+msgid "外观"
+msgstr "外观"
+
+#: admin
+msgid "用户"
+msgstr "用户"
+
+#: admin
+msgid "设置"
+msgstr "设置"
+
+#: admin
+msgid "权限"
+msgstr "权限"
+
+#: admin
+msgid "工具"
+msgstr "工具"
+
+#: admin
+msgid "模块"
+msgstr "模块"
+
+#: admin
+msgid "首页"
+msgstr "首页"
+
+#: admin
+msgid "总览"
+msgstr "总览"
+
+#: admin
+msgid "概览"
+msgstr "概览"
+
+#: admin
+msgid "技术文档"
+msgstr "技术文档"
+
+#: admin
+msgid "帮助文档"
+msgstr "帮助文档"
+
+#: admin
+msgid "小工具"
+msgstr "小工具"
+
+#: admin
+msgid "站点概览"
+msgstr "站点概览"
+
+#: admin
+msgid "站点定制"
+msgstr "站点定制"
+
+#: admin
+msgid "配置中心"
+msgstr "配置中心"
+
+#: admin
+msgid "系统配置"
+msgstr "系统配置"
+
+#: admin
+msgid "文章管理"
+msgstr "文章管理"
+
+#: admin
+msgid "文章资讯"
+msgstr "文章资讯"
+
+#: admin
+msgid "文章列表"
+msgstr "文章列表"
+
+#: admin
+msgid "文章分类"
+msgstr "文章分类"
+
+#: admin
+msgid "文章标签"
+msgstr "文章标签"
+
+#: admin
+msgid "内容管理"
+msgstr "内容管理"
+
+#: admin
+msgid "内容类型"
+msgstr "内容类型"
+
+#: admin
+msgid "导航管理"
+msgstr "导航管理"
+
+#: admin
+msgid "站点菜单"
+msgstr "站点菜单"
+
+#: admin
+msgid "素材管理"
+msgstr "素材管理"
+
+#: admin
+msgid "评论管理"
+msgstr "评论管理"
+
+#: admin
+msgid "回收站"
+msgstr "回收站"
+
+#: admin
+msgid "版本历史"
+msgstr "版本历史"
+
+#: admin
+msgid "商品管理"
+msgstr "商品管理"
+
+#: admin
+msgid "商品列表"
+msgstr "商品列表"
+
+#: admin
+msgid "规格管理"
+msgstr "规格管理"
+
+#: admin
+msgid "订单管理"
+msgstr "订单管理"
+
+#: admin
+msgid "订单列表"
+msgstr "订单列表"
+
+#: admin
+msgid "售后管理"
+msgstr "售后管理"
+
+#: admin
+msgid "售后申请"
+msgstr "售后申请"
+
+#: admin
+msgid "退款管理"
+msgstr "退款管理"
+
+#: admin
+msgid "商户管理"
+msgstr "商户管理"
+
+#: admin
+msgid "商户列表"
+msgstr "商户列表"
+
+#: admin
+msgid "商家入驻"
+msgstr "商家入驻"
+
+#: admin
+msgid "营销管理"
+msgstr "营销管理"
+
+#: admin
+msgid "秒杀活动"
+msgstr "秒杀活动"
+
+#: admin
+msgid "分销管理"
+msgstr "分销管理"
+
+#: admin
+msgid "充值管理"
+msgstr "充值管理"
+
+#: admin
+msgid "提现申请"
+msgstr "提现申请"
+
+#: admin
+msgid "运费模板"
+msgstr "运费模板"
+
+#: admin
+msgid "用户管理"
+msgstr "用户管理"
+
+#: admin
+msgid "会员等级"
+msgstr "会员等级"
+
+#: admin
+msgid "用户地址"
+msgstr "用户地址"
+
+#: admin
+msgid "用户实名认证"
+msgstr "用户实名认证"
+
+#: admin
+msgid "用户账户日志"
+msgstr "用户账户日志"
+
+#: admin
+msgid "会员登录日志"
+msgstr "会员登录日志"
+
+#: admin
+msgid "存储配置"
+msgstr "存储配置"
+
+#: admin
+msgid "客服设置"
+msgstr "客服设置"
+
+#: admin
+msgid "地图服务配置"
+msgstr "地图服务配置"
+
+#: admin
+msgid "渠道设置"
+msgstr "渠道设置"
+
+#: admin
+msgid "管理员管理"
+msgstr "管理员管理"
+
+#: admin
+msgid "新增"
+msgstr "新增"
+
+#: admin
+msgid "添加"
+msgstr "添加"
+
+#: admin
+msgid "编辑"
+msgstr "编辑"
+
+#: admin
+msgid "删除"
+msgstr "删除"
+
+#: admin
+msgid "保存"
+msgstr "保存"
+
+#: admin
+msgid "保存设置"
+msgstr "保存设置"
+
+#: admin
+msgid "保存配置"
+msgstr "保存配置"
+
+#: admin
+msgid "保存修改"
+msgstr "保存修改"
+
+#: admin
+msgid "取消"
+msgstr "取消"
+
+#: admin
+msgid "确定"
+msgstr "确定"
+
+#: admin
+msgid "确认"
+msgstr "确认"
+
+#: admin
+msgid "提交"
+msgstr "提交"
+
+#: admin
+msgid "查询"
+msgstr "查询"
+
+#: admin
+msgid "搜索"
+msgstr "搜索"
+
+#: admin
+msgid "重置"
+msgstr "重置"
+
+#: admin
+msgid "刷新"
+msgstr "刷新"
+
+#: admin
+msgid "关闭"
+msgstr "关闭"
+
+#: admin
+msgid "返回"
+msgstr "返回"
+
+#: admin
+msgid "上移"
+msgstr "上移"
+
+#: admin
+msgid "下移"
+msgstr "下移"
+
+#: admin
+msgid "排序"
+msgstr "排序"
+
+#: admin
+msgid "复制"
+msgstr "复制"
+
+#: admin
+msgid "复制链接"
+msgstr "复制链接"
+
+#: admin
+msgid "导出"
+msgstr "导出"
+
+#: admin
+msgid "导出 CSV"
+msgstr "导出 CSV"
+
+#: admin
+msgid "导出 PDF"
+msgstr "导出 PDF"
+
+#: admin
+msgid "导入"
+msgstr "导入"
+
+#: admin
+msgid "上传"
+msgstr "上传"
+
+#: admin
+msgid "下载"
+msgstr "下载"
+
+#: admin
+msgid "预览"
+msgstr "预览"
+
+#: admin
+msgid "查看"
+msgstr "查看"
+
+#: admin
+msgid "查看全部"
+msgstr "查看全部"
+
+#: admin
+msgid "详情"
+msgstr "详情"
+
+#: admin
+msgid "展开"
+msgstr "展开"
+
+#: admin
+msgid "收起"
+msgstr "收起"
+
+#: admin
+msgid "更多"
+msgstr "更多"
+
+#: admin
+msgid "启用"
+msgstr "启用"
+
+#: admin
+msgid "停用"
+msgstr "停用"
+
+#: admin
+msgid "禁用"
+msgstr "禁用"
+
+#: admin
+msgid "安装"
+msgstr "安装"
+
+#: admin
+msgid "卸载"
+msgstr "卸载"
+
+#: admin
+msgid "升级"
+msgstr "升级"
+
+#: admin
+msgid "回滚"
+msgstr "回滚"
+
+#: admin
+msgid "还原"
+msgstr "还原"
+
+#: admin
+msgid "发布"
+msgstr "发布"
+
+#: admin
+msgid "撤回"
+msgstr "撤回"
+
+#: admin
+msgid "登录"
+msgstr "登录"
+
+#: admin
+msgid "退出登录"
+msgstr "退出登录"
+
+#: admin
+msgid "个人中心"
+msgstr "个人中心"
+
+#: admin
+msgid "记住我"
+msgstr "记住我"
+
+#: admin
+msgid "状态"
+msgstr "状态"
+
+#: admin
+msgid "操作"
+msgstr "操作"
+
+#: admin
+msgid "类型"
+msgstr "类型"
+
+#: admin
+msgid "标题"
+msgstr "标题"
+
+#: admin
+msgid "名称"
+msgstr "名称"
+
+#: admin
+msgid "创建时间"
+msgstr "创建时间"
+
+#: admin
+msgid "更新时间"
+msgstr "更新时间"
+
+#: admin
+msgid "上传时间"
+msgstr "上传时间"
+
+#: admin
+msgid "发布时间"
+msgstr "发布时间"
+
+#: admin
+msgid "下单时间"
+msgstr "下单时间"
+
+#: admin
+msgid "支付时间"
+msgstr "支付时间"
+
+#: admin
+msgid "备注"
+msgstr "备注"
+
+#: admin
+msgid "说明"
+msgstr "说明"
+
+#: admin
+msgid "描述"
+msgstr "描述"
+
+#: admin
+msgid "关键词"
+msgstr "关键词"
+
+#: admin
+msgid "分类"
+msgstr "分类"
+
+#: admin
+msgid "标签"
+msgstr "标签"
+
+#: admin
+msgid "图片"
+msgstr "图片"
+
+#: admin
+msgid "视频"
+msgstr "视频"
+
+#: admin
+msgid "文件"
+msgstr "文件"
+
+#: admin
+msgid "大小"
+msgstr "大小"
+
+#: admin
+msgid "金额"
+msgstr "金额"
+
+#: admin
+msgid "价格"
+msgstr "价格"
+
+#: admin
+msgid "库存"
+msgstr "库存"
+
+#: admin
+msgid "销量"
+msgstr "销量"
+
+#: admin
+msgid "数量"
+msgstr "数量"
+
+#: admin
+msgid "单位"
+msgstr "单位"
+
+#: admin
+msgid "链接"
+msgstr "链接"
+
+#: admin
+msgid "路径"
+msgstr "路径"
+
+#: admin
+msgid "编码"
+msgstr "编码"
+
+#: admin
+msgid "账号"
+msgstr "账号"
+
+#: admin
+msgid "密码"
+msgstr "密码"
+
+#: admin
+msgid "手机号"
+msgstr "手机号"
+
+#: admin
+msgid "手机"
+msgstr "手机"
+
+#: admin
+msgid "邮箱"
+msgstr "邮箱"
+
+#: admin
+msgid "昵称"
+msgstr "昵称"
+
+#: admin
+msgid "用户名"
+msgstr "用户名"
+
+#: admin
+msgid "用户ID"
+msgstr "用户ID"
+
+#: admin
+msgid "等级"
+msgstr "等级"
+
+#: admin
+msgid "积分"
+msgstr "积分"
+
+#: admin
+msgid "余额"
+msgstr "余额"
+
+#: admin
+msgid "时间"
+msgstr "时间"
+
+#: admin
+msgid "版本"
+msgstr "版本"
+
+#: admin
+msgid "版本号"
+msgstr "版本号"
+
+#: admin
+msgid "作者"
+msgstr "作者"
+
+#: admin
+msgid "结果"
+msgstr "结果"
+
+#: admin
+msgid "方式"
+msgstr "方式"
+
+#: admin
+msgid "订单号"
+msgstr "订单号"
+
+#: admin
+msgid "累计消费"
+msgstr "累计消费"
+
+#: admin
+msgid "注册时间"
+msgstr "注册时间"
+
+#: admin
+msgid "最近登录"
+msgstr "最近登录"
+
+#: admin
+msgid "省份"
+msgstr "省份"
+
+#: admin
+msgid "城市"
+msgstr "城市"
+
+#: admin
+msgid "区县"
+msgstr "区县"
+
+#: admin
+msgid "详细地址"
+msgstr "详细地址"
+
+#: admin
+msgid "收货人"
+msgstr "收货人"
+
+#: admin
+msgid "省市区"
+msgstr "省市区"
+
+#: admin
+msgid "图标"
+msgstr "图标"
+
+#: admin
+msgid "摘要"
+msgstr "摘要"
+
+#: admin
+msgid "正文"
+msgstr "正文"
+
+#: admin
+msgid "父级"
+msgstr "父级"
+
+#: admin
+msgid "层级"
+msgstr "层级"
+
+#: admin
+msgid "草稿"
+msgstr "草稿"
+
+#: admin
+msgid "待支付"
+msgstr "待支付"
+
+#: admin
+msgid "已保存"
+msgstr "已保存"
+
+#: admin
+msgid "待验证"
+msgstr "待验证"
+
+#: admin
+msgid "使用中"
+msgstr "使用中"
+
+#: admin
+msgid "可升级"
+msgstr "可升级"
+
+#: admin
+msgid "已是最新"
+msgstr "已是最新"
+
+#: admin
+msgid "未安装"
+msgstr "未安装"
+
+#: admin
+msgid "暂无"
+msgstr "暂无"
+
+#: admin
+msgid "是"
+msgstr "是"
+
+#: admin
+msgid "否"
+msgstr "否"
+
+#: admin
+msgid "开"
+msgstr "开"
+
+#: admin
+msgid "关"
+msgstr "关"
+
+#: admin
+msgid "成功"
+msgstr "成功"
+
+#: admin
+msgid "失败"
+msgstr "失败"
+
+#: admin
+msgid "提示"
+msgstr "提示"
+
+#: admin
+msgid "警告"
+msgstr "警告"
+
+#: admin
+msgid "错误"
+msgstr "错误"
+
+#: admin
+msgid "保存失败"
+msgstr "保存失败"
+
+#: admin
+msgid "创建成功"
+msgstr "创建成功"
+
+#: admin
+msgid "确定删除？"
+msgstr "确定删除？"
+
+#: admin
+msgid "请输入密码"
+msgstr "请输入密码"
+
+#: admin
+msgid "请输入标题"
+msgstr "请输入标题"
+
+#: admin
+msgid "请输入手机号/邮箱"
+msgstr "请输入手机号/邮箱"
+
+#: admin
+msgid "简体中文"
+msgstr "简体中文"
+
+#: admin
+msgid "网站名称"
+msgstr "网站名称"
+
+#: admin
+msgid "网站LOGO"
+msgstr "网站LOGO"
+
+#: admin
+msgid "网站描述"
+msgstr "网站描述"
+
+#: admin
+msgid "网站地址"
+msgstr "网站地址"
+
+#: admin
+msgid "客服电话"
+msgstr "客服电话"
+
+#: admin
+msgid "客服邮箱"
+msgstr "客服邮箱"
+
+#: admin
+msgid "客服微信"
+msgstr "客服微信"
+
+#: admin
+msgid "客服QQ"
+msgstr "客服QQ"
+
+#: admin
+msgid "工作时间"
+msgstr "工作时间"
+
+#: admin
+msgid "公司名称"
+msgstr "公司名称"
+
+#: admin
+msgid "备案号"
+msgstr "备案号"
+
+#: admin
+msgid "默认值"
+msgstr "默认值"
+
+#: admin
+msgid "默认用户等级"
+msgstr "默认用户等级"
+
+#: admin
+msgid "允许用户注册"
+msgstr "允许用户注册"
+
+#: admin
+msgid "允许余额支付"
+msgstr "允许余额支付"
+
+#: admin
+msgid "是否启用"
+msgstr "是否启用"
+
+#: admin
+msgid "积分抵扣比例"
+msgstr "积分抵扣比例"
+
+#: admin
+msgid "积分=1元"
+msgstr "积分=1元"
+
+#: admin
+msgid "订单自动取消时间(小时)"
+msgstr "订单自动取消时间(小时)"
+
+#: admin
+msgid "订单自动收货天数"
+msgstr "订单自动收货天数"
+
+#: admin
+msgid "订单自动完成天数"
+msgstr "订单自动完成天数"
+
+#: admin
+msgid "退款超时时间(小时)"
+msgstr "退款超时时间(小时)"
+
+#: admin
+msgid "售后申请有效期(天)"
+msgstr "售后申请有效期(天)"
+
+#: admin
+msgid "单笔最低金额"
+msgstr "单笔最低金额"
+
+#: admin
+msgid "单笔最高金额"
+msgstr "单笔最高金额"
+
+#: admin
+msgid "最低下单金额(元)"
+msgstr "最低下单金额(元)"
+
+#: admin
+msgid "最高下单金额(元)"
+msgstr "最高下单金额(元)"
+
+#: admin
+msgid "满额包邮(元)"
+msgstr "满额包邮(元)"
+
+#: admin
+msgid "支付宝"
+msgstr "支付宝"
+
+#: admin
+msgid "微信支付"
+msgstr "微信支付"
+
+#: admin
+msgid "余额支付"
+msgstr "余额支付"
+
+#: admin
+msgid "积分支付"
+msgstr "积分支付"
+
+#: admin
+msgid "阿里云OSS"
+msgstr "阿里云OSS"
+
+#: admin
+msgid "腾讯云COS"
+msgstr "腾讯云COS"
+
+#: admin
+msgid "七牛云"
+msgstr "七牛云"
+
+#: admin
+msgid "本地存储"
+msgstr "本地存储"
+
+#: admin
+msgid "阿里云短信"
+msgstr "阿里云短信"
+
+#: admin
+msgid "腾讯云短信"
+msgstr "腾讯云短信"
+
+#: admin
+msgid "云片网"
+msgstr "云片网"
+
+#: admin
+msgid "发件邮箱"
+msgstr "发件邮箱"
+
+#: admin
+msgid "收件邮箱"
+msgstr "收件邮箱"
+
+#: admin
+msgid "SMTP 账号"
+msgstr "SMTP 账号"
+
+#: admin
+msgid "SMTP 服务器"
+msgstr "SMTP 服务器"
+
+#: admin
+msgid "发信服务器"
+msgstr "发信服务器"
+
+#: admin
+msgid "发件身份"
+msgstr "发件身份"
+
+#: admin
+msgid "端口 / 加密"
+msgstr "端口 / 加密"
+
+#: admin
+msgid "证书文件路径"
+msgstr "证书文件路径"
+
+#: admin
+msgid "地图服务商"
+msgstr "地图服务商"
+
+#: admin
+msgid "高德地图"
+msgstr "高德地图"
+
+#: admin
+msgid "腾讯地图"
+msgstr "腾讯地图"
+
+#: admin
+msgid "百度地图"
+msgstr "百度地图"
+
+#: admin
+msgid "API密钥"
+msgstr "API密钥"
+
+#: admin
+msgid "支付宝公钥"
+msgstr "支付宝公钥"
+
+#: admin
+msgid "支付宝网关"
+msgstr "支付宝网关"
+
+#: admin
+msgid "应用私钥"
+msgstr "应用私钥"
+
+#: admin
+msgid "商户号(MCHID)"
+msgstr "商户号(MCHID)"
+
+#: admin
+msgid "微信支付API密钥"
+msgstr "微信支付API密钥"
+
+#: admin
+msgid "支付宝应用AppID"
+msgstr "支付宝应用AppID"
+
+#: admin
+msgid "微信应用AppID"
+msgstr "微信应用AppID"
+
+#: admin
+msgid "多语言"
+msgstr "多语言"
+
+#: admin
+msgid "内容翻译"
+msgstr "内容翻译"
+
+#: admin
+msgid "站点语言"
+msgstr "站点语言"
+
+#: admin
+msgid "编译语言包"
+msgstr "编译语言包"
+
+#: admin
+msgid "新增语言"
+msgstr "新增语言"
+
+#: admin
+msgid "URL 段"
+msgstr "URL 段"
+
+#: admin
+msgid "方向"
+msgstr "方向"
+
+#: admin
+msgid "从右到左"
+msgstr "从右到左"
+
+#: admin
+msgid "从左到右"
+msgstr "从左到右"
+
+#: admin
+msgid "未启用"
+msgstr "未启用"
+
+#: admin
+msgid "界面词条覆盖率"
+msgstr "界面词条覆盖率"
+
+#: admin
+msgid "设为默认"
+msgstr "设为默认"
+
+#: admin
+msgid "导出缺词"
+msgstr "导出缺词"
+
+#: admin
+msgid "本地名"
+msgstr "本地名"
+
+#: admin
+msgid "中文名"
+msgstr "中文名"
+
+#: admin
+msgid "书写方向"
+msgstr "书写方向"
+
+#: admin
+msgid "保存译文"
+msgstr "保存译文"
+
+#: admin
+msgid "翻译"
+msgstr "翻译"
+
+#: admin
+msgid "原文"
+msgstr "原文"
+
+#: admin
+msgid "原文（主表）"
+msgstr "原文（主表）"
+
+#: admin
+msgid "分类法术语"
+msgstr "分类法术语"
+
+#: admin
+msgid "详情（HTML）"
+msgstr "详情（HTML）"
+
+#: admin
+msgid "已译"
+msgstr "已译"
+
+#: admin
+msgid "这种语言下这一类的条目已全部翻译完成。"
+msgstr "这种语言下这一类的条目已全部翻译完成。"
+
+#: admin
+msgid "没有可翻译的条目。"
+msgstr "没有可翻译的条目。"
+
+#: admin
+msgid "填写译文，留空则前台回落上一级语言"
+msgstr "填写译文，留空则前台回落上一级语言"
+
+#: admin
+msgid "语言是一份数据，不是一个开关。启用一种语言，前台的 /<语言段>/ 路径、切换器、内容译文都会自动生效；界面词条来自该语言的 PO 语言包，内容译文在「内容翻译」页维护。"
+msgstr "语言是一份数据，不是一个开关。启用一种语言，前台的 /<语言段>/ 路径、切换器、内容译文都会自动生效；界面词条来自该语言的 PO 语言包，内容译文在「内容翻译」页维护。"
+
+#: admin
+msgid "这里是内容层的译文：商品名、副标题、描述、详情，分类名，文章标题正文，会员等级名。译文只存在译文表里，不动主表原文；某个字段没有译文时前台自动回落上一级语言。"
+msgstr "这里是内容层的译文：商品名、副标题、描述、详情，分类名，文章标题正文，会员等级名。译文只存在译文表里，不动主表原文；某个字段没有译文时前台自动回落上一级语言。"
+
+#: admin
+msgid "新增语言后系统会自动生成 PO 语言包骨架；译者只需填 msgstr，编译后前台立即可用。未翻译的词条会按 目标语言 → 英文 → 源语言 逐级回落，不会出现空白。"
+msgstr "新增语言后系统会自动生成 PO 语言包骨架；译者只需填 msgstr，编译后前台立即可用。未翻译的词条会按 目标语言 → 英文 → 源语言 逐级回落，不会出现空白。"
+
+#: admin
+msgid "站点语言（源语言"
+msgstr "站点语言（源语言"
+
+#: admin
+msgid "源语言："
+msgstr "源语言："
+
+#: admin
+msgid "ja / pt-br（留空自动生成）"
+msgstr "ja / pt-br（留空自动生成）"
+
+#: admin
+msgid "日本語（切换器上显示的名字）"
+msgstr "日本語（切换器上显示的名字）"
+
+#: admin
+msgid "日语（后台列表显示）"
+msgstr "日语（后台列表显示）"
+
+#: admin
+msgid "语言列表加载失败：{error}"
+msgstr "语言列表加载失败：{error}"
+
+#: admin
+msgid "locale 和本地名必填"
+msgstr "locale 和本地名必填"
+
+#: admin
+msgid "语言已创建"
+msgstr "语言已创建"
+
+#: admin
+msgid "把 {name} 设为站点默认语言？原文内容将按该语言展示。"
+msgstr "把 {name} 设为站点默认语言？原文内容将按该语言展示。"
+
+#: admin
+msgid "默认语言已切换"
+msgstr "默认语言已切换"
+
+#: admin
+msgid "删除 {name}？该语言的语言包与内容译文会一并清理。"
+msgstr "删除 {name}？该语言的语言包与内容译文会一并清理。"
+
+#: admin
+msgid "语言包已编译"
+msgstr "语言包已编译"
+
+#: admin
+msgid "导出失败，可能没有缺词"
+msgstr "导出失败，可能没有缺词"
+
+#: admin
+msgid "翻译 · #{id}"
+msgstr "翻译 · #{id}"
+
+#: admin
+msgid "填写 {locale} 译文，留空则前台回落上一级语言"
+msgstr "填写 {locale} 译文，留空则前台回落上一级语言"
+
+#: admin
+msgid "待译清单加载失败：{error}"
+msgstr "待译清单加载失败：{error}"
+
+#: admin
+msgid "- 帮助文档"
+msgstr "- 帮助文档"
+
+#: admin
+msgid "- 技术文档"
+msgstr "- 技术文档"
+
+#: admin
+msgid "- 模块帮助"
+msgstr "- 模块帮助"
+
+#: admin
+msgid "- 模块总览"
+msgstr "- 模块总览"
+
+#: admin
+msgid "（云片不需要）"
+msgstr "（云片不需要）"
+
+#: admin
+msgid "{arg0} {arg1} 会真实写入生产库，确认执行？"
+msgstr "{arg0} {arg1} 会真实写入生产库，确认执行？"
+
+#: admin
+msgid "{arg0} {arg1} 属于危险接口，会真实执行删除/退款类动作。 建议先在「测试参数」里把 _path.id 指向不存在的记录（如 999999），这样只验链路不伤数据。确认继续？"
+msgstr "{arg0} {arg1} 属于危险接口，会真实执行删除/退款类动作。 建议先在「测试参数」里把 _path.id 指向不存在的记录（如 999999），这样只验链路不伤数据。确认继续？"
+
+#: admin
+msgid "{arg0}成功"
+msgstr "{arg0}成功"
+
+#: admin
+msgid "{arg0}资料"
+msgstr "{arg0}资料"
+
+#: admin
+msgid "&lt;会员密码&gt;"
+msgstr "&lt;会员密码&gt;"
+
+#: admin
+msgid "&lt;会员账号&gt;"
+msgstr "&lt;会员账号&gt;"
+
+#: admin
+msgid "{arg0} ({arg1}列)"
+msgstr "{arg0} ({arg1}列)"
+
+#: admin
+msgid "{arg0} 新增 {arg1}"
+msgstr "{arg0} 新增 {arg1}"
+
+#: admin
+msgid "当前条件命中 {arg0} 位会员（仅启用状态）"
+msgstr "当前条件命中 {arg0} 位会员（仅启用状态）"
+
+#: admin
+msgid "翻译 · #{arg0}"
+msgstr "翻译 · #{arg0}"
+
+#: admin
+msgid "共导出 {arg0} 条数据"
+msgstr "共导出 {arg0} 条数据"
+
+#: admin
+msgid "添加{arg0}值"
+msgstr "添加{arg0}值"
+
+#: admin
+msgid "填写 {arg0} 译文，留空则前台回落上一级语言"
+msgstr "填写 {arg0} 译文，留空则前台回落上一级语言"
+
+#: admin
+msgid "<p>文档加载失败，请检查网络连接。</p>"
+msgstr "<p>文档加载失败，请检查网络连接。</p>"
+
+#: admin
+msgid "<p>自定义内容</p>"
+msgstr "<p>自定义内容</p>"
+
+#: admin
+msgid "1400xxxxxx（纯数字）"
+msgstr "1400xxxxxx（纯数字）"
+
+#: admin
+msgid "安全"
+msgstr "安全"
+
+#: admin
+msgid "安装失败"
+msgstr "安装失败"
+
+#: admin
+msgid "安装提示（不影响使用，建议过一眼）"
+msgstr "安装提示（不影响使用，建议过一眼）"
+
+#: admin
+msgid "把 {arg0} 设为站点默认语言？原文内容将按该语言展示。"
+msgstr "把 {arg0} 设为站点默认语言？原文内容将按该语言展示。"
+
+#: admin
+msgid "版式"
+msgstr "版式"
+
+#: admin
+msgid "保存并发布成功"
+msgstr "保存并发布成功"
+
+#: admin
+msgid "备注，可留空"
+msgstr "备注，可留空"
+
+#: admin
+msgid "备注名称"
+msgstr "备注名称"
+
+#: admin
+msgid "被限流"
+msgstr "被限流"
+
+#: admin
+msgid "编辑菜单项"
+msgstr "编辑菜单项"
+
+#: admin
+msgid "编辑场景"
+msgstr "编辑场景"
+
+#: admin
+msgid "编辑成功"
+msgstr "编辑成功"
+
+#: admin
+msgid "编辑导航"
+msgstr "编辑导航"
+
+#: admin
+msgid "编辑等级"
+msgstr "编辑等级"
+
+#: admin
+msgid "编辑分类"
+msgstr "编辑分类"
+
+#: admin
+msgid "编辑岗位"
+msgstr "编辑岗位"
+
+#: admin
+msgid "编辑公告"
+msgstr "编辑公告"
+
+#: admin
+msgid "编辑关键词"
+msgstr "编辑关键词"
+
+#: admin
+msgid "编辑管理员"
+msgstr "编辑管理员"
+
+#: admin
+msgid "编辑回复"
+msgstr "编辑回复"
+
+#: admin
+msgid "编辑角色"
+msgstr "编辑角色"
+
+#: admin
+msgid "编辑轮播图"
+msgstr "编辑轮播图"
+
+#: admin
+msgid "编辑模板"
+msgstr "编辑模板"
+
+#: admin
+msgid "编辑配送方式"
+msgstr "编辑配送方式"
+
+#: admin
+msgid "编辑配置"
+msgstr "编辑配置"
+
+#: admin
+msgid "编辑任务"
+msgstr "编辑任务"
+
+#: admin
+msgid "编辑文章"
+msgstr "编辑文章"
+
+#: admin
+msgid "编辑物流公司"
+msgstr "编辑物流公司"
+
+#: admin
+msgid "编辑消息"
+msgstr "编辑消息"
+
+#: admin
+msgid "不修改请留空"
+msgstr "不修改请留空"
+
+#: admin
+msgid "采集任务已提交"
+msgstr "采集任务已提交"
+
+#: admin
+msgid "菜单名称必填"
+msgstr "菜单名称必填"
+
+#: admin
+msgid "菜单权限决定能进哪些页面；动作能力决定页面上能做哪些操作。超级管理员固定为全量，不可修改。"
+msgstr "菜单权限决定能进哪些页面；动作能力决定页面上能做哪些操作。超级管理员固定为全量，不可修改。"
+
+#: admin
+msgid "操作日志查看"
+msgstr "操作日志查看"
+
+#: admin
+msgid "操作失败"
+msgstr "操作失败"
+
+#: admin
+msgid "测试参数不是合法 JSON"
+msgstr "测试参数不是合法 JSON"
+
+#: admin
+msgid "测试短信已提交"
+msgstr "测试短信已提交"
+
+#: admin
+msgid "查看和管理所有订单"
+msgstr "查看和管理所有订单"
+
+#: admin
+msgid "创建失败"
+msgstr "创建失败"
+
+#: admin
+msgid "从市场安装「{arg0}」v{arg1}？会先校验 sha256 再走本地安装闸门；装好默认是启用状态。"
+msgstr "从市场安装「{arg0}」v{arg1}？会先校验 sha256 再走本地安装闸门；装好默认是启用状态。"
+
+#: admin
+msgid "存储"
+msgstr "存储"
+
+#: admin
+msgid "存储方式配置"
+msgstr "存储方式配置"
+
+#: admin
+msgid "代码生成成功(模拟)"
+msgstr "代码生成成功(模拟)"
+
+#: admin
+msgid "待人工"
+msgstr "待人工"
+
+#: admin
+msgid "待译清单加载失败："
+msgstr "待译清单加载失败："
+
+#: admin
+msgid "当前条件没有命中会员"
+msgstr "当前条件没有命中会员"
+
+#: admin
+msgid "当前在回收站视图：内容不对外展示，可还原为草稿或彻底删除（不可恢复）"
+msgstr "当前在回收站视图：内容不对外展示，可还原为草稿或彻底删除（不可恢复）"
+
+#: admin
+msgid "导出完成"
+msgstr "导出完成"
+
+#: admin
+msgid "导入成功"
+msgstr "导入成功"
+
+#: admin
+msgid "导入失败"
+msgstr "导入失败"
+
+#: admin
+msgid "地图"
+msgstr "地图"
+
+#: admin
+msgid "地图与位置"
+msgstr "地图与位置"
+
+#: admin
+msgid "登录已过期，请重新登录"
+msgstr "登录已过期，请重新登录"
+
+#: admin
+msgid "调整成功"
+msgstr "调整成功"
+
+#: admin
+msgid "顶级页面"
+msgstr "顶级页面"
+
+#: admin
+msgid "订单规则与自动处理"
+msgstr "订单规则与自动处理"
+
+#: admin
+msgid "订单与用户"
+msgstr "订单与用户"
+
+#: admin
+msgid "定位失败"
+msgstr "定位失败"
+
+#: admin
+msgid "动作能力已保存"
+msgstr "动作能力已保存"
+
+#: admin
+msgid "短信"
+msgstr "短信"
+
+#: admin
+msgid "短信服务商配置"
+msgstr "短信服务商配置"
+
+#: admin
+msgid "发送失败"
+msgstr "发送失败"
+
+#: admin
+msgid "发现新版本 {arg0}"
+msgstr "发现新版本 {arg0}"
+
+#: admin
+msgid "访问密码"
+msgstr "访问密码"
+
+#: admin
+msgid "服务器信息、PHP版本"
+msgstr "服务器信息、PHP版本"
+
+#: admin
+msgid "父级页面"
+msgstr "父级页面"
+
+#: admin
+msgid "副本"
+msgstr "副本"
+
+#: admin
+msgid "高德、腾讯、百度地图Key配置"
+msgstr "高德、腾讯、百度地图Key配置"
+
+#: admin
+msgid "工作台 - 帮助文档"
+msgstr "工作台 - 帮助文档"
+
+#: admin
+msgid "工作台 - 全局架构总纲"
+msgstr "工作台 - 全局架构总纲"
+
+#: admin
+msgid "共 {arg0} 个块 · 网页与 PDF 同一份结构"
+msgstr "共 {arg0} 个块 · 网页与 PDF 同一份结构"
+
+#: admin
+msgid "管理平台用户"
+msgstr "管理平台用户"
+
+#: admin
+msgid "管理所有商品，支持上下架、编辑"
+msgstr "管理所有商品，支持上下架、编辑"
+
+#: admin
+msgid "花型分类"
+msgstr "花型分类"
+
+#: admin
+msgid "花型商品"
+msgstr "花型商品"
+
+#: admin
+msgid "缓存清理与管理"
+msgstr "缓存清理与管理"
+
+#: admin
+msgid "恢复"
+msgstr "恢复"
+
+#: admin
+msgid "回滚到 r{arg0}（{arg1}）？当前内容会先自动存为一个新版本，可再回滚回来。"
+msgstr "回滚到 r{arg0}（{arg1}）？当前内容会先自动存为一个新版本，可再回滚回来。"
+
+#: admin
+msgid "会员-{arg0}.csv"
+msgstr "会员-{arg0}.csv"
+
+#: admin
+msgid "会员登录后在「会员中心 → 消息通知」看到这条内容"
+msgstr "会员登录后在「会员中心 → 消息通知」看到这条内容"
+
+#: admin
+msgid "基础设置"
+msgstr "基础设置"
+
+#: admin
+msgid "加载档案失败"
+msgstr "加载档案失败"
+
+#: admin
+msgid "加载失败"
+msgstr "加载失败"
+
+#: admin
+msgid "加载台账失败"
+msgstr "加载台账失败"
+
+#: admin
+msgid "加载页面失败"
+msgstr "加载页面失败"
+
+#: admin
+msgid "检查失败"
+msgstr "检查失败"
+
+#: admin
+msgid "交易规则与手续费配置"
+msgstr "交易规则与手续费配置"
+
+#: admin
+msgid "接口地址 URL"
+msgstr "接口地址 URL"
+
+#: admin
+msgid "谨慎"
+msgstr "谨慎"
+
+#: admin
+msgid "经典 HTML 模式下保存会清空内容块，正文以 HTML 为准"
+msgstr "经典 HTML 模式下保存会清空内容块，正文以 HTML 为准"
+
+#: admin
+msgid "拉黑"
+msgstr "拉黑"
+
+#: admin
+msgid "留空 = 公开；填了 = 需密码才能看正文"
+msgstr "留空 = 公开；填了 = 需密码才能看正文"
+
+#: admin
+msgid "媒体"
+msgstr "媒体"
+
+#: admin
+msgid "密码 6-64 位"
+msgstr "密码 6-64 位"
+
+#: admin
+msgid "密码需 6-64 位"
+msgstr "密码需 6-64 位"
+
+#: admin
+msgid "密码已设置，告诉会员用这个密码登录即可"
+msgstr "密码已设置，告诉会员用这个密码登录即可"
+
+#: admin
+msgid "密码已重置，该会员需重新登录"
+msgstr "密码已重置，该会员需重新登录"
+
+#: admin
+msgid "名称必填"
+msgstr "名称必填"
+
+#: admin
+msgid "名称和标识都要填"
+msgstr "名称和标识都要填"
+
+#: admin
+msgid "模块标识"
+msgstr "模块标识"
+
+#: admin
+msgid "模块开发中..."
+msgstr "模块开发中..."
+
+#: admin
+msgid "排序权重"
+msgstr "排序权重"
+
+#: admin
+msgid "配色"
+msgstr "配色"
+
+#: admin
+msgid "配送方式管理"
+msgstr "配送方式管理"
+
+#: admin
+msgid "品牌与标识"
+msgstr "品牌与标识"
+
+#: admin
+msgid "启用「{arg0}」？{arg1} 个模块的接口与后台菜单会重新挂载。"
+msgstr "启用「{arg0}」？{arg1} 个模块的接口与后台菜单会重新挂载。"
+
+#: admin
+msgid "启用「{arg0}」后，前台文章 / 页面 / 归档页会立即换成这套版式与配色。随时可以切回来。"
+msgstr "启用「{arg0}」后，前台文章 / 页面 / 归档页会立即换成这套版式与配色。随时可以切回来。"
+
+#: admin
+msgid "清理系统缓存将清除所有缓存数据，包括配置缓存、数据缓存等。建议在系统空闲时操作。"
+msgstr "清理系统缓存将清除所有缓存数据，包括配置缓存、数据缓存等。建议在系统空闲时操作。"
+
+#: admin
+msgid "请求失败（HTTP {arg0}）"
+msgstr "请求失败（HTTP {arg0}）"
+
+#: admin
+msgid "请输入岗位名称"
+msgstr "请输入岗位名称"
+
+#: admin
+msgid "请输入公告标题"
+msgstr "请输入公告标题"
+
+#: admin
+msgid "请输入公司名称"
+msgstr "请输入公司名称"
+
+#: admin
+msgid "请输入关键词"
+msgstr "请输入关键词"
+
+#: admin
+msgid "请输入管理员账号"
+msgstr "请输入管理员账号"
+
+#: admin
+msgid "请输入角色名称"
+msgstr "请输入角色名称"
+
+#: admin
+msgid "请输入名称"
+msgstr "请输入名称"
+
+#: admin
+msgid "请输入模板名称"
+msgstr "请输入模板名称"
+
+#: admin
+msgid "请输入内容..."
+msgstr "请输入内容..."
+
+#: admin
+msgid "请输入商品链接"
+msgstr "请输入商品链接"
+
+#: admin
+msgid "请输入文章标题"
+msgstr "请输入文章标题"
+
+#: admin
+msgid "请输入消息标题"
+msgstr "请输入消息标题"
+
+#: admin
+msgid "请输入用户名"
+msgstr "请输入用户名"
+
+#: admin
+msgid "请输入正确的 11 位手机号"
+msgstr "请输入正确的 11 位手机号"
+
+#: admin
+msgid "请填写标题"
+msgstr "请填写标题"
+
+#: admin
+msgid "请填写链接"
+msgstr "请填写链接"
+
+#: admin
+msgid "请填写内容"
+msgstr "请填写内容"
+
+#: admin
+msgid "请填写完整"
+msgstr "请填写完整"
+
+#: admin
+msgid "请填写页面名称和标识"
+msgstr "请填写页面名称和标识"
+
+#: admin
+msgid "请先保存内容再导出"
+msgstr "请先保存内容再导出"
+
+#: admin
+msgid "请选择短信服务商"
+msgstr "请选择短信服务商"
+
+#: admin
+msgid "请选择指向的词条"
+msgstr "请选择指向的词条"
+
+#: admin
+msgid "请选择指向的内容"
+msgstr "请选择指向的内容"
+
+#: admin
+msgid "全屏展开"
+msgstr "全屏展开"
+
+#: admin
+msgid "权限分配成功"
+msgstr "权限分配成功"
+
+#: admin
+msgid "缺参数/无记录"
+msgstr "缺参数/无记录"
+
+#: admin
+msgid "确定回滚到 v{arg0}？回滚后会恢复到草稿，需手动发布"
+msgstr "确定回滚到 v{arg0}？回滚后会恢复到草稿，需手动发布"
+
+#: admin
+msgid "确定删除分类「{arg0}」？"
+msgstr "确定删除分类「{arg0}」？"
+
+#: admin
+msgid "确定删除该模板？"
+msgstr "确定删除该模板？"
+
+#: admin
+msgid "确定删除该字典数据？"
+msgstr "确定删除该字典数据？"
+
+#: admin
+msgid "确定升级到版本 {arg0}？"
+msgstr "确定升级到版本 {arg0}？"
+
+#: admin
+msgid "确定退出登录？"
+msgstr "确定退出登录？"
+
+#: admin
+msgid "确定要{arg0}该会员吗？"
+msgstr "确定要{arg0}该会员吗？"
+
+#: admin
+msgid "确认安装"
+msgstr "确认安装"
+
+#: admin
+msgid "确认切换主题"
+msgstr "确认切换主题"
+
+#: admin
+msgid "确认删除菜单"
+msgstr "确认删除菜单"
+
+#: admin
+msgid "确认卸载"
+msgstr "确认卸载"
+
+#: admin
+msgid "确认卸载整包"
+msgstr "确认卸载整包"
+
+#: admin
+msgid "确认卸载主题"
+msgstr "确认卸载主题"
+
+#: admin
+msgid "确认已打款？"
+msgstr "确认已打款？"
+
+#: admin
+msgid "任务已执行"
+msgstr "任务已执行"
+
+#: admin
+msgid "入驻商家管理"
+msgstr "入驻商家管理"
+
+#: admin
+msgid "删除 {arg0}？该语言的语言包与内容译文会一并清理。"
+msgstr "删除 {arg0}？该语言的语言包与内容译文会一并清理。"
+
+#: admin
+msgid "删除菜单「{arg0}」会连同它下面的 {arg1} 个菜单项一起删掉，前台页头会立即变空。"
+msgstr "删除菜单「{arg0}」会连同它下面的 {arg1} 个菜单项一起删掉，前台页头会立即变空。"
+
+#: admin
+msgid "删除菜单项「{arg0}」？它下面的子项会一起删掉。"
+msgstr "删除菜单项「{arg0}」？它下面的子项会一起删掉。"
+
+#: admin
+msgid "删除分类"
+msgstr "删除分类"
+
+#: admin
+msgid "删除内容类型「{arg0}」会一起删掉它的字段定义，确定吗？"
+msgstr "删除内容类型「{arg0}」会一起删掉它的字段定义，确定吗？"
+
+#: admin
+msgid "删除失败"
+msgstr "删除失败"
+
+#: admin
+msgid "删除字段「{arg0}」会同时删掉所有内容在这个字段上填的值，确定吗？"
+msgstr "删除字段「{arg0}」会同时删掉所有内容在这个字段上填的值，确定吗？"
+
+#: admin
+msgid "商家管理"
+msgstr "商家管理"
+
+#: admin
+msgid "商品分类树管理"
+msgstr "商品分类树管理"
+
+#: admin
+msgid "上传安装"
+msgstr "上传安装"
+
+#: admin
+msgid "上传文件管理"
+msgstr "上传文件管理"
+
+#: admin
+msgid "身份不足"
+msgstr "身份不足"
+
+#: admin
+msgid "升级到 {arg0} 成功(模拟)"
+msgstr "升级到 {arg0} 成功(模拟)"
+
+#: admin
+msgid "省市区地区数据管理"
+msgstr "省市区地区数据管理"
+
+#: admin
+msgid "实测完成"
+msgstr "实测完成"
+
+#: admin
+msgid "市场清单拉取失败"
+msgstr "市场清单拉取失败"
+
+#: admin
+msgid "视频上传成功"
+msgstr "视频上传成功"
+
+#: admin
+msgid "视频上传失败"
+msgstr "视频上传失败"
+
+#: admin
+msgid "收件邮箱格式不对"
+msgstr "收件邮箱格式不对"
+
+#: admin
+msgid "收起块类型"
+msgstr "收起块类型"
+
+#: admin
+msgid "顺序已保存"
+msgstr "顺序已保存"
+
+#: admin
+msgid "搜索关键词管理"
+msgstr "搜索关键词管理"
+
+#: admin
+msgid "搜索框"
+msgstr "搜索框"
+
+#: admin
+msgid "搜索配置项（如：支付、地图、短信、物流、存储...）"
+msgstr "搜索配置项（如：支付、地图、短信、物流、存储...）"
+
+#: admin
+msgid "所有系统配置统一管理"
+msgstr "所有系统配置统一管理"
+
+#: admin
+msgid "腾讯云 SecretKey"
+msgstr "腾讯云 SecretKey"
+
+#: admin
+msgid "添加成功"
+msgstr "添加成功"
+
+#: admin
+msgid "条链接"
+msgstr "条链接"
+
+#: admin
+msgid "停用「{arg0}」？{arg1} 个模块的接口会立即卸载，前台相关请求返回 404。平台的内容、页面、导航、会员不受影响。"
+msgstr "停用「{arg0}」？{arg1} 个模块的接口会立即卸载，前台相关请求返回 404。平台的内容、页面、导航、会员不受影响。"
+
+#: admin
+msgid "同步失败"
+msgstr "同步失败"
+
+#: admin
+msgid "退出全屏"
+msgstr "退出全屏"
+
+#: admin
+msgid "退回"
+msgstr "退回"
+
+#: admin
+msgid "网站"
+msgstr "网站"
+
+#: admin
+msgid "网站名称、LOGO、备案信息"
+msgstr "网站名称、LOGO、备案信息"
+
+#: admin
+msgid "危险"
+msgstr "危险"
+
+#: admin
+msgid "危险接口实测"
+msgstr "危险接口实测"
+
+#: admin
+msgid "微信、支付宝、余额、积分支付"
+msgstr "微信、支付宝、余额、积分支付"
+
+#: admin
+msgid "微信、支付宝、余额、积分支付配置"
+msgstr "微信、支付宝、余额、积分支付配置"
+
+#: admin
+msgid "文档编辑功能开发中"
+msgstr "文档编辑功能开发中"
+
+#: admin
+msgid "文档加载失败"
+msgstr "文档加载失败"
+
+#: admin
+msgid "文档内容为空"
+msgstr "文档内容为空"
+
+#: admin
+msgid "文件数"
+msgstr "文件数"
+
+#: admin
+msgid "问题报告功能开发中"
+msgstr "问题报告功能开发中"
+
+#: admin
+msgid "我确认执行"
+msgstr "我确认执行"
+
+#: admin
+msgid "无"
+msgstr "无"
+
+#: admin
+msgid "物流"
+msgstr "物流"
+
+#: admin
+msgid "物流公司管理"
+msgstr "物流公司管理"
+
+#: admin
+msgid "物流设置"
+msgstr "物流设置"
+
+#: admin
+msgid "系统"
+msgstr "系统"
+
+#: admin
+msgid "系统定时任务管理"
+msgstr "系统定时任务管理"
+
+#: admin
+msgid "系统基础参数设置"
+msgstr "系统基础参数设置"
+
+#: admin
+msgid "系统日志"
+msgstr "系统日志"
+
+#: admin
+msgid "系统通知模板配置"
+msgstr "系统通知模板配置"
+
+#: admin
+msgid "系统字典数据管理"
+msgstr "系统字典数据管理"
+
+#: admin
+msgid "先选一个类型"
+msgstr "先选一个类型"
+
+#: admin
+msgid "相关"
+msgstr "相关"
+
+#: admin
+msgid "消息通知"
+msgstr "消息通知"
+
+#: admin
+msgid "小工具是页面上可以自己拼的组件块：侧栏、正文之后、页脚三栏。前台是服务端直出（有利于收录），改完刷新页面即生效。"
+msgstr "小工具是页面上可以自己拼的组件块：侧栏、正文之后、页脚三栏。前台是服务端直出（有利于收录），改完刷新页面即生效。"
+
+#: admin
+msgid "写接口实测"
+msgstr "写接口实测"
+
+#: admin
+msgid "卸载「{arg0}」？会删除 app/Modules 下的模块目录与它的迁移副本，模块的数据库表不会自动删除。"
+msgstr "卸载「{arg0}」？会删除 app/Modules 下的模块目录与它的迁移副本，模块的数据库表不会自动删除。"
+
+#: admin
+msgid "卸载「{arg0}」后它不再出现在主题列表，前台文件移到服务器回收目录，需要时可以人工取回。"
+msgstr "卸载「{arg0}」后它不再出现在主题列表，前台文件移到服务器回收目录，需要时可以人工取回。"
+
+#: admin
+msgid "卸载失败"
+msgstr "卸载失败"
+
+#: admin
+msgid "新菜单"
+msgstr "新菜单"
+
+#: admin
+msgid "新建分类"
+msgstr "新建分类"
+
+#: admin
+msgid "选择或输入新建"
+msgstr "选择或输入新建"
+
+#: admin
+msgid "选择未来的发布时间"
+msgstr "选择未来的发布时间"
+
+#: admin
+msgid "页脚"
+msgstr "页脚"
+
+#: admin
+msgid "页面装修模板管理"
+msgstr "页面装修模板管理"
+
+#: admin
+msgid "移入回收站"
+msgstr "移入回收站"
+
+#: admin
+msgid "已安装 {arg0}（{arg1} 个文件、{arg2} 个迁移）"
+msgstr "已安装 {arg0}（{arg1} 个文件、{arg2} 个迁移）"
+
+#: admin
+msgid "已安装 {arg0}（{arg1} 个文件）"
+msgstr "已安装 {arg0}（{arg1} 个文件）"
+
+#: admin
+msgid "已保存 {arg0} 项，忽略 {arg1} 项不认识的字段"
+msgstr "已保存 {arg0} 项，忽略 {arg1} 项不认识的字段"
+
+#: admin
+msgid "已保存，立即生效"
+msgstr "已保存，立即生效"
+
+#: admin
+msgid "已彻底删除"
+msgstr "已彻底删除"
+
+#: admin
+msgid "已创建"
+msgstr "已创建"
+
+#: admin
+msgid "已发送，去查收"
+msgstr "已发送，去查收"
+
+#: admin
+msgid "已更新"
+msgstr "已更新"
+
+#: admin
+msgid "已还原为草稿"
+msgstr "已还原为草稿"
+
+#: admin
+msgid "已回滚到草稿"
+msgstr "已回滚到草稿"
+
+#: admin
+msgid "已切换到「{arg0}」"
+msgstr "已切换到「{arg0}」"
+
+#: admin
+msgid "已切换为中文"
+msgstr "已切换为中文"
+
+#: admin
+msgid "已设置，留空表示不修改"
+msgstr "已设置，留空表示不修改"
+
+#: admin
+msgid "已是最新版本"
+msgstr "已是最新版本"
+
+#: admin
+msgid "已添加"
+msgstr "已添加"
+
+#: admin
+msgid "已同步"
+msgstr "已同步"
+
+#: admin
+msgid "已退回上一个主题"
+msgstr "已退回上一个主题"
+
+#: admin
+msgid "已显示"
+msgstr "已显示"
+
+#: admin
+msgid "已卸载"
+msgstr "已卸载"
+
+#: admin
+msgid "已卸载 {arg0}，站点回到无此业务包的状态"
+msgstr "已卸载 {arg0}，站点回到无此业务包的状态"
+
+#: admin
+msgid "已卸载，清理迁移副本 {arg0} 个"
+msgstr "已卸载，清理迁移副本 {arg0} 个"
+
+#: admin
+msgid "已移入回收站"
+msgstr "已移入回收站"
+
+#: admin
+msgid "已转为 1 个文本块，可继续插入参数表、机台兼容等块"
+msgstr "已转为 1 个文本块，可继续插入参数表、机台兼容等块"
+
+#: admin
+msgid "应用成功"
+msgstr "应用成功"
+
+#: admin
+msgid "应用私钥格式不正确，需要包含 -----BEGIN RSA PRIVATE KEY-----"
+msgstr "应用私钥格式不正确，需要包含 -----BEGIN RSA PRIVATE KEY-----"
+
+#: admin
+msgid "用户注册与登录配置"
+msgstr "用户注册与登录配置"
+
+#: admin
+msgid "邮箱后台拿到的授权码 / 客户端专用密码"
+msgstr "邮箱后台拿到的授权码 / 客户端专用密码"
+
+#: admin
+msgid "有 {arg0} 个模块标识冲突（内置优先），见模块明细分页"
+msgstr "有 {arg0} 个模块标识冲突（内置优先），见模块明细分页"
+
+#: admin
+msgid "语言列表加载失败："
+msgstr "语言列表加载失败："
+
+#: admin
+msgid "预览失败"
+msgstr "预览失败"
+
+#: admin
+msgid "云片 apikey"
+msgstr "云片 apikey"
+
+#: admin
+msgid "运费模板配置"
+msgstr "运费模板配置"
+
+#: admin
+msgid "这个主题没有在 theme.json 里声明 supports，装上前无法判断它是否支持菜单、小工具、模板片段等能力（T-08）"
+msgstr "这个主题没有在 theme.json 里声明 supports，装上前无法判断它是否支持菜单、小工具、模板片段等能力（T-08）"
+
+#: admin
+msgid "这里管的是站点前台导航（页头菜单），不是商城 App 的底部导航。菜单项可以直接指向一篇内容、一个分类词条、作者页、日期归档、搜索页、归档总表，也可以填自定义链接。"
+msgstr "这里管的是站点前台导航（页头菜单），不是商城 App 的底部导航。菜单项可以直接指向一篇内容、一个分类词条、作者页、日期归档、搜索页、归档总表，也可以填自定义链接。"
+
+#: admin
+msgid "整包安装失败"
+msgstr "整包安装失败"
+
+#: admin
+msgid "整包卸载「{arg0}」？会删除磁盘上的模块目录、迁移副本与静态产物。数据库表和数据不会被删除。"
+msgstr "整包卸载「{arg0}」？会删除磁盘上的模块目录、迁移副本与静态产物。数据库表和数据不会被删除。"
+
+#: admin
+msgid "整包卸载失败"
+msgstr "整包卸载失败"
+
+#: admin
+msgid "之后注册"
+msgstr "之后注册"
+
+#: admin
+msgid "支持 HTML，如 <p>段落</p>"
+msgstr "支持 HTML，如 <p>段落</p>"
+
+#: admin
+msgid "支付"
+msgstr "支付"
+
+#: admin
+msgid "支付宝公钥格式不正确，需要包含 -----BEGIN PUBLIC KEY-----"
+msgstr "支付宝公钥格式不正确，需要包含 -----BEGIN PUBLIC KEY-----"
+
+#: admin
+msgid "支付场景与方式配置"
+msgstr "支付场景与方式配置"
+
+#: admin
+msgid "支付设置"
+msgstr "支付设置"
+
+#: admin
+msgid "知道了"
+msgstr "知道了"
+
+#: admin
+msgid "重置失败"
+msgstr "重置失败"
+
+#: admin
+msgid "主题包必须是 .zip"
+msgstr "主题包必须是 .zip"
+
+#: admin
+msgid "主题决定前台的样子：服务端渲染的文章 / 页面 / 归档页版式，以及全站配色（导航、按钮、卡片）。内容、商品、订单数据与主题无关，换主题不动数据。"
+msgstr "主题决定前台的样子：服务端渲染的文章 / 页面 / 归档页版式，以及全站配色（导航、按钮、卡片）。内容、商品、订单数据与主题无关，换主题不动数据。"
+
+#: admin
+msgid "装修管理"
+msgstr "装修管理"
+
+#: admin
+msgid "状态更新成功"
+msgstr "状态更新成功"
+
+#: admin
+msgid "字段值没存上（内容本身已保存，可在字段页检查字段定义）"
+msgstr "字段值没存上（内容本身已保存，可在字段页检查字段定义）"
+
+#: admin
+msgid "最大化"
+msgstr "最大化"
+
+#: admin
+msgid "最多上传{arg0}张"
+msgstr "最多上传{arg0}张"
+
+#: admin
+msgid "AKID 开头"
+msgstr "AKID 开头"
+
+#: admin
+msgid "Bearer Token（可选）"
+msgstr "Bearer Token（可选）"
+
+#: admin
+msgid "low|低&#10;mid|中&#10;high|高"
+msgstr "low|低&#10;mid|中&#10;high|高"
+
+#: admin
+msgid "OSS、COS、七牛云存储配置"
+msgstr "OSS、COS、七牛云存储配置"
+
+#: admin
+msgid "OSS、COS、七牛云配置"
+msgstr "OSS、COS、七牛云配置"
+
+#: admin
+msgid "PDF 导出失败"
+msgstr "PDF 导出失败"
+
+#: admin
+msgid "PDF 已导出"
+msgstr "PDF 已导出"
+
+#: admin
+msgid "SEO 标题"
+msgstr "SEO 标题"
+
+#: admin
+msgid "SEO 设置"
+msgstr "SEO 设置"
+
+#: admin
+msgid "SMTP 服务器、SMTP 账号、发件邮箱三项必填"
+msgstr "SMTP 服务器、SMTP 账号、发件邮箱三项必填"
+
+#: admin
+msgid "The signature approved by the SMS provider, e.g. 福多多针织"
+msgstr "The signature approved by the SMS provider, e.g. 福多多针织"
+
+#: admin
+msgid "导出失败："
+msgstr "导出失败："
+
+#: admin
+msgid "潮流好物"
+msgstr "潮流好物"
+
+#: admin
+msgid "潮流箱包"
+msgstr "潮流箱包"
+
+#: admin
+msgid "电脑办公"
+msgstr "电脑办公"
+
+#: admin
+msgid "耳机音频"
+msgstr "耳机音频"
+
+#: admin
+msgid "分类导航"
+msgstr "分类导航"
+
+#: admin
+msgid "富文本"
+msgstr "富文本"
+
+#: admin
+msgid "更多分类"
+msgstr "更多分类"
+
+#: admin
+msgid "公告栏"
+msgstr "公告栏"
+
+#: admin
+msgid "滚动公告通知"
+msgstr "滚动公告通知"
+
+#: admin
+msgid "会员专享券"
+msgstr "会员专享券"
+
+#: admin
+msgid "家居生活"
+msgstr "家居生活"
+
+#: admin
+msgid "经典箱包"
+msgstr "经典箱包"
+
+#: admin
+msgid "精选好物 品质保障"
+msgstr "精选好物 品质保障"
+
+#: admin
+msgid "科技感十足的深色风格，适合数码电子类商城"
+msgstr "科技感十足的深色风格，适合数码电子类商城"
+
+#: admin
+msgid "科技臻选"
+msgstr "科技臻选"
+
+#: admin
+msgid "跨境好物"
+msgstr "跨境好物"
+
+#: admin
+msgid "跨境精选"
+msgstr "跨境精选"
+
+#: admin
+msgid "满299可用"
+msgstr "满299可用"
+
+#: admin
+msgid "满499可用"
+msgstr "满499可用"
+
+#: admin
+msgid "满99可用"
+msgstr "满99可用"
+
+#: admin
+msgid "每日10点开抢"
+msgstr "每日10点开抢"
+
+#: admin
+msgid "美妆个护"
+msgstr "美妆个护"
+
+#: admin
+msgid "母婴玩具"
+msgstr "母婴玩具"
+
+#: admin
+msgid "年轻时尚的视觉风格，适合服饰箱包类商城"
+msgstr "年轻时尚的视觉风格，适合服饰箱包类商城"
+
+#: admin
+msgid "欧盟认证商品，品质保障放心购"
+msgstr "欧盟认证商品，品质保障放心购"
+
+#: admin
+msgid "配件周边"
+msgstr "配件周边"
+
+#: admin
+msgid "皮带"
+msgstr "皮带"
+
+#: admin
+msgid "品类优惠券"
+msgstr "品类优惠券"
+
+#: admin
+msgid "品牌专区"
+msgstr "品牌专区"
+
+#: admin
+msgid "品牌A"
+msgstr "品牌A"
+
+#: admin
+msgid "品牌B"
+msgstr "品牌B"
+
+#: admin
+msgid "品牌C"
+msgstr "品牌C"
+
+#: admin
+msgid "品牌D"
+msgstr "品牌D"
+
+#: admin
+msgid "品牌Logo展示区域"
+msgstr "品牌Logo展示区域"
+
+#: admin
+msgid "钱包"
+msgstr "钱包"
+
+#: admin
+msgid "秋冬新品"
+msgstr "秋冬新品"
+
+#: admin
+msgid "全场满199包邮，偏远地区除外"
+msgstr "全场满199包邮，偏远地区除外"
+
+#: admin
+msgid "热销榜单"
+msgstr "热销榜单"
+
+#: admin
+msgid "商品列表展示，支持排序"
+msgstr "商品列表展示，支持排序"
+
+#: admin
+msgid "商品搜索入口，支持热词"
+msgstr "商品搜索入口，支持热词"
+
+#: admin
+msgid "商品网格"
+msgstr "商品网格"
+
+#: admin
+msgid "时尚潮流首页"
+msgstr "时尚潮流首页"
+
+#: admin
+msgid "手提包"
+msgstr "手提包"
+
+#: admin
+msgid "数码电子"
+msgstr "数码电子"
+
+#: admin
+msgid "数码科技首页"
+msgstr "数码科技首页"
+
+#: admin
+msgid "数码新品"
+msgstr "数码新品"
+
+#: admin
+msgid "双肩包"
+msgstr "双肩包"
+
+#: admin
+msgid "丝巾"
+msgstr "丝巾"
+
+#: admin
+msgid "搜索商品"
+msgstr "搜索商品"
+
+#: admin
+msgid "图片导航"
+msgstr "图片导航"
+
+#: admin
+msgid "图片轮播展示，支持自动播放"
+msgstr "图片轮播展示，支持自动播放"
+
+#: admin
+msgid "为你推荐"
+msgstr "为你推荐"
+
+#: admin
+msgid "限时抢购活动展示"
+msgstr "限时抢购活动展示"
+
+#: admin
+msgid "限时特惠"
+msgstr "限时特惠"
+
+#: admin
+msgid "限时折扣"
+msgstr "限时折扣"
+
+#: admin
+msgid "箱包"
+msgstr "箱包"
+
+#: admin
+msgid "箱包配饰"
+msgstr "箱包配饰"
+
+#: admin
+msgid "箱包配饰首页"
+msgstr "箱包配饰首页"
+
+#: admin
+msgid "新品上市"
+msgstr "新品上市"
+
+#: admin
+msgid "新品首发"
+msgstr "新品首发"
+
+#: admin
+msgid "新人专享券"
+msgstr "新人专享券"
+
+#: admin
+msgid "新用户注册即送50元优惠券礼包"
+msgstr "新用户注册即送50元优惠券礼包"
+
+#: admin
+msgid "行李箱"
+msgstr "行李箱"
+
+#: admin
+msgid "眼镜"
+msgstr "眼镜"
+
+#: admin
+msgid "优惠券领取区域"
+msgstr "优惠券领取区域"
+
+#: admin
+msgid "优雅精致的风格，适合箱包配饰类商城"
+msgstr "优雅精致的风格，适合箱包配饰类商城"
+
+#: admin
+msgid "运动户外"
+msgstr "运动户外"
+
+#: admin
+msgid "臻选箱包"
+msgstr "臻选箱包"
+
+#: admin
+msgid "智能穿戴"
+msgstr "智能穿戴"
+
+#: admin
+msgid "智能家居"
+msgstr "智能家居"
+
+#: admin
+msgid "智能手表"
+msgstr "智能手表"
+
+#: admin
+msgid "智能手机"
+msgstr "智能手机"
+
+#: admin
+msgid "自定义HTML内容"
+msgstr "自定义HTML内容"
+
+#: admin
+msgid "{arg0}单"
+msgstr "{arg0}单"
+
+#: admin
+msgid "{arg0}个"
+msgstr "{arg0}个"
+
+#: admin
+msgid "{arg0}项"
+msgstr "{arg0}项"
+
+#: admin
+msgid "{arg0}条"
+msgstr "{arg0}条"
+
+#: admin
+msgid "{arg0}次"
+msgstr "{arg0}次"
+
+#: admin
+msgid "{arg0}天"
+msgstr "{arg0}天"
+
+#: admin
+msgid "{arg0}人"
+msgstr "{arg0}人"
+
+#: admin
+msgid "{arg0}件"
+msgstr "{arg0}件"
+
+#: admin
+msgid "{arg0}篇"
+msgstr "{arg0}篇"
+
+#: admin
+msgid "{arg0}张"
+msgstr "{arg0}张"
+
+#: admin
+msgid "{arg0}号"
+msgstr "{arg0}号"
+
+#: admin
+msgid "{arg0}分钟前"
+msgstr "{arg0}分钟前"
+
+#: admin
+msgid "{arg0}小时前"
+msgstr "{arg0}小时前"
+
+#: admin
+msgid "{arg0}天前"
+msgstr "{arg0}天前"
+
+#: admin
+msgid "引用 {arg0}"
+msgstr "引用 {arg0}"
+
+#: admin
+msgid "下单即开通；「无密码」的号是历史订单自动建的，用户自己登录失败时在这里给个密码即可"
+msgstr "下单即开通；「无密码」的号是历史订单自动建的，用户自己登录失败时在这里给个密码即可"
+
+#: admin
+msgid "合计 {arg0} 人"
+msgstr "合计 {arg0} 人"
+
+#: admin
+msgid "会员列表（共 {arg0} 人）"
+msgstr "会员列表（共 {arg0} 人）"
+
+#: admin
+msgid "消费 1 元 = 1 积分"
+msgstr "消费 1 元 = 1 积分"
+
+#: admin
+msgid "新增一级分类"
+msgstr "新增一级分类"
+
+#: admin
+msgid "商品评价管理"
+msgstr "商品评价管理"
+
+#: admin
+msgid "评分"
+msgstr "评分"
+
+#: admin
+msgid "商品评价总数"
+msgstr "商品评价总数"
+
+#: admin
+msgid "平均评分"
+msgstr "平均评分"
+
+#: admin
+msgid "商品SKU管理"
+msgstr "商品SKU管理"
+
+#: admin
+msgid "订单列表（共 {arg0} 单）"
+msgstr "订单列表（共 {arg0} 单）"
+
+#: admin
+msgid "累计下载次数"
+msgstr "累计下载次数"
+
+#: admin
+msgid "今日下载"
+msgstr "今日下载"
+
+#: admin
+msgid "涉及订单"
+msgstr "涉及订单"
+
+#: admin
+msgid "涉及会员"
+msgstr "涉及会员"
+
+#: admin
+msgid "下载凭证台账"
+msgstr "下载凭证台账"
+
+#: admin
+msgid "客户付款后在线下载得到的每个文件，系统都会在这里留一条记录，可作交付凭证"
+msgstr "客户付款后在线下载得到的每个文件，系统都会在这里留一条记录，可作交付凭证"
+
+#: admin
+msgid "今日收款"
+msgstr "今日收款"
+
+#: admin
+msgid "{arg0} 笔 · 点开看明细"
+msgstr "{arg0} 笔 · 点开看明细"
+
+#: admin
+msgid "昨日收款"
+msgstr "昨日收款"
+
+#: admin
+msgid "{arg0} 笔"
+msgstr "{arg0} 笔"
+
+#: admin
+msgid "本月收款"
+msgstr "本月收款"
+
+#: admin
+msgid "累计收款"
+msgstr "累计收款"
+
+#: admin
+msgid "疑似掉单（24h内）"
+msgstr "疑似掉单（24h内）"
+
+#: admin
+msgid "已发起未回调 · 点开看是哪几笔"
+msgstr "已发起未回调 · 点开看是哪几笔"
+
+#: admin
+msgid "历史作废"
+msgstr "历史作废"
+
+#: admin
+msgid "超24h未支付 · 点开看明细"
+msgstr "超24h未支付 · 点开看明细"
+
+#: admin
+msgid "收款通道"
+msgstr "收款通道"
+
+#: admin
+msgid "开关只影响前台是否展示，密钥不回显"
+msgstr "开关只影响前台是否展示，密钥不回显"
+
+#: admin
+msgid "已配置"
+msgstr "已配置"
+
+#: admin
+msgid "平台公钥"
+msgstr "平台公钥"
+
+#: admin
+msgid "回调地址"
+msgstr "回调地址"
+
+#: admin
+msgid "支付流水"
+msgstr "支付流水"
+
+#: admin
+msgid "当前筛选合计 {arg0}"
+msgstr "当前筛选合计 {arg0}"
+
+#: admin
+msgid "日期"
+msgstr "日期"
+
+#: admin
+msgid "近 30 天每日收款"
+msgstr "近 30 天每日收款"
+
+#: admin
+msgid "柱子越高当天收款越多"
+msgstr "柱子越高当天收款越多"
+
+#: admin
+msgid "按通道（近 30 天已支付）"
+msgstr "按通道（近 30 天已支付）"
+
+#: admin
+msgid "近 30 天暂无成功收款"
+msgstr "近 30 天暂无成功收款"
+
+#: admin
+msgid "新增活动"
+msgstr "新增活动"
+
+#: admin
+msgid "拼团开团记录"
+msgstr "拼团开团记录"
+
+#: admin
+msgid "分销商总数"
+msgstr "分销商总数"
+
+#: admin
+msgid "活跃分销商"
+msgstr "活跃分销商"
+
+#: admin
+msgid "累计佣金"
+msgstr "累计佣金"
+
+#: admin
+msgid "最近分销订单"
+msgstr "最近分销订单"
+
+#: admin
+msgid "分销商排行榜"
+msgstr "分销商排行榜"
+
+#: admin
+msgid "分销商管理"
+msgstr "分销商管理"
+
+#: admin
+msgid "是否开启分销"
+msgstr "是否开启分销"
+
+#: admin
+msgid "是否允许自购返利"
+msgstr "是否允许自购返利"
+
+#: admin
+msgid "最低提现金额(元)"
+msgstr "最低提现金额(元)"
+
+#: admin
+msgid "提现手续费率"
+msgstr "提现手续费率"
+
+#: admin
+msgid "如0.01=1%"
+msgstr "如0.01=1%"
+
+#: admin
+msgid "结算天数"
+msgstr "结算天数"
+
+#: admin
+msgid "订单完成后N天结算"
+msgstr "订单完成后N天结算"
+
+#: admin
+msgid "总商家"
+msgstr "总商家"
+
+#: admin
+msgid "商家账户日志"
+msgstr "商家账户日志"
+
+#: admin
+msgid "商家端菜单"
+msgstr "商家端菜单"
+
+#: admin
+msgid "商家端权限"
+msgstr "商家端权限"
+
+#: admin
+msgid "商家管理员"
+msgstr "商家管理员"
+
+#: admin
+msgid "商家角色"
+msgstr "商家角色"
+
+#: admin
+msgid "商家部门"
+msgstr "商家部门"
+
+#: admin
+msgid "商家岗位"
+msgstr "商家岗位"
+
+#: admin
+msgid "收款总额"
+msgstr "收款总额"
+
+#: admin
+msgid "收款笔数"
+msgstr "收款笔数"
+
+#: admin
+msgid "今日笔数"
+msgstr "今日笔数"
+
+#: admin
+msgid "退款总额"
+msgstr "退款总额"
+
+#: admin
+msgid "退款笔数"
+msgstr "退款笔数"
+
+#: admin
+msgid "待处理"
+msgstr "待处理"
+
+#: admin
+msgid "提现总额"
+msgstr "提现总额"
+
+#: admin
+msgid "提现笔数"
+msgstr "提现笔数"
+
+#: admin
+msgid "待审金额"
+msgstr "待审金额"
+
+#: admin
+msgid "结算总额"
+msgstr "结算总额"
+
+#: admin
+msgid "结算单数"
+msgstr "结算单数"
+
+#: admin
+msgid "未配置短信通道"
+msgstr "未配置短信通道"
+
+#: admin
+msgid "未开通时前台不会报错：忘记密码仍可用「订单号 + 新密码」，手机验证码入口会提示联系客服。填好下面配置保存即生效，不用改服务器、不用重启。"
+msgstr "未开通时前台不会报错：忘记密码仍可用「订单号 + 新密码」，手机验证码入口会提示联系客服。填好下面配置保存即生效，不用改服务器、不用重启。"
+
+#: admin
+msgid "买家付款成功即把 BMP 附件发到其绑定邮箱（没绑邮箱的不发）；图案多或体积大时改发下载链接"
+msgstr "买家付款成功即把 BMP 附件发到其绑定邮箱（没绑邮箱的不发）；图案多或体积大时改发下载链接"
+
+#: admin
+msgid "腾讯企业邮"
+msgstr "腾讯企业邮"
+
+#: admin
+msgid "阿里企业邮"
+msgstr "阿里企业邮"
+
+#: admin
+msgid "QQ / 163 / 腾讯企业邮都用 SSL + 465"
+msgstr "QQ / 163 / 腾讯企业邮都用 SSL + 465"
+
+#: admin
+msgid "只记改动了数据的动作（登录、内容增删改、权限与模块变更），只读请求不进日志"
+msgstr "只记改动了数据的动作（登录、内容增删改、权限与模块变更），只读请求不进日志"
+
+#: admin
+msgid "这些项存在站点设置里，换主题不会丢；清空某一项就回到主题默认。"
+msgstr "这些项存在站点设置里，换主题不会丢；清空某一项就回到主题默认。"
+
+#: admin
+msgid "退回「{arg0}」"
+msgstr "退回「{arg0}」"
+
+#: admin
+msgid "默认主题"
+msgstr "默认主题"
+
+#: admin
+msgid "平台默认前台皮肤。服务端内容页（文章 / 页面 / 归档）与前台都读这套品牌色与标识位。"
+msgstr "平台默认前台皮肤。服务端内容页（文章 / 页面 / 归档）与前台都读这套品牌色与标识位。"
+
+#: admin
+msgid "针织工业风"
+msgstr "针织工业风"
+
+#: admin
+msgid "深蓝工业配色，用于花型图库与内容站的品牌皮肤。"
+msgstr "深蓝工业配色，用于花型图库与内容站的品牌皮肤。"
+
+#: admin
+msgid "正文侧栏"
+msgstr "正文侧栏"
+
+#: admin
+msgid "正文之后"
+msgstr "正文之后"
+
+#: admin
+msgid "页脚 第 1 栏"
+msgstr "页脚 第 1 栏"
+
+#: admin
+msgid "页脚 第 2 栏"
+msgstr "页脚 第 2 栏"
+
+#: admin
+msgid "页脚 第 3 栏"
+msgstr "页脚 第 3 栏"
+
+#: admin
+msgid "文章页 / 归档页右侧。建议 2–4 个，多了会压正文。侧栏为空时前台自动单栏，不留空白。"
+msgstr "文章页 / 归档页右侧。建议 2–4 个，多了会压正文。侧栏为空时前台自动单栏，不留空白。"
+
+#: admin
+msgid "最新内容"
+msgstr "最新内容"
+
+#: admin
+msgid "最新 {arg0} 条 · 文章"
+msgstr "最新 {arg0} 条 · 文章"
+
+#: admin
+msgid "文本块"
+msgstr "文本块"
+
+#: admin
+msgid "嵌入内容"
+msgstr "嵌入内容"
+
+#: admin
+msgid "一段纯文本，换行保留。适合简介、公告。"
+msgstr "一段纯文本，换行保留。适合简介、公告。"
+
+#: admin
+msgid "添加到「{arg0}」"
+msgstr "添加到「{arg0}」"
+
+#: admin
+msgid "资讯、说明、教程类内容"
+msgstr "资讯、说明、教程类内容"
+
+#: admin
+msgid "归档页 开"
+msgstr "归档页 开"
+
+#: admin
+msgid "归档页 关"
+msgstr "归档页 关"
+
+#: admin
+msgid "菜单项"
+msgstr "菜单项"
+
+#: admin
+msgid "源语言：{arg0}"
+msgstr "源语言：{arg0}"
+
+#: admin
+msgid "站点名称"
+msgstr "站点名称"
+
+#: admin
+msgid "站点副标题"
+msgstr "站点副标题"
+
+#: admin
+msgid "Logo 图片地址"
+msgstr "Logo 图片地址"
+
+#: admin
+msgid "Favicon 地址"
+msgstr "Favicon 地址"
+
+#: admin
+msgid "主色"
+msgstr "主色"
+
+#: admin
+msgid "强调色"
+msgstr "强调色"
+
+#: admin
+msgid "页面底色"
+msgstr "页面底色"
+
+#: admin
+msgid "正文颜色"
+msgstr "正文颜色"
+
+#: admin
+msgid "首页大标题"
+msgstr "首页大标题"
+
+#: admin
+msgid "首页按钮文字"
+msgstr "首页按钮文字"
+
+#: admin
+msgid "显示首页头图区"
+msgstr "显示首页头图区"
+
+#: admin
+msgid "显示最新内容"
+msgstr "显示最新内容"
+
+#: admin
+msgid "显示花型推荐"
+msgstr "显示花型推荐"
+
+#: admin
+msgid "显示归档入口"
+msgstr "显示归档入口"
+
+#: admin
+msgid "页脚版权文字"
+msgstr "页脚版权文字"
+
+#: admin
+msgid "页脚补充说明"
+msgstr "页脚补充说明"
+
+#: admin
+msgid "列表每行列数"
+msgstr "列表每行列数"
+
+#: admin
+msgid "内容最大宽度（px）"
+msgstr "内容最大宽度（px）"
+
+#: admin
+msgid "怎么加主题：在服务器 backend/themes/ 下新建目录，放一份 theme.json（key / title / colors.primary / colors.accent / colors.background / colors.text），需要改版式时再加 views/ 目录覆盖同名视图。刷新本页即可看到新主题，无需重启。"
+msgstr "怎么加主题：在服务器 backend/themes/ 下新建目录，放一份 theme.json（key / title / colors.primary / colors.accent / colors.background / colors.text），需要改版式时再加 views/ 目录覆盖同名视图。刷新本页即可看到新主题，无需重启。"
+
+#: admin
+msgid "{arg0} 笔 · {arg1}%"
+msgstr "{arg0} 笔 · {arg1}%"
+
+#: admin
+msgid "{arg0} 笔 · {arg1}"
+msgstr "{arg0} 笔 · {arg1}"
+
+#: admin
+msgid "商品列表（共 {arg0} 件）"
+msgstr "商品列表（共 {arg0} 件）"
+
+#: admin
+msgid "评论列表（共 {arg0} 条）"
+msgstr "评论列表（共 {arg0} 条）"
+
+#: admin
+msgid "合计 {arg0} 单"
+msgstr "合计 {arg0} 单"
+
+#: admin
+msgid "合计 {arg0} 条"
+msgstr "合计 {arg0} 条"
+
+#: admin
+msgid "共 {arg0} 条"
+msgstr "共 {arg0} 条"
+
+#: admin
+msgid "共 {arg0} 人"
+msgstr "共 {arg0} 人"
+
+#: admin
+msgid "共 {arg0} 单"
+msgstr "共 {arg0} 单"
+
+#: admin
+msgid "共 {arg0} 项"
+msgstr "共 {arg0} 项"
+
+#: admin
+msgid "共 {arg0} 个"
+msgstr "共 {arg0} 个"
+
+#: admin
+msgid "今日新增 {arg0}"
+msgstr "今日新增 {arg0}"
+
+#: admin
+msgid "{arg0} 待发货订单"
+msgstr "{arg0} 待发货订单"
+
+#: admin
+msgid "{arg0} 件待处理"
+msgstr "{arg0} 件待处理"
+
+#: admin
+msgid "还有 {arg0} 项"
+msgstr "还有 {arg0} 项"
+
+#: admin
+msgid "第 {arg0} 页"
+msgstr "第 {arg0} 页"
+
+#: admin
+msgid "第 {arg0} 步"
+msgstr "第 {arg0} 步"
+
+#: admin
+msgid "主导航"
+msgstr "主导航"
+
+#: admin
+msgid "菜单项：{arg0}"
+msgstr "菜单项：{arg0}"
+
+#: admin
+msgid "页脚导航"
+msgstr "页脚导航"
+
+#: admin
+msgid "侧边栏"
+msgstr "侧边栏"
+
+#: admin
+msgid "灰"
+msgstr "灰"

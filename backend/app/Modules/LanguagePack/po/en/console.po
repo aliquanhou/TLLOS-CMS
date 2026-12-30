@@ -1,0 +1,684 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TLLOS language-pack\n"
+"Domain: console\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: console
+msgid "站点"
+msgstr "Sites"
+
+#: console
+msgid "域名"
+msgstr "Domain"
+
+#: console
+msgid "状态"
+msgstr "Status"
+
+#: console
+msgid "占用"
+msgstr "Storage"
+
+#: console
+msgid "创建"
+msgstr "Created"
+
+#: console
+msgid "操作"
+msgstr "Actions"
+
+#: console
+msgid "标识"
+msgstr "Slug"
+
+#: console
+msgid "来源"
+msgstr "Source"
+
+#: console
+msgid "运维"
+msgstr "Ops"
+
+#: console
+msgid "登记"
+msgstr "Record"
+
+#: console
+msgid "显示"
+msgstr "Show"
+
+#: console
+msgid "退出"
+msgstr "Log out"
+
+#: console
+msgid "登录"
+msgstr "Sign in"
+
+#: console
+msgid "账号"
+msgstr "Account"
+
+#: console
+msgid "密码"
+msgstr "Password"
+
+#: console
+msgid "称呼"
+msgstr "Name"
+
+#: console
+msgid "邮箱"
+msgstr "Email"
+
+#: console
+msgid "数据库"
+msgstr "Database"
+
+#: console
+msgid "免费"
+msgstr "Free"
+
+#: console
+msgid "/月"
+msgstr "/mo"
+
+#: console
+msgid "开始"
+msgstr "Start"
+
+#: console
+msgid "(无标题)"
+msgstr "(Untitled)"
+
+#: console
+msgid "未知错误"
+msgstr "Unknown error"
+
+#: console
+msgid "出错了"
+msgstr "Something went wrong"
+
+#: console
+msgid "页面不存在"
+msgstr "Page not found"
+
+#: console
+msgid "页面已过期，请返回重新提交。"
+msgstr "Page expired, please go back and resubmit."
+
+#: console
+msgid "有时候网速慢，稍等几秒再刷新。"
+msgstr "Sometimes the network is slow — wait a few seconds and refresh."
+
+#: console
+msgid "可以把这个信息发给平台管理员排查。"
+msgstr "Send this to the platform admin for investigation."
+
+#: console
+msgid "刚刚"
+msgstr "just now"
+
+#: console
+msgid "分钟前"
+msgstr "minutes ago"
+
+#: console
+msgid "小时前"
+msgstr "hours ago"
+
+#: console
+msgid "天前"
+msgstr "days ago"
+
+#: console
+msgid "建目录"
+msgstr "Create directory"
+
+#: console
+msgid "站点根"
+msgstr "Site root"
+
+#: console
+msgid "建数据库"
+msgstr "Create database"
+
+#: console
+msgid "安装站点"
+msgstr "Install site"
+
+#: console
+msgid "设置权限"
+msgstr "Set permissions"
+
+#: console
+msgid "写环境配置"
+msgstr "Write env config"
+
+#: console
+msgid "写入口脚本"
+msgstr "Write entry script"
+
+#: console
+msgid "链接静态资源"
+msgstr "Link static assets"
+
+#: console
+msgid "▶ 签发证书"
+msgstr "▶ Issue certificate"
+
+#: console
+msgid "✓ 签发证书"
+msgstr "✓ Certificate issued"
+
+#: console
+msgid "▶ 启用 HTTPS"
+msgstr "▶ Enable HTTPS"
+
+#: console
+msgid "✓ 启用 HTTPS"
+msgstr "✓ HTTPS enabled"
+
+#: console
+msgid "▶ 写 nginx（HTTP）"
+msgstr "▶ Write nginx (HTTP)"
+
+#: console
+msgid "✓ 写 nginx（HTTP）"
+msgstr "✓ nginx written (HTTP)"
+
+#: console
+msgid "✓ 开通完成"
+msgstr "✓ Provisioned"
+
+#: console
+msgid "✓ 开通完成（HTTPS 待补签）"
+msgstr "✓ Provisioned (HTTPS pending)"
+
+#: console
+msgid "! 跳过证书签发"
+msgstr "! Certificate issuance skipped"
+
+#: console
+msgid "! HTTPS 未完成："
+msgstr "! HTTPS incomplete:"
+
+#: console
+msgid "检查中…"
+msgstr "Checking…"
+
+#: console
+msgid "正在安装…"
+msgstr "Installing…"
+
+#: console
+msgid "✓ 正常"
+msgstr "✓ Healthy"
+
+#: console
+msgid "✗ 异常"
+msgstr "✗ Unhealthy"
+
+#: console
+msgid "开通中"
+msgstr "Provisioning"
+
+#: console
+msgid "运行中"
+msgstr "Running"
+
+#: console
+msgid "已暂停"
+msgstr "Suspended"
+
+#: console
+msgid "已删除"
+msgstr "Deleted"
+
+#: console
+msgid "开通失败"
+msgstr "Provisioning failed"
+
+#: console
+msgid "开通完成"
+msgstr "Provisioned"
+
+#: console
+msgid "TLLOS 建站平台"
+msgstr "TLLOS Site Platform"
+
+#: console
+msgid "建站平台"
+msgstr "Site Platform"
+
+#: console
+msgid "我的站点"
+msgstr "My Sites"
+
+#: console
+msgid "免费开站"
+msgstr "Create a site free"
+
+#: console
+msgid "免费注册"
+msgstr "Sign up free"
+
+#: console
+msgid "注册账号"
+msgstr "Create account"
+
+#: console
+msgid "注册并继续"
+msgstr "Sign up and continue"
+
+#: console
+msgid "直接登录"
+msgstr "Sign in instead"
+
+#: console
+msgid "已有账号，登录"
+msgstr "Already have an account? Sign in"
+
+#: console
+msgid "已有账号？"
+msgstr "Already have an account?"
+
+#: console
+msgid "还没有账号？"
+msgstr "No account yet?"
+
+#: console
+msgid "免费开一个站点"
+msgstr "Create a site free"
+
+#: console
+msgid "开通第一个"
+msgstr "Provision your first site"
+
+#: console
+msgid "开通新站点"
+msgstr "Provision a new site"
+
+#: console
+msgid "＋ 开通新站点"
+msgstr "＋ Provision a new site"
+
+#: console
+msgid "创建站点"
+msgstr "Create site"
+
+#: console
+msgid "一分钟开通"
+msgstr "Live in a minute"
+
+#: console
+msgid "一句话建站，"
+msgstr "One sentence to launch —"
+
+#: console
+msgid "剩下的交给它"
+msgstr "the rest is handled for you."
+
+#: console
+msgid "独立，不是合租"
+msgstr "Separate, not shared"
+
+#: console
+msgid "想搬走随时搬"
+msgstr "Move out whenever you want"
+
+#: console
+msgid "站点由 TLLOS CMS 驱动"
+msgstr "Powered by TLLOS CMS"
+
+#: console
+msgid "记住我"
+msgstr "Remember me"
+
+#: console
+msgid "邮箱或用户名"
+msgstr "Email or username"
+
+#: console
+msgid "账号或密码不对"
+msgstr "Wrong account or password"
+
+#: console
+msgid "账号已被停用"
+msgstr "Account disabled"
+
+#: console
+msgid "邮箱格式不对"
+msgstr "Invalid email format"
+
+#: console
+msgid "密码至少 8 位"
+msgstr "Password must be at least 8 characters"
+
+#: console
+msgid "至少 8 位"
+msgstr "At least 8 characters"
+
+#: console
+msgid "这个邮箱已经注册过了"
+msgstr "This email is already registered"
+
+#: console
+msgid "昵称需要 2–40 个字"
+msgstr "Name must be 2–40 characters"
+
+#: console
+msgid "请输入账号"
+msgstr "Enter account"
+
+#: console
+msgid "回到首页"
+msgstr "Back to home"
+
+#: console
+msgid "选一个起步"
+msgstr "Pick a starting point"
+
+#: console
+msgid "填两个字段就行，系统会自动建库、装好后台、配好证书。"
+msgstr "Just fill in two fields; the system creates the database, installs the admin and issues a certificate."
+
+#: console
+msgid "填个名字，系统自动建库、建目录、装好后台、签好证书。开完直接能登录写文章。"
+msgstr "Enter a name; the system creates the database and directories, installs the admin and issues the certificate. You can sign in and publish right away."
+
+#: console
+msgid "建库、装后台、配证书，通常 1 分钟内完成。这个页面会自动刷新。"
+msgstr "Database, admin install and certificate usually finish within a minute. This page refreshes automatically."
+
+#: console
+msgid "注册后可开通站点。一个账号可以管多个站点。"
+msgstr "After signing up you can provision sites; one account can manage several."
+
+#: console
+msgid "每个站点是独立的一套系统，互不干扰。"
+msgstr "Each site is a separate system; they do not interfere with each other."
+
+#: console
+msgid "每个站点一个数据库、一份存储。别人的站点出问题，不会牵连到你；你的数据也只有你自己能碰。"
+msgstr "Every site gets its own database and storage. Problems on other sites never affect you, and your data is yours alone."
+
+#: console
+msgid "底层是开源的 TLLOS CMS。哪天不想用了，整站可以迁到你自己的服务器，代码一样跑。"
+msgstr "Built on the open-source TLLOS CMS. If you ever want out, move the whole site to your own server — the code runs the same."
+
+#: console
+msgid "显示在站点标题上的名字"
+msgstr "Name shown in the site title"
+
+#: console
+msgid "例如：福多多针织"
+msgstr "e.g. Fuduoduo Knitting"
+
+#: console
+msgid "例如：fuduoduo"
+msgstr "e.g. fuduoduo"
+
+#: console
+msgid "只能用小写字母、数字、连字符，3–24 位。开通后不建议改。"
+msgstr "Lowercase letters, digits and hyphens only, 3–24 characters. Avoid changing it after provisioning."
+
+#: console
+msgid "标识只能是 3–24 位小写字母、数字或连字符，且以字母开头"
+msgstr "Slug must be 3–24 lowercase letters, digits or hyphens, starting with a letter"
+
+#: console
+msgid "标识不能有连续连字符，也不能以连字符结尾"
+msgstr "Slug cannot contain consecutive hyphens or end with a hyphen"
+
+#: console
+msgid "」是系统保留标识，换一个"
+msgstr "」 is a reserved slug, pick another"
+
+#: console
+msgid "库名不合法："
+msgstr "Invalid database name: "
+
+#: console
+msgid "← 返回我的站点"
+msgstr "← Back to My Sites"
+
+#: console
+msgid "站点地址"
+msgstr "Site URL"
+
+#: console
+msgid "访问 ↗"
+msgstr "Visit ↗"
+
+#: console
+msgid "后台地址"
+msgstr "Admin URL"
+
+#: console
+msgid "管理 →"
+msgstr "Manage →"
+
+#: console
+msgid "后台账号"
+msgstr "Admin account"
+
+#: console
+msgid "后台密码"
+msgstr "Admin password"
+
+#: console
+msgid "后台账号（留空不改）"
+msgstr "Admin account (leave blank to keep)"
+
+#: console
+msgid "后台密码（留空不改）"
+msgstr "Admin password (leave blank to keep)"
+
+#: console
+msgid "平台只做登记，不会去改站点里真实的登录密码。"
+msgstr "The platform only records these; it never changes the real site password."
+
+#: console
+msgid "还没登记。把该站后台的账号密码填进来，以后在这里随时能查到。"
+msgstr "Not recorded yet. Enter the site admin credentials so you can look them up here later."
+
+#: console
+msgid "立即备份"
+msgstr "Back up now"
+
+#: console
+msgid "健康检查"
+msgstr "Health check"
+
+#: console
+msgid "占用空间"
+msgstr "Storage used"
+
+#: console
+msgid "创建时间"
+msgstr "Created at"
+
+#: console
+msgid "暂停站点"
+msgstr "Suspend site"
+
+#: console
+msgid "恢复站点"
+msgstr "Resume site"
+
+#: console
+msgid "删除站点"
+msgstr "Delete site"
+
+#: console
+msgid "接管站点"
+msgstr "Adopt site"
+
+#: console
+msgid "接管既有站点"
+msgstr "Adopt an existing site"
+
+#: console
+msgid "暂停后站点会显示 503，数据与代码不动。确定？"
+msgstr "After suspending, the site returns 503; data and code are untouched. Continue?"
+
+#: console
+msgid "删除会先备份数据库再清空站点目录，之后不可恢复。确定删除？"
+msgstr "Deletion backs up the database first, then clears the site directory. This cannot be undone. Delete?"
+
+#: console
+msgid "备份失败，已中止删除以免数据丢失"
+msgstr "Backup failed — deletion aborted to avoid data loss"
+
+#: console
+msgid "（数据库尚未删除，可重试）"
+msgstr "(the database was not dropped, you can retry)"
+
+#: console
+msgid "站点已可用，但 HTTPS 还没配好"
+msgstr "The site is live, but HTTPS is not configured yet"
+
+#: console
+msgid "站点现在是 HTTP 访问状态。把这个信息发给平台管理员补签证书："
+msgstr "The site is currently served over HTTP. Send this to the platform admin so the certificate can be issued:"
+
+#: console
+msgid "未申请证书（跳过签发，站点暂时只能走 HTTP）"
+msgstr "No certificate requested (skipped; the site runs on HTTP for now)"
+
+#: console
+msgid "写入失败："
+msgstr "Write failed: "
+
+#: console
+msgid "无法创建目录："
+msgstr "Unable to create directory: "
+
+#: console
+msgid "检查失败："
+msgstr "Check failed: "
+
+#: console
+msgid "数据库备份失败："
+msgstr "Database backup failed: "
+
+#: console
+msgid "站点目录删除失败："
+msgstr "Failed to delete site directory: "
+
+#: console
+msgid "证书签发失败："
+msgstr "Certificate issuance failed: "
+
+#: console
+msgid "nginx 配置检查失败："
+msgstr "nginx config check failed: "
+
+#: console
+msgid "nginx reload 失败："
+msgstr "nginx reload failed: "
+
+#: console
+msgid "安装失败（退出码 "
+msgstr "Install failed (exit code "
+
+#: console
+msgid "dump 文件为空（mysqldump 无输出）"
+msgstr "Dump file is empty (mysqldump produced no output)"
+
+#: console
+msgid "加密失败"
+msgstr "Encryption failed"
+
+#: console
+msgid "视图不存在："
+msgstr "View not found: "
+
+#: console
+msgid "数据库未初始化"
+msgstr "Database not initialized"
+
+#: console
+msgid "还没有站点。"
+msgstr "No sites yet."
+
+#: console
+msgid "平台开通"
+msgstr "Platform Provisioning"
+
+#: console
+msgid "创建后大约需要 1 分钟完成安装，页面会自动刷新状态。"
+msgstr "Installation takes about a minute; this page refreshes automatically."
+
+#: console
+msgid "缺少 config.php，请复制 config.example.php 并按实际填写。"
+msgstr "config.php is missing. Copy config.example.php and fill it in."
+
+#: console
+msgid "入门"
+msgstr "Starter"
+
+#: console
+msgid "标准"
+msgstr "Standard"
+
+#: console
+msgid "专业"
+msgstr "Pro"
+
+#: console
+msgid "社区支持"
+msgstr "Community support"
+
+#: console
+msgid "邮件支持"
+msgstr "Email support"
+
+#: console
+msgid "优先支持"
+msgstr "Priority support"
+
+#: console
+msgid "去除页脚标识"
+msgstr "Remove footer badge"
+
+#: console
+msgid "内容、页面、文章、商品——每一个站点都是独立的一套系统，独立数据库、独立空间、独立域名。"
+msgstr "Content, pages, posts, products — each site is a standalone system with its own database, storage and domain."
+
+#: console
+msgid "开通只要一分钟，之后你自己的内容自己管。"
+msgstr "Provisioning takes one minute; after that you run your own content."
+
+#: console
+msgid "站点名称"
+msgstr "Site name"
+
+#: console
+msgid "站点标识"
+msgstr "Site slug"
+
+#: console
+msgid "你的站点地址："
+msgstr "Your site address: "
+
+#: console
+msgid "这是接管进来的既有站点。暂停只放一个标记文件、由 nginx 直接返回 503，不改动任何代码与数据，随时可恢复； 删除会先整库备份再清空站点目录。"
+msgstr "This is an adopted existing site. Suspending only drops a marker file and lets nginx answer 503 — no code or data is touched, and it is reversible anytime. Deleting backs up the whole database first, then clears the site directory."
+
+#: console
+msgid "要删除这个站点，请输入标识"
+msgstr "To delete this site, type the slug"
+
+#: console
+msgid "确认"
+msgstr "Confirm"
+
+#: console
+msgid "还没有备份记录。备份包含数据库 dump、storage 上传文件与入口三件套，只写备份区，不动站点。"
+msgstr "No backups yet. A backup contains the database dump, uploaded storage files and the entry files; it only writes to the backup area and never touches the site."

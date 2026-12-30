@@ -1,0 +1,18 @@
+-- pattern_files：花型源文件元数据（2026-12-28 建立）
+-- 用途：供 CAD 预览接口读尺寸/色数/调色板，避免实时解析 BMP
+CREATE TABLE IF NOT EXISTS pattern_files (
+  product_id INT UNSIGNED PRIMARY KEY COMMENT "商品ID",
+  file_name VARCHAR(190) NOT NULL COMMENT "源文件名（storage/app/private/patterns/ 下）",
+  width SMALLINT UNSIGNED NOT NULL DEFAULT 0 COMMENT "花宽（针）",
+  height SMALLINT UNSIGNED NOT NULL DEFAULT 0 COMMENT "花高（转）",
+  bpp TINYINT UNSIGNED NOT NULL DEFAULT 0 COMMENT "位深",
+  compression INT NOT NULL DEFAULT 0 COMMENT "压缩方式，0=未压缩",
+  colors_used TINYINT UNSIGNED NOT NULL DEFAULT 0 COMMENT "实际用色数",
+  palette_json TEXT NULL COMMENT "色号 => #RRGGBB",
+  bytes INT UNSIGNED NOT NULL DEFAULT 0,
+  sha256 CHAR(64) NULL,
+  cad_ready TINYINT(1) NOT NULL DEFAULT 0 COMMENT "1=8bit未压缩，可直接进CAD",
+  scanned_at DATETIME NULL,
+  KEY idx_cad (cad_ready),
+  KEY idx_size (width, height)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT="花型源文件元数据";

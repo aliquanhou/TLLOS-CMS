@@ -1,0 +1,11 @@
+{
+  "key": "language-pack",
+  "title": "语言包",
+  "version": "1.0.0",
+  "description": "站点多语言词条的唯一来源：PO 编辑、编译成 JSON、按域下发",
+  "enabled": true,
+  "order": 95,
+  "type": "platform",
+  "requires": [],
+  "menus": []
+}

@@ -1,0 +1,32 @@
+id,layer,item,status,evidence,blocked_by,updated
+L0-01,契约,租户站全量路由转 OpenAPI 3.0.3,closed,"backend/tools/build_openapi.php; 759 operations; storage/app/openapi-full.json","",2026-12-28
+L0-02,契约,公开契约对外托管(剔除 admin/merchant/ceo),closed,"GET https://shop.tllos.com/api/openapi.json 200 254KB 151ops","",2026-12-28
+L0-03,契约,契约文档页 Swagger UI 自托管,closed,"GET /api/docs/ 200; swagger-ui-bundle.js 1.4MB local","",2026-12-28
+L0-04,契约,契约随路由变更重生成,closed,"build_openapi.php 幂等; scan_rules.php 抽字段后重跑刷新","",2026-12-28
+L0-05,契约,契约生成接入发版检查,closed,"backend/tools/predeploy-check.sh; 正向 exit 0, 负向(篡改 version) exit 1 实测拦截","",2026-12-28
+L1-01,平台API,登录换令牌/me/登出,closed,"POST /api/v1/auth/login; GET /auth/me; POST /auth/logout","",2026-12-28
+L1-02,平台API,令牌管理 建/列/吊销,closed,"GET|POST /api/v1/tokens; DELETE /tokens/{id}; bin/api-token.php","",2026-12-28
+L1-03,平台API,套餐读取,closed,"GET /api/v1/plans; GET /plans/{id}","",2026-12-28
+L1-04,平台API,站点 列表/开站/详情/改/删,closed,"GET|POST /tenants; GET|PATCH|DELETE /tenants/{id}; delete needs confirm_slug(428)","",2026-12-28
+L1-05,平台API,站点运维 暂停/恢复/备份/重开/健康/状态,closed,"POST /tenants/{id}/suspend|resume|backup|reprovision; GET status|health","",2026-12-28
+L1-06,平台API,域名只读 + 后台账号登记,closed,"GET /tenants/{id}/domains; POST /tenants/{id}/credentials","",2026-12-28
+L1-07,平台API,审计日志读取,closed,"GET /api/v1/audit-logs","",2026-12-28
+L1-08,平台API,域名自助增删,closed,"POST /tenants/{id}/domains 202 -> worker 写 vhost+certbot; DELETE 解绑; alias conf 归 0 实测","",2026-12-28
+L1-09,平台API,套餐 CRUD,closed,"GET|POST /plans; GET|PATCH|DELETE /plans/{id}; 在用删除 409","",2026-12-28
+L1-10,平台API,账单/订阅/续费,closed,"GET subscription; POST renew; GET invoices; POST invoices/{id}/pay; 实测 199.00 paid; 无真实支付通道(记账闭环)","",2026-12-28
+L1-11,平台API,平台用户管理(多运营账号),closed,"GET|POST /users; PATCH /users/{id}; 超管限制; 停用吊销令牌; 实测建/停用","",2026-12-28
+L1-12,平台API,平台契约文件 + 文档页,closed,"GET /api/v1/openapi.json 53 ops / 38 paths; GET /api/docs/ 200","",2026-12-28
+L2-01,开放身份,平台 API 令牌(scopes 字段),closed,"platform_api_tokens 表","",2026-12-28
+L2-02,开放身份,第三方 app_id/app_secret + 作用域 + 配额,closed,"api_apps/api_app_usage; POST /apps 返回 secret 一次; 换令牌调用成功","",2026-12-28
+L2-03,开放身份,令牌 scopes 真实生效,closed,"GET=read 写=write 订阅/账单=finance; 缺 finance 403 insufficient_scope; 应用令牌调管理接口 403","",2026-12-28
+L2-04,开放身份,调用配额与限流,closed,"api_app_usage 按日; quota=1 时第2次 429 quota_exceeded","",2026-12-28
+L3-01,事件回调,webhook 订阅注册,closed,"GET|POST /webhooks + id CRUD + test + deliveries; HMAC 重算校验 YES","",2026-12-28
+L3-02,事件回调,事件投递与重试,closed,"api-worker(root cron,flock) 退避 30/120/600/3600/21600 死信; tenant.backup_done 投递 200","",2026-12-28
+L4-01,响应契约,平台层统一响应与错误码,closed,"{ok,data}|{ok,error{code,message}}; 18 codes","",2026-12-28
+L4-02,响应契约,租户站响应壳统一,closed,"ApiResponse trait 覆盖 525 处; bootstrap/app.php 补 api 404 JSON + 422 统一壳; 实测 404/422/401 全 JSON","",2026-12-28
+L4-03,响应契约,跨端统一错误码表,closed,"HTTP 状态码两端一致; 平台语义码 18 个; 租户站 code=HTTP; 见台账第三节","",2026-12-28
+L4-04,响应契约,分页规范统一,closed,"BaseController::pageData 统一 list/total/page/limit/last_page; 11 处 paginate 全部改走; 契约 PagedData 声明","",2026-12-28
+L5-01,schema标注,759 条请求/响应字段标注,closed,"请求字段 167 操作/673 字段(scan_rules 扫 app+modules); 响应字段 381 操作/1111 字段(scan_response_schema 只取 success([...]) 字面量); 抽不到记 x-response-dynamic 不猜结构","",2026-12-28
+L6-01,文档与SDK,契约可导入 Postman/Swagger,closed,"标准 OpenAPI 3.0.3","",2026-12-28
+L6-02,文档与SDK,PHP/JS SDK,closed,"gen_sdk.php: 公开 151 / 全量 759 操作各出 PHP+JS; /api/sdk/ 200; PHP 实调通过; JS node --check 通过","",2026-12-28
+G-01,统一入口,一个域名一个令牌驱动平台与租户站,closed,"Gateway.php 转发 /api/v1/gateway/shop/* 到 shop.tllos.com；白名单+禁..+禁敏感路径；审计 gateway.log；实测 200/403/401/422 齐备；契约含 5 方法","",2026-12-28

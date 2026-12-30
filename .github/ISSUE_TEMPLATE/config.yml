@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 先看文档
+    url: https://github.com/aliquanhou/TLLOS-CMS/tree/main/docs
+    about: 架构、边界、模块包机制、接口契约都在 docs 里
+  - name: 安装与升级问题
+    url: https://github.com/aliquanhou/TLLOS-CMS/blob/main/README.md#五快速开始
+    about: 装不上先对照 README 的环境要求与 nginx 规则
