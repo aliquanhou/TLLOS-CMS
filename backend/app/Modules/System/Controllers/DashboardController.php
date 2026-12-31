@@ -93,8 +93,14 @@ class DashboardController extends BaseController
             $content = [
                 'post'    => (clone $posts)->where('post_type', 'post')->where('status', 1)->count(),
                 'page'    => (clone $posts)->where('post_type', 'page')->where('status', 1)->count(),
-                'draft'   => (clone $posts)->where('status', 0)->count(),
-                'pending' => (clone $posts)->where('status', 2)->count(),
+                // 草稿/待审只算文章：posts 表里还混着商品与页面，不限 post_type 会把商品草稿算成文章草稿
+                'draft'   => (clone $posts)->where('post_type', 'post')->where('status', 0)->count(),
+                'pending' => (clone $posts)->where('post_type', 'post')->where('status', 2)->count(),
+                // 回收站：文章被软删后不再出现在榜单里，不单独给出这个数就会变成「文章凭空少了」
+                'trashed' => DB::table('posts')
+                    ->whereNotNull('deleted_at')
+                    ->where('post_type', 'post')
+                    ->count(),
             ];
 
             $media = [
@@ -108,12 +114,35 @@ class DashboardController extends BaseController
                 $comments['pending'] = DB::table('product_comments')->where('status', 0)->count();
             } catch (\Exception $e) {}
 
-            $terms = ['total' => 0, 'post_category' => 0, 'post_tag' => 0, 'product_cat' => 0];
+            $terms = ['total' => 0, 'post_category' => 0, 'post_tag' => 0, 'product_cat' => 0, 'roots' => 0, 'dims' => []];
             try {
                 $terms['total']         = DB::table('terms')->count();
                 $terms['post_category'] = DB::table('terms')->where('taxonomy', 'post_category')->count();
                 $terms['post_tag']      = DB::table('terms')->where('taxonomy', 'post_tag')->count();
                 $terms['product_cat']   = DB::table('terms')->where('taxonomy', 'product_cat')->count();
+
+                // 标签体系的骨架：根节点数 + 「哪个父级下挂了多少标签」。
+                // total 是三类 taxonomy 的合计，不能当标签数单独说，故此处单独给出骨架口径。
+                $terms['roots'] = DB::table('terms')
+                    ->where('taxonomy', 'post_tag')
+                    ->where('parent_id', 0)
+                    ->count();
+
+                // 维度不只看根的直接子级：货代/代理商/中间商挂在「贸易商」下，同样算维度。
+                // 故对全部「含子项」的父级分组，按挂载量排序，前 12 条即实际使用的维度。
+                $dimRows = DB::table('terms as t')
+                    ->join('terms as p', 'p.id', '=', 't.parent_id')
+                    ->where('t.taxonomy', 'post_tag')
+                    ->where('p.taxonomy', 'post_tag')
+                    ->select('p.id as id', 'p.name as name', DB::raw('COUNT(*) as c'))
+                    ->groupBy('p.id', 'p.name')
+                    ->orderByDesc('c')
+                    ->limit(12)
+                    ->get();
+
+                $terms['dims'] = $dimRows->map(function ($r) {
+                    return ['id' => (int) $r->id, 'name' => $r->name, 'count' => (int) $r->c];
+                })->all();
             } catch (\Exception $e) {}
 
             $users = [

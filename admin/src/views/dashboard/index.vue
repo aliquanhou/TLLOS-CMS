@@ -89,6 +89,18 @@
         </el-col>
       </el-row>
 
+      <!-- 标签体系：把「维度 → 标签数」直接摊开，避免只看一个合计数字 -->
+      <div v-if="tagDims.length" class="tag-dims">
+        <div class="recent-posts-title">标签体系（维度 → 标签数）</div>
+        <div class="dim-list">
+          <div v-for="d in tagDims" :key="d.id" class="dim-item" :title="d.name + '：' + d.count + ' 个标签'" @click="goToTerms(d)">
+            <div class="dim-name">{{ d.name }}</div>
+            <div class="dim-bar-wrap"><div class="dim-bar" :style="{ width: d.pct + '%' }"></div></div>
+            <div class="dim-count">{{ d.count }}</div>
+          </div>
+        </div>
+      </div>
+
       <div class="recent-posts">
         <div class="recent-posts-title">最近更新的内容</div>
         <el-table :data="site.recent_posts" size="small" @row-click="goToContent">
@@ -236,18 +248,38 @@ const site = ref({
 const siteCards = computed(() => {
   const c = site.value.content || {}
   const m = site.value.media || {}
-  const cm = site.value.comments || {}
   const t = site.value.terms || {}
   const u = site.value.users || {}
+  const dims = t.dims || []
   return [
-    { title: '文章', value: c.post || 0, sub: `草稿 ${c.draft || 0} · 待审 ${c.pending || 0}`, path: '/content/posts' },
+    {
+      title: '文章',
+      value: c.post || 0,
+      sub: [`草稿 ${c.draft || 0}`, `待审 ${c.pending || 0}`].concat(c.trashed ? [`回收站 ${c.trashed}`] : []).join(' · '),
+      path: '/content/posts'
+    },
     { title: '页面', value: c.page || 0, sub: '关于/帮助等独立页', path: '/content/pages' },
+    // 标签与分类分开：terms.total 是三类 taxonomy 的合计，混在一起会把商品分类算进标签
+    { title: '标签', value: t.post_tag || 0, sub: `${dims.length} 个维度 · ${t.roots || 0} 个根`, path: '/content/terms' },
+    { title: '分类', value: (t.post_category || 0) + (t.product_cat || 0), sub: `文章 ${t.post_category || 0} · 商品 ${t.product_cat || 0}`, path: '/content/terms' },
     { title: '媒体文件', value: m.total || 0, sub: `今日新增 ${m.today || 0}`, path: '/system/media' },
-    { title: '分类/标签', value: t.total || 0, sub: `文章分类 ${t.post_category || 0}`, path: '/content/terms' },
-    { title: '评论', value: cm.total || 0, sub: `待审 ${cm.pending || 0}`, path: '/product/comment' },
     { title: '用户', value: u.total || 0, sub: `今日新增 ${u.today_new || 0}`, path: '/user/list' }
   ]
 })
+
+/** 标签体系：维度 → 该维度下标签数（sort 后取前 12 个维度，其余归入「其他」） */
+const tagDims = computed(() => {
+  const dims = (site.value.terms || {}).dims || []
+  const max = Math.max(1, ...dims.map(d => d.count || 0))
+  return dims.slice(0, 12).map(d => ({
+    ...d,
+    pct: Math.round(((d.count || 0) / max) * 100)
+  }))
+})
+
+const goToTerms = dim => {
+  router.push({ path: '/content/terms', query: { taxonomy: 'post_tag', parent: dim.id } })
+}
 
 const statusText = s => ({ 0: '草稿', 1: '已发布', 2: '待审核', 3: '回收站' }[s] || '—')
 
@@ -437,6 +469,17 @@ onMounted(() => {
 .site-metric-sub { font-size: 11px; color: #a8abb2; margin-top: 2px; }
 .recent-posts { margin-top: 18px; }
 .recent-posts-title { font-size: 13px; color: #606266; margin-bottom: 8px; font-weight: 600; }
+/* 标签体系 */
+.tag-dims { margin-top: 18px; }
+.dim-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 18px; }
+.dim-item { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 4px 6px; border-radius: 6px; transition: background .18s; }
+.dim-item:hover { background: #eef3fb; }
+.dim-name { width: 96px; font-size: 12px; color: #606266; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dim-bar-wrap { flex: 1; height: 8px; background: #f0f2f5; border-radius: 4px; overflow: hidden; }
+.dim-bar { height: 100%; background: linear-gradient(90deg, #409eff 0%, #66b1ff 100%); border-radius: 4px; }
+.dim-count { width: 38px; text-align: right; font-size: 12px; font-weight: 600; color: #303133; flex-shrink: 0; }
+@media (max-width: 1100px) { .dim-list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .dim-list { grid-template-columns: 1fr; } }
 .stat-card { margin-bottom: 0; }
 .stat-card :deep(.el-card__body) { display: flex; align-items: center; gap: 16px; }
 .stat-icon { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
