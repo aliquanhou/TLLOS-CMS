@@ -2,6 +2,7 @@
 
 namespace App\Modules\Content\Controllers;
 
+use App\Core\Hook\HookManager;
 use App\Core\Module\ModuleManager;
 use App\Core\Theme\TemplateResolver;
 use App\Modules\Content\Support\LandingPages;
@@ -9,7 +10,6 @@ use App\Modules\Content\Support\ListBody;
 use App\Modules\Content\Support\PatternBody;
 use App\Modules\Content\Support\SeoShell;
 use App\Modules\Seo\Support\SeoPublic;
-use App\Modules\Product\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -357,32 +357,26 @@ class ShopEntryController extends Controller
      */
     protected function listSeo(bool $en): array
     {
-        $base = DB::table('products')->where('status', 1)->whereNull('deleted_at');
+        // 商城是可整包停用的业务包：商品数据由商城模块经钩子供数，内核只认钩子名
+        $catalog = app(HookManager::class)
+            ->applyFilters('content.shop.catalog', ['total' => 0, 'items' => []], 24);
 
-        $total = (clone $base)->count();
-
-        $items = (clone $base)->orderByDesc('id')->limit(24)->get(['id', 'name', 'name_en', 'main_image', 'cover_image']);
-
-        // 规格与封面：一次 whereIn 取完，不逐条查表
-        $metas = DB::table('pattern_files')
-            ->whereIn('product_id', $items->pluck('id')->all())
-            ->get(['product_id', 'width', 'height', 'colors_used'])
-            ->keyBy('product_id');
+        $total = (int) ($catalog['total'] ?? 0);
+        $items = $catalog['items'] ?? [];
 
         $cards = [];
         foreach ($items as $it) {
-            $img = (string) ($it->main_image ?: $it->cover_image ?: '');
+            $img = (string) ($it['main_image'] ?: $it['cover_image'] ?: '');
             if ($img !== '' && !preg_match('~^https?://~i', $img)) {
                 $img = url($img);
             }
-            $meta = $metas->get($it->id);
             $cards[] = [
-                'id'     => (int) $it->id,
-                'name'   => $en && trim((string) $it->name_en) !== '' ? (string) $it->name_en : (string) $it->name,
+                'id'     => (int) $it['id'],
+                'name'   => $en && trim((string) $it['name_en']) !== '' ? (string) $it['name_en'] : (string) $it['name'],
                 'img'    => $img,
-                'w'      => $meta->width ?? null,
-                'h'      => $meta->height ?? null,
-                'colors' => $meta->colors_used ?? null,
+                'w'      => $it['width'] ?? null,
+                'h'      => $it['height'] ?? null,
+                'colors' => $it['colors_used'] ?? null,
             ];
         }
 
@@ -434,35 +428,35 @@ class ShopEntryController extends Controller
      */
     protected function patternSeo(int $id, bool $en = false): ?array
     {
-        $p = Product::query()->where('id', $id)->where('status', 1)->first();
+        // 商品数据由商城模块经钩子供数（core:audit 边界：内核不摸 products 表）
+        $p = app(HookManager::class)->applyFilters('content.shop.product', null, $id);
 
-        if (!$p) {
+        if (!is_array($p)) {
             return null;
         }
 
-        // 原始列：name 是中文真名，name_en 是直译英文名。不能用 getAttribute，
-        // 否则会受当前 locale 的译文回落影响，中英文两个版本会串。
-        $zhName = trim((string) $p->getRawOriginal('name'));
-        $enName = trim((string) $p->getRawOriginal('name_en'));
+        // name 是中文真名，name_en 是直译英文名。钩子给的是数据库原值，
+        // 不受当前 locale 的译文回落影响，中英文两个版本不会串。
+        $zhName = trim((string) ($p['name'] ?? ''));
+        $enName = trim((string) ($p['name_en'] ?? ''));
         if ($zhName === '') {
-            $zhName = (string) $p->name;
+            $zhName = (string) ($p['name'] ?? '');
         }
         if ($enName === '') {
             $enName = $zhName;
         }
         $name = $en ? $enName : $zhName;
 
-        $meta = DB::table('pattern_files')->where('product_id', $id)->first();
-        $w = $meta->width ?? null;
-        $h = $meta->height ?? null;
-        $colors = $meta->colors_used ?? null;
+        $w = $p['width'] ?? null;
+        $h = $p['height'] ?? null;
+        $colors = $p['colors_used'] ?? null;
 
-        $img = (string) ($p->main_image ?: $p->cover_image ?: '');
+        $img = (string) ($p['main_image'] ?: $p['cover_image'] ?: '');
         $imgUrl = $img === ''
             ? url('/og-default.jpg')
             : (preg_match('~^https?://~i', $img) ? $img : url($img));
 
-        $price = number_format((float) $p->price, 2, '.', '');
+        $price = number_format((float) ($p['price'] ?? 0), 2, '.', '');
         $zhUrl = url('/shop/pattern/' . $id);
         $enUrl = url('/en/shop/pattern/' . $id);
         $canonical = $en ? $enUrl : $zhUrl;
@@ -473,28 +467,18 @@ class ShopEntryController extends Controller
         // 查不到就给 null/空数组，正文会自己省掉这两块，不编造分类。
         $catName = null;
         $siblings = [];
-        $catId = (int) ($p->category_id ?? 0);
-        if ($catId > 0) {
-            $catRow = DB::table('product_categories')->where('id', $catId)->first(['name', 'name_en']);
-            if ($catRow) {
-                $catEn = trim((string) ($catRow->name_en ?? ''));
-                $catName = ($en && $catEn !== '') ? $catEn : (string) $catRow->name;
-            }
-            $sibRows = Product::query()
-                ->where('status', 1)
-                ->where('category_id', $catId)
-                ->where('id', '!=', $id)
-                ->orderByDesc('id')
-                ->limit(3)
-                ->get(['id', 'name', 'name_en']);
-            foreach ($sibRows as $s) {
-                $sibZh = trim((string) $s->getRawOriginal('name'));
-                $sibEn = trim((string) $s->getRawOriginal('name_en'));
-                $siblings[] = [
-                    'id'   => (int) $s->id,
-                    'name' => ($en && $sibEn !== '') ? $sibEn : $sibZh,
-                ];
-            }
+        $catZh = trim((string) ($p['category_name'] ?? ''));
+        $catEn = trim((string) ($p['category_name_en'] ?? ''));
+        if ($catZh !== '' || $catEn !== '') {
+            $catName = ($en && $catEn !== '') ? $catEn : $catZh;
+        }
+        foreach (($p['siblings'] ?? []) as $s) {
+            $sibZh = trim((string) ($s['name'] ?? ''));
+            $sibEn = trim((string) ($s['name_en'] ?? ''));
+            $siblings[] = [
+                'id'   => (int) $s['id'],
+                'name' => ($en && $sibEn !== '') ? $sibEn : $sibZh,
+            ];
         }
 
         // 正文与面包屑共用的一份上下文（W-024）
@@ -562,9 +546,9 @@ class ShopEntryController extends Controller
         $size = ($w && $h) ? ($w . '×' . $h . ' 像素') : '';
         $colorTxt = $colors ? ('，' . $colors . ' 色') : '';
 
-        $desc = trim((string) ($p->subtitle ?: ''));
+        $desc = trim((string) ($p['subtitle'] ?? ''));
         if ($desc === '') {
-            $desc = trim((string) preg_replace('~\s+~u', ' ', strip_tags((string) $p->description)));
+            $desc = trim((string) preg_replace('~\s+~u', ' ', strip_tags((string) ($p['description'] ?? ''))));
             $desc = mb_substr($desc, 0, 110);
         }
 

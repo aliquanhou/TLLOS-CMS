@@ -16,6 +16,18 @@
                 "handler": "App\\Modules\\Product\\Services\\ProductDataAttacher@attach",
                 "priority": 10
             }
+        ],
+        "filters": [
+            {
+                "name": "content.shop.catalog",
+                "handler": "App\\Modules\\Product\\Services\\ShopSeoProvider@catalog",
+                "priority": 10
+            },
+            {
+                "name": "content.shop.product",
+                "handler": "App\\Modules\\Product\\Services\\ShopSeoProvider@product",
+                "priority": 10
+            }
         ]
     }
 }

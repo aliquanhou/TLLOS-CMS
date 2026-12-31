@@ -61,8 +61,8 @@ return function (): void {
         ->name('content.preview');
 
     // 免费花型库已于 2026-12-30 下线：花型是卖钱的货，不是免费料。
-    // 控制器与视图保留（FreePatternController / content.free-patterns），
-    // 将来若要做"限量免费样张"，再把路由挂回来并加数量上限，别整库白给。
+    // 2027-01-01 连同控制器与视图一并移除——它直接查商城 products 表，属内核越界。
+    // 将来若要做「限量免费样张」，重新实现时走 content.shop.* 钩子取数，别整库白给。
 
     // 商城入口门：/shop 下的页面请求由平台决定吐不吐 SPA（静态资源由 nginx 直接出）
     Route::get('/shop', [\App\Modules\Content\Controllers\ShopEntryController::class, 'entry']);
