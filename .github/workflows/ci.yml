@@ -29,6 +29,11 @@ jobs:
             fi
           done
           exit $fail
+      - name: 升级器纯逻辑回归
+        run: |
+          cd backend
+          php tests/Updater/run.php
+          php tests/Updater/smoke-package.php
 
   frontend-build:
     name: 前端构建
