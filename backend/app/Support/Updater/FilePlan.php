@@ -82,18 +82,41 @@ final class FilePlan
         return false;
     }
 
-    /** 把相对路径拼到根目录下，并确认没有逃出根目录 */
+    /**
+     * 解析安装根目录下的相对路径，并拒绝穿过任何现存符号链接。
+     *
+     * 词法路径检查无法识别 root/link -> /outside 这种目录链接；
+     * 因此每次计划和实际写入前都逐段检查，避免沿链接写到安装目录之外。
+     */
     public static function resolve(string $root, string $rel): string
     {
-        $root = rtrim(str_replace('\\', '/', $root), '/');
-        $full = $root . '/' . $rel;
-        $norm = self::normalizePath($full);
-
-        if (!str_starts_with($norm, $root . '/')) {
-            throw new \RuntimeException('路径逃出安装目录：' . $rel);
+        if (!self::isSafeRelative($rel)) {
+            throw new \RuntimeException('非法相对路径：' . $rel);
         }
 
-        return $norm;
+        $realRoot = realpath($root);
+        if ($realRoot === false || !is_dir($realRoot)) {
+            throw new \RuntimeException('安装根目录不存在：' . $root);
+        }
+
+        $rootPath = rtrim(str_replace('\\', '/', $realRoot), '/');
+        $segments = explode('/', $rel);
+        $cursor = $rootPath;
+        $last = count($segments) - 1;
+
+        foreach ($segments as $index => $segment) {
+            $cursor .= '/' . $segment;
+
+            if (is_link($cursor)) {
+                throw new \RuntimeException('路径经过符号链接，拒绝操作：' . $rel);
+            }
+
+            if ($index < $last && file_exists($cursor) && !is_dir($cursor)) {
+                throw new \RuntimeException('路径父级不是目录：' . $rel);
+            }
+        }
+
+        return $cursor;
     }
 
     /** 折叠 ./ 与 a/../b，不依赖文件是否存在 */
