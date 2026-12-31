@@ -24,9 +24,10 @@
         </el-table-column>
         <el-table-column prop="count" label="内容数" width="90" align="right" />
         <el-table-column prop="sort" label="排序" width="80" align="right" />
-        <el-table-column label="操作" width="130" align="right">
+        <el-table-column label="操作" width="230" align="right">
           <template #default="{ row }">
             <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="convertMap" link type="warning" @click="doConvert(row)">{{ convertMap.label }}</el-button>
             <el-button link type="danger" @click="remove(row)">删除</el-button>
           </template>
         </el-table-column>
@@ -67,9 +68,9 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { getTerms, createTerm, updateTerm, deleteTerm } from '@/api/content'
+import { getTerms, createTerm, updateTerm, deleteTerm, convertTerm } from '@/api/content'
 
 const loading = ref(false)
 const saving = ref(false)
@@ -145,6 +146,38 @@ const remove = async row => {
   try {
     await deleteTerm(row.id)
     ElMessage.success('已删除')
+    load()
+  } catch (e) {
+    /* 错误消息由拦截器提示 */
+  }
+}
+
+/** 当前列表能转到哪：分类↔标签互通，商品分类不参与文章互转 */
+const convertMap = computed(() => {
+  if (taxonomy.value === 'post_category') {
+    return { label: '转标签', target: 'post_tag', targetName: '文章标签' }
+  }
+  if (taxonomy.value === 'post_tag') {
+    return { label: '转分类', target: 'post_category', targetName: '文章分类' }
+  }
+  return null
+})
+
+const doConvert = async row => {
+  const m = convertMap.value
+  if (!m) return
+  try {
+    await ElMessageBox.confirm(
+      `把「${row.name}」转成${m.targetName}？关联文章原样保留；若${m.targetName}中已有同别名（${row.slug}）的项，会自动合并过去。`,
+      '转换类型',
+      { type: 'warning', confirmButtonText: '转换', cancelButtonText: '取消' }
+    )
+  } catch (e) {
+    return
+  }
+  try {
+    await convertTerm(row.id, { taxonomy: m.target })
+    ElMessage.success('已转换')
     load()
   } catch (e) {
     /* 错误消息由拦截器提示 */

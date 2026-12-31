@@ -581,6 +581,90 @@ class AdminPostController extends BaseController
         return $this->success(null, '已删除');
     }
 
+    /**
+     * POST /admin/terms/{id}/convert
+     *
+     * 分类 ↔ 标签 互转（taxonomy 迁移），关联文章原样保留。
+     * 目标类型下已有同 slug 时自动合并：关联迁到已有项、子项改挂过去、旧项删除。
+     * 带子项的项不允许转标签（标签无层级），避免父子关系跨类型错乱。
+     */
+    public function termConvert(Request $request, int $id)
+    {
+        $term = DB::table('terms')->where('id', $id)->first();
+        if (!$term) {
+            return $this->error('分类不存在', 404);
+        }
+
+        $target = (string) $request->input('taxonomy', '');
+        if (!in_array($target, ['post_category', 'post_tag', 'product_cat'], true)) {
+            return $this->error('目标类型不合法', 422);
+        }
+        if ($target === $term->taxonomy) {
+            return $this->error('目标类型与当前相同', 422);
+        }
+
+        if ($target === 'post_tag' && DB::table('terms')->where('parent_id', $id)->exists()) {
+            return $this->error('该项下还有子项，请先处理子项再转标签', 422);
+        }
+
+        $dup = DB::table('terms')
+            ->where('taxonomy', $target)
+            ->where('slug', $term->slug)
+            ->where('id', '!=', $id)
+            ->first();
+
+        if ($dup) {
+            $this->moveTermRelations($id, (int) $dup->id);
+
+            DB::table('terms')->where('parent_id', $id)->update([
+                'parent_id'  => $dup->id,
+                'updated_at' => now(),
+            ]);
+
+            DB::table('terms')->where('id', $id)->delete();
+            $this->refreshTermCount((int) $dup->id);
+
+            return $this->success(['id' => (int) $dup->id, 'merged' => true], '已合并到同名项');
+        }
+
+        $data = ['taxonomy' => $target, 'updated_at' => now()];
+        if ($target === 'post_tag') {
+            $data['parent_id'] = 0;
+        }
+
+        DB::table('terms')->where('id', $id)->update($data);
+        $this->refreshTermCount($id);
+
+        return $this->success(['id' => $id, 'merged' => false], '已转换');
+    }
+
+    /** 把 source 的关联整体迁到 target；同一篇已挂在 target 上的先删掉，避免主键冲突 */
+    protected function moveTermRelations(int $source, int $target): void
+    {
+        $postIds = DB::table('term_relationships')->where('term_id', $source)->pluck('post_id')->all();
+
+        foreach ($postIds as $postId) {
+            $exists = DB::table('term_relationships')
+                ->where('term_id', $target)
+                ->where('post_id', $postId)
+                ->exists();
+
+            if ($exists) {
+                DB::table('term_relationships')->where('term_id', $source)->where('post_id', $postId)->delete();
+            }
+        }
+
+        DB::table('term_relationships')->where('term_id', $source)->update(['term_id' => $target]);
+    }
+
+    protected function refreshTermCount(int $termId): void
+    {
+        DB::table('terms')->where('id', $termId)->update([
+            'count'      => DB::table('term_relationships')->where('term_id', $termId)->count(),
+            'updated_at' => now(),
+        ]);
+    }
+
     // ------------------------------------------------------------------ 内部
 
     /**

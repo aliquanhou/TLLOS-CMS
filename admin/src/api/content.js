@@ -64,6 +64,8 @@ export const createTerm = data => request({ url: '/admin/terms', method: 'post',
 export const updateTerm = (id, data) => request({ url: `/admin/terms/${id}`, method: 'put', data })
 
 export const deleteTerm = id => request({ url: `/admin/terms/${id}`, method: 'delete' })
+// 分类 ↔ 标签 互转（taxonomy 迁移）
+export const convertTerm = (id, data) => request({ url: `/admin/terms/${id}/convert`, method: 'post', data })
 
 // 小工具（外观 → 小工具）：页面组件块，按区域管理
 export const getWidgets = () => request({ url: '/admin/widgets', method: 'get' })

@@ -84,6 +84,8 @@ Route::middleware('permission:auto')->prefix('terms')->group(function () {
     Route::post('/', [App\Modules\Content\Controllers\AdminPostController::class, 'termStore']);
     Route::put('/{id}', [App\Modules\Content\Controllers\AdminPostController::class, 'termUpdate']);
     Route::delete('/{id}', [App\Modules\Content\Controllers\AdminPostController::class, 'termDestroy']);
+    // 分类 ↔ 标签 互转（taxonomy 迁移，同 slug 自动合并）
+    Route::post('/{id}/convert', [App\Modules\Content\Controllers\AdminPostController::class, 'termConvert']);
 });
 
 // 小工具（页面组件块）：侧栏 / 正文后 / 页脚三栏
