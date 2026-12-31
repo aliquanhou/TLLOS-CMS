@@ -313,6 +313,13 @@ class ShopEntryController extends Controller
                 . ' · <a href="' . e(url('/shop/pattern/1494')) . '" style="color:#0b6b33">看一件样例</a></p>'
                 . '</div>';
 
+        // 首页必须带真实清单：只给一段简介，这个页面在抓取方眼里就是一张薄页，
+        // 与列表页重复又没内容，最后哪个都进不去索引（2026-12-31）。
+        // 复用 listSeo 的正文（24 件在售花型 + 总数），canonical 仍自指首页。
+        if ($only === '/shop/home') {
+            $body .= $this->listSeo($en)['bodyHtml'];
+        }
+
         return [
             'title' => $copy[0],
             'description' => $copy[1],

@@ -115,6 +115,20 @@ class SitemapController extends Controller
         }
         array_splice($urls, 3, 0, $staticUrls);
 
+        // 花型列表页：站内导航实际都指 /shop/patterns，真正的流量入口在这里，
+        // 不在 sitemap 里就只能靠内链被发现（2026-12-31）。中文一份、英文一份。
+        array_splice($urls, 3, 0, [[
+            'loc'      => $base . '/shop/patterns',
+            'lastmod'  => date('c'),
+            'freq'     => 'daily',
+            'priority' => '0.9',
+        ], [
+            'loc'      => $base . '/en/shop/patterns',
+            'lastmod'  => date('c'),
+            'freq'     => 'daily',
+            'priority' => '0.8',
+        ]]);
+
         // 行业场景页与产区页（2026-12-31）：u 由服务端直出、有自指 canonical 与 hreflang，
         // 不从 sitemap 递进去就只能等内链慢慢传权重。slug 直接从数据源取，不在这里手抄一份名单。
         $landingUrls = [];
