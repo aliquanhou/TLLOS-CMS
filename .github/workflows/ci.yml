@@ -29,6 +29,11 @@ jobs:
             fi
           done
           exit $fail
+      - name: 升级器纯逻辑回归
+        run: |
+          cd backend
+          php tests/Updater/run.php
+          php tests/Updater/smoke-package.php
 
   frontend-build:
     name: 前端构建
@@ -43,8 +48,5 @@ jobs:
           cd admin
           npm ci --no-audit --no-fund
           npm run build
-      - name: 商城前台
-        run: |
-          cd pc
-          npm ci --no-audit --no-fund
-          npm run build
+      # 商城前台作为独立业务包分发，不在 CMS 内核仓库中。
+      # 此仓库只构建实际纳入版本控制的后台管理端，避免引用不存在的 pc/。

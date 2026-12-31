@@ -44,7 +44,9 @@ jobs:
       - name: composer install
         run: |
           cd backend
-          composer install --no-interaction --prefer-dist --no-progress
+          # composer.lock currently pins Tencent mirror dist URLs.
+          # Prefer upstream VCS sources so CI does not depend on that mirror.
+          composer install --no-interaction --prefer-source --no-progress
 
       - name: 准备 .env
         run: |

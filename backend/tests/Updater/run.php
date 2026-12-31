@@ -103,6 +103,22 @@ try {
     }
     check('resolve 拦截逃逸', $threw);
 
+    // 现存目录符号链接不能把更新路径引出安装根目录。
+    $outsideRoot = $tmpRoot . '-outside';
+    @mkdir($outsideRoot, 0755, true);
+    $linkCreated = @symlink($outsideRoot, $tmpRoot . '/linked');
+    check('测试环境支持目录符号链接', $linkCreated);
+    if ($linkCreated) {
+        $symlinkThrew = false;
+        try {
+            FilePlan::resolve($tmpRoot, 'linked/escape.php');
+        } catch (\RuntimeException $e) {
+            $symlinkThrew = str_contains($e->getMessage(), '符号链接');
+        }
+        check('resolve 拒绝目录符号链接逃逸', $symlinkThrew);
+        check('符号链接外部未创建目标文件', !file_exists($outsideRoot . '/escape.php'));
+    }
+
     // ── 3. FilePlan::build ──
     file_put_contents($tmpRoot . '/app/Http/Kernel.php', 'old-kernel');
     file_put_contents($tmpRoot . '/app/Http/Same.php', 'same-content');
@@ -190,6 +206,13 @@ try {
     (new UpdateLock($lockFile, 1800))->release();
     check('释放后文件消失', !is_file($lockFile));
 } finally {
+    // 清场；先移除链接本身，绝不递归进入链接目标。
+    if (is_link($tmpRoot . '/linked')) {
+        @unlink($tmpRoot . '/linked');
+    }
+    if (is_dir($tmpRoot . '-outside')) {
+        @rmdir($tmpRoot . '-outside');
+    }
     // 清场
     if (is_dir($tmpRoot)) {
         $it = new \RecursiveIteratorIterator(
