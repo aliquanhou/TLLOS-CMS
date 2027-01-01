@@ -108,6 +108,22 @@
         </section>
     @endif
 
+    @php
+        // 本文挂的标签（post_tag）：只做关联展示，点进去是该标签的文章聚合页
+        $postTags = collect($terms ?? [])->where('taxonomy', 'post_tag')->values();
+    @endphp
+    @if($postTags->count())
+        <section class="sheet post-tags" style="margin-top:18px;padding:18px 28px 20px">
+            <h3 style="margin:0 0 10px;font-size:15px">本文关联的取证主体</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+                @foreach($postTags as $t)
+                    <a href="/taxonomy/post_tag/{{ $t->slug }}"
+                       style="font-size:13px;padding:4px 10px;border:1px solid #e3e6ea;border-radius:14px;color:#3d4650;text-decoration:none">{{ $t->name }}</a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     @if(!empty($related))
         <section class="sheet related" style="margin-top:18px;padding:20px 28px 24px">
             <h3>相关内容</h3>

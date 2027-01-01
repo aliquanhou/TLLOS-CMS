@@ -124,7 +124,17 @@
           <el-input-number v-model="form.sort" :min="0" />
         </el-form-item>
         <el-form-item label="描述">
-          <el-input v-model="form.description" type="textarea" :rows="2" />
+          <el-input
+            v-model="form.description"
+            type="textarea"
+            :rows="10"
+            maxlength="500"
+            show-word-limit
+            placeholder="这一段会直接渲染在标签页正文里，按【性质】【国别】【机型】【证据】【来源】【局限】分段写"
+          />
+          <div style="color:#a8abb2;font-size:12px;margin-top:4px">
+            前台标签页把它原样输出（保留换行），不再另拼说明文字。
+          </div>
         </el-form-item>
       </el-form>
       <template #footer>

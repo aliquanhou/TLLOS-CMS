@@ -145,19 +145,74 @@
               </div>
             </el-form-item>
 
-            <el-form-item v-if="taxonomies.length" :label="taxLabel">
+            <el-form-item v-if="hasCategory && catTerms.length" label="分类">
               <el-select
-                v-model="form.term_ids"
+                v-model="catIds"
                 multiple
                 filterable
                 allow-create
                 default-first-option
-                placeholder="选择或输入新建"
+                collapse-tags
+                collapse-tags-tooltip
+                placeholder="选择或输入新建分类"
                 style="width:100%"
               >
-                <el-option v-for="t in terms" :key="t.id" :label="t.name" :value="t.id" />
+                <el-option v-for="t in catTerms" :key="t.id" :label="t.name" :value="t.id" />
               </el-select>
             </el-form-item>
+
+            <template v-if="hasTag">
+              <el-divider content-position="left" style="margin:12px 0 10px">
+                标签
+                <span class="dim" style="margin-left:6px">{{ tagTerms.length }} 个可用</span>
+              </el-divider>
+
+              <el-form-item>
+                <el-select
+                  v-model="tagIds"
+                  multiple
+                  filterable
+                  allow-create
+                  default-first-option
+                  collapse-tags
+                  collapse-tags-tooltip
+                  placeholder="搜索标签，或输入文字新建"
+                  style="width:100%"
+                >
+                  <el-option-group v-for="g in tagGroups" :key="g.key" :label="g.label">
+                    <el-option v-for="t in g.items" :key="t.id" :label="t.name" :value="t.id">
+                      <span class="opt-name">{{ t.name }}</span>
+                      <span v-if="t.count" class="opt-count">{{ t.count }}</span>
+                    </el-option>
+                  </el-option-group>
+                </el-select>
+                <div class="hint">
+                  已选 {{ tagIds.length }} 个。标签只服务文章聚合与标签页，不会变成商城目录。
+                </div>
+              </el-form-item>
+
+              <div v-if="tagIds.length" class="chips">
+                <el-tag
+                  v-for="t in selectedTags"
+                  :key="t.id"
+                  size="small"
+                  closable
+                  class="chip"
+                  @close="removeTag(t.id)"
+                >{{ t.name }}</el-tag>
+              </div>
+
+              <div v-if="recentTags.length" class="recent">
+                <div class="hint">常用（按引用数）：</div>
+                <el-tag
+                  v-for="t in recentTags"
+                  :key="t.id"
+                  size="small"
+                  class="chip chip--add"
+                  @click="toggleTag(t.id)"
+                >+ {{ t.name }}</el-tag>
+              </div>
+            </template>
 
             <el-form-item v-if="isPage" label="父级页面">
               <el-select v-model="form.parent_id" clearable placeholder="顶级页面" style="width:100%">
@@ -302,8 +357,15 @@ const router = useRouter()
 const loading = ref(false)
 const saving = ref(false)
 const postTypes = ref({})
-const terms = ref([])
+const catTerms = ref([])
+const tagTerms = ref([])
 const parentOptions = ref([])
+
+// 分类与标签分开维护，保存时合并成一个 term_ids（后端 syncTerms 不区分 taxonomy）
+const catIds = ref([])
+const tagIds = ref([])
+const orphanIds = ref([])      // 归不到这两类的历史关系，保存时原样带回，避免丢挂载
+const pendingTermIds = ref([])  // 详情里拿到的原始 term_ids，等 terms 载入后再拆分
 
 const revisions = ref([])
 const revDrawer = ref(false)
@@ -341,8 +403,82 @@ const clearPassword = ref(false)
 const currentType = computed(() => postTypes.value[form.value.post_type] || {})
 const typeLabel = computed(() => currentType.value.label || '内容')
 const taxonomies = computed(() => currentType.value.taxonomies || [])
-const taxLabel = computed(() => (taxonomies.value[0] === 'product_cat' ? '商品分类' : '分类'))
+const categoryTaxonomy = computed(() => taxonomies.value[0] || '')
+const hasCategory = computed(() => !!categoryTaxonomy.value)
+const hasTag = computed(() => taxonomies.value.includes('post_tag'))
 const isPage = computed(() => form.value.post_type === 'page')
+
+/** id → taxonomy，用来把后端回来的一串 term_ids 拆回分类与标签 */
+const termTaxMap = computed(() => {
+  const m = {}
+  catTerms.value.forEach(t => { m[t.id] = t.taxonomy })
+  tagTerms.value.forEach(t => { m[t.id] = t.taxonomy })
+  return m
+})
+
+/** 标签按父级维度分组：品牌 / 型号 / 供货商 / 提货商 … */
+const tagGroups = computed(() => {
+  const nameById = new Map(tagTerms.value.map(t => [t.id, t.name]))
+  const buckets = new Map()
+  tagTerms.value.forEach(t => {
+    const p = Number(t.parent_id) || 0
+    if (!buckets.has(p)) buckets.set(p, [])
+    buckets.get(p).push(t)
+  })
+  const groups = []
+  buckets.forEach((items, p) => {
+    groups.push({
+      key: p,
+      label: p ? (nameById.get(p) || `维度 #${p}`) : '未归维度',
+      items: items.sort((a, b) => (b.count || 0) - (a.count || 0) || a.name.localeCompare(b.name))
+    })
+  })
+  // 顶级组在前，其余按词条数降序
+  groups.sort((a, b) => (a.key === 0 ? -1 : b.key === 0 ? 1 : b.items.length - a.items.length))
+  return groups
+})
+
+/** 已选标签对象（用于 chips 展示） */
+const selectedTags = computed(() => {
+  const map = new Map(tagTerms.value.map(t => [t.id, t]))
+  return tagIds.value
+    .map(id => map.get(id))
+    .filter(Boolean)
+})
+
+/** 常用标签：有引用数的取前 8 个 */
+const recentTags = computed(() =>
+  tagTerms.value
+    .filter(t => (t.count || 0) > 0 && !tagIds.value.includes(t.id))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 8)
+)
+
+const toggleTag = id => {
+  tagIds.value = tagIds.value.includes(id)
+    ? tagIds.value.filter(x => x !== id)
+    : [...tagIds.value, id]
+}
+
+const removeTag = id => {
+  tagIds.value = tagIds.value.filter(x => x !== id)
+}
+
+/** 把原始 term_ids 拆成 分类 / 标签 / 其他 */
+const splitTermIds = () => {
+  const raw = pendingTermIds.value || []
+  if (!raw.length) {
+    catIds.value = []
+    tagIds.value = []
+    orphanIds.value = []
+    return
+  }
+  const m = termTaxMap.value
+  if (!Object.keys(m).length) return // terms 还没载入，等 loadTerms 之后再来一次
+  catIds.value = raw.filter(id => m[id] === 'post_category' || m[id] === 'product_cat')
+  tagIds.value = raw.filter(id => m[id] === 'post_tag')
+  orphanIds.value = raw.filter(id => !m[id])
+}
 
 const back = () => router.push({ path: '/content/posts' })
 
@@ -352,10 +488,16 @@ const loadTypes = async () => {
 }
 
 const loadTerms = async () => {
-  const tax = taxonomies.value[0]
-  if (!tax) return
-  const res = await getTerms({ taxonomy: tax })
-  terms.value = res.data || []
+  const cat = categoryTaxonomy.value
+  const tasks = []
+  if (cat) {
+    tasks.push(getTerms({ taxonomy: cat }).then(r => { catTerms.value = r.data || [] }))
+  }
+  if (hasTag.value) {
+    tasks.push(getTerms({ taxonomy: 'post_tag' }).then(r => { tagTerms.value = r.data || [] }))
+  }
+  await Promise.all(tasks)
+  splitTermIds()
 }
 
 const loadParents = async () => {
@@ -441,6 +583,9 @@ const loadDetail = async () => {
   }
   hasPassword.value = !!d.has_password
   clearPassword.value = false
+  // 分类与标签分开回填：先存原始 id，等 terms 载入后按 taxonomy 拆开
+  pendingTermIds.value = d.term_ids || []
+  splitTermIds()
   // 没有结构化正文的老内容默认落在经典 HTML 视图，避免一进来就是空块面板
   editorMode.value = form.value.blocks.length ? 'blocks' : 'html'
 }
@@ -462,21 +607,45 @@ const loadRevisions = async () => {
   revisions.value = res.data || []
 }
 
-/** 允许直接输入新分类名：字符串项先建 term 再取 id */
-const resolveCreatedTerms = async () => {
-  const tax = taxonomies.value[0]
-  if (!tax || !form.value.term_ids.length) return form.value.term_ids
+/** 字符串项 = 刚敲进去的新名字：按所属分类法先建 term，再换成 id */
+const resolveIds = async (ids, taxonomy, bucket) => {
   const out = []
-  for (const item of form.value.term_ids) {
-    if (typeof item === 'number') {
-      out.push(item)
-      continue
+  for (const item of ids) {
+    if (typeof item === 'number') { out.push(item); continue }
+    const name = String(item).trim()
+    if (!name) continue
+    try {
+      const res = await createTerm({ name, taxonomy })
+      if (res.data && res.data.id) {
+        out.push(res.data.id)
+        if (bucket) {
+          bucket.value = [
+            ...bucket.value,
+            { id: res.data.id, name, slug: res.data.slug, taxonomy, parent_id: 0, count: 0 }
+          ]
+        }
+      }
+    } catch (e) {
+      ElMessage.warning(`「${name}」没建成（可能同名已存在），已跳过`)
     }
-    const res = await createTerm({ name: item, taxonomy: tax })
-    if (res.data && res.data.id) out.push(res.data.id)
   }
-  form.value.term_ids = out
   return out
+}
+
+const resolveCreatedTerms = async () => {
+  if (hasCategory.value && catIds.value.some(x => typeof x !== 'number')) {
+    catIds.value = await resolveIds(catIds.value, categoryTaxonomy.value, catTerms)
+  }
+  if (hasTag.value && tagIds.value.some(x => typeof x !== 'number')) {
+    tagIds.value = await resolveIds(tagIds.value, 'post_tag', tagTerms)
+  }
+  const merged = [
+    ...catIds.value.filter(x => typeof x === 'number'),
+    ...tagIds.value.filter(x => typeof x === 'number'),
+    ...orphanIds.value
+  ]
+  form.value.term_ids = merged
+  return merged
 }
 
 const save = async () => {
@@ -666,4 +835,10 @@ onMounted(async () => {
   border: 1px solid #dcdfe6; border-radius: 4px; font-size: 13px; background: #fff; color: #303133;
 }
 .native-select:focus, .native-input:focus { outline: none; border-color: #409eff; }
+.opt-name { float: left; }
+.opt-count { float: right; color: #a8abb2; font-size: 12px; margin-left: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
+.chip { max-width: 100%; }
+.chip--add { cursor: pointer; border-style: dashed; }
+.recent { margin-top: 8px; }
 </style>

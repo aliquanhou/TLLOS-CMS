@@ -62,10 +62,11 @@ class SitePageController extends Controller
 
         return $this->viewList($request, $query, [
             'title'      => (string) $termRow->name,
-            'sub'        => '分类归档',
+            'sub'        => $tax === 'post_tag' ? '标签' : '分类归档',
             'kind'       => $tax === 'post_tag' ? 'tag' : 'taxonomy',
+            'desc'       => (string) ($termRow->description ?? ''),
             'keyword'    => '',
-            'emptyText'  => '这个分类下还没有内容。',
+            'emptyText'  => $tax === 'post_tag' ? '这个标签下还没有内容。' : '这个分类下还没有内容。',
             'candidates' => [
                 "content.taxonomy.{$tax}-{$slug}",
                 "content.taxonomy.{$tax}",
@@ -538,6 +539,7 @@ class SitePageController extends Controller
                 'listTitle' => $opts['title'],
                 'listSub'   => $opts['sub'],
                 'listKind'  => $opts['kind'],
+                'listDesc'  => (string) ($opts['desc'] ?? ''),
                 'rows'      => $rows,
                 'total'     => $total,
                 'page'      => $page,

@@ -46,6 +46,13 @@
                 @endif
             </div>
 
+            @if(!empty($listDesc ?? ''))
+                {{-- 词条描述：标签/分类在后台填的正文说明，原样输出，只做换行与转义 --}}
+                <div class="term-desc" style="margin:12px 0 6px;padding:12px 14px;background:#f7f8fa;border-left:3px solid #d9dde3;border-radius:4px;font-size:14px;line-height:1.8;color:#4a4f57">
+                    {!! nl2br(e($listDesc)) !!}
+                </div>
+            @endif
+
             <form class="searchbar" method="get" action="/search">
                 <input type="search" name="q" value="{{ $keyword }}" placeholder="搜索标题、正文与参数…">
                 <button type="submit">搜索</button>
